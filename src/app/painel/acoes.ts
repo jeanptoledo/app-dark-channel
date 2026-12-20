@@ -82,6 +82,12 @@ export async function aplicarCapa(videoId: string) {
   redirect(`/painel/videos/${videoId}?vinculo=${encodeURIComponent(msg ?? "capa-ok")}`);
 }
 
+export async function refazer(videoId: string, modo: "roteiro" | "producao", form: FormData) {
+  await exigirAdmin();
+  await fluxo.refazer(videoId, modo, String(form.get("nota") ?? ""));
+  atualizar(videoId);
+}
+
 export async function tentarDeNovo(videoId: string) {
   await exigirAdmin();
   await fluxo.tentarDeNovo(videoId);

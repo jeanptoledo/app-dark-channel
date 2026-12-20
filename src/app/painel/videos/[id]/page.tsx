@@ -7,7 +7,7 @@ import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
-import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, refazer, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
@@ -72,6 +72,23 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <div className="cartao border-destaque">
           <p className="mb-3 whitespace-pre-wrap text-sm text-destaque">{v.erro}</p>
           <form action={tentarDeNovo.bind(null, v.id)}><Botao mensagem="Voltou para a fila. O worker retoma de onde parou.">Tentar de novo</Botao></form>
+        </div>
+      )}
+
+      {v.status === "rejeitado" && (
+        <div className="cartao flex flex-col gap-3 border-alerta">
+          <p className="text-sm">
+            Você rejeitou este vídeo{v.nota_revisao ? <> com a nota: <i>&quot;{v.nota_revisao}&quot;</i></> : ""}. O vídeo antigo continua privado no YouTube
+            (pode apagar no Studio). Como quer refazer?
+          </p>
+          <form action={refazer.bind(null, v.id, "roteiro")} className="flex flex-col gap-2 sm:flex-row">
+            <input name="nota" className="campo" placeholder="O que mudar no roteiro? (opcional)" />
+            <Botao className="botao-principal whitespace-nowrap" mensagem="Nova versão do roteiro na fila. Ela volta para sua aprovação.">Refazer o roteiro</Botao>
+          </form>
+          <form action={refazer.bind(null, v.id, "producao")} className="flex flex-wrap items-center gap-2 text-xs text-suave">
+            <Botao className="botao-secundario" mensagem="Produção na fila com o mesmo roteiro.">Só produzir de novo</Botao>
+            <span>Mesmo roteiro, com as melhorias novas de imagem, ritmo e capa.</span>
+          </form>
         </div>
       )}
 

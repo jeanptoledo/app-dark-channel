@@ -144,3 +144,18 @@ export async function aplicarCapa(videoId: string, db = supabaseServico()): Prom
       : msg.slice(0, 200);
   }
 }
+
+/**
+ * Refaz um vídeo rejeitado. "roteiro": escreve uma nova versão do roteiro (usa a nota da rejeição) e volta para sua aprovação.
+ * "producao": monta e envia de novo com o mesmo roteiro (o vídeo antigo continua privado no YouTube).
+ */
+export async function refazer(videoId: string, modo: "roteiro" | "producao", nota = "", db = supabaseServico()) {
+  const { data: atual } = await db.from("videos").select("nota_revisao").eq("id", videoId).maybeSingle();
+  const extra =
+    modo === "roteiro"
+      ? { nota_revisao: nota.trim() || atual?.nota_revisao || "Refazer: mais dinâmico, com capítulos e menos datas.", youtube_video_id: null }
+      : { youtube_video_id: null };
+  const v = await mudarStatus(db, videoId, "rejeitado", modo === "roteiro" ? "pesquisando" : "produzindo", extra);
+  if (v) await enfileirar(db, modo === "roteiro" ? "roteiro" : "producao", { canal_id: v.canal_id, video_id: v.id });
+  return !!v;
+}

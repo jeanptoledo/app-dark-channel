@@ -59,6 +59,7 @@ export default async function Aprovacoes() {
       </div>
       <Lista titulo="Esperando sua aprovação" videos={por("aguardando_roteiro", "aguardando_ok", "erro")} vazio="Nada pendente. Escolha uma pauta para começar um vídeo." />
       <Lista titulo="Em produção" videos={por("pesquisando", "produzindo", "publicando")} vazio="Nenhum vídeo em produção." />
+      <Lista titulo="Rejeitados (para refazer)" videos={por("rejeitado").slice(0, 20)} vazio="Nenhum vídeo rejeitado." />
       <Lista titulo="Publicados e agendados" videos={por("agendado", "publicado").slice(0, 20)} vazio="Nenhum vídeo publicado ainda." />
     </>
   );
