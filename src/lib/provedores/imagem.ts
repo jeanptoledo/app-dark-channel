@@ -78,7 +78,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
     const u = new URL("https://commons.wikimedia.org/w/api.php");
     u.search = new URLSearchParams({
       action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "20",
-      gsrsearch: `${termos} filetype:bitmap filew:>800`,
+      gsrsearch: `${termos} filetype:bitmap`,
       prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920",
     }).toString();
     const r = await fetch(u, { headers: UA });
@@ -87,12 +87,13 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
     return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   }
   const licenca = (p: InfoCommons) => p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value ?? "";
-  const livre = (l: string) => /public domain|^pd|cc0/i.test(l);
-  const comCredito = (l: string) => /^cc[ -]by(-sa)?( |$)/i.test(l) && !/nc|nd/i.test(l);
+  const livre = (l: string) => /public domain|^pd|cc0|no restrictions/i.test(l);
+  const comCredito = (l: string) => /^cc[ -]by(-sa)?\b/i.test(l) && !/-nc|-nd|\bnc\b|\bnd\b/i.test(l);
 
   return {
     async gerar(prompt, destino) {
       // "termos": busca exata da história (nomes próprios, pode ter acento); "descricao": palavras-chave da descrição visual.
+      let diagnostico = "";
       const palavras = modo === "termos" ? prompt.trim().split(/\s+/).filter(Boolean) : palavrasDeBusca(prompt);
       const tentativas =
         modo === "termos"
@@ -100,7 +101,9 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
           : [palavras.slice(0, 5), palavras.slice(0, 3), palavras.slice(0, 2), [palavras[0] ?? "history", "history"]];
       for (const ts of tentativas) {
         if (!ts.length) continue;
-        const achados = (await buscar(ts.join(" "))).filter((p) => p.imageinfo?.[0] && !usadas.has(p.title));
+        const brutos = await buscar(ts.join(" "));
+        const achados = brutos.filter((p) => p.imageinfo?.[0] && p.imageinfo[0].width >= 640 && !usadas.has(p.title));
+        diagnostico = `${brutos.length} resultados, licenças: ${[...new Set(brutos.map(licenca))].slice(0, 5).join(" | ") || "-"}`;
         const escolhido = achados.find((p) => livre(licenca(p))) ?? achados.find((p) => comCredito(licenca(p)));
         if (!escolhido) continue;
         const info = escolhido.imageinfo![0];
@@ -124,7 +127,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
         }
         return { provedor: "wikimedia", item: "commons", usd: 0, quantidade: 1, unidade: "imagens" };
       }
-      throw new Error(`Wikimedia: nenhuma imagem livre para "${palavras.slice(0, 5).join(" ")}"`);
+      throw new Error(`Wikimedia: nenhuma imagem livre para "${palavras.slice(0, 5).join(" ")}" (${diagnostico})`);
     },
   };
 }

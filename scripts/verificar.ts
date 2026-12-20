@@ -84,8 +84,12 @@ await testar("Wikimedia Commons (imagens reais)", [], async () => {
   const achou: string[] = [];
   for (const termo of ["Ouro Preto igreja", "Aleijadinho", "mapa Capitania Minas Gerais"]) {
     const destino = `${os.tmpdir()}/wiki-${achou.length}.jpg`;
-    await w.gerar(termo, destino);
-    achou.push(`${termo}${fs.existsSync(`${destino}.credito`) ? " (com crédito)" : " (domínio público)"}`);
+    try {
+      await w.gerar(termo, destino);
+      achou.push(`${termo}: ${fs.existsSync(`${destino}.credito`) ? "com crédito" : "domínio público"}`);
+    } catch (e) {
+      achou.push(`${termo}: ${e instanceof Error ? e.message.slice(0, 160) : e}`);
+    }
   }
   return achou.join("; ");
 });
