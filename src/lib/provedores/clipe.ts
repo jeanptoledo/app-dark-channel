@@ -57,13 +57,16 @@ export async function conferirChave() {
 }
 
 /** Sobe a imagem para o armazenamento do Higgsfield e devolve a URL pública. */
-async function subirImagem(arquivo: string) {
+export async function subirImagem(arquivo: string) {
   const u = await api<{ public_url: string; upload_url: string; upload_headers?: Record<string, string> }>("/files/generate-upload-url", {
     method: "POST",
     body: JSON.stringify({ content_type: "image/jpeg" }),
   });
-  const r = await fetch(u.upload_url, { method: "PUT", headers: { "content-type": "image/jpeg", ...(u.upload_headers ?? {}) }, body: new Uint8Array(await fs.readFile(arquivo)) });
-  if (!r.ok) throw new Error(`Higgsfield upload ${r.status}`);
+  // Só os cabeçalhos assinados (upload_headers). Mandar "content-type" junto com "Content-Type" duplica o valor
+  // ("image/jpeg, image/jpeg"), a assinatura não bate e o armazenamento responde 403.
+  const cabecalhos = u.upload_headers && Object.keys(u.upload_headers).length ? u.upload_headers : { "Content-Type": "image/jpeg" };
+  const r = await fetch(u.upload_url, { method: "PUT", headers: cabecalhos, body: new Uint8Array(await fs.readFile(arquivo)) });
+  if (!r.ok) throw new Error(`Higgsfield upload ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return u.public_url;
 }
 

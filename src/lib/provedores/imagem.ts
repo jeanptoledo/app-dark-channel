@@ -178,21 +178,25 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
 export function imagemComReserva(principal: Imagem, reserva: Imagem, aoTrocar: (motivo: string) => void = () => {}): Imagem {
   let semCota = false;
   return {
-    async gerar(prompt, destino) {
-      if (!semCota) {
+    async gerar(prompt, destino, opcoes) {
+      for (let n = 0; !semCota && n < 4; n++) {
         try {
-          return await principal.gerar(prompt, destino);
+          return await principal.gerar(prompt, destino, opcoes);
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);
-          if (/daily free allocation|neurons|429/i.test(msg)) {
-            semCota = true;
+          if (/daily free allocation|neurons/i.test(msg)) {
+            semCota = true; // cota do dia acabou de verdade
             aoTrocar(msg);
+          } else if (/429|rate limit|too many/i.test(msg) && n < 3) {
+            await new Promise((ok) => setTimeout(ok, 5000 * 2 ** n)); // limite por minuto: espera e tenta de novo
           } else {
             console.warn("imagem principal falhou, usando reserva:", msg.slice(0, 200));
+            break;
           }
         }
       }
-      return reserva.gerar(prompt, destino);
+      // A reserva (acervo) também passa pelo juiz de relevância, quando houver.
+      return reserva.gerar(prompt, destino, opcoes);
     },
   };
 }

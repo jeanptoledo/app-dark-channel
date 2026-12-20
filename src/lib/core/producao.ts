@@ -70,6 +70,14 @@ export async function produzirVideo(
   const reais: number[] = [];
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
+  const imagemVizinha = async (i: number) => {
+    for (let d = 1; d < n; d++)
+      for (const j of [i - d, i + d]) {
+        const g = path.join(pasta, `cena-${String(j).padStart(3, "0")}.jpg`);
+        if (j >= 0 && j < n && (await existe(g))) return g;
+      }
+    return null;
+  };
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
     if (!(await existe(f))) {
@@ -83,7 +91,17 @@ export async function produzirVideo(
           // nada no acervo: a IA desenha
         }
       }
-      if (!feito) custos.push(await p.imagem.gerar(cena.imagem, f));
+      if (!feito) {
+        try {
+          custos.push(await p.imagem.gerar(cena.imagem, f, { juiz: juiz(cena.narracao, cena.imagem) }));
+        } catch (e) {
+          // Sem IA e sem imagem relevante no acervo: repete a imagem real mais próxima (com outro enquadramento)
+          // em vez de usar uma foto sem relação.
+          const vizinha = await imagemVizinha(i);
+          if (!vizinha) throw e;
+          await fs.copyFile(vizinha, f);
+        }
+      }
     }
     passoImg();
     return f;

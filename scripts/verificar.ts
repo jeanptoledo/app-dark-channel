@@ -54,7 +54,16 @@ await testar("ElevenLabs", ["ELEVENLABS_API_KEY"], async () => {
 await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], async () => {
   const j = await json("https://api.cloudflare.com/client/v4/user/tokens/verify", { headers: { authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` } });
   if (!(j.result as { status?: string } | undefined)?.status?.includes("active")) throw new Error("token inativo");
-  return "token ativo";
+  // Gera 1 imagem pequena de verdade (custa ~US$ 0,001) para ver se a cota/plano está liberado.
+  const { imagemCloudflare } = await import("../src/lib/provedores/imagem");
+  const { lerTemplate } = await import("../src/lib/core/template");
+  const os = await import("node:os");
+  try {
+    await imagemCloudflare(lerTemplate("templates/brasil-enigmatico.yaml")).gerar("old map of colonial Brazil", `${os.tmpdir()}/cf.jpg`);
+    return "token ativo; geração de imagem ok";
+  } catch (e) {
+    throw new Error(`token ativo, mas a geração falhou: ${e instanceof Error ? e.message.slice(0, 250) : e}`);
+  }
 });
 await testar("Google (YouTube)", ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]);
 if (env("GOOGLE_CLIENT_ID") && env("SUPABASE_SECRET_KEY")) {
@@ -122,7 +131,14 @@ await testar("Higgsfield (clipes animados)", ["HIGGSFIELD_API_KEY"], async () =>
   const { conferirChave } = await import("../src/lib/provedores/clipe");
   const temSegredo = !!env("HIGGSFIELD_API_SECRET") || env("HIGGSFIELD_API_KEY").includes(":");
   try {
-    return `chave válida (${await conferirChave()})`;
+    const forma = await conferirChave();
+    // Sobe uma imagem pequena de teste (não gasta crédito) para conferir o envio ao armazenamento.
+    const { subirImagem } = await import("../src/lib/provedores/clipe");
+    const os = await import("node:os");
+    const teste = `${os.tmpdir()}/hf-teste.jpg`;
+    fs.writeFileSync(teste, Buffer.from("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=", "base64"));
+    const url = await subirImagem(teste);
+    return `chave válida (${forma}); envio de imagem ok (${new URL(url).hostname})`;
   } catch (e) {
     const msg = e instanceof Error ? e.message.replace(/[A-Za-z0-9_-]{24,}/g, "***") : String(e);
     const k = env("HIGGSFIELD_API_KEY");

@@ -14,7 +14,7 @@ export function criarProvedores(t: Template, nomeDaVoz?: string | null, clipes?:
   const principal = t.visual.provedor === "cloudflare" ? imagemCloudflare(t) : imagemTeste();
   const imagem =
     t.visual.provedor === "cloudflare" && t.visual.reserva === "wikimedia"
-      ? imagemComReserva(principal, imagemWikimedia(), () => console.log("  Cota de imagens da IA acabou: usando Wikimedia Commons (domínio público)."))
+      ? imagemComReserva(principal, imagemWikimedia(), (motivo) => console.log(`  Cota de imagens da IA acabou: usando Wikimedia Commons. Motivo: ${motivo.slice(0, 200)}`))
       : principal;
   // Clipes: liga pelo template ou por vídeo (clipes = true/false no vídeo vence o template). Sem chave, fica desligado.
   const querClipes = (clipes ?? t.visual.clipes.ativo) && !!process.env.HIGGSFIELD_API_KEY;

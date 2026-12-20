@@ -193,7 +193,10 @@ async function tarefaProducao(t: Tarefa) {
   r.custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });
   await registrarCustos(canal.id, v.id, r.custos);
   // Guarda imagens, narração e clipes por 3 dias: "Só produzir de novo" remonta sem pagar de novo.
-  await fs.rm(path.join(pasta, "final.mp4"), { force: true }).catch(() => {});
+  // Apaga só o que é pesado e se refaz rápido (montagem); fica o que custa dinheiro (imagens, narração, clipes).
+  for (const n of await fs.readdir(pasta).catch(() => [] as string[])) {
+    if (/^(clipe-\d+\.mp4|video-mudo\.mp4|final\.mp4|narracao\.wav|vinhetas\.wav|cena-\d+-pausa.*)$/.test(n)) await fs.rm(path.join(pasta, n), { force: true });
+  }
 
   const { data: soma } = await db.from("custos").select("usd").eq("video_id", v.id);
   const total = (soma ?? []).reduce((a, x) => a + Number(x.usd), 0);
