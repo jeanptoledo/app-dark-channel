@@ -79,7 +79,10 @@ visual:
   proporcao: "16:9"
   movimento: zoom-lento
   legendas: true
-  volume_musica: 0.12
+  # Pasta com MP3 sem direitos (ex.: Biblioteca de áudio do YouTube). Vazia = trilha ambiente sintética.
+  musica: musicas/historia-misterios
+  volume_musica: 0.18
+  musica_sintetica: true
 
 capa:
   estilo: >

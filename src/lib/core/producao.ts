@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados } from "./etapas";
-import { clipeDaCena, concatenar, duracao, escreverLegendas, juntarAudios, montarCapa, montarFinal } from "./render";
+import { clipeDaCena, concatenar, duracao, escreverLegendas, juntarAudios, montarCapa, montarFinal, trilhaSintetica } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -85,7 +85,10 @@ export async function produzirVideo(
 
   progresso("Vídeo final");
   const video = path.join(pasta, "final.mp4");
-  await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica: t.visual.musica, volumeMusica: t.visual.volume_musica });
+  const total = duracoes.reduce((a, b) => a + b, 0);
+  const musica = await escolherMusica(t, roteiro.titulo, pasta, total);
+  if (musica) progresso(`Trilha: ${path.basename(musica)}`);
+  await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total });
 
   progresso("Título, descrição e capa");
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
@@ -96,4 +99,25 @@ export async function produzirVideo(
   await montarCapa(fundoCapa, m.metadados.texto_capa, capa);
 
   return { video, capa, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
+}
+
+/** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */
+async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number): Promise<string | undefined> {
+  if (t.visual.musica) {
+    const alvo = path.resolve(t.visual.musica);
+    const info = await fs.stat(alvo).catch(() => null);
+    if (info?.isFile()) return alvo;
+    if (info?.isDirectory()) {
+      const faixas = (await fs.readdir(alvo)).filter((f) => /\.(mp3|m4a|wav|ogg)$/i.test(f)).sort();
+      if (faixas.length) {
+        let h = 0;
+        for (const c of titulo) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+        return path.join(alvo, faixas[h % faixas.length]);
+      }
+    }
+  }
+  if (!t.visual.musica_sintetica) return undefined;
+  const destino = path.join(pasta, "trilha.mp3");
+  if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao, destino);
+  return destino;
 }

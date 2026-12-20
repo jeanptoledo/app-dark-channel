@@ -53,8 +53,9 @@ export const TemplateSchema = z.object({
     proporcao: z.enum(["16:9", "9:16"]).default("16:9"),
     movimento: z.enum(["zoom-lento", "nenhum"]).default("zoom-lento"),
     legendas: z.boolean().default(true),
-    musica: z.string().optional().describe("Caminho de um MP3 sem direitos autorais, opcional"),
+    musica: z.string().optional().describe("MP3 sem direitos autorais ou PASTA com vários (um é sorteado por vídeo), relativo à raiz do projeto"),
     volume_musica: z.number().min(0).max(1).default(0.12),
+    musica_sintetica: z.boolean().default(true).describe("Sem arquivo de música, gera um fundo ambiente grave com FFmpeg (grátis, sem direitos)"),
   }),
 
   capa: z.object({

@@ -119,14 +119,18 @@ ${linhas.join("\n")}
 }
 
 /** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
-export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number }) {
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number }) {
   const pasta = path.dirname(op.video);
   const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
   if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
   // O filtro de legendas lê o arquivo pelo nome relativo (rodamos dentro da pasta), evitando problemas de escape.
   const v = op.legendas ? `[0:v]subtitles=${path.basename(op.legendas)}[v]` : `[0:v]null[v]`;
   const a = op.musica
-    ? `[2:a]volume=${op.volumeMusica}[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`
+    ? // Ducking: a música abaixa sozinha enquanto a voz fala e volta nas pausas; entra e sai com fade.
+      `[1:a]asplit=2[voz][chave];` +
+      `[2:a]aresample=44100,volume=${op.volumeMusica},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
+      `[mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=900[m];` +
+      `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`
     : `[1:a]anull[a]`;
   args.push(
     "-filter_complex", `${v};${a}`,
@@ -150,4 +154,23 @@ export async function montarCapa(imagem: string, texto: string, destino: string)
     `drawtext=fontfile='${fonte}':textfile='${path.resolve(arquivoTexto)}':fontsize=${tamanho}:fontcolor=white:borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*0.62`,
   ].join(",");
   await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", imagem, "-vf", filtro, "-frames:v", "1", "-q:v", "2", destino]);
+}
+
+/**
+ * Trilha ambiente sintética (sem direitos autorais): drone grave em lá menor com ruído marrom e eco,
+ * para dar clima de mistério quando o canal ainda não tem músicas próprias.
+ */
+export async function trilhaSintetica(duracao: number, destino: string) {
+  const d = Math.ceil(duracao + 2);
+  const tons: [number, number, number][] = [[55, 0.5, 0.07], [82.41, 0.3, 0.05], [110, 0.18, 0.11], [130.81, 0.08, 0.03]];
+  const args = ["-y", "-loglevel", "error"];
+  tons.forEach(([f]) => args.push("-f", "lavfi", "-i", `sine=frequency=${f}:duration=${d}`));
+  args.push("-f", "lavfi", "-i", `anoisesrc=color=brown:amplitude=0.25:duration=${d}`);
+  const camadas = tons.map(([, vol, trem], i) => `[${i}]volume='${vol}*(0.6+0.4*sin(2*PI*${trem}*t+${i}))':eval=frame[t${i}]`).join(";");
+  const filtro =
+    `${camadas};[${tons.length}]lowpass=f=280,volume=0.5[ru];` +
+    `${tons.map((_, i) => `[t${i}]`).join("")}[ru]amix=inputs=${tons.length + 1}:normalize=0,` +
+    `aecho=0.8:0.6:900|1700:0.3|0.2,lowpass=f=1400,loudnorm=I=-14:TP=-2[a]`;
+  args.push("-filter_complex", filtro, "-map", "[a]", "-ac", "2", "-ar", "44100", "-b:a", "128k", path.resolve(destino));
+  await executar("ffmpeg", args);
 }

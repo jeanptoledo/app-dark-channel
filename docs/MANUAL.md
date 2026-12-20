@@ -119,6 +119,15 @@ Para rodar no seu PC: Node 22+, FFmpeg, `npm install`, `.env` preenchido e `npm 
 
 Para conferir se todas as chaves estão certas, rode Actions → **verificar**: o resumo mostra o que falta, sem exibir nenhum valor.
 
+## Trilha sonora
+
+Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fala** (ducking) e entra e sai com fade.
+
+- **Recomendado (grátis e seguro para monetizar):** no YouTube Studio → **Biblioteca de áudio**, filtre por gênero *Cinematográfico* ou *Ambiente*, humor *Sombrio* ou *Dramático* e **Atribuição não obrigatória**. Baixe de 5 a 10 faixas e envie para a pasta `musicas/brasil-enigmatico/` do repositório (GitHub → pasta → Add file → Upload files). O worker sorteia uma por vídeo.
+- **Sem músicas na pasta:** o app gera uma trilha ambiente grave com FFmpeg (grátis, sem direitos autorais).
+- **Volume:** `visual.volume_musica` no template (padrão 0,18). Para desligar, apague `musica` e coloque `musica_sintetica: false`.
+- **ElevenLabs Music** (opcional): US$ 0,15 por minuto, só com uso comercial a partir do plano Starter; confira os termos do seu plano antes de usar.
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).
