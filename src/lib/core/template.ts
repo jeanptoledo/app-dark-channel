@@ -55,6 +55,17 @@ export const TemplateSchema = z.object({
     proporcao: z.enum(["16:9", "9:16"]).default("16:9"),
     movimento: z.enum(["zoom-lento", "nenhum"]).default("zoom-lento"),
     legendas: z.boolean().default(true),
+    clipes: z
+      .object({
+        ativo: z.boolean().default(false).describe("Anima algumas cenas-chave (gancho e clímax) com vídeo de IA"),
+        quantidade: z.number().int().min(1).max(6).default(3),
+        modelo: z.string().default("wan/v2.7/image-to-video").describe("Endpoint de imagem→vídeo do Higgsfield"),
+        segundos: z.number().int().min(2).max(10).default(5),
+        resolucao: z.enum(["720p", "1080p"]).default("1080p"),
+        movimento: z.string().default("subtle cinematic motion, slow camera push in, natural gentle movement, historical documentary, no text"),
+        usd_por_clipe: z.number().min(0).default(0.5).describe("Estimativa de custo por clipe, para a aba Consumo"),
+      })
+      .default({ ativo: false, quantidade: 3, modelo: "wan/v2.7/image-to-video", segundos: 5, resolucao: "1080p", movimento: "subtle cinematic motion, slow camera push in, natural gentle movement, historical documentary, no text", usd_por_clipe: 0.5 }),
     imagens_reais: z.boolean().default(true).describe("Procura primeiro fotos, gravuras e mapas reais da história (Wikimedia Commons); a IA preenche o resto"),
     reserva: z.enum(["wikimedia", "nenhuma"]).default("wikimedia").describe("De onde tirar imagens quando a cota grátis da IA acaba"),
     musica: z.string().optional().describe("MP3 sem direitos autorais ou PASTA com vários (um é sorteado por vídeo), relativo à raiz do projeto"),

@@ -127,6 +127,16 @@ Sem isto, o worker roda a cada 2 horas. Com isto, cada clique no painel ou no Te
 2. Repository access: **Only select repositories** → `app-dark-channel`. Permissions → Repository → **Actions: Read and write**. Validade: 1 ano.
 3. Na Vercel → Settings → Environment Variables: `GITHUB_WORKER_TOKEN` (o token) e `GITHUB_REPO` = `jeanptoledo/app-dark-channel`. Faça um novo deploy.
 
+## Clipes animados (Higgsfield, opcional)
+
+Anima 3 cenas-chave por vídeo (o gancho e o clímax) com vídeo de IA; o resto segue com imagens paradas.
+
+1. Em [cloud.higgsfield.ai](https://cloud.higgsfield.ai), adicione créditos e crie uma **API key**. Ela tem duas partes: o ID da chave e o segredo.
+2. No GitHub → Settings → Secrets and variables → Actions → New repository secret: `HIGGSFIELD_API_KEY` (o ID da chave) e `HIGGSFIELD_API_SECRET` (o segredo). Se a chave vier num texto só, no formato `id:segredo`, coloque tudo em `HIGGSFIELD_API_KEY`.
+3. Rode Actions → **verificar** para conferir.
+4. No painel, ao aprovar um roteiro, a caixa **Clipes animados** liga ou desliga os clipes daquele vídeo. Quantidade, modelo e duração ficam no template (`visual.clipes`).
+- O custo de cada clipe aparece na aba Consumo como estimativa (`usd_por_clipe`); o valor real fica no painel do Higgsfield.
+
 ## Trilha sonora
 
 Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fala** (ducking) e entra e sai com fade.

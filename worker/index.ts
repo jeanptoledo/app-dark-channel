@@ -145,7 +145,7 @@ async function conferirCanalYoutube(tp: Template, refreshToken: string) {
 async function tarefaProducao(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const tp = canal.template;
-  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes").eq("id", t.video_id!).single();
   if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
@@ -154,7 +154,7 @@ async function tarefaProducao(t: Tarefa) {
 
   const pasta = path.join(PASTA, v.id);
   const progresso = medidorDeProgresso(v.id);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz), pasta, progresso);
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz, v.clipes), pasta, progresso);
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
   await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });

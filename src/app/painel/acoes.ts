@@ -35,7 +35,8 @@ export async function pedirPautas(canalId: string) {
 
 export async function aprovarRoteiro(videoId: string, form: FormData) {
   await exigirAdmin();
-  await fluxo.aprovarRoteiro(videoId, undefined, String(form.get("voz") ?? "") || undefined);
+  const clipes = form.has("clipes_opcao") ? form.get("clipes") === "on" : undefined;
+  await fluxo.aprovarRoteiro(videoId, undefined, String(form.get("voz") ?? "") || undefined, clipes);
   atualizar(videoId);
 }
 

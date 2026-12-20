@@ -102,6 +102,11 @@ export default async function Video({ params, searchParams }: { params: Promise<
                   {vozes.map((n) => <option key={n} value={n}>Voz: {n}</option>)}
                 </select>
               )}
+              <input type="hidden" name="clipes_opcao" value="1" />
+              <label className="flex items-center gap-1.5 text-sm text-suave" title="Anima algumas cenas-chave com vídeo de IA (Higgsfield)">
+                <input type="checkbox" name="clipes" defaultChecked={canal ? validarTemplate(canal.template).visual.clipes.ativo : false} />
+                Clipes animados
+              </label>
               <Botao mensagem="Roteiro aprovado. A produção entrou na fila.">Aprovar e produzir</Botao>
             </form>
           </div>

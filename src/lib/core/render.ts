@@ -329,3 +329,25 @@ export async function comPausaNoInicio(audio: string, segundos: number, destino:
   const ms = Math.round(segundos * 1000);
   await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", path.resolve(audio), "-af", `adelay=${ms}|${ms}`, "-ar", "44100", path.resolve(destino)]);
 }
+
+/**
+ * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
+ * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.
+ */
+export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo) {
+  const original = await duracao(video);
+  const fator = Math.min(1.6, Math.max(1, segundos / original));
+  const sobra = Math.max(0, segundos - original * fator);
+  let filtro =
+    `setpts=${fator.toFixed(4)}*PTS,fps=${FPS},scale=${largura}:${altura}:force_original_aspect_ratio=increase,crop=${largura}:${altura},setsar=1` +
+    (sobra > 0 ? `,tpad=stop_mode=clone:stop_duration=${(sobra + 0.1).toFixed(3)}` : "");
+  if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
+  else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
+  const quadros = Math.max(1, Math.round(segundos * FPS));
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error", "-i", video, "-an",
+    "-filter_complex", `[0:v]${filtro},format=yuv420p[v]`, "-map", "[v]",
+    "-frames:v", String(quadros), "-r", String(FPS),
+    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
+  ]);
+}

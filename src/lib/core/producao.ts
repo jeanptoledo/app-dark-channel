@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, sugerirBuscas } from "./etapas";
-import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, type Letreiro, type LinhaDoTempo } from "./render";
+import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -134,10 +134,37 @@ export async function produzirVideo(
     });
   }
 
-  const passoClipe = faixa(55, 80, "Montagem das cenas");
+  // Clipes animados (Higgsfield) no gancho e no clímax; se algum falhar, a cena fica com a imagem parada.
+  const animados = new Map<number, string>();
+  if (p.animador) {
+    const n = roteiro.cenas.length;
+    const q = Math.min(t.visual.clipes.quantidade, n);
+    const alvos = [0, Math.round(n * 0.75), Math.round(n * 0.4), n - 2, Math.round(n * 0.2), Math.round(n * 0.6)]
+      .map((i) => Math.min(Math.max(i, 0), n - 1))
+      .filter((i, k, arr) => arr.indexOf(i) === k)
+      .slice(0, q);
+    progresso(`Clipes animados (0 de ${alvos.length})`, 55);
+    let feitos = 0;
+    await emParalelo(alvos, 2, async (i) => {
+      const f = path.join(pasta, `animado-${String(i).padStart(3, "0")}.mp4`);
+      try {
+        if (!(await existe(f))) custos.push(await p.animador!.animar(imagens[i], roteiro.cenas[i].imagem, f));
+        animados.set(i, f);
+      } catch (e) {
+        console.warn(`clipe animado da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);
+      }
+      progresso(`Clipes animados (${++feitos} de ${alvos.length})`, 55);
+    });
+  }
+
+  const passoClipe = faixa(56, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
-    if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i));
+    const animado = animados.get(i);
+    if (!(await existe(f))) {
+      if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i));
+      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i));
+    }
     passoClipe();
     return f;
   });

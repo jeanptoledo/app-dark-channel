@@ -20,6 +20,8 @@ export const NOMES: Record<string, string> = {
   cloudflare: "Cloudflare (imagens)",
   youtube: "YouTube (quota)",
   "tts-local": "Voz local (Kokoro)",
+  higgsfield: "Higgsfield (clipes animados, estimado)",
+  wikimedia: "Wikimedia Commons (grátis)",
 };
 
 /**

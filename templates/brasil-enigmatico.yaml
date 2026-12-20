@@ -88,6 +88,14 @@ visual:
   proporcao: "16:9"
   movimento: zoom-lento
   legendas: true
+  # Clipes animados no gancho e no clímax (Higgsfield, precisa de HIGGSFIELD_API_KEY). Dá para desligar por vídeo no painel.
+  clipes:
+    ativo: true
+    quantidade: 3
+    modelo: wan/v2.7/image-to-video
+    segundos: 5
+    resolucao: 1080p
+    usd_por_clipe: 0.5
   # Pasta com MP3 sem direitos (ex.: Biblioteca de áudio do YouTube). Vazia = trilha ambiente sintética.
   musica: musicas/brasil-enigmatico
   volume_musica: 0.18

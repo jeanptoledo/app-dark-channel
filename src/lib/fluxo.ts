@@ -43,8 +43,8 @@ async function mudarStatus(db: Banco, videoId: string, de: string, para: string,
   return data as { id: string; canal_id: string } | null;
 }
 
-export async function aprovarRoteiro(videoId: string, db = supabaseServico(), voz?: string) {
-  const v = await mudarStatus(db, videoId, "aguardando_roteiro", "produzindo", voz ? { voz } : {});
+export async function aprovarRoteiro(videoId: string, db = supabaseServico(), voz?: string, clipes?: boolean) {
+  const v = await mudarStatus(db, videoId, "aguardando_roteiro", "produzindo", { ...(voz ? { voz } : {}), ...(clipes !== undefined ? { clipes } : {}) });
   if (v) await enfileirar(db, "producao", { canal_id: v.canal_id, video_id: v.id });
   return !!v;
 }

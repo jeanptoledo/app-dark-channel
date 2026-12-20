@@ -93,6 +93,14 @@ await testar("Wikimedia Commons (imagens reais)", [], async () => {
   }
   return achou.join("; ");
 });
+await testar("Higgsfield (clipes animados)", ["HIGGSFIELD_API_KEY"], async () => {
+  // Pede uma URL de upload (não gasta crédito): confere se a chave é aceita.
+  const chave = env("HIGGSFIELD_API_KEY");
+  const segredo = env("HIGGSFIELD_API_SECRET");
+  const auth = `Key ${chave.includes(":") || !segredo ? chave : `${chave}:${segredo}`}`;
+  await json("https://api.higgsfield.ai/files/generate-upload-url", { method: "POST", headers: { authorization: auth, "content-type": "application/json" }, body: JSON.stringify({ content_type: "image/jpeg" }) });
+  return "chave válida";
+});
 await testar("Telegram", ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"], async () => {
   const j = await json(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/getMe`);
   return `bot @${(j.result as { username?: string }).username}`;
