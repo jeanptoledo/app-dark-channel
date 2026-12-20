@@ -57,6 +57,26 @@ await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], as
   return "token ativo";
 });
 await testar("Google (YouTube)", ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]);
+if (env("GOOGLE_CLIENT_ID") && env("SUPABASE_SECRET_KEY")) {
+  // Para cada canal: qual canal do YouTube o token conectado aponta e se é o esperado no template.
+  const { supabaseServico } = await import("../src/lib/core/banco");
+  const yt = await import("../src/lib/integracoes/youtube");
+  const db = supabaseServico();
+  const { data: canais } = await db.from("canais").select("id, nome, template");
+  const { data: segredos } = await db.from("canais_segredos").select("canal_id, youtube_refresh_token");
+  for (const c of canais ?? []) {
+    const rt = segredos?.find((x) => x.canal_id === c.id)?.youtube_refresh_token;
+    await testar(`YouTube de "${c.nome}"`, [], async () => {
+      if (!rt) throw new Error("não conectado");
+      const atual = await yt.meuCanal(await yt.accessToken(rt));
+      const esperado = (c.template as { identidade?: { youtube_canal_id?: string } }).identidade?.youtube_canal_id;
+      if (esperado && atual.id !== esperado) throw new Error(`conectado ao canal errado: "${atual.nome}"`);
+      return `conectado a "${atual.nome}"`;
+    });
+  }
+  const { data: tarefas } = await db.from("tarefas").select("tipo, status").in("status", ["pendente", "rodando"]);
+  await testar("Fila do worker", [], async () => (tarefas?.length ? tarefas.map((t) => `${t.tipo} (${t.status})`).join(", ") : "vazia"));
+}
 await testar("Telegram", ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"], async () => {
   const j = await json(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/getMe`);
   return `bot @${(j.result as { username?: string }).username}`;
