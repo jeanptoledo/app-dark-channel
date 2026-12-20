@@ -65,7 +65,7 @@ export function palavrasDeBusca(descricao: string) {
 }
 
 type InfoCommons = { title: string; imageinfo?: { thumburl?: string; url: string; width: number; extmetadata?: Record<string, { value: string }> }[] };
-const UA = { "user-agent": "DarkStudio/1.0 (gerador de videos; contato pelo repositorio)" };
+const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch", "api-user-agent": "DarkStudioBot/1.0" };
 const limparHtml = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
 /**
@@ -74,6 +74,7 @@ const limparHtml = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").tr
  */
 export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Imagem {
   const usadas = new Set<string>();
+  let ultimoStatus = "";
   async function buscar(termos: string) {
     const u = new URL("https://commons.wikimedia.org/w/api.php");
     u.search = new URLSearchParams({
@@ -81,8 +82,16 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
       gsrsearch: `${termos} filetype:bitmap`,
       prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920",
     }).toString();
-    const r = await fetch(u, { headers: UA });
-    if (!r.ok) return [];
+    let r = await fetch(u, { headers: UA });
+    for (let n = 0; n < 3 && (r.status === 429 || r.status >= 500); n++) {
+      await new Promise((ok) => setTimeout(ok, 2000 * (n + 1)));
+      r = await fetch(u, { headers: UA });
+    }
+    if (!r.ok) {
+      ultimoStatus = `HTTP ${r.status}`;
+      return [];
+    }
+    ultimoStatus = "ok";
     const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> } };
     return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   }
@@ -103,7 +112,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
         if (!ts.length) continue;
         const brutos = await buscar(ts.join(" "));
         const achados = brutos.filter((p) => p.imageinfo?.[0] && p.imageinfo[0].width >= 640 && !usadas.has(p.title));
-        diagnostico = `${brutos.length} resultados, licenças: ${[...new Set(brutos.map(licenca))].slice(0, 5).join(" | ") || "-"}`;
+        diagnostico = `${ultimoStatus}, ${brutos.length} resultados, licenças: ${[...new Set(brutos.map(licenca))].slice(0, 5).join(" | ") || "-"}`;
         const escolhido = achados.find((p) => livre(licenca(p))) ?? achados.find((p) => comCredito(licenca(p)));
         if (!escolhido) continue;
         const info = escolhido.imageinfo![0];
