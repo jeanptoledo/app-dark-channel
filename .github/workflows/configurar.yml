@@ -18,6 +18,10 @@ on:
         description: "Nome do primeiro canal (deixe vazio para criar depois)"
         required: false
         default: ""
+      template:
+        description: "Arquivo do template do canal"
+        required: false
+        default: "templates/brasil-enigmatico.yaml"
 
 jobs:
   configurar:
@@ -49,4 +53,8 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || vars.SUPABASE_SECRET_KEY }}
-        run: npx tsx scripts/configurar.ts "${{ inputs.email }}" "${{ inputs.nome }}" "${{ inputs.canal }}"
+          EMAIL: ${{ inputs.email }}
+          NOME: ${{ inputs.nome }}
+          CANAL: ${{ inputs.canal }}
+          TEMPLATE: ${{ inputs.template }}
+        run: npx tsx scripts/configurar.ts "$EMAIL" "$NOME" "$CANAL" "$TEMPLATE"

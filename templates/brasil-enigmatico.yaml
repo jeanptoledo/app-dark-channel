@@ -1,0 +1,114 @@
+# Template do canal Brasil Enigmático (@BrasilEnigmatico): mistérios e enigmas da história do Brasil.
+# Para criar outro nicho, copie este arquivo, mude os campos e rode: npm run canal -- criar <arquivo> "Nome do canal"
+
+slug: brasil-enigmatico
+nome: Brasil Enigmático
+idioma: pt-BR
+publico: Adultos brasileiros de 25 a 55 anos que gostam de história do Brasil, enigmas e casos reais pouco conhecidos
+descricao: >
+  "Os mistérios que o Brasil esqueceu." Episódios de 8 a 12 minutos sobre enigmas da história brasileira:
+  expedições desaparecidas, cidades perdidas, tesouros, naufrágios, figuras esquecidas e fatos estranhos
+  documentados, do período pré-colonial até o século XX. Tom de documentário clássico, com orgulho do tema
+  nacional, sem sensacionalismo, sempre separando fato de teoria.
+
+identidade:
+  narrador: >
+    Narrador brasileiro de documentário, voz grave e calma, que conta a história como quem revela um
+    arquivo antigo. Frases curtas, ritmo de suspense, vocabulário simples. Nunca grita, nunca exagera.
+  regras_de_estilo:
+    - Abrir com uma cena concreta (lugar, data, pessoa), nunca com "Você sabia".
+    - Separar claramente o que é documentado do que é teoria ou lenda.
+    - Citar datas e lugares com precisão; na dúvida, dizer "segundo registros da época".
+    - Uma ideia por frase. Frases de no máximo 20 palavras.
+    - Português do Brasil, sem gírias.
+  frases_proibidas:
+    - "Você não vai acreditar"
+    - "Fique até o final"
+    - "Inscreva-se agora"
+
+formato:
+  tipo: longo
+  duracao_minutos: 10
+  palavras_por_minuto: 145
+  segundos_por_cena: 14
+  estrutura:
+    - "Gancho (20 a 30 s): a cena mais intrigante do caso, sem revelar a resposta"
+    - "Contexto: onde, quando e quem"
+    - "Os fatos documentados, em ordem cronológica"
+    - "A virada: o detalhe que não se explica"
+    - "As teorias, da mais aceita à mais especulativa"
+    - "O que se sabe hoje e o que continua em aberto"
+    - "Fechamento com uma pergunta ao público"
+  chamada_final: "O Brasil guarda muitos outros mistérios como este, e eles estão aqui no canal. Conte nos comentários qual teoria faz mais sentido para você."
+
+pauta:
+  temas:
+    - Expedições e exploradores que desapareceram no Brasil
+    - Cidades perdidas e lendas da Amazônia e do sertão
+    - Tesouros, minas e rotas do ouro do Brasil colonial
+    - Naufrágios e mistérios do litoral brasileiro
+    - Enigmas do Brasil Império e da Primeira República
+    - Sítios arqueológicos e povos antigos do território brasileiro
+    - Casos estranhos documentados em cidades do interior (com mais de 70 anos)
+    - Personagens esquecidos da história do Brasil com finais misteriosos
+  criterios:
+    - Ter fontes públicas verificáveis (Wikipedia, arquivos, livros)
+    - Ter uma pergunta central forte que rende título
+    - Ser sobre o Brasil ou ter forte ligação com o território brasileiro
+    - Ser pouco explorado em português no YouTube
+  vetados:
+    - Crimes recentes com vítimas vivas ou famílias identificáveis
+    - Política partidária atual
+    - Conteúdo sexual ou violência explícita
+    - Desinformação médica ou teorias que neguem tragédias documentadas
+  ideias_por_rodada: 10
+  pesquisar_wikipedia: true
+
+voz:
+  provedor: elevenlabs
+  # Escolha a voz na biblioteca do ElevenLabs e cole o ID aqui (ou edite o canal depois).
+  voz_id: COLE_O_ID_DA_VOZ
+  modelo: eleven_multilingual_v2
+  velocidade: 1
+  pronuncias: {}
+
+visual:
+  provedor: cloudflare
+  modelo: "@cf/black-forest-labs/flux-1-schnell"
+  estilo: >
+    cinematic documentary still, Brazilian landscapes and colonial history, deep forest greens and old gold tones,
+    moody natural light, film grain, historical atmosphere, dramatic shadows, highly detailed, no text, no watermark
+  negativo: text, letters, watermark, logo, cartoon, anime, gore
+  proporcao: "16:9"
+  movimento: zoom-lento
+  legendas: true
+  volume_musica: 0.12
+
+capa:
+  estilo: >
+    dramatic close-up, high contrast, single strong subject, dark forest green background with old gold light,
+    antique map texture, mysterious, cinematic, no text
+  texto_max_palavras: 4
+
+seo:
+  modelo_titulo: "Pergunta ou afirmação intrigante sobre o caso, até 60 caracteres, sem caixa alta inteira"
+  tags_fixas: [Brasil Enigmático, história do Brasil, mistérios do Brasil, documentário, mistério]
+  rodape_descricao: >
+    Narração e imagens produzidas com auxílio de inteligência artificial, a partir de roteiro
+    pesquisado e revisado. Fontes listadas acima.
+  categoria_youtube: "27"
+
+qualidade:
+  exigir_fontes: true
+  checagem_de_fatos: true
+  conteudo_sintetico: true
+
+agenda:
+  videos_por_semana: 3
+  horario_publicacao: "18:00"
+  fuso: America/Sao_Paulo
+
+aprovacao:
+  pauta: true
+  roteiro: true
+  final: true
