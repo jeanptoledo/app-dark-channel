@@ -7,6 +7,8 @@ import type { Custo } from "../core/tipos";
 export interface Voz {
   /** Grava `texto` em MP3 no caminho `destino`. */
   sintetizar(texto: string, destino: string): Promise<Custo>;
+  /** Opcional: descobre o tempo de cada palavra num áudio já gravado (para legendas de vídeos antigos). Grava `${audio}.tempos.json`. */
+  alinhar?(audio: string, texto: string): Promise<Custo>;
 }
 
 /** Troca palavras pela grafia que a voz pronuncia certo (ex.: "Tiradentes" → "Tira-dentes"). */
@@ -38,6 +40,17 @@ export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = proces
       await fs.writeFile(destino, Buffer.from(j.audio_base64, "base64"));
       if (j.alignment?.characters?.length) await fs.writeFile(`${destino}.tempos.json`, JSON.stringify(temposDasPalavras(j.alignment)));
       return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length), quantidade: fala.length, unidade: "caracteres" };
+    },
+    async alinhar(audio, texto) {
+      const form = new FormData();
+      form.append("file", new Blob([new Uint8Array(await fs.readFile(audio))], { type: "audio/mpeg" }), "cena.mp3");
+      form.append("text", aplicarPronuncias(texto, t.voz.pronuncias));
+      const r = await fetch("https://api.elevenlabs.io/v1/forced-alignment", { method: "POST", headers: { "xi-api-key": apiKey }, body: form });
+      if (!r.ok) throw new Error(`ElevenLabs alinhamento ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      const j = (await r.json()) as { words?: { text: string; start: number; end: number }[] };
+      const palavras = (j.words ?? []).filter((w) => w.text.trim()).map((w) => ({ ini: w.start, fim: w.end }));
+      await fs.writeFile(`${audio}.tempos.json`, JSON.stringify(palavras));
+      return { provedor: "elevenlabs", item: "alinhamento (legendas)", usd: 0, quantidade: palavras.length, unidade: "palavras" };
     },
   };
 }

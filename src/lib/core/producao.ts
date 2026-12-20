@@ -221,6 +221,19 @@ export async function produzirVideo(
   if (t.visual.legendas) {
     legendas = path.join(pasta, "legendas.ass");
     let inicio = 0;
+    // Vídeos feitos antes dos tempos por palavra: descobre os tempos no áudio já gravado (sem gravar de novo).
+    if (p.voz.alinhar) {
+      await emParalelo(roteiro.cenas, 3, async (c, i) => {
+        const mp3 = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
+        if ((await existe(mp3)) && !(await existe(`${mp3}.tempos.json`))) {
+          try {
+            custos.push(await p.voz.alinhar!(mp3, c.narracao));
+          } catch (e) {
+            console.warn(`alinhamento da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 120) : e);
+          }
+        }
+      });
+    }
     const tempos = await Promise.all(
       roteiro.cenas.map((_, i) => fs.readFile(path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3.tempos.json`), "utf8").then((x) => JSON.parse(x) as { ini: number; fim: number }[], () => undefined)),
     );

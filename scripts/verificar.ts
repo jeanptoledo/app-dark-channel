@@ -55,8 +55,17 @@ await testar("ElevenLabs", ["ELEVENLABS_API_KEY"], async () => {
     headers: { "xi-api-key": env("ELEVENLABS_API_KEY"), "content-type": "application/json" },
     body: JSON.stringify({ text: "Oi, tudo bem?", model_id: "eleven_multilingual_v2" }),
   });
-  const j2 = (await r2.json().catch(() => ({}))) as { alignment?: { characters?: string[] } };
-  return `chave válida (texto para fala ok; tempos por letra: ${r2.ok && j2.alignment?.characters?.length ? "ok" : `falhou HTTP ${r2.status}`})`;
+  const j2 = (await r2.json().catch(() => ({}))) as { alignment?: { characters?: string[] }; audio_base64?: string };
+  let alinhamento = "não testado";
+  if (j2.audio_base64) {
+    const form = new FormData();
+    form.append("file", new Blob([Buffer.from(j2.audio_base64, "base64")], { type: "audio/mpeg" }), "oi.mp3");
+    form.append("text", "Oi, tudo bem?");
+    const r3 = await fetch("https://api.elevenlabs.io/v1/forced-alignment", { method: "POST", headers: { "xi-api-key": env("ELEVENLABS_API_KEY") }, body: form });
+    const j3 = (await r3.json().catch(() => ({}))) as { words?: unknown[] };
+    alinhamento = r3.ok && j3.words?.length ? "ok" : `falhou HTTP ${r3.status}`;
+  }
+  return `chave válida (texto para fala ok; tempos por letra: ${r2.ok && j2.alignment?.characters?.length ? "ok" : `falhou HTTP ${r2.status}`}; alinhamento de áudio pronto: ${alinhamento})`;
 });
 await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], async () => {
   const j = await json("https://api.cloudflare.com/client/v4/user/tokens/verify", { headers: { authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` } });
