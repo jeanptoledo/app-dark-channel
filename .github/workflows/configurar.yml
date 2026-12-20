@@ -1,0 +1,48 @@
+# Configuração inicial sem terminal: cria as tabelas no Supabase, o seu login e (opcional) o primeiro canal.
+# Pode rodar de novo quando houver migração nova: nada é apagado.
+# Precisa dos segredos NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY e SUPABASE_DB_URL
+# (Supabase > botão "Connect" > Session pooler > URI, trocando [YOUR-PASSWORD] pela senha do banco).
+name: configurar
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "Seu e-mail de login no painel"
+        required: true
+      nome:
+        description: "Seu nome"
+        required: false
+        default: ""
+      canal:
+        description: "Nome do primeiro canal (deixe vazio para criar depois)"
+        required: false
+        default: ""
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cliente do Postgres
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client > /dev/null
+      - name: Criar ou atualizar as tabelas
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "Falta o segredo SUPABASE_DB_URL"; exit 1; fi
+          for f in supabase/migrations/*.sql; do
+            echo "Aplicando $f"
+            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+      - run: npm ci --no-audit --no-fund
+      - name: Login e canal
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: npx tsx scripts/configurar.ts "${{ inputs.email }}" "${{ inputs.nome }}" "${{ inputs.canal }}"

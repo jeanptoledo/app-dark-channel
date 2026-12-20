@@ -36,9 +36,10 @@ npm run teste:pipeline      # testa a montagem sem gastar nada: gera saida/teste
 
 Precisa de Node 22+ e FFmpeg (`sudo apt install ffmpeg fonts-dejavu-core`, `brew install ffmpeg` ou `winget install ffmpeg`).
 
-1. **Supabase**: crie o projeto, copie URL, chave publicável e chave secreta (Project Settings → API Keys). Baixe o certificado (Database → SSL Configuration) para `supabase/prod-ca-2021.crt` e rode `npm run sql -- supabase/migrations/0001_inicial.sql`.
-2. **Seu login**: `npm run usuario -- seu@email.com "Seu nome"` (imprime a senha).
-3. **Canal**: `npm run canal -- criar templates/historia-misterios.yaml "Enigmas do Tempo"`.
+1. **Supabase**: crie o projeto e copie URL, chave publicável e chave secreta (Project Settings → API Keys).
+2. **Tabelas, login e canal sem terminal**: cadastre em GitHub → Settings → Secrets → Actions os segredos `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `SUPABASE_DB_URL` (Supabase → botão *Connect* → *Session pooler* → URI, com a senha do banco no lugar de `[YOUR-PASSWORD]`). Depois rode o workflow **configurar** na aba Actions com o seu e-mail. A senha provisória aparece no resumo da execução; troque em Painel → Conta.
+   Pelo terminal, a alternativa é: baixar o certificado (Database → SSL Configuration) para `supabase/prod-ca-2021.crt`, `npm run sql -- supabase/migrations/0001_inicial.sql`, `npm run usuario -- seu@email.com "Seu nome"`.
+3. **Canal**: informe o nome no workflow **configurar** ou rode `npm run canal -- criar templates/historia-misterios.yaml "Enigmas do Tempo"`.
 4. **Google / YouTube**: no Google Cloud, crie um projeto, ative a *YouTube Data API v3*, configure a tela de consentimento OAuth (tipo Externo, adicione seu e-mail como usuário de teste) e crie um *ID do cliente OAuth* do tipo "Aplicativo da Web" com o URI de redirecionamento `https://SEU-APP.vercel.app/api/youtube/retorno` (e `http://localhost:3000/api/youtube/retorno` para testar local). Com o app em modo "Teste", o Google expira o acesso a cada 7 dias: publique o app (sem verificação, só para você) para o token durar.
 5. **Vercel**: importe o repositório, cadastre as variáveis marcadas com `[web]` no `.env.example` e faça o deploy. Depois, em Painel → Canais → **Conectar YouTube**.
 6. **ElevenLabs**: escolha a voz na biblioteca, copie o *Voice ID* e cole em `voz.voz_id` no template (Painel → Canais → Editar template).
