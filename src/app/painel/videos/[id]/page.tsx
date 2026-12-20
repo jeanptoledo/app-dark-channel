@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Botao } from "@/components/Botao";
 import { notFound } from "next/navigation";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
@@ -61,7 +62,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
             </p>
             <form action={vincularVideo.bind(null, v.id)} className="mt-2 flex flex-col gap-2 sm:flex-row">
               <input name="link" className="campo" placeholder="https://youtu.be/..." required />
-              <button className="botao-principal whitespace-nowrap">Usar este vídeo</button>
+              <Botao className="botao-principal whitespace-nowrap" aguarde="Conferindo no YouTube...">Usar este vídeo</Botao>
             </form>
           </details>
         )}
@@ -70,7 +71,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
       {v.status === "erro" && (
         <div className="cartao border-destaque">
           <p className="mb-3 whitespace-pre-wrap text-sm text-destaque">{v.erro}</p>
-          <form action={tentarDeNovo.bind(null, v.id)}><button className="botao-principal">Tentar de novo</button></form>
+          <form action={tentarDeNovo.bind(null, v.id)}><Botao mensagem="Voltou para a fila. O worker retoma de onde parou.">Tentar de novo</Botao></form>
         </div>
       )}
 
@@ -84,12 +85,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
                   {vozes.map((n) => <option key={n} value={n}>Voz: {n}</option>)}
                 </select>
               )}
-              <button className="botao-principal">Aprovar e produzir</button>
+              <Botao mensagem="Roteiro aprovado. A produção entrou na fila.">Aprovar e produzir</Botao>
             </form>
           </div>
           <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />
-            <button className="botao-secundario whitespace-nowrap">Pedir nova versão</button>
+            <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido enviado. A nova versão do roteiro entrou na fila.">Pedir nova versão</Botao>
           </form>
         </div>
       )}
@@ -100,15 +101,15 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="flex flex-wrap gap-2">
             <a className="botao-secundario" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">Assistir</a>
             <a className="botao-secundario" href={linkStudio(v.youtube_video_id)} target="_blank" rel="noreferrer">Abrir no Studio</a>
-            <form action={aplicarCapa.bind(null, v.id)}><button className="botao-secundario">Aplicar capa no YouTube</button></form>
-            <form action={aprovarFinal.bind(null, v.id)}><button className="botao-principal">Publicar na agenda</button></form>
+            <form action={aplicarCapa.bind(null, v.id)}><Botao className="botao-secundario" aguarde="Enviando a capa...">Aplicar capa no YouTube</Botao></form>
+            <form action={aprovarFinal.bind(null, v.id)}><Botao mensagem="Aprovado! A publicação entrou na fila.">Publicar na agenda</Botao></form>
           </div>
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="Motivo (opcional)" />
-            <button className="botao-secundario whitespace-nowrap">Rejeitar</button>
+            <Botao className="botao-secundario whitespace-nowrap" mensagem="Vídeo rejeitado.">Rejeitar</Botao>
           </form>
           <form action={reenviar.bind(null, v.id)} className="flex flex-wrap items-center gap-2 text-xs text-suave">
-            <button className="botao-secundario">Produzir e enviar de novo</button>
+            <Botao className="botao-secundario" mensagem="A produção entrou na fila de novo.">Produzir e enviar de novo</Botao>
             <span>Use se subiu no canal errado: monta o vídeo outra vez (cerca de US$ 1) e envia ao canal conectado agora.</span>
           </form>
         </div>

@@ -10,6 +10,11 @@ export type TipoTarefa = "gerar_ideias" | "roteiro" | "producao" | "publicar";
 export async function enfileirar(db: Banco, tipo: TipoTarefa, alvo: { canal_id: string; video_id?: string }, executarApos?: Date) {
   const { error } = await db.from("tarefas").insert({ tipo, ...alvo, executar_apos: (executarApos ?? new Date()).toISOString() });
   if (error) throw new Error(`Não consegui enfileirar ${tipo}: ${error.message}`);
+  // No painel/Telegram (Vercel), acorda o worker na hora se houver token configurado.
+  if (process.env.VERCEL && !executarApos) {
+    const { acordarWorker } = await import("./integracoes/github");
+    await acordarWorker();
+  }
 }
 
 export async function pedirPautas(canalId: string, db = supabaseServico()) {

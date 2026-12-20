@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Botao } from "@/components/Botao";
 import { stringify } from "yaml";
 import { supabaseServico } from "@/lib/core/banco";
 import { alternarCanal, pedirPautas } from "../acoes";
@@ -41,8 +42,8 @@ export default async function Canais({ searchParams }: { searchParams: Promise<{
             </div>
             <div className="ml-auto flex flex-wrap gap-2">
               <a href={`/api/youtube/conectar?canal=${c.id}`} className="botao-secundario">{conectado.has(c.id) ? "Reconectar YouTube" : "Conectar YouTube"}</a>
-              <form action={pedirPautas.bind(null, c.id)}><button className="botao-secundario">Gerar pautas</button></form>
-              <form action={alternarCanal.bind(null, c.id, !c.ativo)}><button className="botao-secundario">{c.ativo ? "Pausar" : "Ativar"}</button></form>
+              <form action={pedirPautas.bind(null, c.id)}><Botao className="botao-secundario" mensagem="Pedido de pautas na fila.">Gerar pautas</Botao></form>
+              <form action={alternarCanal.bind(null, c.id, !c.ativo)}><Botao className="botao-secundario" mensagem={c.ativo ? "Canal pausado." : "Canal ativado."}>{c.ativo ? "Pausar" : "Ativar"}</Botao></form>
             </div>
           </div>
           <details>

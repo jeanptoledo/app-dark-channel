@@ -12,6 +12,15 @@
   --color-alerta: #e8b23a;
 }
 
+@layer base {
+  button:not(:disabled), summary, [role="button"], select, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+  }
+}
+
 body {
   background: var(--color-fundo);
   color: var(--color-texto);

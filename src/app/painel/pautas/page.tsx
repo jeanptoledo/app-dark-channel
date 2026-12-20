@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Botao } from "@/components/Botao";
 import { supabaseServico } from "@/lib/core/banco";
 import { aprovarIdeia, descartarIdeia, pedirPautas } from "../acoes";
 
@@ -22,7 +23,7 @@ export default async function Pautas() {
             <div className="mb-3 flex items-center gap-3">
               <h2 className="text-lg font-semibold">{c.nome}</h2>
               <form action={pedirPautas.bind(null, c.id)} className="ml-auto">
-                <button className="botao-secundario">Gerar mais pautas</button>
+                <Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Elas aparecem aqui quando o worker rodar.">Gerar mais pautas</Botao>
               </form>
             </div>
             {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
@@ -37,10 +38,10 @@ export default async function Pautas() {
                   </div>
                   <div className="flex gap-2">
                     <form action={async () => { "use server"; await aprovarIdeia(i.id); }}>
-                      <button className="botao-principal">Produzir</button>
+                      <Botao mensagem="Pauta aprovada. O roteiro entrou na fila.">Produzir</Botao>
                     </form>
                     <form action={descartarIdeia.bind(null, i.id)}>
-                      <button className="botao-secundario">Descartar</button>
+                      <Botao className="botao-secundario" mensagem="Pauta descartada.">Descartar</Botao>
                     </form>
                   </div>
                 </li>

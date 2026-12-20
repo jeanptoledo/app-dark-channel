@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { exigirAdmin } from "@/lib/auth";
+import { Avisos } from "@/components/Avisos";
 import { sair } from "../entrar/acoes";
 
 const MENU = [
@@ -27,6 +28,7 @@ export default async function LayoutPainel({ children }: { children: React.React
         </form>
       </header>
       <main className="pt-6">{children}</main>
+      <Avisos />
     </div>
   );
 }

@@ -119,6 +119,14 @@ Para rodar no seu PC: Node 22+, FFmpeg, `npm install`, `.env` preenchido e `npm 
 
 Para conferir se todas as chaves estão certas, rode Actions → **verificar**: o resumo mostra o que falta, sem exibir nenhum valor.
 
+## Worker na hora (opcional)
+
+Sem isto, o worker roda a cada 2 horas. Com isto, cada clique no painel ou no Telegram acorda o worker na hora.
+
+1. GitHub → foto → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Repository access: **Only select repositories** → `app-dark-channel`. Permissions → Repository → **Actions: Read and write**. Validade: 1 ano.
+3. Na Vercel → Settings → Environment Variables: `GITHUB_WORKER_TOKEN` (o token) e `GITHUB_REPO` = `jeanptoledo/app-dark-channel`. Faça um novo deploy.
+
 ## Trilha sonora
 
 Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fala** (ducking) e entra e sai com fade.
