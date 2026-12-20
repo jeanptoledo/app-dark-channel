@@ -50,3 +50,99 @@ export function imagemTeste(): Imagem {
     },
   };
 }
+
+const PARADAS = new Set(
+  "a an the of in on at to with and or for from by into over under near during its their his her as is are was were be cinematic documentary still photo photograph image style lighting light moody dramatic detailed highly scene view shot close up wide angle background foreground soft warm cold dark old very".split(" "),
+);
+
+/** Palavras-chave de busca a partir da descrição visual (em inglês) da cena. */
+export function palavrasDeBusca(descricao: string) {
+  return descricao
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .filter((p) => p.length > 2 && !PARADAS.has(p));
+}
+
+type InfoCommons = { title: string; imageinfo?: { thumburl?: string; url: string; width: number; extmetadata?: Record<string, { value: string }> }[] };
+const UA = { "user-agent": "DarkStudio/1.0 (gerador de videos; contato pelo repositorio)" };
+const limparHtml = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+/**
+ * Reserva grátis: fotos e gravuras do Wikimedia Commons. Primeiro só domínio público/CC0 (sem atribuição);
+ * se não achar, aceita CC BY/BY-SA e grava o crédito em `destino.credito` para ir na descrição do vídeo.
+ */
+export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Imagem {
+  const usadas = new Set<string>();
+  async function buscar(termos: string) {
+    const u = new URL("https://commons.wikimedia.org/w/api.php");
+    u.search = new URLSearchParams({
+      action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "20",
+      gsrsearch: `${termos} filetype:bitmap filew:>800`,
+      prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920",
+    }).toString();
+    const r = await fetch(u, { headers: UA });
+    if (!r.ok) return [];
+    const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> } };
+    return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+  }
+  const licenca = (p: InfoCommons) => p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value ?? "";
+  const livre = (l: string) => /public domain|^pd|cc0/i.test(l);
+  const comCredito = (l: string) => /^cc[ -]by(-sa)?( |$)/i.test(l) && !/nc|nd/i.test(l);
+
+  return {
+    async gerar(prompt, destino) {
+      // "termos": busca exata da história (nomes próprios, pode ter acento); "descricao": palavras-chave da descrição visual.
+      const palavras = modo === "termos" ? prompt.trim().split(/\s+/).filter(Boolean) : palavrasDeBusca(prompt);
+      const tentativas =
+        modo === "termos"
+          ? [palavras, palavras.length > 3 ? palavras.slice(0, 3) : []]
+          : [palavras.slice(0, 5), palavras.slice(0, 3), palavras.slice(0, 2), [palavras[0] ?? "history", "history"]];
+      for (const ts of tentativas) {
+        if (!ts.length) continue;
+        const achados = (await buscar(ts.join(" "))).filter((p) => p.imageinfo?.[0] && !usadas.has(p.title));
+        const escolhido = achados.find((p) => livre(licenca(p))) ?? achados.find((p) => comCredito(licenca(p)));
+        if (!escolhido) continue;
+        const info = escolhido.imageinfo![0];
+        const r = await fetch(info.thumburl ?? info.url, { headers: UA });
+        if (!r.ok) continue;
+        usadas.add(escolhido.title);
+        const bruto = `${destino}.orig`;
+        await fs.writeFile(bruto, Buffer.from(await r.arrayBuffer()));
+        await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", bruto, "-frames:v", "1", "-q:v", "3", destino]);
+        await fs.rm(bruto, { force: true });
+        const l = licenca(escolhido);
+        if (!livre(l)) {
+          const autor = limparHtml(info.extmetadata?.Artist?.value) || "autor desconhecido";
+          const pagina = `https://commons.wikimedia.org/wiki/${encodeURIComponent(escolhido.title.replace(/ /g, "_"))}`;
+          await fs.writeFile(`${destino}.credito`, `${autor}, ${l}, ${pagina}`);
+        }
+        return { provedor: "wikimedia", item: "commons", usd: 0, quantidade: 1, unidade: "imagens" };
+      }
+      throw new Error(`Wikimedia: nenhuma imagem livre para "${palavras.slice(0, 5).join(" ")}"`);
+    },
+  };
+}
+
+/** Tenta o provedor principal; se a cota acabar (ou ele falhar), usa a reserva. Depois da 1ª falha de cota, vai direto à reserva. */
+export function imagemComReserva(principal: Imagem, reserva: Imagem, aoTrocar: (motivo: string) => void = () => {}): Imagem {
+  let semCota = false;
+  return {
+    async gerar(prompt, destino) {
+      if (!semCota) {
+        try {
+          return await principal.gerar(prompt, destino);
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          if (/daily free allocation|neurons|429/i.test(msg)) {
+            semCota = true;
+            aoTrocar(msg);
+          } else {
+            console.warn("imagem principal falhou, usando reserva:", msg.slice(0, 200));
+          }
+        }
+      }
+      return reserva.gerar(prompt, destino);
+    },
+  };
+}

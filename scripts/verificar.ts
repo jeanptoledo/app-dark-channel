@@ -77,6 +77,18 @@ if (env("GOOGLE_CLIENT_ID") && env("SUPABASE_SECRET_KEY")) {
   const { data: tarefas } = await db.from("tarefas").select("tipo, status").in("status", ["pendente", "rodando"]);
   await testar("Fila do worker", [], async () => (tarefas?.length ? tarefas.map((t) => `${t.tipo} (${t.status})`).join(", ") : "vazia"));
 }
+await testar("Wikimedia Commons (imagens reais)", [], async () => {
+  const { imagemWikimedia } = await import("../src/lib/provedores/imagem");
+  const os = await import("node:os");
+  const w = imagemWikimedia("termos");
+  const achou: string[] = [];
+  for (const termo of ["Ouro Preto igreja", "Aleijadinho", "mapa Capitania Minas Gerais"]) {
+    const destino = `${os.tmpdir()}/wiki-${achou.length}.jpg`;
+    await w.gerar(termo, destino);
+    achou.push(`${termo}${fs.existsSync(`${destino}.credito`) ? " (com crédito)" : " (domínio público)"}`);
+  }
+  return achou.join("; ");
+});
 await testar("Telegram", ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"], async () => {
   const j = await json(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/getMe`);
   return `bot @${(j.result as { username?: string }).username}`;

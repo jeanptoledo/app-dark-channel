@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
-import { gerarMetadados } from "./etapas";
+import { gerarMetadados, sugerirBuscas } from "./etapas";
 import { clipeDaCena, concatenar, duracao, escreverLegendas, juntarAudios, montarCapa, montarFinal, trilhaSintetica } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
@@ -52,10 +52,34 @@ export async function produzirVideo(
     return () => progresso(`${nome} (${++feitos} de ${n})`, de + ((ate - de) * feitos) / n);
   };
   // Imagens primeiro: se a cota grátis da Cloudflare acabar, paramos antes de pagar a narração.
+  // Imagens reais da história primeiro (acervo de domínio público); a IA desenha só o que não for achado.
+  let buscas: string[] = roteiro.cenas.map(() => "");
+  const arquivoBuscas = path.join(pasta, "buscas.json");
+  if (p.acervo) {
+    if (await existe(arquivoBuscas)) buscas = JSON.parse(await fs.readFile(arquivoBuscas, "utf8"));
+    else {
+      progresso("Procurando imagens reais da história", 0);
+      const b = await sugerirBuscas(t, p.llm, roteiro);
+      buscas = b.buscas;
+      custos.push(b.custo);
+      await fs.writeFile(arquivoBuscas, JSON.stringify(buscas));
+    }
+  }
   const passoImg = faixa(0, 25, "Imagens");
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
-    if (!(await existe(f))) custos.push(await p.imagem.gerar(cena.imagem, f));
+    if (!(await existe(f))) {
+      let feito = false;
+      if (p.acervo && buscas[i]) {
+        try {
+          custos.push(await p.acervo.gerar(buscas[i], f));
+          feito = true;
+        } catch {
+          // nada no acervo: a IA desenha
+        }
+      }
+      if (!feito) custos.push(await p.imagem.gerar(cena.imagem, f));
+    }
     passoImg();
     return f;
   });
@@ -104,6 +128,12 @@ export async function produzirVideo(
   progresso("Título, descrição e capa", 92);
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
   custos.push(m.custo);
+  // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
+  const creditos = [...new Set((await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => "")))).filter(Boolean))];
+  if (creditos.length) {
+    const bloco = `Créditos das imagens (Wikimedia Commons):\n${creditos.join("\n")}`;
+    m.metadados.descricao = `${m.metadados.descricao}\n\n${bloco}`.slice(0, 4990);
+  }
   const fundoCapa = path.join(pasta, "capa-fundo.jpg");
   if (!(await existe(fundoCapa))) {
     try {

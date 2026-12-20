@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Llm } from "../provedores/llm";
 import type { Material } from "./pesquisa";
 import { cenasAlvo, palavrasAlvo, type Template } from "./template";
@@ -172,4 +173,27 @@ export function fmtTempo(segundos: number) {
   const m = Math.floor((s % 3600) / 60);
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+
+// ---------------------------------------------------------------- 3b. Imagens reais da história
+
+const BuscasSchema = z.object({
+  buscas: z.array(z.string()).describe("Um item por cena, na mesma ordem"),
+});
+
+/**
+ * Para cada cena, termos de busca de uma imagem REAL ligada à história (foto, gravura, mapa, documento ou lugar),
+ * para procurar em acervos de domínio público. Vazio quando a cena é só clima e não cita nada concreto.
+ */
+export async function sugerirBuscas(t: Template, llm: Llm, roteiro: Roteiro): Promise<{ buscas: string[]; custo: Custo }> {
+  const prompt = `Para cada cena do roteiro abaixo, escreva de 1 a 5 palavras para buscar no Wikimedia Commons uma imagem REAL
+ligada ao que a narração cita: pessoa histórica, lugar, construção, objeto, mapa, documento ou evento (com ano, se ajudar).
+Use nomes próprios como aparecem em acervos (ex.: "Vila Rica Ouro Preto", "Aleijadinho", "mapa Capitania Minas Gerais 1778").
+Não repita a mesma busca em cenas seguidas, a não ser que seja o mesmo assunto. Se a cena não cita nada concreto, devolva "".
+Devolva exatamente ${roteiro.cenas.length} itens.
+
+${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}`;
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: BuscasSchema, maxTokens: 16000 });
+  const buscas = roteiro.cenas.map((_, i) => (dados.buscas[i] ?? "").trim());
+  return { buscas, custo };
 }
