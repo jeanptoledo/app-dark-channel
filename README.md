@@ -1,5 +1,7 @@
 # Dark Studio
 
+**Manual de configuração passo a passo: [docs/MANUAL.md](docs/MANUAL.md).**
+
 Fábrica de canais no YouTube com IA. Cada nicho é um **template** (arquivo YAML); o pipeline é sempre o mesmo e nada vai ao ar sem o seu OK.
 
 ```

@@ -1,0 +1,122 @@
+# Manual de configuração do Dark Studio
+
+Passo a passo para colocar a aplicação no ar do zero, na ordem em que foi feito no canal **Brasil Enigmático** (dezembro de 2026). Os problemas encontrados estão no fim de cada etapa e na seção [Problemas conhecidos](#problemas-conhecidos).
+
+> Regra de ouro: chaves e senhas vão só na Vercel, nos Secrets do GitHub e no seu `.env` local. Nunca em chat, print ou commit.
+
+## Visão geral
+
+| Peça | Onde fica | Para quê |
+|---|---|---|
+| Painel | Vercel | Login, aprovar pautas, roteiros e vídeos, conectar o YouTube, editar templates |
+| Worker | GitHub Actions (grátis) ou seu PC | Escreve roteiros, gera voz e imagens, monta o vídeo e envia ao YouTube |
+| Banco | Supabase | Canais, pautas, vídeos, fila de tarefas, custos e capas |
+| Configuração inicial | GitHub Actions, workflow **configurar** | Cria as tabelas, o login de admin e o canal, sem terminal |
+
+## Variáveis e onde cadastrar
+
+| Variável | Onde achar | Vercel | GitHub Secrets |
+|---|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API Keys (endereço `https://xxxx.supabase.co`) | sim | sim |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → API Keys (começa com `sb_publishable_`) | sim | não |
+| `SUPABASE_SECRET_KEY` | Supabase → API Keys (começa com `sb_secret_`; acesso total, nunca divulgar) | sim | sim |
+| `SUPABASE_DB_PASSWORD` | Senha do banco definida ao criar o projeto (Project Settings → Database → Reset password, se esqueceu) | não | sim |
+| `APP_URL` | Endereço do app na Vercel, ex.: `https://app-dark-channel.vercel.app` | sim | sim |
+| `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` | Google Cloud → Credenciais → cliente OAuth | sim | sim |
+| `ANTHROPIC_API_KEY` | console.anthropic.com → API Keys | não | sim |
+| `ELEVENLABS_API_KEY` | elevenlabs.io → Developers → API Keys | não | sim |
+| `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com (veja a etapa 7) | não | sim |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | @BotFather (veja a etapa 8) | sim | token e chat id |
+
+- **Vercel:** projeto → Settings → Environment Variables. Depois de mudar qualquer variável, faça um novo deploy (Deployments → ... → Redeploy).
+- **GitHub:** repositório → Settings → Secrets and variables → Actions → aba **Secrets** → New repository secret. Não use "Environments" nem "Codespaces".
+
+## 1. Supabase
+
+1. Crie um projeto em [supabase.com/dashboard](https://supabase.com/dashboard) e guarde a senha do banco.
+2. Copie a URL e as duas chaves (Project Settings → API Keys) para a Vercel e para o GitHub, conforme a tabela acima.
+3. Cadastre `SUPABASE_DB_PASSWORD` nos Secrets do GitHub com a senha do banco. O workflow descobre sozinho o endereço do banco (testa o "pooler" de cada região).
+4. No GitHub, aba **Actions** → workflow **configurar** → **Run workflow**. Informe seu e-mail, seu nome e, se quiser, o nome do canal e o arquivo do template (padrão `templates/brasil-enigmatico.yaml`).
+5. Abra a execução concluída e role até **Configuração do Dark Studio**: lá está a senha provisória do seu login. Entre no painel, troque a senha em **Conta** e apague a execução (menu "..." → Delete workflow run).
+
+O workflow pode rodar de novo sempre que houver migração nova: ele não apaga nada e não troca a senha de um login que já existe.
+
+Problemas encontrados:
+- O botão **Connect** do Supabase abre na aba "Framework", que só mostra URL e chave pública. A string de conexão do banco fica na aba **Direct** → **Session pooler**. Com `SUPABASE_DB_PASSWORD` cadastrado, ela não é mais necessária.
+- A senha do banco salva com outro nome não é encontrada. Nomes aceitos: `SUPABASE_DB_PASSWORD` (recomendado), `SUPABASE_DB_URL` (URI completa), `DATABASE_PASSWORD`, `SUPABASE_PASSWORD`, `DB_PASSWORD`, `POSTGRES_PASSWORD` ou `SENHA_BANCO`.
+
+## 2. Vercel
+
+1. Importe o repositório `app-dark-channel` (Add New → Project), como no projeto thiago-motors.
+2. Cadastre as variáveis marcadas para a Vercel na tabela, incluindo `APP_URL` com o endereço que a Vercel deu ao projeto.
+3. Faça o deploy e entre em `APP_URL/entrar`.
+
+O plano Hobby da Vercel é para uso pessoal e não comercial. Quando a ferramenta for vendida, mude para o Pro.
+
+## 3. Canal no YouTube
+
+1. Em [youtube.com/account](https://www.youtube.com/account) → **Criar um novo canal**, use um nome personalizado (ex.: Brasil Enigmático). Isso cria uma conta de marca, separada do seu perfil pessoal.
+2. Defina o identificador (ex.: `@BrasilEnigmatico`) em YouTube Studio → Personalização → Informações básicas.
+3. Verifique o canal por telefone em [youtube.com/verify](https://www.youtube.com/verify). Sem isso, o app envia o vídeo, mas a capa personalizada não sobe.
+
+## 4. Google Cloud (YouTube Data API)
+
+1. Em [console.cloud.google.com](https://console.cloud.google.com), crie um projeto.
+2. APIs e serviços → Biblioteca → **YouTube Data API v3** → Ativar.
+3. **Google Auth Platform** (tela de permissão OAuth): tipo **Externo**, nome do app, e-mail de suporte e e-mail de contato.
+4. Em **Público-alvo** (Audience) → **Usuários de teste** → adicione o e-mail da conta Google dona do canal.
+5. Credenciais → **Criar credenciais** → **ID do cliente OAuth** → tipo **Aplicativo da Web**. Em "URIs de redirecionamento autorizados", coloque `APP_URL/api/youtube/retorno` (ex.: `https://app-dark-channel.vercel.app/api/youtube/retorno`). Para testar no PC, adicione também `http://localhost:3000/api/youtube/retorno`.
+6. Copie o ID do cliente e a chave secreta para `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`, na **Vercel e nos Secrets do GitHub**: o worker também usa os dois para renovar o acesso. Faça um novo deploy.
+
+A cota padrão permite 100 uploads por dia por projeto, sem auditoria.
+
+Problemas encontrados:
+- **Erro 403 `access_denied`** ao conectar: o e-mail não estava na lista de usuários de teste. Resolvido no passo 4.
+- **Botão "Publicar app" bloqueado:** enquanto o app fica em modo de teste, o Google **expira a conexão a cada 7 dias**. Quando isso acontecer, a produção falha com erro de OAuth (`invalid_grant`) e você recebe o aviso. Para resolver, entre em Painel → Canais → **Reconectar YouTube**. Para acabar com a expiração, o app precisa sair do modo de teste. Isso exige preencher na Google Auth Platform → Branding a página inicial, a política de privacidade e os domínios autorizados (o domínio da Vercel). Para escopos do YouTube, o Google também pode pedir uma verificação.
+
+## 5. Conectar o YouTube no app
+
+Painel → **Canais** → **Conectar YouTube** → escolha a conta do canal (a conta de marca, não o perfil pessoal) → permita. O painel mostra "YouTube: <nome do canal>".
+
+## 6. Contas de IA (roteiro e voz)
+
+- **Anthropic (roteiros):** em [console.anthropic.com](https://console.anthropic.com), crie a conta, adicione créditos (US$ 5 bastam para começar) e crie uma API Key → Secret `ANTHROPIC_API_KEY` no GitHub. Custo aproximado: US$ 0,30 por vídeo.
+- **ElevenLabs (voz):** em [elevenlabs.io](https://elevenlabs.io), crie a conta, escolha ou desenhe a voz (Voices → Voice Design, com o prompt da página de identidade do canal) e copie o **Voice ID**. Cole o ID em Painel → Canais → Editar template → `voz.voz_id`. Crie uma API Key → Secret `ELEVENLABS_API_KEY`. Custo aproximado: US$ 0,70 por vídeo de 10 minutos.
+
+## 7. Cloudflare (imagens, grátis)
+
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), crie a conta. O **Account ID** aparece em Workers AI ou na barra lateral da conta → Secret `CLOUDFLARE_ACCOUNT_ID`.
+2. Perfil → API Tokens → **Create Token** → modelo "Workers AI" (permissão Workers AI: Read e Edit) → Secret `CLOUDFLARE_API_TOKEN`.
+
+A franquia grátis tem 10 mil neurons por dia, o que dá umas 170 imagens (cerca de 4 vídeos por dia).
+
+## 8. Telegram (aprovar pelo celular)
+
+1. No Telegram, fale com [@BotFather](https://t.me/BotFather) → `/newbot` → copie o token → `TELEGRAM_BOT_TOKEN` na Vercel e no GitHub.
+2. Mande qualquer mensagem para o seu bot. Abra `https://api.telegram.org/bot<TOKEN>/getUpdates` no navegador e copie o número em `"chat":{"id":...}` → `TELEGRAM_CHAT_ID` na Vercel e no GitHub.
+3. Invente um texto longo e aleatório para `TELEGRAM_WEBHOOK_SECRET` e cadastre na Vercel. Faça um novo deploy.
+4. Ligue os botões rodando `npx tsx --env-file=.env scripts/telegram-webhook.ts` no PC, ou peça ao Claude no projeto.
+
+## 9. Worker
+
+O workflow **worker** roda sozinho a cada 2 horas no GitHub Actions: esvazia a fila e sai. Para rodar na hora, use Actions → worker → **Run workflow**. Ele usa os Secrets da tabela acima. No plano grátis, um repositório privado tem 2.000 minutos por mês.
+
+Para rodar no seu PC: Node 22+, FFmpeg, `npm install`, `.env` preenchido e `npm run worker`.
+
+## Uso diário
+
+1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).
+2. Leia o roteiro, as fontes e a checagem de fatos. **Aprovar e produzir** ou **Pedir nova versão**, com uma nota do que mudar.
+3. O vídeo sobe ao YouTube como **privado**. Assista e decida: **Publicar na agenda** ou **Rejeitar**.
+4. O app publica no próximo horário livre da agenda do template (padrão: 3 vídeos por semana, às 18h).
+
+## Problemas conhecidos
+
+| Sintoma | Causa | Solução |
+|---|---|---|
+| Workflow configurar: "Nenhum segredo com a senha do banco" | Senha salva com outro nome ou fora da aba Secrets | Crie `SUPABASE_DB_PASSWORD` em Settings → Secrets and variables → Actions → Secrets |
+| Workflow configurar: "a senha está errada" | Senha do banco incorreta | Reset password no Supabase e atualize o Secret |
+| Erro 403 `access_denied` ao conectar o YouTube | E-mail fora dos usuários de teste | Google Auth Platform → Público-alvo → adicionar o e-mail |
+| Produção falha com `invalid_grant` depois de uma semana | App do Google em modo de teste expira a conexão em 7 dias | Painel → Canais → Reconectar YouTube |
+| Vídeo sobe sem a capa | Canal sem verificação por telefone | [youtube.com/verify](https://www.youtube.com/verify) |
+| "Canal sem YouTube conectado" | Conexão não feita ou removida | Painel → Canais → Conectar YouTube |
