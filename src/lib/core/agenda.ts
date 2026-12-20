@@ -1,0 +1,37 @@
+import type { Template } from "./template";
+
+/** Diferença (ms) entre o horário local do fuso e UTC num instante. */
+function deslocamento(fuso: string, instante: Date) {
+  const partes = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: fuso, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(instante)
+      .map((p) => [p.type, p.value]),
+  );
+  const local = Date.UTC(+partes.year, +partes.month - 1, +partes.day, +partes.hour, +partes.minute, +partes.second);
+  return local - Math.floor(instante.getTime() / 1000) * 1000;
+}
+
+/** Instante UTC de "dia local às HH:MM" no fuso. */
+function noFuso(fuso: string, ano: number, mes: number, dia: number, hh: number, mm: number) {
+  const chute = new Date(Date.UTC(ano, mes, dia, hh, mm));
+  return new Date(chute.getTime() - deslocamento(fuso, chute));
+}
+
+/**
+ * Próximo horário livre de publicação: no horário do template, respeitando um intervalo mínimo de
+ * 7 / videos_por_semana dias entre vídeos do canal. Se o horário escolhido está a menos de 1 hora, devolve null
+ * (publicar agora).
+ */
+export function proximoHorario(agenda: Template["agenda"], ocupados: Date[], agora = new Date()): Date | null {
+  const [hh, mm] = agenda.horario_publicacao.split(":").map(Number);
+  const intervaloDias = agenda.videos_por_semana > 0 ? Math.max(1, Math.floor(7 / agenda.videos_por_semana)) : 1;
+  const ultimo = ocupados.filter((d) => d > new Date(agora.getTime() - 7 * 864e5)).sort((a, b) => b.getTime() - a.getTime())[0];
+  const minimo = ultimo ? new Date(ultimo.getTime() + intervaloDias * 864e5 - 3600e3) : agora;
+
+  const hoje = new Date(agora.getTime() + deslocamento(agenda.fuso, agora));
+  for (let d = 0; d < 60; d++) {
+    const c = noFuso(agenda.fuso, hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate() + d, hh, mm);
+    if (c > agora && c >= minimo) return c.getTime() - agora.getTime() < 3600e3 ? null : c;
+  }
+  return null;
+}

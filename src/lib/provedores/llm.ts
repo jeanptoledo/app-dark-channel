@@ -1,0 +1,63 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { z } from "zod";
+import { custoClaude } from "../core/precos";
+import type { Custo } from "../core/tipos";
+
+export type PedidoLlm<T> = {
+  /** "roteiro" = Sonnet 5.5 (escrita); "rapido" = Haiku 5.5 (classificar, checar, SEO). */
+  tarefa: "roteiro" | "rapido";
+  sistema: string;
+  prompt: string;
+  schema: z.ZodType<T>;
+  maxTokens?: number;
+};
+
+export interface Llm {
+  gerar<T>(pedido: PedidoLlm<T>): Promise<{ dados: T; custo: Custo }>;
+}
+
+const MODELOS = { roteiro: "claude-sonnet-5-5", rapido: "claude-haiku-5-5" } as const;
+
+/**
+ * Claude com saída estruturada (JSON validado pelo schema Zod).
+ * No Sonnet 5.5 liga o "fallback" do servidor: se um classificador de segurança recusar um roteiro
+ * (temas de crimes históricos podem disparar falso positivo), a própria API tenta de novo em outro modelo.
+ */
+export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
+  const client = new Anthropic({ apiKey });
+  return {
+    async gerar<T>({ tarefa, sistema, prompt, schema, maxTokens = 16000 }: PedidoLlm<T>) {
+      const model = MODELOS[tarefa];
+      const resposta = await client.beta.messages.parse({
+        model,
+        max_tokens: maxTokens,
+        system: sistema,
+        messages: [{ role: "user", content: prompt }],
+        output_config: { effort: tarefa === "roteiro" ? "high" : "low", format: betaZodOutputFormat(schema) },
+        ...(tarefa === "roteiro" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+      });
+      if (resposta.stop_reason === "refusal") {
+        throw new Error(`O modelo recusou a tarefa (${resposta.stop_details?.category ?? "sem categoria"}). Ajuste a pauta.`);
+      }
+      if (resposta.stop_reason === "max_tokens") throw new Error("Resposta cortada por limite de tokens; aumente maxTokens.");
+      if (!resposta.parsed_output) throw new Error("O modelo não devolveu o formato esperado.");
+      const u = resposta.usage;
+      const entrada = u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+      return {
+        dados: resposta.parsed_output as T,
+        custo: { provedor: "anthropic", item: `${resposta.model} (${tarefa})`, usd: custoClaude(model, entrada, u.output_tokens) },
+      };
+    },
+  };
+}
+
+/** LLM de teste: devolve o que a função `resposta` mandar, sem chamar API nenhuma. */
+export function llmTeste(resposta: (pedido: PedidoLlm<unknown>) => unknown): Llm {
+  return {
+    async gerar<T>(pedido: PedidoLlm<T>) {
+      const dados = pedido.schema.parse(resposta(pedido as PedidoLlm<unknown>));
+      return { dados, custo: { provedor: "teste", item: pedido.tarefa, usd: 0 } };
+    },
+  };
+}

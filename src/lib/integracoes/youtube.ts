@@ -1,0 +1,143 @@
+import fs from "node:fs";
+import { stat } from "node:fs/promises";
+import { Readable } from "node:stream";
+
+/**
+ * YouTube Data API v3. Docs: https://developers.google.com/youtube/v3/docs/videos/insert
+ * Cota padrão: 100 uploads por dia por projeto, sem auditoria (sobra para uso próprio).
+ */
+const ESCOPOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"];
+
+function credenciais() {
+  const id = process.env.GOOGLE_CLIENT_ID;
+  const segredo = process.env.GOOGLE_CLIENT_SECRET;
+  if (!id || !segredo) throw new Error("Faltam GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET.");
+  return { id, segredo };
+}
+
+export function urlRetorno() {
+  const base = process.env.APP_URL?.replace(/\/$/, "");
+  if (!base) throw new Error("Falta APP_URL.");
+  return `${base}/api/youtube/retorno`;
+}
+
+export function urlAutorizacao(estado: string) {
+  const u = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  u.search = new URLSearchParams({
+    client_id: credenciais().id,
+    redirect_uri: urlRetorno(),
+    response_type: "code",
+    scope: ESCOPOS.join(" "),
+    access_type: "offline",
+    prompt: "consent", // garante o refresh_token mesmo se já autorizou antes
+    include_granted_scopes: "true",
+    state: estado,
+  }).toString();
+  return u.toString();
+}
+
+async function token(params: Record<string, string>) {
+  const { id, segredo } = credenciais();
+  const r = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: id, client_secret: segredo, ...params }),
+  });
+  const j = (await r.json()) as { access_token?: string; refresh_token?: string; error?: string; error_description?: string };
+  if (!r.ok || !j.access_token) throw new Error(`Google OAuth: ${j.error_description ?? j.error ?? r.status}`);
+  return j;
+}
+
+export async function trocarCodigo(codigo: string) {
+  const j = await token({ code: codigo, grant_type: "authorization_code", redirect_uri: urlRetorno() });
+  if (!j.refresh_token) throw new Error("O Google não devolveu refresh_token. Remova o acesso do app na sua conta Google e conecte de novo.");
+  return { accessToken: j.access_token!, refreshToken: j.refresh_token };
+}
+
+export async function accessToken(refreshToken: string) {
+  return (await token({ refresh_token: refreshToken, grant_type: "refresh_token" })).access_token!;
+}
+
+async function api<T>(acesso: string, caminho: string, init: RequestInit = {}): Promise<T> {
+  const r = await fetch(`https://www.googleapis.com${caminho}`, {
+    ...init,
+    headers: { authorization: `Bearer ${acesso}`, ...(init.headers ?? {}) },
+  });
+  const texto = await r.text();
+  if (!r.ok) throw new Error(`YouTube ${r.status} em ${caminho.split("?")[0]}: ${texto.slice(0, 400)}`);
+  return (texto ? JSON.parse(texto) : {}) as T;
+}
+
+export async function meuCanal(acesso: string) {
+  const j = await api<{ items?: { id: string; snippet: { title: string } }[] }>(acesso, "/youtube/v3/channels?part=snippet&mine=true");
+  const c = j.items?.[0];
+  if (!c) throw new Error("Esta conta Google não tem canal no YouTube.");
+  return { id: c.id, nome: c.snippet.title };
+}
+
+export type DadosUpload = {
+  titulo: string;
+  descricao: string;
+  tags: string[];
+  categoria: string;
+  idioma: string;
+  sintetico: boolean;
+};
+
+/** Envia o vídeo SEMPRE como privado (upload retomável). Devolve o ID do vídeo. */
+export async function enviarVideo(acesso: string, arquivo: string, d: DadosUpload) {
+  const tamanho = (await stat(arquivo)).size;
+  const idioma = d.idioma.split("-")[0];
+  const inicio = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${acesso}`,
+      "content-type": "application/json; charset=UTF-8",
+      "x-upload-content-length": String(tamanho),
+      "x-upload-content-type": "video/mp4",
+    },
+    body: JSON.stringify({
+      snippet: { title: d.titulo, description: d.descricao, tags: d.tags, categoryId: d.categoria, defaultLanguage: idioma, defaultAudioLanguage: idioma },
+      status: { privacyStatus: "private", selfDeclaredMadeForKids: false, containsSyntheticMedia: d.sintetico },
+    }),
+  });
+  const destino = inicio.headers.get("location");
+  if (!inicio.ok || !destino) throw new Error(`YouTube upload ${inicio.status}: ${(await inicio.text()).slice(0, 400)}`);
+
+  const envio = await fetch(destino, {
+    method: "PUT",
+    headers: { "content-type": "video/mp4", "content-length": String(tamanho) },
+    body: Readable.toWeb(fs.createReadStream(arquivo)) as ReadableStream,
+    duplex: "half",
+  } as RequestInit & { duplex: "half" });
+  const j = (await envio.json().catch(() => ({}))) as { id?: string; error?: { message?: string } };
+  if (!envio.ok || !j.id) throw new Error(`YouTube upload ${envio.status}: ${j.error?.message ?? "sem id"}`);
+  return j.id;
+}
+
+/** Capa personalizada. Exige canal verificado por telefone (youtube.com/verify). */
+export async function definirCapa(acesso: string, videoId: string, jpg: string) {
+  await api(acesso, `/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`, {
+    method: "POST",
+    headers: { "content-type": "image/jpeg" },
+    body: fs.readFileSync(jpg),
+  });
+}
+
+/**
+ * Torna público agora ou agenda (privado + publishAt). No update, campos de status omitidos são apagados,
+ * por isso reenviamos todos.
+ */
+export async function publicar(acesso: string, videoId: string, quando: Date | null, sintetico: boolean) {
+  const status: Record<string, unknown> = { selfDeclaredMadeForKids: false, containsSyntheticMedia: sintetico, embeddable: true, publicStatsViewable: true };
+  if (quando) Object.assign(status, { privacyStatus: "private", publishAt: quando.toISOString() });
+  else status.privacyStatus = "public";
+  await api(acesso, "/youtube/v3/videos?part=status", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id: videoId, status }),
+  });
+}
+
+export const linkStudio = (id: string) => `https://studio.youtube.com/video/${id}/edit`;
+export const linkVideo = (id: string) => `https://youtu.be/${id}`;

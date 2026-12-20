@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { Status, usd } from "@/components/Status";
+import { supabaseServico } from "@/lib/core/banco";
+
+export const dynamic = "force-dynamic";
+
+type Linha = { id: string; titulo: string; status: string; atualizado_em: string; erro: string | null; canais: { nome: string } | null };
+
+function Lista({ titulo, videos, vazio }: { titulo: string; videos: Linha[]; vazio: string }) {
+  return (
+    <section className="mb-8">
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-suave">{titulo}</h2>
+      {videos.length === 0 ? (
+        <p className="text-sm text-suave">{vazio}</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {videos.map((v) => (
+            <li key={v.id}>
+              <Link href={`/painel/videos/${v.id}`} className="cartao flex items-center gap-4 hover:border-suave">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{v.titulo}</p>
+                  <p className="text-xs text-suave">{v.canais?.nome} · {new Date(v.atualizado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}</p>
+                  {v.erro && <p className="mt-1 truncate text-xs text-destaque">{v.erro}</p>}
+                </div>
+                <Status status={v.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export default async function Aprovacoes() {
+  const db = supabaseServico();
+  const inicioMes = new Date();
+  inicioMes.setUTCDate(1);
+  inicioMes.setUTCHours(0, 0, 0, 0);
+  const [{ data: videos }, { data: custos }, { count: pautas }] = await Promise.all([
+    db.from("videos").select("id, titulo, status, atualizado_em, erro, canais(nome)").order("atualizado_em", { ascending: false }).limit(100),
+    db.from("custos").select("usd").gte("criado_em", inicioMes.toISOString()),
+    db.from("ideias").select("id", { count: "exact", head: true }).eq("status", "nova"),
+  ]);
+  const todos = (videos ?? []) as unknown as Linha[];
+  const por = (...s: string[]) => todos.filter((v) => s.includes(v.status));
+  const gastoMes = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
+
+  return (
+    <>
+      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="cartao"><p className="text-xs text-suave">Esperando você</p><p className="text-2xl font-semibold">{por("aguardando_roteiro", "aguardando_ok").length}</p></div>
+        <div className="cartao"><p className="text-xs text-suave">Em produção</p><p className="text-2xl font-semibold">{por("pesquisando", "produzindo", "publicando").length}</p></div>
+        <Link href="/painel/pautas" className="cartao hover:border-suave"><p className="text-xs text-suave">Pautas para escolher</p><p className="text-2xl font-semibold">{pautas ?? 0}</p></Link>
+        <div className="cartao"><p className="text-xs text-suave">Gasto de API no mês</p><p className="text-2xl font-semibold">{usd(gastoMes)}</p></div>
+      </div>
+      <Lista titulo="Esperando sua aprovação" videos={por("aguardando_roteiro", "aguardando_ok", "erro")} vazio="Nada pendente. Escolha uma pauta para começar um vídeo." />
+      <Lista titulo="Em produção" videos={por("pesquisando", "produzindo", "publicando")} vazio="Nenhum vídeo em produção." />
+      <Lista titulo="Publicados e agendados" videos={por("agendado", "publicado").slice(0, 20)} vazio="Nenhum vídeo publicado ainda." />
+    </>
+  );
+}

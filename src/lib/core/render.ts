@@ -1,0 +1,153 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { executar } from "./processo";
+
+/** Duração de um arquivo de mídia, em segundos. */
+export async function duracao(arquivo: string) {
+  const s = await executar("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", arquivo]);
+  const d = Number.parseFloat(s.trim());
+  if (!Number.isFinite(d)) throw new Error(`Não consegui medir a duração de ${arquivo}`);
+  return d;
+}
+
+let fonteCache: string | undefined;
+/** Arquivo de fonte para capa e legendas: FONTE_ARQUIVO, ou a que o sistema tiver (DejaVu Sans Bold). */
+export async function arquivoFonte() {
+  if (fonteCache) return fonteCache;
+  if (process.env.FONTE_ARQUIVO) return (fonteCache = process.env.FONTE_ARQUIVO);
+  const f = (await executar("fc-match", ["-f", "%{file}", "DejaVu Sans:bold"]).catch(() => "")).trim();
+  if (!f) throw new Error("Nenhuma fonte encontrada. Instale fonts-dejavu ou defina FONTE_ARQUIVO.");
+  return (fonteCache = f);
+}
+
+const FPS = 30;
+
+/**
+ * Uma cena: imagem parada com zoom lento (efeito "Ken Burns"), na duração exata da narração.
+ * Cenas pares aproximam, ímpares afastam, para não ficar repetitivo.
+ */
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum") {
+  const quadros = Math.max(1, Math.round(segundos * FPS));
+  const base = `scale=${largura * 2}:${altura * 2}:force_original_aspect_ratio=increase,crop=${largura * 2}:${altura * 2},setsar=1`;
+  const zoom =
+    movimento === "nenhum"
+      ? `scale=${largura}:${altura}`
+      : `zoompan=z='${indice % 2 === 0 ? `min(1+0.12*on/${quadros},1.12)` : `max(1.12-0.12*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
+  const filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
+  const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error", ...entrada,
+    "-vf", `${filtro},format=yuv420p`,
+    "-frames:v", String(quadros), "-r", String(FPS),
+    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
+  ]);
+}
+
+/** Junta arquivos de mesma codificação, na ordem (concat demuxer, sem recodificar). */
+export async function concatenar(arquivos: string[], destino: string) {
+  const lista = `${destino}.txt`;
+  await fs.writeFile(lista, arquivos.map((a) => `file '${path.resolve(a).replaceAll("'", "'\\''")}'`).join("\n"));
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", destino]);
+}
+
+/** Junta as narrações das cenas num WAV só (recodifica para não haver estalos entre os MP3). */
+export async function juntarAudios(arquivos: string[], destino: string) {
+  const entradas = arquivos.flatMap((a) => ["-i", a]);
+  const filtro = `${arquivos.map((_, i) => `[${i}:a]`).join("")}concat=n=${arquivos.length}:v=0:a=1[a]`;
+  await executar("ffmpeg", ["-y", "-loglevel", "error", ...entradas, "-filter_complex", filtro, "-map", "[a]", "-ar", "44100", "-ac", "2", destino]);
+}
+
+function tempoAss(s: number) {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const seg = (s % 60).toFixed(2).padStart(5, "0");
+  return `${h}:${String(m).padStart(2, "0")}:${seg}`;
+}
+
+/** Quebra a fala em trechos curtos (até ~7 palavras) para legenda. */
+export function trechosDeLegenda(texto: string, maxPalavras = 7) {
+  const palavras = texto.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const trechos: string[] = [];
+  let atual: string[] = [];
+  for (const p of palavras) {
+    atual.push(p);
+    const fimDeFrase = /[.!?;:]$/.test(p);
+    if (atual.length >= maxPalavras || (fimDeFrase && atual.length >= 3)) {
+      trechos.push(atual.join(" "));
+      atual = [];
+    }
+  }
+  if (atual.length) trechos.push(atual.join(" "));
+  return trechos;
+}
+
+/**
+ * Legendas queimadas no vídeo (formato ASS). O tempo de cada trecho é proporcional ao número de letras
+ * dentro da duração real da cena, o que fica bem sincronizado para narração em ritmo constante.
+ */
+export async function escreverLegendas(cenas: { texto: string; inicio: number; duracao: number }[], destino: string, largura: number, altura: number) {
+  const vertical = altura > largura;
+  const tamanho = vertical ? 72 : 58;
+  const margem = vertical ? Math.round(altura * 0.28) : 70;
+  const linhas: string[] = [];
+  for (const c of cenas) {
+    const trechos = trechosDeLegenda(c.texto, vertical ? 4 : 7);
+    const total = trechos.reduce((a, t) => a + t.length, 0) || 1;
+    let t = c.inicio;
+    for (const trecho of trechos) {
+      const d = (trecho.length / total) * c.duracao;
+      const texto = trecho.replace(/[{}\\]/g, "");
+      linhas.push(`Dialogue: 0,${tempoAss(t)},${tempoAss(t + d)},Padrao,,0,0,0,,${texto}`);
+      t += d;
+    }
+  }
+  const ass = `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${largura}
+PlayResY: ${altura}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,${tamanho},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,${margem},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${linhas.join("\n")}
+`;
+  await fs.writeFile(destino, ass);
+}
+
+/** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number }) {
+  const pasta = path.dirname(op.video);
+  const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
+  if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
+  // O filtro de legendas lê o arquivo pelo nome relativo (rodamos dentro da pasta), evitando problemas de escape.
+  const v = op.legendas ? `[0:v]subtitles=${path.basename(op.legendas)}[v]` : `[0:v]null[v]`;
+  const a = op.musica
+    ? `[2:a]volume=${op.volumeMusica}[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`
+    : `[1:a]anull[a]`;
+  args.push(
+    "-filter_complex", `${v};${a}`,
+    "-map", "[v]", "-map", "[a]",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+    path.resolve(op.destino),
+  );
+  await executar("ffmpeg", args.map((x) => (x === op.video || x === op.narracao || x === op.musica ? path.resolve(x) : x)), pasta);
+}
+
+/** Capa 1280x720: imagem escurecida embaixo + texto grande com contorno. */
+export async function montarCapa(imagem: string, texto: string, destino: string) {
+  const fonte = await arquivoFonte();
+  const arquivoTexto = `${destino}.txt`;
+  await fs.writeFile(arquivoTexto, texto.toUpperCase());
+  const tamanho = Math.max(48, Math.min(112, Math.floor(1180 / (Math.max(texto.length, 1) * 0.62))));
+  const filtro = [
+    "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+    "drawbox=x=0:y=ih*0.55:w=iw:h=ih*0.45:color=black@0.55:t=fill",
+    `drawtext=fontfile='${fonte}':textfile='${path.resolve(arquivoTexto)}':fontsize=${tamanho}:fontcolor=white:borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*0.62`,
+  ].join(",");
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", imagem, "-vf", filtro, "-frames:v", "1", "-q:v", "2", destino]);
+}

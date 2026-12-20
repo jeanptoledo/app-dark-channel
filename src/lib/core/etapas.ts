@@ -1,0 +1,171 @@
+import type { Llm } from "../provedores/llm";
+import type { Material } from "./pesquisa";
+import { cenasAlvo, palavrasAlvo, type Template } from "./template";
+import {
+  ChecagemSchema,
+  ListaIdeiasSchema,
+  MetadadosSchema,
+  RoteiroSchema,
+  type Checagem,
+  type Custo,
+  type Ideia,
+  type Metadados,
+  type Roteiro,
+} from "./tipos";
+
+function lista(itens: string[]) {
+  return itens.map((i) => `- ${i}`).join("\n");
+}
+
+function sistemaCanal(t: Template) {
+  return `Você trabalha na produção do canal de YouTube "${t.nome}" (${t.idioma}).
+Público: ${t.publico}
+Proposta: ${t.descricao.trim()}
+
+Narrador: ${t.identidade.narrador.trim()}
+Regras de estilo:
+${lista(t.identidade.regras_de_estilo)}
+Nunca use estas frases: ${t.identidade.frases_proibidas.map((f) => `"${f}"`).join(", ") || "(nenhuma)"}
+
+O conteúdo precisa ser original, pesquisado e honesto: nada de inventar fatos, datas, nomes ou citações.
+Quando algo for teoria ou lenda, diga isso explicitamente.`;
+}
+
+// ---------------------------------------------------------------- 1. Pauta
+
+export async function gerarIdeias(t: Template, llm: Llm, jaFeitos: string[]): Promise<{ ideias: Ideia[]; custos: Custo[] }> {
+  const prompt = `Sugira ${t.pauta.ideias_por_rodada} pautas novas para o canal.
+
+Territórios de assunto:
+${lista(t.pauta.temas)}
+
+Critérios de uma boa pauta:
+${lista(t.pauta.criterios)}
+
+Proibido:
+${lista(t.pauta.vetados)}
+
+Não repita nem chegue perto destes temas já feitos ou já sugeridos:
+${jaFeitos.length ? lista(jaFeitos.slice(0, 200)) : "(nenhum ainda)"}
+
+Prefira casos reais e documentados, com artigo na Wikipedia em português ou inglês.
+Ordene da melhor para a pior pontuação.`;
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ListaIdeiasSchema, maxTokens: 8000 });
+  return { ideias: dados.ideias, custos: [custo] };
+}
+
+// ---------------------------------------------------------------- 2. Roteiro
+
+export type Revisao = { nota: string; roteiroAnterior: Roteiro };
+
+export async function escreverRoteiro(
+  t: Template,
+  llm: Llm,
+  ideia: Pick<Ideia, "titulo" | "pergunta_central" | "resumo">,
+  material: Material,
+  revisao?: Revisao,
+): Promise<{ roteiro: Roteiro; checagem: Checagem | null; custos: Custo[] }> {
+  const palavras = palavrasAlvo(t);
+  const cenas = cenasAlvo(t);
+  const pedidoRevisao = revisao
+    ? `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`
+    : "";
+
+  const prompt = `Escreva o roteiro completo de um vídeo sobre:
+Título provisório: ${ideia.titulo}
+Pergunta central: ${ideia.pergunta_central}
+Resumo: ${ideia.resumo}
+
+Duração: ${t.formato.duracao_minutos} minutos, cerca de ${palavras} palavras de narração no total.
+Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (cada cena = 1 imagem na tela).
+Estrutura, na ordem:
+${lista(t.formato.estrutura)}
+Termine a última cena com esta chamada, adaptada ao assunto: "${t.formato.chamada_final}"
+
+Para cada cena:
+- "narracao": o texto falado, pronto para a voz (números e datas por extenso quando ajudar a leitura).
+- "imagem": descrição visual concreta em inglês (lugar, época, objetos, luz), sem pessoas famosas reconhecíveis e sem texto na imagem.
+
+Use SOMENTE os fatos do material de pesquisa abaixo. Se o material não cobre algo, não invente: trate como lacuna ou teoria.
+Em "fontes", liste apenas URLs que aparecem no material.
+
+<material_de_pesquisa>
+${material.texto || "(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"}
+</material_de_pesquisa>${pedidoRevisao}`;
+
+  const custos: Custo[] = [];
+  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RoteiroSchema, maxTokens: 16000 });
+  custos.push(r.custo);
+
+  // Só valem fontes que estavam no material de pesquisa.
+  const permitidas = new Set(material.fontes.map((f) => f.url));
+  const roteiro: Roteiro = { ...r.dados, fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
+  if (!roteiro.fontes.length) roteiro.fontes = material.fontes;
+  if (t.qualidade.exigir_fontes && !roteiro.fontes.length) {
+    throw new Error("Roteiro sem fontes: a pesquisa não achou material. Escolha outra pauta ou adicione termos de busca.");
+  }
+
+  let checagem: Checagem | null = null;
+  if (t.qualidade.checagem_de_fatos && material.texto) {
+    const c = await checarRoteiro(t, llm, roteiro, material);
+    checagem = c.checagem;
+    custos.push(c.custo);
+  }
+  return { roteiro, checagem, custos };
+}
+
+export async function checarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material) {
+  const prompt = `Você é o checador de fatos. Compare o roteiro com o material de pesquisa.
+Aponte toda afirmação factual (data, nome, número, lugar, causa) que contradiz o material ou que não aparece nele
+e não está marcada como teoria. Ignore estilo. Gravidade "alta" = erro que o público notaria ou que deturpa o caso.
+
+<material_de_pesquisa>
+${material.texto}
+</material_de_pesquisa>
+
+<roteiro>
+${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
+</roteiro>`;
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: ChecagemSchema, maxTokens: 6000 });
+  return { checagem: dados, custo };
+}
+
+// ---------------------------------------------------------------- 6. Capa e SEO
+
+export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[]): Promise<{ metadados: Metadados; custo: Custo }> {
+  // Capítulos do YouTube: tempo de início de cada bloco (agrupa as cenas em ~6 capítulos).
+  const inicios: number[] = [];
+  duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
+  const passo = Math.max(1, Math.ceil(roteiro.cenas.length / 6));
+  const marcas = roteiro.cenas
+    .map((c, i) => ({ i, t: inicios[i] ?? 0, trecho: c.narracao.slice(0, 120) }))
+    .filter((c) => c.i % passo === 0)
+    .map((c) => `${fmtTempo(c.t)} ${c.trecho}`)
+    .join("\n");
+
+  const prompt = `Crie os metadados do vídeo para o YouTube.
+Regra do título: ${t.seo.modelo_titulo}
+A capa terá no máximo ${t.capa.texto_max_palavras} palavras. Estilo visual da capa: ${t.capa.estilo.trim()}
+
+Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.
+Use estes tempos de início (o primeiro precisa ser 0:00) e escreva um nome curto para cada capítulo:
+${marcas}
+
+Tags: 8 a 15, específicas do caso.
+
+Roteiro:
+${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 4000 });
+  const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
+  const descricao = [dados.descricao.trim(), fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
+  const tags = [...new Set([...dados.tags, ...t.seo.tags_fixas])].slice(0, 30);
+  return { metadados: { ...dados, titulo: dados.titulo.slice(0, 100), descricao: descricao.slice(0, 4900), tags }, custo };
+}
+
+export function fmtTempo(segundos: number) {
+  const s = Math.floor(segundos);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}

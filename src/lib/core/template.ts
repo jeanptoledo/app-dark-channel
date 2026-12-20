@@ -1,0 +1,112 @@
+import fs from "node:fs";
+import { parse } from "yaml";
+import { z } from "zod";
+
+/**
+ * Um template descreve um nicho inteiro. Criar um canal novo = escrever um template, não código.
+ * O pipeline (pauta → roteiro → voz → imagens → montagem → capa/SEO → upload → OK) é sempre o mesmo.
+ */
+export const TemplateSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  nome: z.string(),
+  idioma: z.string().default("pt-BR"),
+  publico: z.string(),
+  descricao: z.string(),
+
+  identidade: z.object({
+    narrador: z.string().describe("Persona e tom de voz do narrador"),
+    regras_de_estilo: z.array(z.string()).default([]),
+    frases_proibidas: z.array(z.string()).default([]),
+  }),
+
+  formato: z.object({
+    tipo: z.enum(["longo", "short"]),
+    duracao_minutos: z.number().positive(),
+    palavras_por_minuto: z.number().positive().default(150),
+    segundos_por_cena: z.number().positive().default(12),
+    estrutura: z.array(z.string()).min(1).describe("Blocos do roteiro, na ordem"),
+    chamada_final: z.string(),
+  }),
+
+  pauta: z.object({
+    temas: z.array(z.string()).min(1).describe("Territórios de assunto do canal"),
+    criterios: z.array(z.string()).default([]),
+    vetados: z.array(z.string()).default([]),
+    ideias_por_rodada: z.number().int().min(1).max(30).default(10),
+    pesquisar_wikipedia: z.boolean().default(true),
+  }),
+
+  voz: z.object({
+    provedor: z.enum(["elevenlabs", "openai-compativel", "teste"]),
+    voz_id: z.string(),
+    modelo: z.string().optional(),
+    velocidade: z.number().min(0.5).max(2).default(1),
+    pronuncias: z.record(z.string(), z.string()).default({}),
+  }),
+
+  visual: z.object({
+    provedor: z.enum(["cloudflare", "teste"]),
+    modelo: z.string().default("@cf/black-forest-labs/flux-1-schnell"),
+    estilo: z.string().describe("Prompt base acrescentado a toda imagem"),
+    negativo: z.string().default(""),
+    proporcao: z.enum(["16:9", "9:16"]).default("16:9"),
+    movimento: z.enum(["zoom-lento", "nenhum"]).default("zoom-lento"),
+    legendas: z.boolean().default(true),
+    musica: z.string().optional().describe("Caminho de um MP3 sem direitos autorais, opcional"),
+    volume_musica: z.number().min(0).max(1).default(0.12),
+  }),
+
+  capa: z.object({
+    estilo: z.string(),
+    texto_max_palavras: z.number().int().min(1).max(8).default(4),
+  }),
+
+  seo: z.object({
+    modelo_titulo: z.string(),
+    tags_fixas: z.array(z.string()).default([]),
+    rodape_descricao: z.string().default(""),
+    categoria_youtube: z.string().default("27"),
+  }),
+
+  qualidade: z.object({
+    exigir_fontes: z.boolean().default(true),
+    checagem_de_fatos: z.boolean().default(true),
+    conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
+  }),
+
+  agenda: z.object({
+    videos_por_semana: z.number().int().min(0).max(21).default(3),
+    horario_publicacao: z.string().regex(/^\d{2}:\d{2}$/).default("18:00"),
+    fuso: z.string().default("America/Sao_Paulo"),
+  }),
+
+  aprovacao: z.object({
+    pauta: z.boolean().default(true),
+    roteiro: z.boolean().default(true),
+    final: z.literal(true).default(true).describe("O OK final é sempre obrigatório"),
+  }),
+});
+
+export type Template = z.infer<typeof TemplateSchema>;
+
+export function lerTemplate(caminho: string): Template {
+  const bruto = parse(fs.readFileSync(caminho, "utf8"));
+  return TemplateSchema.parse(bruto);
+}
+
+/** Templates gravados no banco (snapshot de quando o canal foi criado) passam pela mesma validação. */
+export function validarTemplate(dados: unknown): Template {
+  return TemplateSchema.parse(dados);
+}
+
+export function dimensoes(t: Template) {
+  return t.visual.proporcao === "16:9" ? { largura: 1920, altura: 1080 } : { largura: 1080, altura: 1920 };
+}
+
+export function palavrasAlvo(t: Template) {
+  return Math.round(t.formato.duracao_minutos * t.formato.palavras_por_minuto);
+}
+
+export function cenasAlvo(t: Template) {
+  return Math.max(3, Math.round((t.formato.duracao_minutos * 60) / t.formato.segundos_por_cena));
+}

@@ -1,0 +1,72 @@
+import fs from "node:fs/promises";
+import { custoElevenLabs } from "../core/precos";
+import { executar } from "../core/processo";
+import type { Template } from "../core/template";
+import type { Custo } from "../core/tipos";
+
+export interface Voz {
+  /** Grava `texto` em MP3 no caminho `destino`. */
+  sintetizar(texto: string, destino: string): Promise<Custo>;
+}
+
+/** Troca palavras pela grafia que a voz pronuncia certo (ex.: "Tiradentes" → "Tira-dentes"). */
+export function aplicarPronuncias(texto: string, pronuncias: Record<string, string>) {
+  let t = texto;
+  for (const [de, para] of Object.entries(pronuncias)) t = t.replaceAll(de, para);
+  return t;
+}
+
+/** ElevenLabs: a melhor voz em português hoje. https://elevenlabs.io/docs/api-reference/text-to-speech/convert */
+export function vozElevenLabs(t: Template, apiKey = process.env.ELEVENLABS_API_KEY): Voz {
+  if (!apiKey) throw new Error("Falta ELEVENLABS_API_KEY.");
+  const modelo = t.voz.modelo ?? "eleven_multilingual_v2";
+  return {
+    async sintetizar(texto, destino) {
+      const fala = aplicarPronuncias(texto, t.voz.pronuncias);
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(t.voz.voz_id)}?output_format=mp3_44100_128`, {
+        method: "POST",
+        headers: { "xi-api-key": apiKey, "content-type": "application/json", accept: "audio/mpeg" },
+        body: JSON.stringify({
+          text: fala,
+          model_id: modelo,
+          voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: t.voz.velocidade },
+        }),
+      });
+      if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 300)}`);
+      await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));
+      return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length) };
+    },
+  };
+}
+
+/**
+ * Qualquer servidor no formato OpenAI /v1/audio/speech. Serve para o Kokoro-FastAPI rodando de graça no seu PC
+ * (vozes pt-BR: pf_dora, pm_alex, pm_santa) ou para a própria OpenAI.
+ */
+export function vozOpenAICompativel(t: Template, baseUrl = process.env.TTS_OPENAI_BASE_URL, apiKey = process.env.TTS_OPENAI_API_KEY): Voz {
+  if (!baseUrl) throw new Error("Falta TTS_OPENAI_BASE_URL (ex.: http://localhost:8880/v1 para o Kokoro).");
+  return {
+    async sintetizar(texto, destino) {
+      const fala = aplicarPronuncias(texto, t.voz.pronuncias);
+      const r = await fetch(`${baseUrl.replace(/\/$/, "")}/audio/speech`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
+        body: JSON.stringify({ model: t.voz.modelo ?? "kokoro", voice: t.voz.voz_id, input: fala, response_format: "mp3", speed: t.voz.velocidade }),
+      });
+      if (!r.ok) throw new Error(`TTS ${r.status}: ${(await r.text()).slice(0, 300)}`);
+      await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));
+      return { provedor: "tts-local", item: t.voz.modelo ?? "kokoro", usd: 0 };
+    },
+  };
+}
+
+/** Voz de teste: silêncio com a duração que a fala teria (2,5 palavras por segundo). Para testar a montagem sem gastar. */
+export function vozTeste(): Voz {
+  return {
+    async sintetizar(texto, destino) {
+      const segundos = Math.max(2, texto.split(/\s+/).length / 2.5);
+      await executar("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", segundos.toFixed(2), "-c:a", "libmp3lame", "-b:a", "96k", destino]);
+      return { provedor: "teste", item: "voz", usd: 0 };
+    },
+  };
+}

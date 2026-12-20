@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Status, usd } from "@/components/Status";
+import { supabaseServico } from "@/lib/core/banco";
+import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
+import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, rejeitarFinal, tentarDeNovo } from "../../acoes";
+
+export const metadata: Metadata = { title: "Vídeo" };
+export const dynamic = "force-dynamic";
+
+export default async function Video({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const db = supabaseServico();
+  const [{ data: v }, { data: custos }] = await Promise.all([
+    db.from("videos").select("*, canais(nome)").eq("id", id).maybeSingle(),
+    db.from("custos").select("provedor, usd").eq("video_id", id),
+  ]);
+  if (!v) notFound();
+  const roteiro = v.roteiro as Roteiro | null;
+  const checagem = v.checagem as Checagem | null;
+  const meta = v.metadados as Metadados | null;
+  const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
+  const capa = v.capa_caminho ? (await db.storage.from("capas").createSignedUrl(v.capa_caminho, 3600)).data?.signedUrl : null;
+  const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <p className="text-xs text-suave">{(v.canais as { nome: string } | null)?.nome}</p>
+        <h1 className="text-2xl font-semibold">{meta?.titulo ?? v.titulo}</h1>
+        <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-suave">
+          <Status status={v.status} />
+          {roteiro && <span>Roteiro v{v.versao_roteiro} · {roteiro.cenas.length} cenas · {palavras} palavras</span>}
+          {v.duracao_seg && <span>{Math.round(v.duracao_seg / 60)} min</span>}
+          <span>Custo: {usd(total)}</span>
+        </div>
+      </div>
+
+      {v.status === "erro" && (
+        <div className="cartao border-destaque">
+          <p className="mb-3 whitespace-pre-wrap text-sm text-destaque">{v.erro}</p>
+          <form action={tentarDeNovo.bind(null, v.id)}><button className="botao-principal">Tentar de novo</button></form>
+        </div>
+      )}
+
+      {v.status === "aguardando_roteiro" && (
+        <div className="cartao flex flex-col gap-3 border-alerta">
+          <p className="text-sm">Leia o roteiro abaixo. Ao aprovar, a narração, as imagens e o vídeo são produzidos e enviados ao YouTube como privado.</p>
+          <div className="flex flex-wrap gap-2">
+            <form action={aprovarRoteiro.bind(null, v.id)}><button className="botao-principal">Aprovar e produzir</button></form>
+          </div>
+          <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
+            <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />
+            <button className="botao-secundario whitespace-nowrap">Pedir nova versão</button>
+          </form>
+        </div>
+      )}
+
+      {v.status === "aguardando_ok" && v.youtube_video_id && (
+        <div className="cartao flex flex-col gap-3 border-alerta">
+          <p className="text-sm">O vídeo está no seu canal como <b>privado</b>. Assista e decida.</p>
+          <div className="flex flex-wrap gap-2">
+            <a className="botao-secundario" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">Assistir</a>
+            <a className="botao-secundario" href={linkStudio(v.youtube_video_id)} target="_blank" rel="noreferrer">Abrir no Studio</a>
+            <form action={aprovarFinal.bind(null, v.id)}><button className="botao-principal">Publicar na agenda</button></form>
+          </div>
+          <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
+            <input name="nota" className="campo" placeholder="Motivo (opcional)" />
+            <button className="botao-secundario whitespace-nowrap">Rejeitar</button>
+          </form>
+        </div>
+      )}
+
+      {(v.status === "agendado" || v.status === "publicado") && v.youtube_video_id && (
+        <p className="text-sm text-suave">
+          {v.status === "agendado" ? "Agendado para " : "Publicado em "}
+          {v.publicar_em && new Date(v.publicar_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })} ·{" "}
+          <a className="underline" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">ver no YouTube</a>
+        </p>
+      )}
+
+      {(capa || meta) && (
+        <section className="grid gap-4 sm:grid-cols-[320px_1fr]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {capa && <img src={capa} alt="Capa do vídeo" className="w-full rounded-lg border border-linha" />}
+          {meta && (
+            <div className="text-sm">
+              <p className="mb-2 whitespace-pre-wrap text-suave">{meta.descricao}</p>
+              <p className="text-xs text-suave">Tags: {meta.tags.join(", ")}</p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {checagem && (
+        <section className="cartao">
+          <h2 className="mb-2 font-semibold">Checagem de fatos {checagem.aprovado ? <span className="text-sm text-ok">sem erro grave</span> : <span className="text-sm text-destaque">com problemas</span>}</h2>
+          <p className="mb-2 text-sm text-suave">{checagem.resumo}</p>
+          <ul className="flex flex-col gap-2 text-sm">
+            {checagem.problemas.map((p, i) => (
+              <li key={i} className="border-l-2 border-linha pl-3">
+                <span className={p.gravidade === "alta" ? "text-destaque" : p.gravidade === "media" ? "text-alerta" : "text-suave"}>[{p.gravidade}]</span> “{p.trecho}”: {p.problema}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {roteiro && (
+        <section>
+          <h2 className="mb-3 font-semibold">Roteiro</h2>
+          <ol className="flex flex-col gap-3">
+            {roteiro.cenas.map((c, i) => (
+              <li key={i} className="cartao">
+                <p className="text-xs text-suave">Cena {i + 1}</p>
+                <p className="mt-1 leading-relaxed">{c.narracao}</p>
+                <p className="mt-2 text-xs italic text-suave">Imagem: {c.imagem}</p>
+              </li>
+            ))}
+          </ol>
+          {roteiro.fontes.length > 0 && (
+            <div className="mt-4 text-sm">
+              <h3 className="mb-1 font-semibold">Fontes</h3>
+              <ul className="list-disc pl-5 text-suave">
+                {roteiro.fontes.map((f) => (
+                  <li key={f.url}><a className="underline" href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

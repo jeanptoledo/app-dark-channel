@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { supabaseServico } from "@/lib/core/banco";
+import { aprovarIdeia, descartarIdeia, pedirPautas } from "../acoes";
+
+export const metadata: Metadata = { title: "Pautas" };
+export const dynamic = "force-dynamic";
+
+export default async function Pautas() {
+  const db = supabaseServico();
+  const [{ data: canais }, { data: ideias }] = await Promise.all([
+    db.from("canais").select("id, nome").eq("ativo", true).order("criado_em"),
+    db.from("ideias").select("id, canal_id, titulo, pergunta_central, resumo, pontuacao, motivo").eq("status", "nova").order("pontuacao", { ascending: false }),
+  ]);
+  if (!canais?.length) return <p className="text-suave">Nenhum canal ainda. Crie um com <code>npm run canal -- criar templates/historia-misterios.yaml &quot;Nome&quot;</code>.</p>;
+
+  return (
+    <div className="flex flex-col gap-10">
+      {canais.map((c) => {
+        const doCanal = (ideias ?? []).filter((i) => i.canal_id === c.id);
+        return (
+          <section key={c.id}>
+            <div className="mb-3 flex items-center gap-3">
+              <h2 className="text-lg font-semibold">{c.nome}</h2>
+              <form action={pedirPautas.bind(null, c.id)} className="ml-auto">
+                <button className="botao-secundario">Gerar mais pautas</button>
+              </form>
+            </div>
+            {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
+            <ul className="flex flex-col gap-2">
+              {doCanal.map((i) => (
+                <li key={i.id} className="cartao flex flex-col gap-3 sm:flex-row sm:items-start">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{i.titulo} <span className="ml-2 text-xs text-suave">{i.pontuacao}/10</span></p>
+                    <p className="mt-1 text-sm text-texto/80">{i.pergunta_central}</p>
+                    <p className="mt-1 text-sm text-suave">{i.resumo}</p>
+                    <p className="mt-1 text-xs text-suave">Por quê: {i.motivo}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <form action={async () => { "use server"; await aprovarIdeia(i.id); }}>
+                      <button className="botao-principal">Produzir</button>
+                    </form>
+                    <form action={descartarIdeia.bind(null, i.id)}>
+                      <button className="botao-secundario">Descartar</button>
+                    </form>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

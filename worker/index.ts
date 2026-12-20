@@ -1,0 +1,246 @@
+/**
+ * Worker: pega tarefas da fila no Supabase e executa o pipeline. Roda em qualquer lugar com Node 22 e FFmpeg:
+ * seu PC, uma VPS ou o GitHub Actions (veja .github/workflows/worker.yml).
+ *   npm run worker            → fica rodando e olha a fila a cada 20 s
+ *   npm run worker:uma-vez    → esvazia a fila e sai (para rodar agendado)
+ */
+import fs from "node:fs/promises";
+import path from "node:path";
+import { proximoHorario } from "../src/lib/core/agenda";
+import { supabaseServico } from "../src/lib/core/banco";
+import { escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
+import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
+import { produzirVideo } from "../src/lib/core/producao";
+import { validarTemplate, type Template } from "../src/lib/core/template";
+import type { Checagem, Custo, Roteiro } from "../src/lib/core/tipos";
+import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
+import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
+import * as yt from "../src/lib/integracoes/youtube";
+import { criarProvedores } from "../src/lib/provedores";
+
+const db = supabaseServico();
+const UMA_VEZ = process.argv.includes("--uma-vez");
+const PASTA = path.resolve(process.env.PASTA_TRABALHO || "saida");
+
+type Tarefa = { id: number; tipo: string; canal_id: string; video_id: string | null; tentativas: number; max_tentativas: number };
+type Canal = { id: string; nome: string; template: Template; ativo: boolean };
+
+async function carregarCanal(id: string): Promise<Canal> {
+  const { data, error } = await db.from("canais").select("id, nome, template, ativo").eq("id", id).single();
+  if (error || !data) throw new Error(`Canal ${id} não encontrado`);
+  return { ...data, template: validarTemplate(data.template) };
+}
+
+async function registrarCustos(canalId: string, videoId: string | null, custos: Custo[]) {
+  if (!custos.length) return;
+  await db.from("custos").insert(custos.map((c) => ({ canal_id: canalId, video_id: videoId, provedor: c.provedor, item: c.item, usd: c.usd })));
+}
+
+const somar = (c: Custo[]) => c.reduce((a, x) => a + x.usd, 0);
+const usd = (n: number) => `US$ ${n.toFixed(2)}`;
+
+// ---------------------------------------------------------------- 1. Pauta
+async function tarefaGerarIdeias(t: Tarefa) {
+  const canal = await carregarCanal(t.canal_id);
+  const [{ data: ideias }, { data: videos }] = await Promise.all([
+    db.from("ideias").select("titulo").eq("canal_id", canal.id).order("criado_em", { ascending: false }).limit(300),
+    db.from("videos").select("titulo").eq("canal_id", canal.id).limit(300),
+  ]);
+  const jaFeitos = [...(ideias ?? []), ...(videos ?? [])].map((x) => x.titulo);
+  const { ideias: novas, custos } = await gerarIdeias(canal.template, criarProvedores(canal.template).llm, jaFeitos);
+  const { data: gravadas, error } = await db
+    .from("ideias")
+    .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
+    .select("id, titulo, pontuacao")
+    .order("pontuacao", { ascending: false });
+  if (error) throw new Error(error.message);
+  await registrarCustos(canal.id, null, custos);
+
+  if (!canal.template.aprovacao.pauta && gravadas?.[0]) {
+    await aprovarIdeia(gravadas[0].id, db);
+    await avisar(`<b>${h(canal.nome)}</b>: escolhi a pauta "${h(gravadas[0].titulo)}" e já comecei o roteiro.`);
+    return;
+  }
+  const top = (gravadas ?? []).slice(0, 5);
+  await avisar(
+    `<b>${h(canal.nome)}</b>: ${gravadas?.length ?? 0} pautas novas (${usd(somar(custos))}). As melhores:\n\n` +
+      top.map((i, n) => `${n + 1}. ${h(i.titulo)} (${i.pontuacao}/10)`).join("\n"),
+    [...top.map((i, n) => [{ texto: `Produzir ${n + 1}`, dados: `ia:${i.id}` }]), [{ texto: "Ver todas no painel", url: linkPainel("/painel/pautas") }]],
+  );
+}
+
+// ---------------------------------------------------------------- 2. Roteiro
+async function tarefaRoteiro(t: Tarefa) {
+  const canal = await carregarCanal(t.canal_id);
+  const { data: v } = await db.from("videos").select("id, titulo, roteiro, nota_revisao, versao_roteiro, ideia_id, ideias(titulo, pergunta_central, resumo, termos_de_busca)").eq("id", t.video_id!).single();
+  if (!v) throw new Error("Vídeo não encontrado");
+  const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[] } | null;
+  const base = ideia ?? { titulo: v.titulo, pergunta_central: "", resumo: "", termos_de_busca: [] };
+  const tp = canal.template;
+
+  const material = tp.pauta.pesquisar_wikipedia
+    ? await pesquisarWikipedia(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
+    : { fontes: [], texto: "" };
+  const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
+  const { roteiro, checagem, custos } = await escreverRoteiro(tp, criarProvedores(tp).llm, base, material, revisao);
+
+  await db
+    .from("videos")
+    .update({ roteiro, checagem, titulo: roteiro.titulo, versao_roteiro: (v.versao_roteiro ?? 0) + 1, nota_revisao: null, status: "aguardando_roteiro" })
+    .eq("id", v.id);
+  await registrarCustos(canal.id, v.id, custos);
+
+  const graves = (checagem as Checagem | null)?.problemas.filter((p) => p.gravidade === "alta").length ?? 0;
+  if (!tp.aprovacao.roteiro && graves === 0) {
+    await aprovarRoteiro(v.id, db);
+    return;
+  }
+  const palavras = roteiro.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0);
+  await avisar(
+    `<b>Roteiro pronto:</b> ${h(roteiro.titulo)}\n${roteiro.cenas.length} cenas, ${palavras} palavras, ${roteiro.fontes.length} fontes, ${usd(somar(custos))}.\n` +
+      (checagem ? `Checagem: ${checagem.aprovado ? "sem erro grave" : `${graves} problema(s) grave(s)`}. ${h(checagem.resumo)}` : "") +
+      `\n\n<i>${h(roteiro.cenas[0]?.narracao ?? "")}</i>`,
+    [
+      [{ texto: "Ler no painel", url: linkPainel(`/painel/videos/${v.id}`) }],
+      [{ texto: "Aprovar e produzir", dados: `ra:${v.id}` }, { texto: "Refazer", dados: `rn:${v.id}` }],
+    ],
+  );
+}
+
+// ---------------------------------------------------------------- 3 a 7. Produção e upload privado
+async function tarefaProducao(t: Tarefa) {
+  const canal = await carregarCanal(t.canal_id);
+  const tp = canal.template;
+  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id").eq("id", t.video_id!).single();
+  if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
+
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
+  if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
+
+  const pasta = path.join(PASTA, v.id);
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp), pasta, (m) => console.log(`  [${v.id.slice(0, 8)}] ${m}`));
+
+  const capaCaminho = `${canal.id}/${v.id}.jpg`;
+  await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
+
+  const acesso = await yt.accessToken(segredo.youtube_refresh_token);
+  let videoId = v.youtube_video_id as string | null;
+  if (!videoId) {
+    videoId = await yt.enviarVideo(acesso, r.video, {
+      titulo: r.metadados.titulo,
+      descricao: r.metadados.descricao,
+      tags: r.metadados.tags,
+      categoria: tp.seo.categoria_youtube,
+      idioma: tp.idioma,
+      sintetico: tp.qualidade.conteudo_sintetico,
+    });
+    await db.from("videos").update({ youtube_video_id: videoId }).eq("id", v.id);
+  }
+  let avisoCapa = "";
+  try {
+    await yt.definirCapa(acesso, videoId, r.capa);
+  } catch (e) {
+    avisoCapa = "\nA capa não subiu (o canal precisa estar verificado por telefone em youtube.com/verify).";
+    console.warn(e);
+  }
+
+  await db
+    .from("videos")
+    .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok" })
+    .eq("id", v.id);
+  await registrarCustos(canal.id, v.id, r.custos);
+  await fs.rm(pasta, { recursive: true, force: true });
+
+  const { data: soma } = await db.from("custos").select("usd").eq("video_id", v.id);
+  const total = (soma ?? []).reduce((a, x) => a + Number(x.usd), 0);
+  await avisar(
+    `<b>Vídeo no YouTube (privado):</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.${avisoCapa}\nAssista e dê o OK para publicar.`,
+    [
+      [{ texto: "Assistir", url: yt.linkVideo(videoId) }, { texto: "Abrir no Studio", url: yt.linkStudio(videoId) }],
+      [{ texto: "Publicar na agenda", dados: `fa:${v.id}` }, { texto: "Rejeitar", dados: `fr:${v.id}` }],
+    ],
+  );
+}
+
+// ---------------------------------------------------------------- 8. Publicação depois do OK
+async function tarefaPublicar(t: Tarefa) {
+  const canal = await carregarCanal(t.canal_id);
+  const { data: v } = await db.from("videos").select("id, titulo, youtube_video_id").eq("id", t.video_id!).single();
+  if (!v?.youtube_video_id) throw new Error("Vídeo ainda não foi enviado ao YouTube");
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
+  if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado");
+
+  const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
+  const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+  await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
+  await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: (quando ?? new Date()).toISOString() }).eq("id", v.id);
+
+  const fmt = (d: Date) => d.toLocaleString("pt-BR", { timeZone: canal.template.agenda.fuso, dateStyle: "short", timeStyle: "short" });
+  await avisar(quando ? `Agendado para ${fmt(quando)}: ${h(v.titulo)}` : `Publicado agora: ${h(v.titulo)}\n${yt.linkVideo(v.youtube_video_id)}`);
+}
+
+const TAREFAS: Record<string, (t: Tarefa) => Promise<void>> = {
+  gerar_ideias: tarefaGerarIdeias,
+  roteiro: tarefaRoteiro,
+  producao: tarefaProducao,
+  publicar: tarefaPublicar,
+};
+
+async function executar(t: Tarefa) {
+  console.log(`> tarefa ${t.id} ${t.tipo} (tentativa ${t.tentativas})`);
+  try {
+    await TAREFAS[t.tipo](t);
+    await db.from("tarefas").update({ status: "feita", erro: null, atualizado_em: new Date().toISOString() }).eq("id", t.id);
+    console.log(`  ok`);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`  erro: ${msg}`);
+    const desistir = t.tentativas >= t.max_tentativas;
+    const espera = new Date(Date.now() + 2 ** t.tentativas * 60_000);
+    await db
+      .from("tarefas")
+      .update({ status: desistir ? "falhou" : "pendente", erro: msg.slice(0, 2000), executar_apos: espera.toISOString(), atualizado_em: new Date().toISOString() })
+      .eq("id", t.id);
+    if (desistir) {
+      if (t.video_id) await db.from("videos").update({ status: "erro", erro: msg.slice(0, 2000) }).eq("id", t.video_id);
+      await avisar(`<b>Falhou</b> (${t.tipo}) depois de ${t.tentativas} tentativas:\n${h(msg.slice(0, 600))}`, t.video_id ? [[{ texto: "Abrir no painel", url: linkPainel(`/painel/videos/${t.video_id}`) }]] : []);
+    }
+  }
+}
+
+/** Mantém um estoque mínimo de pautas em cada canal ativo, para nunca faltar o que aprovar. */
+async function reporPautas() {
+  const { data: canais } = await db.from("canais").select("id").eq("ativo", true);
+  for (const c of canais ?? []) {
+    const { count } = await db.from("ideias").select("id", { count: "exact", head: true }).eq("canal_id", c.id).eq("status", "nova");
+    if ((count ?? 0) < 3) await pedirPautas(c.id, db);
+  }
+}
+
+const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function principal() {
+  console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
+  let ultimaReposicao = 0;
+  for (;;) {
+    if (Date.now() - ultimaReposicao > 30 * 60_000) {
+      await reporPautas().catch((e) => console.warn("reporPautas:", e));
+      ultimaReposicao = Date.now();
+    }
+    const { data, error } = await db.rpc("pegar_tarefa");
+    if (error) throw new Error(`Fila: ${error.message}`);
+    const tarefa = (data as Tarefa[] | null)?.[0];
+    if (tarefa) {
+      await executar(tarefa);
+      continue;
+    }
+    if (UMA_VEZ) break;
+    await dormir(20_000);
+  }
+  console.log("Fila vazia, saindo.");
+}
+
+principal().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
