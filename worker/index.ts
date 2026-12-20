@@ -295,6 +295,12 @@ async function principal() {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
     const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").gt("executar_apos", new Date().toISOString()).select("id");
     if (data?.length) console.log(`  ${data.length} tarefa(s) adiantada(s) para agora.`);
+    // No GitHub Actions só roda um worker por vez (concurrency "worker"): o que estiver "rodando" ficou órfão
+    // de uma rodada interrompida. Libera já em vez de esperar a trava de 90 min (o trabalho feito está no cache).
+    if (process.env.GITHUB_ACTIONS === "true" && !process.env.WORKER_LOCAL_TAMBEM) {
+      const { data: soltas } = await db.from("tarefas").update({ travada_ate: new Date().toISOString() }).eq("status", "rodando").select("id");
+      if (soltas?.length) console.log(`  ${soltas.length} tarefa(s) de rodada interrompida liberada(s).`);
+    }
   }
   let ultimaReposicao = 0;
   for (;;) {
