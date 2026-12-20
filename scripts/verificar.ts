@@ -100,7 +100,11 @@ await testar("Higgsfield (clipes animados)", ["HIGGSFIELD_API_KEY"], async () =>
     return `chave válida (${await conferirChave()})`;
   } catch (e) {
     const msg = e instanceof Error ? e.message.replace(/[A-Za-z0-9_-]{24,}/g, "***") : String(e);
-    throw new Error(`${msg.slice(0, 180)} | segredo cadastrado: ${temSegredo ? "sim" : "não"} | tamanho da chave: ${env("HIGGSFIELD_API_KEY").length}`);
+    const k = env("HIGGSFIELD_API_KEY");
+    const s = env("HIGGSFIELD_API_SECRET");
+    throw new Error(
+      `${msg.slice(0, 120)} | segredo cadastrado: ${temSegredo ? "sim" : "não"} | HIGGSFIELD_API_KEY: ${k.length} caracteres, ${k.includes(":") ? "com" : "sem"} ":" | HIGGSFIELD_API_SECRET: ${s.length} caracteres, ${s.includes(":") ? "com" : "sem"} ":"`,
+    );
   }
 });
 await testar("Telegram", ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"], async () => {

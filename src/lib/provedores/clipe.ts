@@ -26,6 +26,9 @@ export function formasDeAutenticacao(): Record<string, string>[] {
     formas.push({ authorization: `Key ${segredo}:${chave}` }); // caso tenham sido cadastrados trocados
   }
   formas.push({ authorization: `Key ${bruto}` }, { authorization: `Bearer ${bruto}` });
+  // Às vezes o texto completo "id:segredo" foi colado no campo do segredo.
+  const s2 = process.env.HIGGSFIELD_API_SECRET?.trim();
+  if (s2) formas.push({ authorization: `Key ${s2}` }, { authorization: `Bearer ${s2}` });
   return formas;
 }
 
