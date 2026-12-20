@@ -34,7 +34,7 @@ export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = proces
       });
       if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));
-      return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length) };
+      return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length), quantidade: fala.length, unidade: "caracteres" };
     },
   };
 }
@@ -55,7 +55,7 @@ export function vozOpenAICompativel(t: Template, vozId = t.voz.voz_id, baseUrl =
       });
       if (!r.ok) throw new Error(`TTS ${r.status}: ${(await r.text()).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));
-      return { provedor: "tts-local", item: t.voz.modelo ?? "kokoro", usd: 0 };
+      return { provedor: "tts-local", item: t.voz.modelo ?? "kokoro", usd: 0, quantidade: texto.length, unidade: "caracteres" };
     },
   };
 }

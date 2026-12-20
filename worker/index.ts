@@ -34,7 +34,7 @@ async function carregarCanal(id: string): Promise<Canal> {
 
 async function registrarCustos(canalId: string, videoId: string | null, custos: Custo[]) {
   if (!custos.length) return;
-  await db.from("custos").insert(custos.map((c) => ({ canal_id: canalId, video_id: videoId, provedor: c.provedor, item: c.item, usd: c.usd })));
+  await db.from("custos").insert(custos.map((c) => ({ canal_id: canalId, video_id: videoId, provedor: c.provedor, item: c.item, usd: c.usd, tokens_entrada: c.tokensEntrada ?? null, tokens_saida: c.tokensSaida ?? null, quantidade: c.quantidade ?? null, unidade: c.unidade ?? null })));
 }
 
 const somar = (c: Custo[]) => c.reduce((a, x) => a + x.usd, 0);
@@ -149,6 +149,8 @@ async function tarefaProducao(t: Tarefa) {
     .from("videos")
     .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok" })
     .eq("id", v.id);
+  // Quota do YouTube (grátis): videos.insert 1 unidade (limite de 100 envios/dia) + thumbnails.set 50. Total diário: 10.000.
+  r.custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });
   await registrarCustos(canal.id, v.id, r.custos);
   await fs.rm(pasta, { recursive: true, force: true });
 
@@ -174,6 +176,7 @@ async function tarefaPublicar(t: Tarefa) {
   const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
   const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
   await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
+  await registrarCustos(canal.id, v.id, [{ provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" }]);
   await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: (quando ?? new Date()).toISOString() }).eq("id", v.id);
 
   const fmt = (d: Date) => d.toLocaleString("pt-BR", { timeZone: canal.template.agenda.fuso, dateStyle: "short", timeStyle: "short" });

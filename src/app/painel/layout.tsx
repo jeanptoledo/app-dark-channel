@@ -6,6 +6,7 @@ const MENU = [
   { href: "/painel", nome: "Aprovações" },
   { href: "/painel/pautas", nome: "Pautas" },
   { href: "/painel/canais", nome: "Canais" },
+  { href: "/painel/consumo", nome: "Consumo" },
   { href: "/painel/conta", nome: "Conta" },
 ];
 

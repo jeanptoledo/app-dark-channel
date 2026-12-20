@@ -51,4 +51,5 @@ export const MetadadosSchema = z.object({
 export type Metadados = z.infer<typeof MetadadosSchema>;
 
 /** Um gasto de API, para somar o custo de cada vídeo. */
-export type Custo = { provedor: string; item: string; usd: number };
+/** Um consumo de API: quanto custou (US$) e quanto foi usado (tokens, caracteres, neurons ou unidades de quota). */
+export type Custo = { provedor: string; item: string; usd: number; tokensEntrada?: number; tokensSaida?: number; quantidade?: number; unidade?: string };

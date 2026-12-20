@@ -47,7 +47,7 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
       const entrada = u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
       return {
         dados: resposta.parsed_output as T,
-        custo: { provedor: "anthropic", item: `${resposta.model} (${tarefa})`, usd: custoClaude(model, entrada, u.output_tokens) },
+        custo: { provedor: "anthropic", item: `${resposta.model} (${tarefa})`, usd: custoClaude(model, entrada, u.output_tokens), tokensEntrada: entrada, tokensSaida: u.output_tokens, quantidade: entrada + u.output_tokens, unidade: "tokens" },
       };
     },
   };

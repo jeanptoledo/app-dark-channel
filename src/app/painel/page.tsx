@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
+import { resumir, total, type LinhaCusto } from "@/lib/consumo";
 
 export const dynamic = "force-dynamic";
 
@@ -39,12 +40,12 @@ export default async function Aprovacoes() {
   inicioMes.setUTCHours(0, 0, 0, 0);
   const [{ data: videos }, { data: custos }, { count: pautas }] = await Promise.all([
     db.from("videos").select("id, titulo, status, atualizado_em, erro, canais(nome)").order("atualizado_em", { ascending: false }).limit(100),
-    db.from("custos").select("usd").gte("criado_em", inicioMes.toISOString()),
+    db.from("custos").select("provedor, item, usd, tokens_entrada, tokens_saida, quantidade, unidade, video_id, criado_em").gte("criado_em", inicioMes.toISOString()),
     db.from("ideias").select("id", { count: "exact", head: true }).eq("status", "nova"),
   ]);
   const todos = (videos ?? []) as unknown as Linha[];
   const por = (...s: string[]) => todos.filter((v) => s.includes(v.status));
-  const gastoMes = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
+  const gastoMes = total(resumir((custos ?? []) as LinhaCusto[]));
 
   return (
     <>
@@ -52,7 +53,7 @@ export default async function Aprovacoes() {
         <div className="cartao"><p className="text-xs text-suave">Esperando você</p><p className="text-2xl font-semibold">{por("aguardando_roteiro", "aguardando_ok").length}</p></div>
         <div className="cartao"><p className="text-xs text-suave">Em produção</p><p className="text-2xl font-semibold">{por("pesquisando", "produzindo", "publicando").length}</p></div>
         <Link href="/painel/pautas" className="cartao hover:border-suave"><p className="text-xs text-suave">Pautas para escolher</p><p className="text-2xl font-semibold">{pautas ?? 0}</p></Link>
-        <div className="cartao"><p className="text-xs text-suave">Gasto de API no mês</p><p className="text-2xl font-semibold">{usd(gastoMes)}</p></div>
+        <Link href="/painel/consumo" className="cartao hover:border-suave"><p className="text-xs text-suave">Gasto de API no mês</p><p className="text-2xl font-semibold">{usd(gastoMes)}</p></Link>
       </div>
       <Lista titulo="Esperando sua aprovação" videos={por("aguardando_roteiro", "aguardando_ok", "erro")} vazio="Nada pendente. Escolha uma pauta para começar um vídeo." />
       <Lista titulo="Em produção" videos={por("pesquisando", "produzindo", "publicando")} vazio="Nenhum vídeo em produção." />

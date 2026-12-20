@@ -33,8 +33,9 @@ export function imagemCloudflare(t: Template, conta = process.env.CLOUDFLARE_ACC
       if (!r.ok || !corpo?.result?.image) throw new Error(`Cloudflare ${r.status}: ${JSON.stringify(corpo?.errors ?? corpo).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(corpo.result.image, "base64"));
       // Custo só acima da franquia diária grátis; aqui registramos o valor cheio para saber quanto custaria.
-      const usd = (neuronsFluxSchnell(1024, 1024, passos) / 1000) * PRECOS.cloudflare.porMilNeurons;
-      return { provedor: "cloudflare", item: t.visual.modelo, usd };
+      const neurons = neuronsFluxSchnell(1024, 1024, passos);
+      const usd = (neurons / 1000) * PRECOS.cloudflare.porMilNeurons;
+      return { provedor: "cloudflare", item: t.visual.modelo, usd, quantidade: neurons, unidade: "neurons" };
     },
   };
 }
