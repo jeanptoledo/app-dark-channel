@@ -36,7 +36,10 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
   const partes = [`drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='lt(t,${ate})'`];
   const tam = Math.round(altura * (l.pequeno ? 0.045 : 0.085));
   // Uma drawtext por linha: com quebras de linha no arquivo, o FFmpeg 6.1 (com shaping) desenha um quadrado no fim de cada linha.
-  const linhas = l.titulo.split(/\r?\n/).map((x) => x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028\u2029\ufeff]/g, "").trim()).filter(Boolean);
+  let linhas = l.titulo.split(/\r?\n/).map((x) => x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028\u2029\ufeff]/g, "").trim()).filter(Boolean);
+  // Título de uma linha só (abertura, capítulo): quebra em linhas centralizadas para caber em 85% da largura.
+  const centralizar = linhas.length === 1;
+  if (centralizar) linhas = quebrarEmLinhas(linhas[0], Math.max(8, Math.floor((largura * 0.85) / (tam * 0.68))));
   const altLinha = Math.round(tam * 1.5);
   const blocoAlt = linhas.length * altLinha;
   if (l.topo) {
@@ -48,7 +51,7 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
   }
   // Lista (várias linhas): alinhada à esquerda num bloco centralizado; título (uma linha): centralizado.
   const maior = Math.max(...linhas.map((x) => x.length));
-  const xBloco = linhas.length > 1 ? `(w-${Math.round(maior * tam * 0.55)})/2` : "(w-text_w)/2";
+  const xBloco = !centralizar ? `(w-${Math.round(maior * tam * 0.55)})/2` : "(w-text_w)/2";
   for (const [k, linha] of linhas.entries()) {
     const f = `${destino}.titulo${k}.txt`;
     await fs.writeFile(f, linha);
@@ -57,8 +60,26 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
       `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=${xBloco}:y=${y}`,
     );
   }
-  void largura;
   return partes.join(",");
+}
+
+/** Quebra um texto em linhas de até `max` caracteres, sem cortar palavras, com linhas de tamanho parecido. */
+export function quebrarEmLinhas(texto: string, max: number) {
+  const palavras = texto.split(/\s+/).filter(Boolean);
+  const total = texto.length;
+  const n = Math.max(1, Math.ceil(total / max));
+  const alvo = Math.ceil(total / n);
+  const linhas: string[] = [];
+  let atual = "";
+  for (const p of palavras) {
+    const junto = atual ? `${atual} ${p}` : p;
+    if (atual && (junto.length > max || (atual.length >= alvo && linhas.length < n - 1))) {
+      linhas.push(atual);
+      atual = p;
+    } else atual = junto;
+  }
+  if (atual) linhas.push(atual);
+  return linhas;
 }
 
 export type LinhaDoTempo = { anos: number[]; atual: number };
