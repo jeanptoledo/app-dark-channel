@@ -50,7 +50,7 @@ ${jaFeitos.length ? lista(jaFeitos.slice(0, 200)) : "(nenhum ainda)"}
 
 Prefira casos reais e documentados, com artigo na Wikipedia em português ou inglês.
 Ordene da melhor para a pior pontuação.`;
-  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ListaIdeiasSchema, maxTokens: 8000 });
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ListaIdeiasSchema, maxTokens: 32000 });
   return { ideias: dados.ideias, custos: [custo] };
 }
 
@@ -94,7 +94,7 @@ ${material.texto || "(sem material: escreva só o que for amplamente documentado
 </material_de_pesquisa>${pedidoRevisao}`;
 
   const custos: Custo[] = [];
-  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RoteiroSchema, maxTokens: 16000 });
+  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RoteiroSchema, maxTokens: 48000 });
   custos.push(r.custo);
 
   // Só valem fontes que estavam no material de pesquisa.
@@ -126,7 +126,7 @@ ${material.texto}
 <roteiro>
 ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
 </roteiro>`;
-  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: ChecagemSchema, maxTokens: 6000 });
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: ChecagemSchema, maxTokens: 16000 });
   return { checagem: dados, custo };
 }
 
@@ -155,7 +155,7 @@ Tags: 8 a 15, específicas do caso.
 
 Roteiro:
 ${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
-  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 4000 });
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
   const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
   const descricao = [dados.descricao.trim(), fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
   const tags = [...new Set([...dados.tags, ...t.seo.tags_fixas])].slice(0, 30);

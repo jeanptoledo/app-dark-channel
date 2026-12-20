@@ -14,5 +14,7 @@ const r = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
   headers: { "content-type": "application/json" },
   body: JSON.stringify({ url: `${app}/api/telegram`, secret_token: segredo, allowed_updates: ["callback_query"] }),
 });
-console.log(await r.json());
+const j = (await r.json()) as { ok?: boolean; description?: string };
+console.log(j.ok ? "Webhook configurado." : `Erro: ${j.description}`);
+if (!j.ok) process.exit(1);
 export {};

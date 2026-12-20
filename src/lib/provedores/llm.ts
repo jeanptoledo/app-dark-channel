@@ -6,6 +6,7 @@ import type { Custo } from "../core/tipos";
 
 export type PedidoLlm<T> = {
   /** "roteiro" = Sonnet 5.5 (escrita); "rapido" = Haiku 5.5 (classificar, checar, SEO). */
+  // maxTokens inclui o raciocínio do modelo (thinking), por isso os limites são folgados.
   tarefa: "roteiro" | "rapido";
   sistema: string;
   prompt: string;
@@ -36,7 +37,7 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
         messages: [{ role: "user", content: prompt }],
         output_config: { effort: tarefa === "roteiro" ? "high" : "low", format: betaZodOutputFormat(schema) },
         ...(tarefa === "roteiro" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
-      });
+      }, { timeout: 20 * 60 * 1000 });
       if (resposta.stop_reason === "refusal") {
         throw new Error(`O modelo recusou a tarefa (${resposta.stop_details?.category ?? "sem categoria"}). Ajuste a pauta.`);
       }

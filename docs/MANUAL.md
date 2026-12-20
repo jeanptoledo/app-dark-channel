@@ -104,10 +104,12 @@ A franquia grátis tem 10 mil neurons por dia, o que dá umas 170 imagens (cerca
 
 ## 8. Telegram (aprovar pelo celular)
 
-1. No Telegram, fale com [@BotFather](https://t.me/BotFather) → `/newbot` → copie o token → `TELEGRAM_BOT_TOKEN` na Vercel e no GitHub.
-2. Mande qualquer mensagem para o seu bot. Abra `https://api.telegram.org/bot<TOKEN>/getUpdates` no navegador e copie o número em `"chat":{"id":...}` → `TELEGRAM_CHAT_ID` na Vercel e no GitHub.
-3. Invente um texto longo e aleatório para `TELEGRAM_WEBHOOK_SECRET` e cadastre na Vercel. Faça um novo deploy.
-4. Ligue os botões rodando `npx tsx --env-file=.env scripts/telegram-webhook.ts` no PC, ou peça ao Claude no projeto.
+1. No Telegram, fale com [@BotFather](https://t.me/BotFather) → `/newbot` → escolha nome e usuário (terminado em `bot`) → copie o token.
+2. Abra o seu bot e mande qualquer mensagem (ex.: `/start`).
+3. Pegue o seu chat id: abra no navegador `https://api.telegram.org/bot<TOKEN>/getUpdates` (troque `<TOKEN>` pelo token) e copie o número em `"chat":{"id": 123456789`. Se vier vazio, mande outra mensagem ao bot e recarregue.
+4. Invente um texto longo e aleatório (30+ caracteres, só letras e números) para o segredo do webhook.
+5. Cadastre **na Vercel e nos Secrets do GitHub**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e `TELEGRAM_WEBHOOK_SECRET`. No GitHub, confira também se existe o secret `APP_URL`. Faça um novo deploy na Vercel.
+6. GitHub → Actions → workflow **telegram** → **Run workflow**. Ele liga os botões do bot ao painel.
 
 ## 9. Worker
 
