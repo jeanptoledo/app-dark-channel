@@ -43,8 +43,18 @@ export default async function Consumo({ searchParams }: { searchParams: Promise<
   const proximo = chave(fim);
 
   const db = supabaseServico();
-  const [{ data }, { data: videos }] = await Promise.all([
-    db.from("custos").select("provedor, item, usd, tokens_entrada, tokens_saida, quantidade, unidade, video_id, criado_em").gte("criado_em", inicio.toISOString()).lt("criado_em", fim.toISOString()).order("criado_em").limit(10000),
+  // O Supabase devolve no máximo 1.000 linhas por consulta: busca em páginas (cada vídeo tem ~200 registros).
+  const buscarCustos = async () => {
+    const todas: unknown[] = [];
+    for (let de = 0; ; de += 1000) {
+      const { data: pagina } = await db.from("custos").select("provedor, item, usd, tokens_entrada, tokens_saida, quantidade, unidade, video_id, criado_em").gte("criado_em", inicio.toISOString()).lt("criado_em", fim.toISOString()).order("criado_em").order("id").range(de, de + 999);
+      todas.push(...(pagina ?? []));
+      if (!pagina || pagina.length < 1000) break;
+    }
+    return todas;
+  };
+  const [data, { data: videos }] = await Promise.all([
+    buscarCustos(),
     db.from("videos").select("id, titulo, duracao_seg").order("criado_em", { ascending: false }).limit(500),
   ]);
   const linhas = (data ?? []) as LinhaCusto[];
@@ -92,7 +102,7 @@ export default async function Consumo({ searchParams }: { searchParams: Promise<
         <h2 className="mb-2 font-semibold">Por vídeo</h2>
         {porVideo.size === 0 ? <p className="text-sm text-suave">Nenhum vídeo neste mês.</p> : (
           <div className="flex flex-col gap-6">
-            {[...porVideo.entries()].map(([id, ls]) => {
+            {[...porVideo.entries()].reverse().map(([id, ls]) => {
               const v = titulo.get(id);
               return (
                 <div key={id}>

@@ -34,7 +34,15 @@ async function carregarCanal(id: string): Promise<Canal> {
 
 async function registrarCustos(canalId: string, videoId: string | null, custos: Custo[]) {
   if (!custos.length) return;
-  await db.from("custos").insert(custos.map((c) => ({ canal_id: canalId, video_id: videoId, provedor: c.provedor, item: c.item, usd: c.usd, tokens_entrada: c.tokensEntrada ?? null, tokens_saida: c.tokensSaida ?? null, quantidade: c.quantidade ?? null, unidade: c.unidade ?? null })));
+  const linhas = custos.map((c) => ({ canal_id: canalId, video_id: videoId, provedor: c.provedor, item: c.item, usd: c.usd, tokens_entrada: c.tokensEntrada ?? null, tokens_saida: c.tokensSaida ?? null, quantidade: c.quantidade ?? null, unidade: c.unidade ?? null }));
+  const { error } = await db.from("custos").insert(linhas);
+  if (!error) return;
+  // Não perde o registro inteiro por uma linha ruim: tenta uma por uma e avisa qual falhou.
+  console.warn("custos: gravação em lote falhou:", error.message);
+  for (const l of linhas) {
+    const r = await db.from("custos").insert(l);
+    if (r.error) console.warn(`  custo não gravado (${l.provedor} | ${l.item}):`, r.error.message);
+  }
 }
 
 const somar = (c: Custo[]) => c.reduce((a, x) => a + x.usd, 0);
