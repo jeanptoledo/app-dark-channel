@@ -276,6 +276,11 @@ const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function principal() {
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
+  if (process.argv.includes("--agora")) {
+    // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
+    const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").gt("executar_apos", new Date().toISOString()).select("id");
+    if (data?.length) console.log(`  ${data.length} tarefa(s) adiantada(s) para agora.`);
+  }
   let ultimaReposicao = 0;
   for (;;) {
     if (Date.now() - ultimaReposicao > 30 * 60_000) {

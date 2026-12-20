@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "15 */2 * * *"
   workflow_dispatch:
+    inputs:
+      agora:
+        description: "Rodar já as tarefas que estão esperando (nova tentativa ou cota)"
+        type: boolean
+        default: true
 
 concurrency:
   group: worker
@@ -34,7 +39,7 @@ jobs:
           key: trabalho-${{ github.run_id }}
           restore-keys: trabalho-
       - name: Esvaziar a fila
-        run: npx tsx worker/index.ts --uma-vez
+        run: npx tsx worker/index.ts --uma-vez ${{ github.event.inputs.agora == 'true' && '--agora' || '' }}
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

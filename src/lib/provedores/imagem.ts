@@ -75,26 +75,36 @@ const limparHtml = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").tr
 export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Imagem {
   const usadas = new Set<string>();
   let ultimoStatus = "";
-  async function buscar(termos: string) {
+  // Uma busca por vez (o Commons recusa rajadas) e novas tentativas quando a busca está ocupada.
+  let fila: Promise<unknown> = Promise.resolve();
+  function buscar(termos: string) {
+    const r = fila.then(() => buscarAgora(termos));
+    fila = r.catch(() => undefined);
+    return r;
+  }
+  async function buscarAgora(termos: string) {
     const u = new URL("https://commons.wikimedia.org/w/api.php");
     u.search = new URLSearchParams({
       action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "12",
       gsrsearch: `${termos} filetype:bitmap`,
-      prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920",
+      prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920", maxlag: "5",
     }).toString();
-    let r = await fetch(u, { headers: UA });
-    for (let n = 0; n < 3 && (r.status === 429 || r.status >= 500); n++) {
-      await new Promise((ok) => setTimeout(ok, 2000 * (n + 1)));
-      r = await fetch(u, { headers: UA });
+    for (let n = 0; n < 5; n++) {
+      if (n) await new Promise((ok) => setTimeout(ok, 3000 * 2 ** (n - 1)));
+      const r = await fetch(u, { headers: UA }).catch(() => null);
+      if (!r) { ultimoStatus = "sem conexão"; continue; }
+      if (r.status === 429 || r.status >= 500) { ultimoStatus = `HTTP ${r.status}`; continue; }
+      if (!r.ok) { ultimoStatus = `HTTP ${r.status}`; return []; }
+      const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> }; error?: { code?: string; info?: string } };
+      if (j.error) {
+        ultimoStatus = `erro ${j.error.code}`;
+        if (/busy|maxlag|ratelimit|toomany/i.test(j.error.code ?? "")) continue;
+        return [];
+      }
+      ultimoStatus = "ok";
+      return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
     }
-    if (!r.ok) {
-      ultimoStatus = `HTTP ${r.status}`;
-      return [];
-    }
-    ultimoStatus = "ok";
-    const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> }; error?: { code?: string; info?: string } };
-    if (j.error) ultimoStatus = `erro ${j.error.code}: ${j.error.info?.slice(0, 80)}`;
-    return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+    return [];
   }
   const licenca = (p: InfoCommons) => p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value ?? "";
   const livre = (l: string) => /public domain|^pd|cc0|no restrictions/i.test(l);
