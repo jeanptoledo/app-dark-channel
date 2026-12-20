@@ -87,6 +87,10 @@ Para cada cena:
 - "imagem": descrição visual concreta em inglês (lugar, época, objetos, luz), sem pessoas famosas reconhecíveis e sem texto na imagem.
 
 Use SOMENTE os fatos do material de pesquisa abaixo. Se o material não cobre algo, não invente: trate como lacuna ou teoria.
+Pontos sem documentação, contraditórios ou em aberto: o narrador NÃO assume nada como fato. Apresente-os como perguntas
+investigativas, conversando com o ouvinte ("E você, o que acha que aconteceu?", "Por que ninguém registrou isso?"),
+ou diga claramente que o assunto ainda é uma dúvida. Use isso para criar suspense e deixar perguntas no ar,
+sobretudo antes das viradas e no final, sem exagerar (no máximo uma pergunta a cada duas ou três cenas).
 Em "fontes", liste apenas URLs que aparecem no material.
 
 <material_de_pesquisa>
@@ -117,7 +121,7 @@ ${material.texto || "(sem material: escreva só o que for amplamente documentado
 export async function checarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material) {
   const prompt = `Você é o checador de fatos. Compare o roteiro com o material de pesquisa.
 Aponte toda afirmação factual (data, nome, número, lugar, causa) que contradiz o material ou que não aparece nele
-e não está marcada como teoria. Ignore estilo. Gravidade "alta" = erro que o público notaria ou que deturpa o caso.
+e não está marcada como teoria. Lacunas apresentadas como pergunta ou dúvida em aberto estão corretas: não aponte. Ignore estilo. Gravidade "alta" = erro que o público notaria ou que deturpa o caso.
 
 <material_de_pesquisa>
 ${material.texto}
