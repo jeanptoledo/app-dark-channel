@@ -4,6 +4,27 @@ import { stringify } from "yaml";
 import { supabaseServico } from "@/lib/core/banco";
 import { alternarCanal, pedirPautas } from "../acoes";
 import { EditorTemplate } from "./EditorTemplate";
+import { ConfigCanal, type ConfigBasica } from "./ConfigCanal";
+import { validarTemplate } from "@/lib/core/template";
+
+function configDe(bruto: unknown): ConfigBasica | null {
+  try {
+    const t = validarTemplate(bruto);
+    const vozes = Object.keys(t.voz.vozes);
+    return {
+      duracao: t.formato.duracao_minutos, ppm: t.formato.palavras_por_minuto, segCena: t.formato.segundos_por_cena,
+      abertura: t.formato.abertura_com_titulo, aberturaSeg: t.formato.abertura_segundos, capitulos: t.formato.introducao_com_capitulos, legendas: t.visual.legendas,
+      vozes: vozes.length ? vozes : ["padrão"], vozAtual: vozes.find((v) => t.voz.vozes[v] === t.voz.voz_id) ?? vozes[0] ?? "padrão", velocidade: t.voz.velocidade,
+      reais: t.visual.imagens_reais, clipes: t.visual.clipes.ativo, qtdClipes: t.visual.clipes.quantidade, estilo: t.visual.estilo,
+      volume: t.visual.volume_musica, variacoes: t.capa.variacoes,
+      porSemana: t.agenda.videos_por_semana, horario: t.agenda.horario_publicacao,
+      aprovaPauta: t.aprovacao.pauta, aprovaRoteiro: t.aprovacao.roteiro, checagem: t.qualidade.checagem_de_fatos,
+      ideias: t.pauta.ideias_por_rodada, temas: t.pauta.temas.join("\n"), vetados: t.pauta.vetados.join("\n"),
+    };
+  } catch {
+    return null;
+  }
+}
 
 export const metadata: Metadata = { title: "Canais" };
 export const dynamic = "force-dynamic";
@@ -46,8 +67,17 @@ export default async function Canais({ searchParams }: { searchParams: Promise<{
               <form action={alternarCanal.bind(null, c.id, !c.ativo)}><Botao className="botao-secundario" mensagem={c.ativo ? "Canal pausado." : "Canal ativado."}>{c.ativo ? "Pausar" : "Ativar"}</Botao></form>
             </div>
           </div>
+          {(() => {
+            const cfg = configDe(c.template);
+            return cfg ? (
+              <details open>
+                <summary className="cursor-pointer text-sm font-medium hover:text-texto">Configurações do canal</summary>
+                <div className="mt-3"><ConfigCanal canalId={c.id} c={cfg} /></div>
+              </details>
+            ) : null;
+          })()}
           <details>
-            <summary className="cursor-pointer text-sm text-suave hover:text-texto">Editar template (voz, estilo, formato, agenda)</summary>
+            <summary className="cursor-pointer text-sm text-suave hover:text-texto">Avançado: editar o template completo (YAML)</summary>
             <div className="mt-3"><EditorTemplate canalId={c.id} yaml={stringify(c.template)} /></div>
           </details>
         </section>

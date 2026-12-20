@@ -109,6 +109,36 @@ export async function salvarTemplate(canalId: string, _: string | null, form: Fo
   }
 }
 
+/** Formulário amigável de configurações: muda só os campos principais do template e valida tudo. */
+export async function salvarConfiguracoes(canalId: string, _: string | null, form: FormData): Promise<string | null> {
+  await exigirAdmin();
+  const db = supabaseServico();
+  const { data: canal } = await db.from("canais").select("template").eq("id", canalId).single();
+  if (!canal) return "Canal não encontrado.";
+  const t = structuredClone(canal.template) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const num = (k: string) => Number(String(form.get(k) ?? "").replace(",", "."));
+  const liga = (k: string) => form.get(k) === "on";
+  const linhas = (k: string) => String(form.get(k) ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+  t.formato = { ...t.formato, duracao_minutos: num("duracao"), palavras_por_minuto: num("ppm"), segundos_por_cena: num("segCena"), abertura_com_titulo: liga("abertura"), abertura_segundos: num("aberturaSeg"), introducao_com_capitulos: liga("capitulos") };
+  const voz = String(form.get("voz") ?? "");
+  t.voz = { ...t.voz, velocidade: num("velocidade"), ...(t.voz?.vozes?.[voz] ? { voz_id: t.voz.vozes[voz] } : {}) };
+  t.visual = { ...t.visual, legendas: liga("legendas"), imagens_reais: liga("reais"), estilo: String(form.get("estilo") ?? t.visual.estilo), volume_musica: num("volume"), clipes: { ...(t.visual?.clipes ?? {}), ativo: liga("clipes"), quantidade: num("qtdClipes") } };
+  t.capa = { ...t.capa, variacoes: num("variacoes") };
+  t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
+  t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
+  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem") };
+  t.pauta = { ...t.pauta, ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };
+  try {
+    const valido = validarTemplate(t);
+    const { error } = await db.from("canais").update({ template: valido }).eq("id", canalId);
+    if (error) return `Erro ao salvar: ${error.message}`;
+    atualizar();
+    return "Configurações salvas. Valem a partir do próximo vídeo.";
+  } catch (e) {
+    return `Algum valor ficou fora do permitido: ${e instanceof Error ? e.message.slice(0, 300) : String(e)}`;
+  }
+}
+
 export async function alternarCanal(canalId: string, ativo: boolean) {
   await exigirAdmin();
   await supabaseServico().from("canais").update({ ativo }).eq("id", canalId);
