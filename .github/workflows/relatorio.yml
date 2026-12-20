@@ -30,3 +30,6 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/relatorio.ts "$VIDEO"
+      - env:
+          VIDEO: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/diagnostico-audio.ts "$VIDEO"
