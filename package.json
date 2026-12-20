@@ -16,7 +16,8 @@
     "teste:pipeline": "tsx scripts/testar-pipeline.ts",
     "canal": "tsx --env-file=.env scripts/canal.ts",
     "usuario": "tsx --env-file=.env scripts/usuario.ts",
-    "sql": "node scripts/sql.cjs"
+    "sql": "node scripts/sql.cjs",
+    "teste:trilha": "tsx scripts/testar-trilha.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

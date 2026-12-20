@@ -260,7 +260,7 @@ async function escolherMusica(t: Template, titulo: string, pasta: string, duraca
     }
   }
   if (!t.visual.musica_sintetica) return undefined;
-  const destino = path.join(pasta, "trilha.mp3");
+  const destino = path.join(pasta, "trilha-v2.mp3"); // v2: trilha audível (a v1, só graves, ficava inaudível)
   if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao, destino);
   return destino;
 }

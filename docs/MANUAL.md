@@ -142,9 +142,15 @@ Anima 3 cenas-chave por vídeo (o gancho e o clímax) com vídeo de IA; o resto 
 Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fala** (ducking) e entra e sai com fade.
 
 - **Recomendado (grátis e seguro para monetizar):** no YouTube Studio → **Biblioteca de áudio**, filtre por gênero *Cinematográfico* ou *Ambiente*, humor *Sombrio* ou *Dramático* e **Atribuição não obrigatória**. Baixe de 5 a 10 faixas e envie para a pasta `musicas/brasil-enigmatico/` do repositório (GitHub → pasta → Add file → Upload files). O worker sorteia uma por vídeo.
-- **Sem músicas na pasta:** o app gera uma trilha ambiente grave com FFmpeg (grátis, sem direitos autorais).
+- **Sem músicas na pasta:** o app gera uma trilha de mistério com FFmpeg (acordes lentos e arpejo suave, grátis, sem direitos autorais). A primeira versão era só de graves e ficava inaudível em celular e notebook; corrigido em 20/12.
+- **Níveis:** voz em -16 LUFS; música por volta de -26 LUFS nas pausas e 5 dB mais baixa sob a fala. `npm run teste:trilha` monta um vídeo de teste e falha se a música estiver baixa demais.
 - **Volume:** `visual.volume_musica` no template (padrão 0,18). Para desligar, apague `musica` e coloque `musica_sintetica: false`.
 - **ElevenLabs Music** (opcional): US$ 0,15 por minuto, só com uso comercial a partir do plano Starter; confira os termos do seu plano antes de usar.
+
+## Miniaturas e imagens
+
+- Cada vídeo gera 3 miniaturas. Na página do vídeo, cada uma tem **Usar no YouTube** (troca a capa do vídeo na hora) e **Baixar**.
+- Imagens reais (Wikimedia Commons): antes de aceitar uma foto, o Claude Haiku lê título, descrição, categorias e data e só aceita se ela mostra o assunto da cena. Fotos sem relação (animais, flores, paisagens genéricas) são recusadas e a cena é desenhada pela IA. Custo: frações de centavo por cena.
 
 ## Uso diário
 

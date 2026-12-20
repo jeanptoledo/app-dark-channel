@@ -220,15 +220,20 @@ export async function montarFinal(op: { video: string; narracao: string; destino
   if (op.efeitos) args.push("-i", op.efeitos);
   // O filtro de legendas lê o arquivo pelo nome relativo (rodamos dentro da pasta), evitando problemas de escape.
   const v = op.legendas ? `[0:v]subtitles=${path.basename(op.legendas)}[v]` : `[0:v]null[v]`;
+  // Níveis medidos (teste:trilha): voz em -16 LUFS; música ~-28 LUFS nas pausas e ~-32 LUFS sob a fala.
+  // Antes a música ficava ~-50 LUFS sob a fala (ducking forte + trilha só de graves): ninguém ouvia.
+  const ganho = Math.min(1, (0.5 * op.volumeMusica) / 0.18).toFixed(3);
   const a = op.musica
-    ? // Ducking: a música abaixa sozinha enquanto a voz fala e volta nas pausas; entra e sai com fade.
-      `[1:a]asplit=2[voz][chave];` +
-      `[2:a]aresample=44100,volume=${op.volumeMusica},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
-      `[mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=900[m];` +
+    ? // Ducking suave: a música abaixa uns 5 dB enquanto a voz fala e volta nas pausas; entra e sai com fade.
+      `[1:a]aresample=44100,loudnorm=I=-16:TP=-2,asplit=2[voz][chave];` +
+      `[2:a]aresample=44100,loudnorm=I=-16,volume=${ganho},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
+      `[mus][chave]sidechaincompress=threshold=0.05:ratio=3:attack=80:release=1200[m];` +
       `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a0]`
-    : `[1:a]anull[a0]`;
+    : `[1:a]aresample=44100,loudnorm=I=-16:TP=-2[a0]`;
   // Vinhetas dos capítulos: por cima de tudo, sem ducking.
-  const fx = op.efeitos ? `;[${idxFx}:a]aresample=44100[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]` : `;[a0]anull[a]`;
+  const fx = op.efeitos
+    ? `;[${idxFx}:a]aresample=44100,volume=0.6[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]`
+    : `;[a0]alimiter=limit=0.95[a]`;
   args.push(
     "-filter_complex", `${v};${a}${fx}`,
     "-map", "[v]", "-map", "[a]",
@@ -292,18 +297,38 @@ export async function montarCapa(imagem: string, texto: string, destino: string,
  * para dar clima de mistério quando o canal ainda não tem músicas próprias.
  */
 export async function trilhaSintetica(duracao: number, destino: string) {
+  // Trilha de mistério audível em qualquer alto-falante (celular e notebook não reproduzem graves abaixo de ~150 Hz):
+  // acordes lentos (Lá menor, Fá, Ré menor, Mi) em região média, arpejo suave tipo caixinha e um grave por baixo.
   const d = Math.ceil(duracao + 2);
-  const tons: [number, number, number][] = [[55, 0.5, 0.07], [82.41, 0.3, 0.05], [110, 0.18, 0.11], [130.81, 0.08, 0.03]];
-  const args = ["-y", "-loglevel", "error"];
-  tons.forEach(([f]) => args.push("-f", "lavfi", "-i", `sine=frequency=${f}:duration=${d}`));
-  args.push("-f", "lavfi", "-i", `anoisesrc=color=brown:amplitude=0.25:duration=${d}`);
-  const camadas = tons.map(([, vol, trem], i) => `[${i}]volume='${vol}*(0.6+0.4*sin(2*PI*${trem}*t+${i}))':eval=frame[t${i}]`).join(";");
-  const filtro =
-    `${camadas};[${tons.length}]lowpass=f=280,volume=0.5[ru];` +
-    `${tons.map((_, i) => `[t${i}]`).join("")}[ru]amix=inputs=${tons.length + 1}:normalize=0,` +
-    `aecho=0.8:0.6:900|1700:0.3|0.2,lowpass=f=1400,loudnorm=I=-14:TP=-2[a]`;
-  args.push("-filter_complex", filtro, "-map", "[a]", "-ac", "2", "-ar", "44100", "-b:a", "128k", path.resolve(destino));
-  await executar("ffmpeg", args);
+  const T = 8; // segundos por acorde
+  const acordes = [
+    [220.0, 261.63, 329.63], // Am
+    [174.61, 220.0, 261.63], // F
+    [146.83, 174.61, 220.0], // Dm
+    [164.81, 207.65, 246.94], // E
+  ];
+  const c = `mod(floor(t/${T}),4)`;
+  const nota = (k: number, mult = 1) =>
+    `(${acordes.map((a, i) => `between(${c},${i},${i})*${(a[k] * mult).toFixed(2)}`).join("+")})`;
+  // Envelope do acorde: entra e sai em 1,5 s para não estalar na troca.
+  const env = `min(1,min(mod(t,${T})/1.5,(${T}-mod(t,${T}))/1.5))`;
+  const pad = [0, 1, 2].map((k) => `sin(2*PI*${nota(k)}*t)+0.5*sin(2*PI*${nota(k)}*1.003*t)`).join("+");
+  // Arpejo: uma nota a cada 0,75 s (fundamental, terça, quinta, terça), uma oitava acima, com decaimento.
+  const passo = 0.75;
+  const idx = `mod(floor(t/${passo}),4)`;
+  const freqArp = `(between(${idx},0,0)*${nota(0, 2)}+between(${idx},1,1)*${nota(1, 2)}+between(${idx},2,2)*${nota(2, 2)}+between(${idx},3,3)*${nota(1, 2)})`;
+  const arp = `exp(-3.5*mod(t,${passo}))*min(1,mod(t,${passo})*80)*sin(2*PI*${freqArp}*t)`;
+  const grave = `sin(2*PI*${nota(0, 0.5)}*t)`;
+  const expr = `0.05*${env}*(${pad})+0.09*${arp}+0.03*${env}*${grave}`;
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error",
+    "-f", "lavfi", "-i", `aevalsrc='${expr}':s=44100:d=${d}`,
+    "-f", "lavfi", "-i", `anoisesrc=color=pink:amplitude=0.02:duration=${d}`,
+    "-filter_complex",
+    "[1]highpass=f=400,lowpass=f=3000[ar];[0][ar]amix=inputs=2:normalize=0," +
+      "aecho=0.8:0.7:450|900|1600:0.35|0.25|0.15,lowpass=f=6000,highpass=f=70,loudnorm=I=-16:TP=-2[a]",
+    "-map", "[a]", "-ac", "2", "-ar", "44100", "-b:a", "128k", path.resolve(destino),
+  ]);
 }
 
 /** Vinheta sintética de capítulo (sem direitos): pancada grave + brilho metálico + sopro, ~3 s com eco. */
