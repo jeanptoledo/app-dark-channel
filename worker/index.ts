@@ -17,6 +17,7 @@ import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
 import { criarProvedores } from "../src/lib/provedores";
+import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const db = supabaseServico();
 const UMA_VEZ = process.argv.includes("--uma-vez");
@@ -47,7 +48,7 @@ async function tarefaGerarIdeias(t: Tarefa) {
     db.from("videos").select("titulo").eq("canal_id", canal.id).limit(300),
   ]);
   const jaFeitos = [...(ideias ?? []), ...(videos ?? [])].map((x) => x.titulo);
-  const { ideias: novas, custos } = await gerarIdeias(canal.template, criarProvedores(canal.template).llm, jaFeitos);
+  const { ideias: novas, custos } = await gerarIdeias(canal.template, llmAnthropic(), jaFeitos);
   const { data: gravadas, error } = await db
     .from("ideias")
     .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
@@ -82,7 +83,7 @@ async function tarefaRoteiro(t: Tarefa) {
     ? await pesquisarWikipedia(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
     : { fontes: [], texto: "" };
   const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
-  const { roteiro, checagem, custos } = await escreverRoteiro(tp, criarProvedores(tp).llm, base, material, revisao);
+  const { roteiro, checagem, custos } = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao);
 
   await db
     .from("videos")
