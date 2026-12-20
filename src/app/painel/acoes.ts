@@ -32,9 +32,9 @@ export async function pedirPautas(canalId: string) {
   atualizar();
 }
 
-export async function aprovarRoteiro(videoId: string) {
+export async function aprovarRoteiro(videoId: string, form: FormData) {
   await exigirAdmin();
-  await fluxo.aprovarRoteiro(videoId);
+  await fluxo.aprovarRoteiro(videoId, undefined, String(form.get("voz") ?? "") || undefined);
   atualizar(videoId);
 }
 

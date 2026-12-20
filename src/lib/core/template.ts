@@ -38,7 +38,8 @@ export const TemplateSchema = z.object({
 
   voz: z.object({
     provedor: z.enum(["elevenlabs", "openai-compativel", "teste"]),
-    voz_id: z.string(),
+    voz_id: z.string().describe("Voz padrão"),
+    vozes: z.record(z.string(), z.string()).default({}).describe("Vozes que podem ser escolhidas por vídeo: nome → ID"),
     modelo: z.string().optional(),
     velocidade: z.number().min(0.5).max(2).default(1),
     pronuncias: z.record(z.string(), z.string()).default({}),
@@ -97,6 +98,11 @@ export function lerTemplate(caminho: string): Template {
 /** Templates gravados no banco (snapshot de quando o canal foi criado) passam pela mesma validação. */
 export function validarTemplate(dados: unknown): Template {
   return TemplateSchema.parse(dados);
+}
+
+/** ID da voz escolhida para o vídeo (pelo nome cadastrado em voz.vozes); sem escolha, a voz padrão. */
+export function idDaVoz(t: Template, nome?: string | null) {
+  return (nome && t.voz.vozes[nome]) || t.voz.voz_id;
 }
 
 export function dimensoes(t: Template) {

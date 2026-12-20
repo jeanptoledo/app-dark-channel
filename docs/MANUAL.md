@@ -39,7 +39,7 @@ Passo a passo para colocar a aplicação no ar do zero, na ordem em que foi feit
 4. No GitHub, aba **Actions** → workflow **configurar** → **Run workflow**. Informe seu e-mail, seu nome e, se quiser, o nome do canal e o arquivo do template (padrão `templates/brasil-enigmatico.yaml`).
 5. Abra a execução concluída e role até **Configuração do Dark Studio**: lá está a senha provisória do seu login. Entre no painel, troque a senha em **Conta** e apague a execução (menu "..." → Delete workflow run).
 
-O workflow pode rodar de novo sempre que houver migração nova: ele não apaga nada e não troca a senha de um login que já existe.
+O workflow pode rodar de novo sempre que houver migração nova: ele não apaga nada e não troca a senha de um login que já existe. Com a opção **atualizar_template** marcada, ele substitui o template de um canal existente pelo arquivo do repositório.
 
 Problemas encontrados:
 - O botão **Connect** do Supabase abre na aba "Framework", que só mostra URL e chave pública. A string de conexão do banco fica na aba **Direct** → **Session pooler**. Com `SUPABASE_DB_PASSWORD` cadastrado, ela não é mais necessária.
@@ -81,7 +81,19 @@ Painel → **Canais** → **Conectar YouTube** → escolha a conta do canal (a c
 ## 6. Contas de IA (roteiro e voz)
 
 - **Anthropic (roteiros):** em [console.anthropic.com](https://console.anthropic.com), crie a conta, adicione créditos (US$ 5 bastam para começar) e crie uma API Key → Secret `ANTHROPIC_API_KEY` no GitHub. Custo aproximado: US$ 0,30 por vídeo.
-- **ElevenLabs (voz):** em [elevenlabs.io](https://elevenlabs.io), crie a conta, escolha ou desenhe a voz (Voices → Voice Design, com o prompt da página de identidade do canal) e copie o **Voice ID**. Cole o ID em Painel → Canais → Editar template → `voz.voz_id`. Crie uma API Key → Secret `ELEVENLABS_API_KEY`. Custo aproximado: US$ 0,70 por vídeo de 10 minutos.
+- **ElevenLabs (voz):** em [elevenlabs.io](https://elevenlabs.io), crie a conta e desenhe as vozes em Voices → Voice Design. Copie o **Voice ID** de cada uma (o ID não é senha). Crie uma API Key → Secret `ELEVENLABS_API_KEY` no GitHub. Custo aproximado: US$ 0,70 por vídeo de 10 minutos.
+
+### Vozes do canal e escolha por vídeo
+
+No template, `voz.vozes` lista as vozes que podem ser escolhidas, e `voz.voz_id` é a padrão. No Brasil Enigmático:
+
+| Nome | Perfil | Voice ID |
+|---|---|---|
+| historiador (padrão) | Senhor idoso contando histórias, grave e pausado | `Rb2QmD6TaBpWAtESWEXx` |
+| contadora | Vovó contando histórias, lenta e rouca | `0Ffa3qkn8fIEeVb3kCgM` |
+| investigador | Firme e intenso, ritmo mais rápido | `FmkJi5mZLsgRxcVBJjWe` |
+
+Ao aprovar um roteiro no painel, escolha a voz no seletor ao lado de **Aprovar e produzir**. Pelo Telegram, vale a voz padrão. Para trocar ou acrescentar vozes, edite `voz.vozes` em Painel → Canais → Editar template, ou edite o arquivo YAML e rode o workflow **configurar** com "Substituir o template" marcado.
 
 ## 7. Cloudflare (imagens, grátis)
 

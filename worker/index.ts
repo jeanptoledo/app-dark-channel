@@ -111,14 +111,14 @@ async function tarefaRoteiro(t: Tarefa) {
 async function tarefaProducao(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const tp = canal.template;
-  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz").eq("id", t.video_id!).single();
   if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
 
   const pasta = path.join(PASTA, v.id);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp), pasta, (m) => console.log(`  [${v.id.slice(0, 8)}] ${m}`));
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz), pasta, (m) => console.log(`  [${v.id.slice(0, 8)}] ${m}`));
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
   await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });

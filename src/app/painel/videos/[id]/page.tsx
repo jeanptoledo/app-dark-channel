@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
+import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
 import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, rejeitarFinal, tentarDeNovo } from "../../acoes";
@@ -13,7 +14,7 @@ export default async function Video({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const db = supabaseServico();
   const [{ data: v }, { data: custos }] = await Promise.all([
-    db.from("videos").select("*, canais(nome)").eq("id", id).maybeSingle(),
+    db.from("videos").select("*, canais(nome, template)").eq("id", id).maybeSingle(),
     db.from("custos").select("provedor, usd").eq("video_id", id),
   ]);
   if (!v) notFound();
@@ -22,16 +23,19 @@ export default async function Video({ params }: { params: Promise<{ id: string }
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
   const capa = v.capa_caminho ? (await db.storage.from("capas").createSignedUrl(v.capa_caminho, 3600)).data?.signedUrl : null;
+  const canal = v.canais as { nome: string; template: unknown } | null;
+  const vozes = canal ? Object.keys(validarTemplate(canal.template).voz.vozes) : [];
   const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
 
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-xs text-suave">{(v.canais as { nome: string } | null)?.nome}</p>
+        <p className="text-xs text-suave">{canal?.nome}</p>
         <h1 className="text-2xl font-semibold">{meta?.titulo ?? v.titulo}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-suave">
           <Status status={v.status} />
           {roteiro && <span>Roteiro v{v.versao_roteiro} · {roteiro.cenas.length} cenas · {palavras} palavras</span>}
+          {v.voz && <span>Voz: {v.voz}</span>}
           {v.duracao_seg && <span>{Math.round(v.duracao_seg / 60)} min</span>}
           <span>Custo: {usd(total)}</span>
         </div>
@@ -48,7 +52,14 @@ export default async function Video({ params }: { params: Promise<{ id: string }
         <div className="cartao flex flex-col gap-3 border-alerta">
           <p className="text-sm">Leia o roteiro abaixo. Ao aprovar, a narração, as imagens e o vídeo são produzidos e enviados ao YouTube como privado.</p>
           <div className="flex flex-wrap gap-2">
-            <form action={aprovarRoteiro.bind(null, v.id)}><button className="botao-principal">Aprovar e produzir</button></form>
+            <form action={aprovarRoteiro.bind(null, v.id)} className="flex flex-wrap items-center gap-2">
+              {vozes.length > 0 && (
+                <select name="voz" defaultValue={v.voz ?? vozes[0]} className="campo w-auto" aria-label="Voz do narrador">
+                  {vozes.map((n) => <option key={n} value={n}>Voz: {n}</option>)}
+                </select>
+              )}
+              <button className="botao-principal">Aprovar e produzir</button>
+            </form>
           </div>
           <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />

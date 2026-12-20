@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { supabaseServico } from "../src/lib/core/banco";
 import { lerTemplate } from "../src/lib/core/template";
 
-const [email, nome = "", canal = "", arquivo = "templates/historia-misterios.yaml"] = process.argv.slice(2);
+const [email, nome = "", canal = "", arquivo = "templates/historia-misterios.yaml", atualizar = ""] = process.argv.slice(2);
 if (!email) throw new Error("Informe o e-mail.");
 const db = supabaseServico();
 const resumo: string[] = ["## Configuração do Dark Studio", ""];
@@ -31,7 +31,12 @@ if (erroPerfil) throw erroPerfil;
 
 if (canal) {
   const { data: existe } = await db.from("canais").select("id").eq("nome", canal).maybeSingle();
-  if (existe) resumo.push(`- Canal "${canal}" já existia.`);
+  if (existe && atualizar === "true") {
+    const t = lerTemplate(arquivo);
+    const { error } = await db.from("canais").update({ template: t, template_slug: t.slug }).eq("id", existe.id);
+    if (error) throw error;
+    resumo.push(`- Canal "${canal}": template atualizado a partir de ${arquivo} (edições feitas no painel foram substituídas).`);
+  } else if (existe) resumo.push(`- Canal "${canal}" já existia (template mantido).`);
   else {
     const t = lerTemplate(arquivo);
     const { error } = await db.from("canais").insert({ nome: canal, template_slug: t.slug, template: t });

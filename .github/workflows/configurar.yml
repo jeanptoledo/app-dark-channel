@@ -22,6 +22,10 @@ on:
         description: "Arquivo do template do canal"
         required: false
         default: "templates/brasil-enigmatico.yaml"
+      atualizar_template:
+        description: "Substituir o template de um canal que já existe pelo arquivo (apaga edições feitas no painel)"
+        type: boolean
+        default: false
 
 jobs:
   configurar:
@@ -57,4 +61,5 @@ jobs:
           NOME: ${{ inputs.nome }}
           CANAL: ${{ inputs.canal }}
           TEMPLATE: ${{ inputs.template }}
-        run: npx tsx scripts/configurar.ts "$EMAIL" "$NOME" "$CANAL" "$TEMPLATE"
+          ATUALIZAR: ${{ inputs.atualizar_template }}
+        run: npx tsx scripts/configurar.ts "$EMAIL" "$NOME" "$CANAL" "$TEMPLATE" "$ATUALIZAR"

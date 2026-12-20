@@ -17,13 +17,13 @@ export function aplicarPronuncias(texto: string, pronuncias: Record<string, stri
 }
 
 /** ElevenLabs: a melhor voz em português hoje. https://elevenlabs.io/docs/api-reference/text-to-speech/convert */
-export function vozElevenLabs(t: Template, apiKey = process.env.ELEVENLABS_API_KEY): Voz {
+export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = process.env.ELEVENLABS_API_KEY): Voz {
   if (!apiKey) throw new Error("Falta ELEVENLABS_API_KEY.");
   const modelo = t.voz.modelo ?? "eleven_multilingual_v2";
   return {
     async sintetizar(texto, destino) {
       const fala = aplicarPronuncias(texto, t.voz.pronuncias);
-      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(t.voz.voz_id)}?output_format=mp3_44100_128`, {
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vozId)}?output_format=mp3_44100_128`, {
         method: "POST",
         headers: { "xi-api-key": apiKey, "content-type": "application/json", accept: "audio/mpeg" },
         body: JSON.stringify({
@@ -43,7 +43,7 @@ export function vozElevenLabs(t: Template, apiKey = process.env.ELEVENLABS_API_K
  * Qualquer servidor no formato OpenAI /v1/audio/speech. Serve para o Kokoro-FastAPI rodando de graça no seu PC
  * (vozes pt-BR: pf_dora, pm_alex, pm_santa) ou para a própria OpenAI.
  */
-export function vozOpenAICompativel(t: Template, baseUrl = process.env.TTS_OPENAI_BASE_URL, apiKey = process.env.TTS_OPENAI_API_KEY): Voz {
+export function vozOpenAICompativel(t: Template, vozId = t.voz.voz_id, baseUrl = process.env.TTS_OPENAI_BASE_URL, apiKey = process.env.TTS_OPENAI_API_KEY): Voz {
   if (!baseUrl) throw new Error("Falta TTS_OPENAI_BASE_URL (ex.: http://localhost:8880/v1 para o Kokoro).");
   return {
     async sintetizar(texto, destino) {
@@ -51,7 +51,7 @@ export function vozOpenAICompativel(t: Template, baseUrl = process.env.TTS_OPENA
       const r = await fetch(`${baseUrl.replace(/\/$/, "")}/audio/speech`, {
         method: "POST",
         headers: { "content-type": "application/json", ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
-        body: JSON.stringify({ model: t.voz.modelo ?? "kokoro", voice: t.voz.voz_id, input: fala, response_format: "mp3", speed: t.voz.velocidade }),
+        body: JSON.stringify({ model: t.voz.modelo ?? "kokoro", voice: vozId, input: fala, response_format: "mp3", speed: t.voz.velocidade }),
       });
       if (!r.ok) throw new Error(`TTS ${r.status}: ${(await r.text()).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));

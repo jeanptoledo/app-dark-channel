@@ -66,8 +66,12 @@ pauta:
 
 voz:
   provedor: elevenlabs
-  # Escolha a voz na biblioteca do ElevenLabs e cole o ID aqui (ou edite o canal depois).
-  voz_id: COLE_O_ID_DA_VOZ
+  # Vozes criadas no ElevenLabs (Voice Design). A primeira é a padrão; no painel dá para escolher por vídeo.
+  voz_id: Rb2QmD6TaBpWAtESWEXx
+  vozes:
+    historiador: Rb2QmD6TaBpWAtESWEXx   # senhor idoso contando histórias
+    contadora: 0Ffa3qkn8fIEeVb3kCgM     # vovó, lenta e rouca
+    investigador: FmkJi5mZLsgRxcVBJjWe  # firme e intenso
   modelo: eleven_multilingual_v2
   velocidade: 1
   pronuncias: {}
