@@ -76,11 +76,11 @@ export async function vincularVideo(videoId: string, form: FormData) {
   redirect(`/painel/videos/${videoId}?vinculo=${encodeURIComponent(msg ?? "ok")}`);
 }
 
-export async function aplicarCapa(videoId: string) {
+export async function aplicarCapa(videoId: string, variacao = 1) {
   await exigirAdmin();
-  const msg = await fluxo.aplicarCapa(videoId);
+  const msg = await fluxo.aplicarCapa(videoId, variacao);
   atualizar(videoId);
-  redirect(`/painel/videos/${videoId}?vinculo=${encodeURIComponent(msg ?? "capa-ok")}`);
+  redirect(`/painel/videos/${videoId}?vinculo=${encodeURIComponent(msg ?? `capa-ok-${variacao}`)}`);
 }
 
 export async function refazer(videoId: string, modo: "roteiro" | "producao", form: FormData) {

@@ -6,8 +6,14 @@ import type { Custo } from "../core/tipos";
 
 export interface Imagem {
   /** Gera uma imagem JPEG para `prompt` em `destino`. A montagem recorta e anima depois. */
-  gerar(prompt: string, destino: string): Promise<Custo>;
+  gerar(prompt: string, destino: string, opcoes?: OpcoesImagem): Promise<Custo>;
 }
+
+/** Imagem candidata do acervo, com o que dá para saber dela sem abrir o arquivo. */
+export type Candidata = { titulo: string; descricao: string; categorias: string; data: string };
+/** Escolhe a candidata que mostra o assunto da cena (índice) ou -1 se nenhuma serve. */
+export type Juiz = (candidatas: Candidata[]) => Promise<number>;
+export type OpcoesImagem = { juiz?: Juiz };
 
 /** Junta a descrição da cena com o estilo fixo do canal. */
 export function promptCompleto(t: Template, cena: string) {
@@ -111,7 +117,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
   const comCredito = (l: string) => /^cc[ -]by(-sa)?\b/i.test(l) && !/-nc|-nd|\bnc\b|\bnd\b/i.test(l);
 
   return {
-    async gerar(prompt, destino) {
+    async gerar(prompt, destino, opcoes) {
       // "termos": busca exata da história (nomes próprios, pode ter acento); "descricao": palavras-chave da descrição visual.
       let diagnostico = "";
       const palavras = modo === "termos" ? prompt.trim().split(/\s+/).filter(Boolean) : palavrasDeBusca(prompt);
@@ -124,7 +130,22 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
         const brutos = await buscar(ts.join(" "));
         const achados = brutos.filter((p) => p.imageinfo?.[0] && p.imageinfo[0].width >= 640 && !usadas.has(p.title));
         diagnostico = `${ultimoStatus}, ${brutos.length} resultados, licenças: ${[...new Set(brutos.map(licenca))].slice(0, 5).join(" | ") || "-"}`;
-        const escolhido = achados.find((p) => livre(licenca(p))) ?? achados.find((p) => comCredito(licenca(p)));
+        const permitidos = [...achados.filter((p) => livre(licenca(p))), ...achados.filter((p) => comCredito(licenca(p)))].slice(0, 8);
+        let escolhido = permitidos[0];
+        if (opcoes?.juiz && permitidos.length) {
+          // Confere se a imagem é mesmo do assunto (evita pássaros e flores numa história sobre ouro).
+          const meta = (p: InfoCommons, k: string) => limparHtml(p.imageinfo?.[0]?.extmetadata?.[k]?.value).slice(0, 300);
+          const k = await opcoes.juiz(
+            permitidos.map((p) => ({
+              titulo: p.title.replace(/^File:/, ""),
+              descricao: meta(p, "ImageDescription"),
+              categorias: meta(p, "Categories").replace(/\|/g, ", "),
+              data: meta(p, "DateTimeOriginal"),
+            })),
+          );
+          escolhido = permitidos[k];
+          if (!escolhido) diagnostico += ", nenhuma relevante";
+        }
         if (!escolhido) continue;
         const info = escolhido.imageinfo![0];
         const r = await fetch(info.thumburl ?? info.url, { headers: UA });

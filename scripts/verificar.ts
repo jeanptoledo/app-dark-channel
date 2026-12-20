@@ -12,9 +12,9 @@ async function testar(nome: string, vars: string[], teste?: () => Promise<string
   if (faltando.length) return r.push([nome, false, `falta: ${faltando.join(", ")}`]);
   if (!teste) return r.push([nome, true, "cadastrado"]);
   try {
-    r.push([nome, true, await teste()]);
+    r.push([nome, true, (await teste()).slice(0, 600)]);
   } catch (e) {
-    r.push([nome, false, e instanceof Error ? e.message.slice(0, 260) : String(e)]);
+    r.push([nome, false, e instanceof Error ? e.message.slice(0, 400) : String(e)]);
   }
 }
 
@@ -92,6 +92,31 @@ await testar("Wikimedia Commons (imagens reais)", [], async () => {
     }
   }
   return achou.join("; ");
+});
+await testar("Wikimedia + juiz de relevância", ["ANTHROPIC_API_KEY"], async () => {
+  const { imagemWikimedia } = await import("../src/lib/provedores/imagem");
+  const { juizDeImagens } = await import("../src/lib/core/etapas");
+  const { lerTemplate } = await import("../src/lib/core/template");
+  const { llmAnthropic } = await import("../src/lib/provedores/llm");
+  const os = await import("node:os");
+  const w = imagemWikimedia("termos");
+  const juiz = juizDeImagens(lerTemplate("templates/brasil-enigmatico.yaml"), llmAnthropic(), "A febre do ouro em Minas Gerais no século XVIII", () => {});
+  const casos = [
+    ["ouro", "Em 1695, bandeirantes encontraram ouro nos córregos de Minas Gerais e começou a maior corrida do ouro da colônia."],
+    ["Ouro Preto igreja", "Com o ouro, Vila Rica ergueu igrejas barrocas cobertas de talha dourada."],
+    ["mineração ouro Brasil colonial", "Escravizados passavam o dia na água, lavando cascalho em bateias em busca de pepitas."],
+  ];
+  const r: string[] = [];
+  for (const [i, [busca, narracao]] of casos.entries()) {
+    const destino = `${os.tmpdir()}/juiz-${i}.jpg`;
+    try {
+      await w.gerar(busca, destino, { juiz: juiz(narracao, busca) });
+      r.push(`"${busca}" → ${fs.readFileSync(`${destino}.acervo`, "utf8").replace(/^File:/, "").slice(0, 70)}`);
+    } catch (e) {
+      r.push(`"${busca}" → nenhuma relevante (IA desenharia)`);
+    }
+  }
+  return r.join("; ");
 });
 await testar("Higgsfield (clipes animados)", ["HIGGSFIELD_API_KEY"], async () => {
   const { conferirChave } = await import("../src/lib/provedores/clipe");

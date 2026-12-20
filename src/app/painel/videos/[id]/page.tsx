@@ -25,10 +25,20 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const checagem = v.checagem as Checagem | null;
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
-  const capa = v.capa_caminho ? (await db.storage.from("capas").createSignedUrl(v.capa_caminho, 3600)).data?.signedUrl : null;
-  const variacoes = v.capa_caminho
-    ? (await Promise.all([2, 3].map(async (n) => (await db.storage.from("capas").createSignedUrl(String(v.capa_caminho).replace(/\.jpg$/, `-${n}.jpg`), 3600)).data?.signedUrl))).filter(Boolean) as string[]
+  // As 3 opções de capa: link para ver e link que baixa de verdade (Content-Disposition: attachment).
+  const capas = v.capa_caminho
+    ? (
+        await Promise.all(
+          [1, 2, 3].map(async (n) => {
+            const caminho = n === 1 ? String(v.capa_caminho) : String(v.capa_caminho).replace(/\.jpg$/, `-${n}.jpg`);
+            const ver = (await db.storage.from("capas").createSignedUrl(caminho, 3600)).data?.signedUrl;
+            const baixar = (await db.storage.from("capas").createSignedUrl(caminho, 3600, { download: `capa-${n}.jpg` })).data?.signedUrl;
+            return ver && baixar ? { n, ver, baixar } : null;
+          }),
+        )
+      ).filter((c): c is { n: number; ver: string; baixar: string } => !!c)
     : [];
+  const capa = capas[0]?.ver ?? null;
   const canal = v.canais as { nome: string; template: unknown } | null;
   const vozes = canal ? Object.keys(validarTemplate(canal.template).voz.vozes) : [];
   const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
@@ -49,8 +59,8 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} /></div>
         )}
         {vinculo && (
-          <p className={`cartao mt-3 text-sm ${vinculo === "ok" || vinculo === "capa-ok" ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
-            {vinculo === "ok" ? "Vídeo vinculado: título, descrição e capa aplicados. Assista e dê o OK." : vinculo === "capa-ok" ? "Capa aplicada no YouTube." : vinculo}
+          <p className={`cartao mt-3 text-sm ${vinculo === "ok" || vinculo.startsWith("capa-ok") ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
+            {vinculo === "ok" ? "Vídeo vinculado: título, descrição e capa aplicados. Assista e dê o OK." : vinculo.startsWith("capa-ok") ? `Miniatura ${vinculo.split("-")[2] ?? 1} aplicada no YouTube.` : vinculo}
           </p>
         )}
         {["produzindo", "erro", "aguardando_ok"].includes(v.status) && v.metadados && (
@@ -123,7 +133,6 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="flex flex-wrap gap-2">
             <a className="botao-secundario" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">Assistir</a>
             <a className="botao-secundario" href={linkStudio(v.youtube_video_id)} target="_blank" rel="noreferrer">Abrir no Studio</a>
-            <form action={aplicarCapa.bind(null, v.id)}><Botao className="botao-secundario" aguarde="Enviando a capa...">Aplicar capa no YouTube</Botao></form>
             <form action={aprovarFinal.bind(null, v.id)}><Botao mensagem="Aprovado! A publicação entrou na fila.">Publicar na agenda</Botao></form>
           </div>
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
@@ -150,20 +159,27 @@ export default async function Video({ params, searchParams }: { params: Promise<
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {capa && (
             <div className="flex flex-col gap-2">
-              <img src={capa} alt="Capa do vídeo" className="w-full rounded-lg border border-linha" />
-              {variacoes.length > 0 && (
-                <>
-                  <p className="text-xs text-suave">Variações para o teste A/B (Studio → Testar e comparar). Clique para baixar:</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {variacoes.map((u, k) => (
-                      <a key={u} href={u} download={`capa-${k + 2}.jpg`} target="_blank" rel="noreferrer">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={u} alt={`Variação ${k + 2}`} className="w-full rounded border border-linha" />
-                      </a>
-                    ))}
+              <p className="text-xs text-suave">
+                Escolha a miniatura.{" "}
+                {v.youtube_video_id ? "\"Usar no YouTube\" troca a capa do vídeo na hora." : "Quando o vídeo estiver no YouTube, aparece o botão para usar a escolhida."}
+              </p>
+              {capas.map((c) => (
+                <div key={c.n} className="flex flex-col gap-1">
+                  <a href={c.ver} target="_blank" rel="noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.ver} alt={`Miniatura ${c.n}`} className="w-full rounded-lg border border-linha" />
+                  </a>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-suave">Opção {c.n}</span>
+                    {v.youtube_video_id && (
+                      <form action={aplicarCapa.bind(null, v.id, c.n)}>
+                        <Botao className="botao-secundario" aguarde="Enviando ao YouTube...">Usar no YouTube</Botao>
+                      </form>
+                    )}
+                    <a className="botao-secundario" href={c.baixar} download={`capa-${c.n}.jpg`}>Baixar</a>
                   </div>
-                </>
-              )}
+                </div>
+              ))}
             </div>
           )}
           {meta && (

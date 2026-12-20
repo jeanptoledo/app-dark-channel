@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
-import { gerarMetadados, sugerirBuscas } from "./etapas";
+import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
@@ -68,6 +68,7 @@ export async function produzirVideo(
     }
   }
   const reais: number[] = [];
+  const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
@@ -75,7 +76,7 @@ export async function produzirVideo(
       let feito = false;
       if (p.acervo && buscas[i]) {
         try {
-          custos.push(await p.acervo.gerar(buscas[i], f));
+          custos.push(await p.acervo.gerar(buscas[i], f, { juiz: juiz(cena.narracao, buscas[i]) }));
           feito = true;
           reais.push(i);
         } catch {

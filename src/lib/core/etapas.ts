@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Llm } from "../provedores/llm";
+import type { Juiz } from "../provedores/imagem";
 import type { Material } from "./pesquisa";
 import { cenasAlvo, palavrasAlvo, type Template } from "./template";
 import {
@@ -220,6 +221,8 @@ export async function sugerirBuscas(t: Template, llm: Llm, roteiro: Roteiro): Pr
   const prompt = `Para cada cena do roteiro abaixo, escreva de 1 a 5 palavras para buscar no Wikimedia Commons uma imagem REAL
 ligada ao que a narração cita: pessoa histórica, lugar, construção, objeto, mapa, documento ou evento (com ano, se ajudar).
 Use nomes próprios como aparecem em acervos (ex.: "Vila Rica Ouro Preto", "Aleijadinho", "mapa Capitania Minas Gerais 1778").
+Seja específico: sempre o nome do lugar, da pessoa ou do objeto da história. Nunca palavras genéricas sozinhas
+("ouro", "rio", "floresta", "natureza", "mina"), que trazem fotos de animais, plantas e paisagens sem relação.
 Meta: busca preenchida em cerca de 2 de cada 3 cenas (o resto é desenhado por IA em estilo de pintura).
 Não repita a mesma busca em cenas seguidas, a não ser que seja o mesmo assunto. Se a cena não cita nada concreto, devolva "".
 Devolva exatamente ${roteiro.cenas.length} itens.
@@ -228,4 +231,33 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: BuscasSchema, maxTokens: 16000 });
   const buscas = roteiro.cenas.map((_, i) => (dados.buscas[i] ?? "").trim());
   return { buscas, custo };
+}
+
+const JuizSchema = z.object({ indice: z.number().int().describe("Número da imagem escolhida, ou -1 se nenhuma serve") });
+
+/**
+ * Cria o "juiz" das imagens do acervo: o Haiku lê título, descrição, categorias e data de cada candidata
+ * e só aceita a que mostra o assunto da cena. Se nenhuma servir, a cena é desenhada pela IA.
+ */
+export function juizDeImagens(t: Template, llm: Llm, tema: string, registrar: (c: Custo) => void) {
+  return (narracao: string, busca: string): Juiz =>
+    async (candidatas) => {
+      const prompt = `Vídeo sobre: ${tema}
+Trecho narrado nesta cena: ${narracao}
+Busca usada: ${busca}
+
+Escolha a imagem do Wikimedia Commons que mostra DIRETAMENTE o assunto do trecho (a pessoa, o lugar, o objeto,
+o documento, o mapa ou o evento citado, ou algo claramente da mesma época e lugar).
+Rejeite com rigor: animais, plantas, flores, paisagens genéricas, pessoas ou lugares sem relação, fotos modernas
+sem ligação com a história, logotipos e imagens cujo único vínculo é uma palavra em comum. Na dúvida, devolva -1.
+
+${candidatas.map((c, i) => `[${i}] ${c.titulo}${c.data ? ` (${c.data})` : ""}\n    descrição: ${c.descricao || "-"}\n    categorias: ${c.categorias || "-"}`).join("\n")}`;
+      try {
+        const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: JuizSchema, maxTokens: 4000 });
+        registrar(custo);
+        return dados.indice >= 0 && dados.indice < candidatas.length ? dados.indice : -1;
+      } catch {
+        return -1; // sem conferência não arrisca: a IA desenha
+      }
+    };
 }
