@@ -65,7 +65,8 @@ export function vozTeste(): Voz {
   return {
     async sintetizar(texto, destino) {
       const segundos = Math.max(2, texto.split(/\s+/).length / 2.5);
-      await executar("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", segundos.toFixed(2), "-c:a", "libmp3lame", "-b:a", "96k", destino]);
+      // Tom de 440 Hz (audível) para os testes conseguirem conferir se a voz chega ao vídeo final.
+      await executar("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100", "-af", "volume=0.3", "-ac", "1", "-t", segundos.toFixed(2), "-c:a", "libmp3lame", "-b:a", "96k", destino]);
       return { provedor: "teste", item: "voz", usd: 0 };
     },
   };
