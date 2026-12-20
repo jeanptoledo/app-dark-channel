@@ -37,32 +37,42 @@ export async function produzirVideo(
   roteiro: Roteiro,
   p: Provedores,
   pasta: string,
-  progresso: (msg: string) => void = () => {},
+  progresso: (msg: string, pct?: number) => void = () => {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
   const custos: Custo[] = [];
   const existe = (f: string) => fs.stat(f).then((s) => s.size > 0, () => false);
 
-  progresso(`Narração de ${roteiro.cenas.length} cenas`);
+  // Faixas de % por etapa: narração 0-30, imagens 30-55, montagem 55-80, final 80-92, capa/SEO 92-95 (o envio vai até 100).
+  const n = roteiro.cenas.length;
+  const faixa = (de: number, ate: number, nome: string) => {
+    let feitos = 0;
+    progresso(`${nome} (0 de ${n})`, de);
+    return () => progresso(`${nome} (${++feitos} de ${n})`, de + ((ate - de) * feitos) / n);
+  };
+  const passoVoz = faixa(0, 30, "Narração");
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
     if (!(await existe(f))) custos.push(await p.voz.sintetizar(cena.narracao, f));
+    passoVoz();
     return f;
   });
   const duracoes = await Promise.all(audios.map(duracao));
 
-  progresso("Imagens das cenas");
+  const passoImg = faixa(30, 55, "Imagens");
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
     if (!(await existe(f))) custos.push(await p.imagem.gerar(cena.imagem, f));
+    passoImg();
     return f;
   });
 
-  progresso("Montagem das cenas");
+  const passoClipe = faixa(55, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
     if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento);
+    passoClipe();
     return f;
   });
 
@@ -83,14 +93,14 @@ export async function produzirVideo(
     await escreverLegendas(blocos, legendas, largura, altura);
   }
 
-  progresso("Vídeo final");
+  progresso("Vídeo final (música e legendas)", 80);
   const video = path.join(pasta, "final.mp4");
   const total = duracoes.reduce((a, b) => a + b, 0);
   const musica = await escolherMusica(t, roteiro.titulo, pasta, total);
-  if (musica) progresso(`Trilha: ${path.basename(musica)}`);
+  if (musica) progresso(`Vídeo final (trilha: ${path.basename(musica)})`, 81);
   await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total });
 
-  progresso("Título, descrição e capa");
+  progresso("Título, descrição e capa", 92);
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
   custos.push(m.custo);
   const fundoCapa = path.join(pasta, "capa-fundo.jpg");

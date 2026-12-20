@@ -78,6 +78,7 @@ async function tarefaRoteiro(t: Tarefa) {
   const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[] } | null;
   const base = ideia ?? { titulo: v.titulo, pergunta_central: "", resumo: "", termos_de_busca: [] };
   const tp = canal.template;
+  await db.from("videos").update({ progresso: { etapa: "Pesquisando e escrevendo o roteiro (3 a 8 min)", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
 
   const material = tp.pauta.pesquisar_wikipedia
     ? await pesquisarWikipedia(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
@@ -87,7 +88,7 @@ async function tarefaRoteiro(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ roteiro, checagem, titulo: roteiro.titulo, versao_roteiro: (v.versao_roteiro ?? 0) + 1, nota_revisao: null, status: "aguardando_roteiro" })
+    .update({ roteiro, checagem, titulo: roteiro.titulo, versao_roteiro: (v.versao_roteiro ?? 0) + 1, nota_revisao: null, status: "aguardando_roteiro", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
 
@@ -106,6 +107,28 @@ async function tarefaRoteiro(t: Tarefa) {
       [{ texto: "Aprovar e produzir", dados: `ra:${v.id}` }, { texto: "Refazer", dados: `rn:${v.id}` }],
     ],
   );
+}
+
+/** Grava a etapa e o % no vídeo (no máximo a cada 3 s, ou quando a etapa muda) para a barra do painel. */
+function medidorDeProgresso(videoId: string) {
+  const inicio = new Date().toISOString();
+  let ultimo = 0;
+  let ultimaEtapa = "";
+  let pct = 0;
+  return (etapa: string, novoPct?: number) => {
+    console.log(`  [${videoId.slice(0, 8)}] ${etapa}`);
+    if (novoPct !== undefined) pct = Math.max(pct, Math.min(100, novoPct));
+    const base = etapa.replace(/\s*\(.*$/, "");
+    const agora = Date.now();
+    if (agora - ultimo < 3000 && base === ultimaEtapa) return;
+    ultimo = agora;
+    ultimaEtapa = base;
+    void db
+      .from("videos")
+      .update({ progresso: { etapa, pct: Math.round(pct), inicio, atualizado: new Date(agora).toISOString() } })
+      .eq("id", videoId)
+      .then(({ error }) => error && console.warn("progresso:", error.message));
+  };
 }
 
 /** Antes de gastar e de enviar: o token precisa ser do canal configurado no template. */
@@ -130,11 +153,13 @@ async function tarefaProducao(t: Tarefa) {
   await conferirCanalYoutube(tp, segredo.youtube_refresh_token);
 
   const pasta = path.join(PASTA, v.id);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz), pasta, (m) => console.log(`  [${v.id.slice(0, 8)}] ${m}`));
+  const progresso = medidorDeProgresso(v.id);
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz), pasta, progresso);
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
   await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
 
+  progresso("Enviando ao YouTube (privado)", 95);
   const acesso = await yt.accessToken(segredo.youtube_refresh_token);
   let videoId = v.youtube_video_id as string | null;
   if (!videoId) {
@@ -158,7 +183,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok" })
+    .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   // Quota do YouTube (grátis): videos.insert 1 unidade (limite de 100 envios/dia) + thumbnails.set 50. Total diário: 10.000.
   r.custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });

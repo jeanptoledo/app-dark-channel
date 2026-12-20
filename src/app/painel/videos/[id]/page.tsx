@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
@@ -39,6 +40,9 @@ export default async function Video({ params }: { params: Promise<{ id: string }
           {v.duracao_seg && <span>{Math.round(v.duracao_seg / 60)} min</span>}
           <span>Custo: {usd(total)}</span>
         </div>
+        {["pesquisando", "produzindo", "publicando"].includes(v.status) && (
+          <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} /></div>
+        )}
       </div>
 
       {v.status === "erro" && (
