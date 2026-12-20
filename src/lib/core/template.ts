@@ -17,6 +17,7 @@ export const TemplateSchema = z.object({
     narrador: z.string().describe("Persona e tom de voz do narrador"),
     regras_de_estilo: z.array(z.string()).default([]),
     frases_proibidas: z.array(z.string()).default([]),
+    youtube_canal_id: z.string().optional().describe("ID do canal (UC...) onde os vídeos devem subir; o app recusa outro canal"),
   }),
 
   formato: z.object({

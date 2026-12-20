@@ -29,7 +29,7 @@ export function urlAutorizacao(estado: string) {
     response_type: "code",
     scope: ESCOPOS.join(" "),
     access_type: "offline",
-    prompt: "consent", // garante o refresh_token mesmo se já autorizou antes
+    prompt: "consent select_account", // escolher a conta/canal toda vez e garantir o refresh_token
     include_granted_scopes: "true",
     state: estado,
   }).toString();

@@ -108,6 +108,16 @@ async function tarefaRoteiro(t: Tarefa) {
   );
 }
 
+/** Antes de gastar e de enviar: o token precisa ser do canal configurado no template. */
+async function conferirCanalYoutube(tp: Template, refreshToken: string) {
+  const esperado = tp.identidade.youtube_canal_id;
+  if (!esperado) return;
+  const atual = await yt.meuCanal(await yt.accessToken(refreshToken));
+  if (atual.id !== esperado) {
+    throw new Error(`O YouTube conectado é o canal "${atual.nome}", não o deste canal. Reconecte em Painel > Canais escolhendo o canal da marca.`);
+  }
+}
+
 // ---------------------------------------------------------------- 3 a 7. Produção e upload privado
 async function tarefaProducao(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
@@ -117,6 +127,7 @@ async function tarefaProducao(t: Tarefa) {
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
+  await conferirCanalYoutube(tp, segredo.youtube_refresh_token);
 
   const pasta = path.join(PASTA, v.id);
   const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz), pasta, (m) => console.log(`  [${v.id.slice(0, 8)}] ${m}`));
@@ -175,6 +186,7 @@ async function tarefaPublicar(t: Tarefa) {
 
   const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
   const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+  await conferirCanalYoutube(canal.template, segredo.youtube_refresh_token);
   await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
   await registrarCustos(canal.id, v.id, [{ provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" }]);
   await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: (quando ?? new Date()).toISOString() }).eq("id", v.id);

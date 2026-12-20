@@ -7,8 +7,8 @@ import { EditorTemplate } from "./EditorTemplate";
 export const metadata: Metadata = { title: "Canais" };
 export const dynamic = "force-dynamic";
 
-export default async function Canais({ searchParams }: { searchParams: Promise<{ youtube?: string }> }) {
-  const { youtube } = await searchParams;
+export default async function Canais({ searchParams }: { searchParams: Promise<{ youtube?: string; nome?: string }> }) {
+  const { youtube, nome } = await searchParams;
   const db = supabaseServico();
   const [{ data: canais }, { data: segredos }] = await Promise.all([
     db.from("canais").select("id, nome, template_slug, template, youtube_canal_nome, ativo").order("criado_em"),
@@ -19,6 +19,12 @@ export default async function Canais({ searchParams }: { searchParams: Promise<{
   return (
     <div className="flex flex-col gap-6">
       {youtube === "ok" && <p className="cartao border-ok text-sm text-ok">YouTube conectado.</p>}
+      {youtube === "canal-errado" && (
+        <p className="cartao border-destaque text-sm text-destaque">
+          Você escolheu o canal &quot;{nome}&quot;, que não é o deste canal. Clique em Conectar YouTube de novo e, na tela do Google,
+          escolha o canal da marca (não a sua conta pessoal).
+        </p>
+      )}
       {youtube === "erro" && <p className="cartao border-destaque text-sm text-destaque">Não deu para conectar o YouTube. Tente de novo.</p>}
       {!canais?.length && (
         <p className="text-suave">Nenhum canal. No terminal: <code>npm run canal -- criar templates/historia-misterios.yaml &quot;Nome do canal&quot;</code></p>
