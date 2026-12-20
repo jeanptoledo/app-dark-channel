@@ -6,13 +6,14 @@ import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
-import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, reenviar, rejeitarFinal, tentarDeNovo } from "../../acoes";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
 
-export default async function Video({ params }: { params: Promise<{ id: string }> }) {
+export default async function Video({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ vinculo?: string }> }) {
   const { id } = await params;
+  const { vinculo } = await searchParams;
   const db = supabaseServico();
   const [{ data: v }, { data: custos }] = await Promise.all([
     db.from("videos").select("*, canais(nome, template)").eq("id", id).maybeSingle(),
@@ -42,6 +43,24 @@ export default async function Video({ params }: { params: Promise<{ id: string }
         </div>
         {["pesquisando", "produzindo", "publicando"].includes(v.status) && (
           <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} /></div>
+        )}
+        {vinculo && (
+          <p className={`cartao mt-3 text-sm ${vinculo === "ok" ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
+            {vinculo === "ok" ? "Vídeo vinculado: título, descrição e capa aplicados. Assista e dê o OK." : vinculo}
+          </p>
+        )}
+        {["produzindo", "erro", "aguardando_ok"].includes(v.status) && v.metadados && (
+          <details className="cartao mt-3 text-sm">
+            <summary className="cursor-pointer">Já tenho este vídeo pronto no YouTube</summary>
+            <p className="mt-2 text-xs text-suave">
+              Envie o arquivo pelo YouTube Studio do canal (como privado) e cole o link aqui. O app aplica o título, a descrição,
+              as tags e a capa gerados e cancela a produção, sem gastar de novo.
+            </p>
+            <form action={vincularVideo.bind(null, v.id)} className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <input name="link" className="campo" placeholder="https://youtu.be/..." required />
+              <button className="botao-principal whitespace-nowrap">Usar este vídeo</button>
+            </form>
+          </details>
         )}
       </div>
 

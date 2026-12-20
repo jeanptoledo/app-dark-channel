@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { parse } from "yaml";
 import { exigirAdmin } from "@/lib/auth";
 import { supabaseServico } from "@/lib/core/banco";
@@ -60,6 +61,18 @@ export async function reenviar(videoId: string) {
   await exigirAdmin();
   await fluxo.reenviar(videoId);
   atualizar(videoId);
+}
+
+export async function vincularVideo(videoId: string, form: FormData) {
+  await exigirAdmin();
+  let msg: string | null;
+  try {
+    msg = await fluxo.vincularVideo(videoId, String(form.get("link") ?? ""));
+  } catch (e) {
+    msg = e instanceof Error ? e.message.slice(0, 200) : "Erro ao falar com o YouTube.";
+  }
+  atualizar(videoId);
+  redirect(`/painel/videos/${videoId}?vinculo=${encodeURIComponent(msg ?? "ok")}`);
 }
 
 export async function tentarDeNovo(videoId: string) {

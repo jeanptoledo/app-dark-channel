@@ -116,11 +116,38 @@ export async function enviarVideo(acesso: string, arquivo: string, d: DadosUploa
 }
 
 /** Capa personalizada. Exige canal verificado por telefone (youtube.com/verify). */
-export async function definirCapa(acesso: string, videoId: string, jpg: string) {
+export async function definirCapa(acesso: string, videoId: string, jpg: string | Buffer) {
   await api(acesso, `/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`, {
     method: "POST",
     headers: { "content-type": "image/jpeg" },
-    body: fs.readFileSync(jpg),
+    body: new Uint8Array(typeof jpg === "string" ? fs.readFileSync(jpg) : jpg),
+  });
+}
+
+/** Extrai o ID de um link do YouTube (youtu.be, watch?v=, Studio, Shorts) ou aceita o ID puro. */
+export function idDoLink(texto: string) {
+  const t = texto.trim();
+  const m = t.match(/(?:youtu\.be\/|[?&]v=|\/video\/|\/shorts\/|\/live\/)([\w-]{11})/) ?? t.match(/^([\w-]{11})$/);
+  return m?.[1] ?? null;
+}
+
+/** Canal dono de um vídeo (null se o vídeo não existe ou não é visível para este acesso). */
+export async function canalDoVideo(acesso: string, videoId: string) {
+  const j = await api<{ items?: { snippet: { channelId: string } }[] }>(acesso, `/youtube/v3/videos?part=snippet&id=${encodeURIComponent(videoId)}`);
+  return j.items?.[0]?.snippet.channelId ?? null;
+}
+
+/** Troca título, descrição, tags e categoria de um vídeo já enviado e o deixa privado. */
+export async function atualizarDados(acesso: string, videoId: string, d: DadosUpload) {
+  const idioma = d.idioma.split("-")[0];
+  await api(acesso, "/youtube/v3/videos?part=snippet,status", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      id: videoId,
+      snippet: { title: d.titulo, description: d.descricao, tags: d.tags, categoryId: d.categoria, defaultLanguage: idioma, defaultAudioLanguage: idioma },
+      status: { privacyStatus: "private", selfDeclaredMadeForKids: false, containsSyntheticMedia: d.sintetico },
+    }),
   });
 }
 

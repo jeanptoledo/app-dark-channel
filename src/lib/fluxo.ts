@@ -76,3 +76,46 @@ export async function tentarDeNovo(videoId: string, db = supabaseServico()) {
   await enfileirar(db, tipo, { canal_id: v.canal_id, video_id: v.id });
   return true;
 }
+
+/**
+ * Usa um vídeo que já está no YouTube (ex.: enviado à mão no Studio do canal) em vez de produzir de novo.
+ * Confere se o vídeo é do canal configurado, aplica título, descrição, tags e capa já gerados e cancela a produção pendente.
+ * Devolve null se deu certo ou a mensagem de erro.
+ */
+export async function vincularVideo(videoId: string, link: string, db = supabaseServico()): Promise<string | null> {
+  const yt = await import("./integracoes/youtube");
+  const { validarTemplate } = await import("./core/template");
+  const idYoutube = yt.idDoLink(link);
+  if (!idYoutube) return "Não reconheci o link. Cole o link do vídeo (youtu.be/... ou o link do Studio).";
+  const { data: v } = await db.from("videos").select("id, canal_id, status, metadados, capa_caminho").eq("id", videoId).maybeSingle();
+  if (!v || !["produzindo", "erro", "aguardando_ok"].includes(v.status)) return "Este vídeo não está numa etapa que aceite isso.";
+  const { data: canal } = await db.from("canais").select("template").eq("id", v.canal_id).single();
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", v.canal_id).maybeSingle();
+  if (!canal || !segredo?.youtube_refresh_token) return "Conecte o YouTube do canal primeiro (Painel > Canais).";
+  const t = validarTemplate(canal.template);
+  const acesso = await yt.accessToken(segredo.youtube_refresh_token);
+  const dono = await yt.canalDoVideo(acesso, idYoutube);
+  const esperado = t.identidade.youtube_canal_id ?? (await yt.meuCanal(acesso)).id;
+  if (!dono) return "Não achei esse vídeo no canal conectado. Ele precisa estar enviado no canal da marca.";
+  if (dono !== esperado) return "Esse vídeo está em outro canal. Envie no canal da marca e cole o link de lá.";
+
+  const meta = v.metadados as { titulo: string; descricao: string; tags: string[] } | null;
+  let aviso = "";
+  if (meta) {
+    await yt.atualizarDados(acesso, idYoutube, {
+      titulo: meta.titulo,
+      descricao: meta.descricao,
+      tags: meta.tags,
+      categoria: t.seo.categoria_youtube,
+      idioma: t.idioma,
+      sintetico: t.qualidade.conteudo_sintetico,
+    });
+    if (v.capa_caminho) {
+      const { data: capa } = await db.storage.from("capas").download(v.capa_caminho);
+      if (capa) await yt.definirCapa(acesso, idYoutube, Buffer.from(await capa.arrayBuffer())).catch(() => (aviso = "capa"));
+    }
+  }
+  await db.from("videos").update({ youtube_video_id: idYoutube, status: "aguardando_ok", progresso: null, erro: null }).eq("id", v.id);
+  await db.from("tarefas").update({ status: "feita", erro: "Substituída por vídeo enviado à mão" }).eq("video_id", v.id).eq("tipo", "producao").in("status", ["pendente", "falhou"]);
+  return aviso ? "Vídeo vinculado, mas a capa não subiu (o canal precisa estar verificado em youtube.com/verify)." : null;
+}
