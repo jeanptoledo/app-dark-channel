@@ -107,10 +107,15 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
         const r = await fetch(info.thumburl ?? info.url, { headers: UA });
         if (!r.ok) continue;
         usadas.add(escolhido.title);
-        const bruto = `${destino}.orig`;
-        await fs.writeFile(bruto, Buffer.from(await r.arrayBuffer()));
-        await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", bruto, "-frames:v", "1", "-q:v", "3", destino]);
-        await fs.rm(bruto, { force: true });
+        const dados = Buffer.from(await r.arrayBuffer());
+        if ((r.headers.get("content-type") ?? "").includes("jpeg")) await fs.writeFile(destino, dados);
+        else {
+          // PNG/TIFF/GIF: converte para JPEG.
+          const bruto = `${destino}.orig`;
+          await fs.writeFile(bruto, dados);
+          await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", bruto, "-frames:v", "1", "-q:v", "3", destino]);
+          await fs.rm(bruto, { force: true });
+        }
         const l = licenca(escolhido);
         if (!livre(l)) {
           const autor = limparHtml(info.extmetadata?.Artist?.value) || "autor desconhecido";
