@@ -56,6 +56,12 @@ export async function rejeitarFinal(videoId: string, form: FormData) {
   atualizar(videoId);
 }
 
+export async function reenviar(videoId: string) {
+  await exigirAdmin();
+  await fluxo.reenviar(videoId);
+  atualizar(videoId);
+}
+
 export async function tentarDeNovo(videoId: string) {
   await exigirAdmin();
   await fluxo.tentarDeNovo(videoId);

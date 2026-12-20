@@ -60,6 +60,13 @@ export async function rejeitarFinal(videoId: string, nota: string, db = supabase
   return !!(await mudarStatus(db, videoId, "aguardando_ok", "rejeitado", { nota_revisao: nota.trim() || null }));
 }
 
+/** Produz e envia de novo (ex.: subiu no canal errado). O vídeo antigo no YouTube não é apagado. */
+export async function reenviar(videoId: string, db = supabaseServico()) {
+  const v = await mudarStatus(db, videoId, "aguardando_ok", "produzindo", { youtube_video_id: null });
+  if (v) await enfileirar(db, "producao", { canal_id: v.canal_id, video_id: v.id });
+  return !!v;
+}
+
 /** Vídeo que deu erro volta para a etapa onde parou. */
 export async function tentarDeNovo(videoId: string, db = supabaseServico()) {
   const { data: v } = await db.from("videos").select("id, canal_id, roteiro, youtube_video_id").eq("id", videoId).eq("status", "erro").maybeSingle();

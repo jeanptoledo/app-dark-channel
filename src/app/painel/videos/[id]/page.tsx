@@ -5,7 +5,7 @@ import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
-import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, rejeitarFinal, tentarDeNovo } from "../../acoes";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, reenviar, rejeitarFinal, tentarDeNovo } from "../../acoes";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
@@ -79,6 +79,10 @@ export default async function Video({ params }: { params: Promise<{ id: string }
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="Motivo (opcional)" />
             <button className="botao-secundario whitespace-nowrap">Rejeitar</button>
+          </form>
+          <form action={reenviar.bind(null, v.id)} className="flex flex-wrap items-center gap-2 text-xs text-suave">
+            <button className="botao-secundario">Produzir e enviar de novo</button>
+            <span>Use se subiu no canal errado: monta o vídeo outra vez (cerca de US$ 1) e envia ao canal conectado agora.</span>
           </form>
         </div>
       )}
