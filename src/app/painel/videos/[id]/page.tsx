@@ -133,7 +133,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="flex flex-wrap gap-2">
             <a className="botao-secundario" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">Assistir</a>
             <a className="botao-secundario" href={linkStudio(v.youtube_video_id)} target="_blank" rel="noreferrer">Abrir no Studio</a>
-            <form action={aprovarFinal.bind(null, v.id)}><Botao mensagem="Aprovado! A publicação entrou na fila.">Publicar na agenda</Botao></form>
+            <form action={aprovarFinal.bind(null, v.id)}><Botao aguarde="Agendando no YouTube..." mensagem="Aprovado! O vídeo foi agendado no YouTube.">Publicar na agenda</Botao></form>
           </div>
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="Motivo (opcional)" />

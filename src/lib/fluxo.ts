@@ -57,8 +57,39 @@ export async function pedirNovoRoteiro(videoId: string, nota: string, db = supab
 
 export async function aprovarFinal(videoId: string, db = supabaseServico()) {
   const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando");
-  if (v) await enfileirar(db, "publicar", { canal_id: v.canal_id, video_id: v.id });
-  return !!v;
+  if (!v) return false;
+  // Publicar/agendar é só uma chamada à API do YouTube: faz na hora, sem esperar o worker.
+  // Se der algum erro aqui, cai na fila e o worker tenta de novo.
+  try {
+    await publicarAgora(v.id, db);
+  } catch (e) {
+    console.warn("publicação direta falhou, indo para a fila:", e);
+    await enfileirar(db, "publicar", { canal_id: v.canal_id, video_id: v.id });
+  }
+  return true;
+}
+
+/** Agenda no próximo horário livre da agenda do canal (ou publica já) e avisa no Telegram. */
+export async function publicarAgora(videoId: string, db = supabaseServico()) {
+  const yt = await import("./integracoes/youtube");
+  const { proximoHorario } = await import("./core/agenda");
+  const { validarTemplate } = await import("./core/template");
+  const { data: v } = await db.from("videos").select("id, canal_id, titulo, youtube_video_id, canais(template)").eq("id", videoId).single();
+  if (!v?.youtube_video_id) throw new Error("Vídeo ainda não foi enviado ao YouTube");
+  const tp = validarTemplate((v.canais as unknown as { template: unknown }).template);
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", v.canal_id).maybeSingle();
+  if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado");
+  const acesso = await yt.accessToken(segredo.youtube_refresh_token);
+  if (tp.identidade.youtube_canal_id && (await yt.meuCanal(acesso)).id !== tp.identidade.youtube_canal_id) throw new Error("YouTube conectado a outro canal");
+  const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", v.canal_id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
+  const quando = proximoHorario(tp.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+  await yt.publicar(acesso, v.youtube_video_id, quando, tp.qualidade.conteudo_sintetico);
+  await db.from("custos").insert({ canal_id: v.canal_id, video_id: v.id, provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" });
+  await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: (quando ?? new Date()).toISOString() }).eq("id", v.id);
+  const { avisar, escaparHtml } = await import("./integracoes/telegram");
+  const fmt = (d: Date) => d.toLocaleString("pt-BR", { timeZone: tp.agenda.fuso, dateStyle: "short", timeStyle: "short" });
+  await avisar(quando ? `Agendado para ${fmt(quando)}: ${escaparHtml(v.titulo)}` : `Publicado agora: ${escaparHtml(v.titulo)}\n${yt.linkVideo(v.youtube_video_id)}`).catch(() => {});
+  return quando;
 }
 
 export async function rejeitarFinal(videoId: string, nota: string, db = supabaseServico()) {
