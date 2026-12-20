@@ -49,7 +49,14 @@ await testar("ElevenLabs", ["ELEVENLABS_API_KEY"], async () => {
     const d = ((await resp.json().catch(() => ({}))) as { detail?: { status?: string } }).detail;
     throw new Error(`HTTP ${resp.status}${d?.status ? ` (${d.status})` : ""}`);
   }
-  return "chave válida (texto para fala ok)";
+  // Tempos por palavra (usados para sincronizar a legenda).
+  const r2 = await fetch("https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/with-timestamps?output_format=mp3_22050_32", {
+    method: "POST",
+    headers: { "xi-api-key": env("ELEVENLABS_API_KEY"), "content-type": "application/json" },
+    body: JSON.stringify({ text: "Oi, tudo bem?", model_id: "eleven_multilingual_v2" }),
+  });
+  const j2 = (await r2.json().catch(() => ({}))) as { alignment?: { characters?: string[] } };
+  return `chave válida (texto para fala ok; tempos por letra: ${r2.ok && j2.alignment?.characters?.length ? "ok" : `falhou HTTP ${r2.status}`})`;
 });
 await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], async () => {
   const j = await json("https://api.cloudflare.com/client/v4/user/tokens/verify", { headers: { authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` } });

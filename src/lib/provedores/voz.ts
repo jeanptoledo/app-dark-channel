@@ -23,9 +23,10 @@ export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = proces
   return {
     async sintetizar(texto, destino) {
       const fala = aplicarPronuncias(texto, t.voz.pronuncias);
-      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vozId)}?output_format=mp3_44100_128`, {
+      // "with-timestamps": além do áudio, devolve o tempo de cada letra. Usamos para a legenda andar junto com a fala.
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vozId)}/with-timestamps?output_format=mp3_44100_128`, {
         method: "POST",
-        headers: { "xi-api-key": apiKey, "content-type": "application/json", accept: "audio/mpeg" },
+        headers: { "xi-api-key": apiKey, "content-type": "application/json" },
         body: JSON.stringify({
           text: fala,
           model_id: modelo,
@@ -33,7 +34,9 @@ export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = proces
         }),
       });
       if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 300)}`);
-      await fs.writeFile(destino, Buffer.from(await r.arrayBuffer()));
+      const j = (await r.json()) as { audio_base64: string; alignment?: Alinhamento | null };
+      await fs.writeFile(destino, Buffer.from(j.audio_base64, "base64"));
+      if (j.alignment?.characters?.length) await fs.writeFile(`${destino}.tempos.json`, JSON.stringify(temposDasPalavras(j.alignment)));
       return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length), quantidade: fala.length, unidade: "caracteres" };
     },
   };
@@ -70,4 +73,21 @@ export function vozTeste(): Voz {
       return { provedor: "teste", item: "voz", usd: 0 };
     },
   };
+}
+
+type Alinhamento = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
+
+/** Junta os tempos por letra em tempos por palavra: [{ ini, fim }] na ordem em que foram faladas. */
+export function temposDasPalavras(a: Alinhamento) {
+  const palavras: { ini: number; fim: number }[] = [];
+  let atual: { ini: number; fim: number } | null = null;
+  a.characters.forEach((ch, k) => {
+    if (/\s/.test(ch)) {
+      if (atual) palavras.push(atual);
+      atual = null;
+    } else if (!atual) atual = { ini: a.character_start_times_seconds[k], fim: a.character_end_times_seconds[k] };
+    else atual.fim = a.character_end_times_seconds[k];
+  });
+  if (atual) palavras.push(atual);
+  return palavras;
 }

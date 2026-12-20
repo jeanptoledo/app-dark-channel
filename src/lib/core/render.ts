@@ -178,7 +178,7 @@ export function trechosDeLegenda(texto: string, maxPalavras = 7) {
  * Legendas queimadas no vídeo (formato ASS). O tempo de cada trecho é proporcional ao número de letras
  * dentro da duração real da cena, o que fica bem sincronizado para narração em ritmo constante.
  */
-export async function escreverLegendas(cenas: { texto: string; inicio: number; duracao: number }[], destino: string, largura: number, altura: number) {
+export async function escreverLegendas(cenas: { texto: string; inicio: number; duracao: number; palavras?: { ini: number; fim: number }[] }[], destino: string, largura: number, altura: number) {
   const vertical = altura > largura;
   const tamanho = vertical ? 72 : 58;
   const margem = vertical ? Math.round(altura * 0.28) : 70;
@@ -187,12 +187,26 @@ export async function escreverLegendas(cenas: { texto: string; inicio: number; d
     const trechos = trechosDeLegenda(c.texto, vertical ? 4 : 7);
     const total = trechos.reduce((a, t) => a + t.length, 0) || 1;
     let t = c.inicio;
-    for (const trecho of trechos) {
-      const d = (trecho.length / total) * c.duracao;
+    // Com os tempos reais de cada palavra (ElevenLabs), cada trecho aparece quando a voz começa a dizê-lo.
+    const nTexto = c.texto.split(/\s+/).filter(Boolean).length;
+    const p = c.palavras?.length ? c.palavras : null;
+    const tempoDaPalavra = (k: number) => p![Math.min(p!.length - 1, Math.floor((k * p!.length) / Math.max(1, nTexto)))];
+    let k = 0;
+    trechos.forEach((trecho, n) => {
       const texto = trecho.replace(/[{}\\]/g, "");
-      linhas.push(`Dialogue: 0,${tempoAss(t)},${tempoAss(t + d)},Padrao,,0,0,0,,${texto}`);
-      t += d;
-    }
+      const qtd = trecho.split(" ").filter(Boolean).length;
+      let ini: number, fim: number;
+      if (p) {
+        ini = c.inicio + tempoDaPalavra(k).ini;
+        fim = n + 1 < trechos.length ? c.inicio + tempoDaPalavra(k + qtd).ini : Math.min(c.inicio + c.duracao, c.inicio + tempoDaPalavra(k + qtd - 1).fim + 0.4);
+      } else {
+        ini = t;
+        fim = t + (trecho.length / total) * c.duracao;
+      }
+      linhas.push(`Dialogue: 0,${tempoAss(ini)},${tempoAss(Math.max(fim, ini + 0.3))},Padrao,,0,0,0,,${texto}`);
+      t = fim;
+      k += qtd;
+    });
   }
   const ass = `[Script Info]
 ScriptType: v4.00+

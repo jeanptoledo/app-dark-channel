@@ -221,8 +221,11 @@ export async function produzirVideo(
   if (t.visual.legendas) {
     legendas = path.join(pasta, "legendas.ass");
     let inicio = 0;
+    const tempos = await Promise.all(
+      roteiro.cenas.map((_, i) => fs.readFile(path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3.tempos.json`), "utf8").then((x) => JSON.parse(x) as { ini: number; fim: number }[], () => undefined)),
+    );
     const blocos = roteiro.cenas.map((c, i) => {
-      const b = { texto: c.narracao, inicio: inicio + pausas[i], duracao: duracoes[i] - pausas[i] };
+      const b = { texto: c.narracao, inicio: inicio + pausas[i], duracao: duracoes[i] - pausas[i], palavras: tempos[i] };
       inicio += duracoes[i];
       return b;
     });
