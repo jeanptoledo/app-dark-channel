@@ -171,6 +171,7 @@ export async function aplicarCapa(videoId: string, variacao = 1, db = supabaseSe
     return null;
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
+    if (/429|too many thumbnails/i.test(msg)) return "O YouTube limitou a troca de miniaturas por um tempo (muitas trocas seguidas). Tente de novo daqui a algumas horas.";
     return /permissions to upload and set custom video thumbnails/.test(msg)
       ? "O YouTube ainda não liberou capas personalizadas: verifique o canal por telefone em youtube.com/verify (pode levar até 24 h)."
       : msg.slice(0, 200);
