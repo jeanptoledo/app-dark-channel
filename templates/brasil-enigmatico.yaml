@@ -98,6 +98,12 @@ capa:
     dramatic close-up, high contrast, single strong subject, dark forest green background with old gold light,
     antique map texture, mysterious, cinematic, no text
   texto_max_palavras: 4
+  # Padrão de miniatura da marca (ver identidade-e-miniaturas.md): moldura com degradê, borda ouro e emblema.
+  moldura: marca/brasil-enigmatico/miniatura-moldura.png
+  fonte: marca/fontes/Anton-Regular.ttf
+  cor_texto: "#ECE3CF"
+  cor_destaque: "#E0B84A"
+  variacoes: 3
 
 seo:
   modelo_titulo: "Pergunta ou afirmação intrigante sobre o caso, até 60 caracteres, sem caixa alta inteira"

@@ -158,6 +158,10 @@ async function tarefaProducao(t: Tarefa) {
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
   await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
+  // Variações para o teste A/B (Studio > Testar e comparar): ficam no painel para baixar.
+  for (const [k, extra] of r.capas.slice(1).entries()) {
+    await db.storage.from("capas").upload(`${canal.id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
+  }
 
   progresso("Enviando ao YouTube (privado)", 95);
   const acesso = await yt.accessToken(segredo.youtube_refresh_token);

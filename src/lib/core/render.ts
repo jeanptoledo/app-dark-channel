@@ -173,17 +173,51 @@ export async function montarFinal(op: { video: string; narracao: string; destino
 }
 
 /** Capa 1280x720: imagem escurecida embaixo + texto grande com contorno. */
-export async function montarCapa(imagem: string, texto: string, destino: string) {
-  const fonte = await arquivoFonte();
-  const arquivoTexto = `${destino}.txt`;
-  await fs.writeFile(arquivoTexto, texto.toUpperCase());
-  const tamanho = Math.max(48, Math.min(112, Math.floor(1180 / (Math.max(texto.length, 1) * 0.62))));
-  const filtro = [
-    "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-    "drawbox=x=0:y=ih*0.55:w=iw:h=ih*0.45:color=black@0.55:t=fill",
-    `drawtext=fontfile='${fonte}':textfile='${path.resolve(arquivoTexto)}':fontsize=${tamanho}:fontcolor=white:borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*0.62`,
-  ].join(",");
-  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", imagem, "-vf", filtro, "-frames:v", "1", "-q:v", "2", destino]);
+export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; corDestaque: string };
+
+/** Quebra o texto da capa em até 3 linhas: a última palavra (a da curiosidade) sozinha embaixo, em destaque. */
+export function linhasDaCapa(texto: string) {
+  const p = texto.toUpperCase().split(/\s+/).filter(Boolean);
+  if (p.length <= 1) return p;
+  const ultima = p.pop()!;
+  if (p.length <= 1) return [...p, ultima];
+  // Divide o resto em 2 linhas com tamanhos parecidos.
+  let melhor = 1;
+  let dif = Infinity;
+  for (let k = 1; k < p.length; k++) {
+    const d = Math.abs(p.slice(0, k).join(" ").length - p.slice(k).join(" ").length);
+    if (d < dif) [melhor, dif] = [k, d];
+  }
+  return [p.slice(0, melhor).join(" "), p.slice(melhor).join(" "), ultima];
+}
+
+/**
+ * Miniatura 1280x720: imagem da história ao fundo, moldura da marca por cima (degradê, borda, emblema) e o texto
+ * à direita, em caixa alta, com a última palavra em destaque. Sem moldura, faz uma faixa escura simples.
+ */
+export async function montarCapa(imagem: string, texto: string, destino: string, estilo?: EstiloCapa) {
+  const fonte = estilo?.fonte ? path.resolve(estilo.fonte) : await arquivoFonte();
+  const linhas = linhasDaCapa(texto);
+  const maior = Math.max(...linhas.map((l) => l.length), 1);
+  const tamanho = Math.max(64, Math.min(128, Math.floor(640 / (maior * 0.5))));
+  const altLinha = Math.round(tamanho * 1.15);
+  const topo = Math.round((720 - linhas.length * altLinha) / 2) - 10;
+  const textos = await Promise.all(
+    linhas.map(async (l, i) => {
+      const f = `${destino}.linha${i}.txt`;
+      await fs.writeFile(f, l);
+      const cor = i === linhas.length - 1 && linhas.length > 1 ? (estilo?.corDestaque ?? "0xE0B84A") : (estilo?.corTexto ?? "white");
+      return `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha}`;
+    }),
+  );
+  const fundo = "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[f]";
+  const moldura = estilo?.moldura ? path.resolve(estilo.moldura) : "";
+  const temMoldura = moldura && (await fs.stat(moldura).then(() => true, () => false));
+  const filtro = temMoldura
+    ? `${fundo};[1:v]scale=1280:720[m];[f][m]overlay=0:0,${textos.join(",")}`
+    : `${fundo};[f]drawbox=x=iw*0.45:y=0:w=iw*0.55:h=ih:color=black@0.6:t=fill,${textos.join(",")}`;
+  const entradas = temMoldura ? ["-i", imagem, "-i", moldura] : ["-i", imagem];
+  await executar("ffmpeg", ["-y", "-loglevel", "error", ...entradas, "-filter_complex", filtro, "-frames:v", "1", "-q:v", "2", destino]);
 }
 
 /**

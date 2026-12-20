@@ -176,7 +176,8 @@ export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, du
 
   const prompt = `Crie os metadados do vídeo para o YouTube.
 Regra do título: ${t.seo.modelo_titulo}
-A capa terá no máximo ${t.capa.texto_max_palavras} palavras. Estilo visual da capa: ${t.capa.estilo.trim()}
+Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
+(título "O que aconteceu com Percy Fawcett?" → capa "A expedição que sumiu"); a última palavra é a da curiosidade. Estilo visual da capa: ${t.capa.estilo.trim()}
 
 ${blocoCapitulos ? "Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir. NÃO escreva capítulos (eles são acrescentados depois)." : `Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.
 Use estes tempos de início (o primeiro precisa ser 0:00) e escreva um nome curto para cada capítulo:

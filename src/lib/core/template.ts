@@ -66,6 +66,11 @@ export const TemplateSchema = z.object({
   capa: z.object({
     estilo: z.string(),
     texto_max_palavras: z.number().int().min(1).max(8).default(4),
+    moldura: z.string().optional().describe("PNG 1280x720 transparente com degradê, borda e emblema, colado por cima da imagem"),
+    fonte: z.string().optional().describe("Arquivo .ttf do texto da miniatura"),
+    cor_texto: z.string().default("#FFFFFF"),
+    cor_destaque: z.string().default("#E0B84A").describe("Cor da última palavra (a da curiosidade)"),
+    variacoes: z.number().int().min(1).max(3).default(1).describe("Quantas miniaturas gerar para o teste A/B do YouTube"),
   }),
 
   seo: z.object({

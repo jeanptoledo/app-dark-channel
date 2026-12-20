@@ -25,6 +25,9 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
   const capa = v.capa_caminho ? (await db.storage.from("capas").createSignedUrl(v.capa_caminho, 3600)).data?.signedUrl : null;
+  const variacoes = v.capa_caminho
+    ? (await Promise.all([2, 3].map(async (n) => (await db.storage.from("capas").createSignedUrl(String(v.capa_caminho).replace(/\.jpg$/, `-${n}.jpg`), 3600)).data?.signedUrl))).filter(Boolean) as string[]
+    : [];
   const canal = v.canais as { nome: string; template: unknown } | null;
   const vozes = canal ? Object.keys(validarTemplate(canal.template).voz.vozes) : [];
   const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
@@ -121,7 +124,24 @@ export default async function Video({ params, searchParams }: { params: Promise<
       {(capa || meta) && (
         <section className="grid gap-4 sm:grid-cols-[320px_1fr]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {capa && <img src={capa} alt="Capa do vídeo" className="w-full rounded-lg border border-linha" />}
+          {capa && (
+            <div className="flex flex-col gap-2">
+              <img src={capa} alt="Capa do vídeo" className="w-full rounded-lg border border-linha" />
+              {variacoes.length > 0 && (
+                <>
+                  <p className="text-xs text-suave">Variações para o teste A/B (Studio → Testar e comparar). Clique para baixar:</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {variacoes.map((u, k) => (
+                      <a key={u} href={u} download={`capa-${k + 2}.jpg`} target="_blank" rel="noreferrer">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={u} alt={`Variação ${k + 2}`} className="w-full rounded border border-linha" />
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
           {meta && (
             <div className="text-sm">
               <p className="mb-2 whitespace-pre-wrap text-suave">{meta.descricao}</p>

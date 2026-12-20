@@ -9,6 +9,8 @@ import type { Custo, Metadados, Roteiro } from "./tipos";
 export type ResultadoProducao = {
   video: string;
   capa: string;
+  /** Variações da miniatura para o teste A/B (a primeira é a capa principal). */
+  capas: string[];
   metadados: Metadados;
   duracaoTotal: number;
   custos: Custo[];
@@ -65,6 +67,7 @@ export async function produzirVideo(
       await fs.writeFile(arquivoBuscas, JSON.stringify(buscas));
     }
   }
+  const reais: number[] = [];
   const passoImg = faixa(0, 25, "Imagens");
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
@@ -74,6 +77,7 @@ export async function produzirVideo(
         try {
           custos.push(await p.acervo.gerar(buscas[i], f));
           feito = true;
+          reais.push(i);
         } catch {
           // nada no acervo: a IA desenha
         }
@@ -179,10 +183,23 @@ export async function produzirVideo(
       await fs.copyFile(imagens[Math.floor(imagens.length / 2)], fundoCapa);
     }
   }
-  const capa = path.join(pasta, "capa.jpg");
-  await montarCapa(fundoCapa, m.metadados.texto_capa, capa);
+  // Miniaturas: de preferência imagens reais da história à esquerda; a de IA entra como alternativa.
+  const estiloCapa = { moldura: t.capa.moldura, fonte: t.capa.fonte, corTexto: t.capa.cor_texto, corDestaque: t.capa.cor_destaque };
+  const reaisOrdenadas = [...reais].sort((a, b) => a - b);
+  const fundos = [...new Set([
+    ...(reaisOrdenadas.length ? [imagens[reaisOrdenadas[0]]] : []),
+    fundoCapa,
+    ...reaisOrdenadas.slice(1).filter((_, k) => k % 3 === 0).map((i) => imagens[i]),
+  ])].slice(0, t.capa.variacoes);
+  const capas: string[] = [];
+  for (const [k, fundo] of fundos.entries()) {
+    const destino = path.join(pasta, k === 0 ? "capa.jpg" : `capa-${k + 1}.jpg`);
+    await montarCapa(fundo, m.metadados.texto_capa, destino, estiloCapa);
+    capas.push(destino);
+  }
+  const capa = capas[0];
 
-  return { video, capa, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
+  return { video, capa, capas, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
 }
 
 /** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */
