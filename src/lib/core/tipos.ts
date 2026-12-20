@@ -15,6 +15,7 @@ export const ListaIdeiasSchema = z.object({ ideias: z.array(IdeiaSchema) });
 export const CenaSchema = z.object({
   narracao: z.string().describe("Texto falado nesta cena"),
   imagem: z.string().describe("Descrição visual da cena em inglês, concreta, sem texto na imagem"),
+  capitulo: z.string().optional().describe("Título exato do capítulo a que a cena pertence; vazio nas cenas da introdução"),
 });
 export type Cena = z.infer<typeof CenaSchema>;
 

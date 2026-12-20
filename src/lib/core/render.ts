@@ -26,14 +26,40 @@ const FPS = 30;
  * Uma cena: imagem parada com zoom lento (efeito "Ken Burns"), na duração exata da narração.
  * Cenas pares aproximam, ímpares afastam, para não ficar repetitivo.
  */
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum") {
+export type Letreiro = { topo?: string; titulo: string; ate?: number; pequeno?: boolean };
+
+/** Texto sobre a cena (título de capítulo ou lista da introdução), com fundo escurecido e fade. */
+async function filtroLetreiro(l: Letreiro, destino: string, largura: number, altura: number) {
+  const fonte = await arquivoFonte();
+  const ate = l.ate ?? 3.6;
+  const alfa = `if(lt(t,0.5),t/0.5,if(lt(t,${ate - 0.6}),1,if(lt(t,${ate}),(${ate}-t)/0.6,0)))`;
+  const partes = [`drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='lt(t,${ate})'`];
+  const tituloTxt = `${destino}.titulo.txt`;
+  await fs.writeFile(tituloTxt, l.titulo);
+  const tam = Math.round(altura * (l.pequeno ? 0.045 : 0.085));
+  if (l.topo) {
+    const topoTxt = `${destino}.topo.txt`;
+    await fs.writeFile(topoTxt, l.topo);
+    partes.push(
+      `drawtext=fontfile='${fonte}':textfile='${path.resolve(topoTxt)}':fontsize=${Math.round(altura * 0.04)}:fontcolor=0xD4AF37:alpha='${alfa}':x=(w-text_w)/2:y=h*0.36`,
+    );
+  }
+  partes.push(
+    `drawtext=fontfile='${fonte}':textfile='${path.resolve(tituloTxt)}':fontsize=${tam}:line_spacing=${Math.round(tam * 0.5)}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=(w-text_w)/2:y=${l.topo ? "h*0.45" : "(h-text_h)/2"}`,
+  );
+  void largura;
+  return partes.join(",");
+}
+
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   const base = `scale=${largura * 2}:${altura * 2}:force_original_aspect_ratio=increase,crop=${largura * 2}:${altura * 2},setsar=1`;
   const zoom =
     movimento === "nenhum"
       ? `scale=${largura}:${altura}`
       : `zoompan=z='${indice % 2 === 0 ? `min(1+0.12*on/${quadros},1.12)` : `max(1.12-0.12*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
-  const filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
+  let filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
+  if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", ...entrada,
@@ -119,10 +145,12 @@ ${linhas.join("\n")}
 }
 
 /** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
-export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number }) {
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string }) {
   const pasta = path.dirname(op.video);
   const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
   if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
+  const idxFx = op.musica ? 3 : 2;
+  if (op.efeitos) args.push("-i", op.efeitos);
   // O filtro de legendas lê o arquivo pelo nome relativo (rodamos dentro da pasta), evitando problemas de escape.
   const v = op.legendas ? `[0:v]subtitles=${path.basename(op.legendas)}[v]` : `[0:v]null[v]`;
   const a = op.musica
@@ -130,16 +158,18 @@ export async function montarFinal(op: { video: string; narracao: string; destino
       `[1:a]asplit=2[voz][chave];` +
       `[2:a]aresample=44100,volume=${op.volumeMusica},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
       `[mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=900[m];` +
-      `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`
-    : `[1:a]anull[a]`;
+      `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a0]`
+    : `[1:a]anull[a0]`;
+  // Vinhetas dos capítulos: por cima de tudo, sem ducking.
+  const fx = op.efeitos ? `;[${idxFx}:a]aresample=44100[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]` : `;[a0]anull[a]`;
   args.push(
-    "-filter_complex", `${v};${a}`,
+    "-filter_complex", `${v};${a}${fx}`,
     "-map", "[v]", "-map", "[a]",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
     path.resolve(op.destino),
   );
-  await executar("ffmpeg", args.map((x) => (x === op.video || x === op.narracao || x === op.musica ? path.resolve(x) : x)), pasta);
+  await executar("ffmpeg", args.map((x) => (x === op.video || x === op.narracao || x === op.musica || x === op.efeitos ? path.resolve(x) : x)), pasta);
 }
 
 /** Capa 1280x720: imagem escurecida embaixo + texto grande com contorno. */
@@ -173,4 +203,38 @@ export async function trilhaSintetica(duracao: number, destino: string) {
     `aecho=0.8:0.6:900|1700:0.3|0.2,lowpass=f=1400,loudnorm=I=-14:TP=-2[a]`;
   args.push("-filter_complex", filtro, "-map", "[a]", "-ac", "2", "-ar", "44100", "-b:a", "128k", path.resolve(destino));
   await executar("ffmpeg", args);
+}
+
+/** Vinheta sintética de capítulo (sem direitos): pancada grave + brilho metálico + sopro, ~3 s com eco. */
+export async function vinhetaSintetica(destino: string) {
+  const filtro =
+    "[0]volume='0.9*exp(-2.2*t)':eval=frame[boom];" +
+    "[1]volume='0.25*exp(-1.4*t)':eval=frame[t1];[2]volume='0.18*exp(-1.1*t)':eval=frame[t2];" +
+    "[3]highpass=f=600,lowpass=f=5000,volume='0.35*min(t/0.5,1)*if(lt(t,0.6),1,exp(-6*(t-0.6)))':eval=frame[sopro];" +
+    "[sopro]adelay=0|0[s];[boom]adelay=550|550[b];[t1]adelay=550|550[x1];[t2]adelay=600|600[x2];" +
+    "[s][b][x1][x2]amix=inputs=4:normalize=0,aecho=0.8:0.5:300|700:0.35|0.2,loudnorm=I=-16:TP=-2[a]";
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error",
+    "-f", "lavfi", "-i", "sine=frequency=48:duration=3.2",
+    "-f", "lavfi", "-i", "sine=frequency=659.25:duration=3.2",
+    "-f", "lavfi", "-i", "sine=frequency=783.99:duration=3.2",
+    "-f", "lavfi", "-i", "anoisesrc=color=pink:amplitude=0.6:duration=3.2",
+    "-filter_complex", filtro, "-map", "[a]", "-ac", "2", "-ar", "44100", "-t", "3.4", path.resolve(destino),
+  ]);
+}
+
+/** Faixa só com as vinhetas, cada uma no início de um capítulo. */
+export async function faixaDeVinhetas(vinheta: string, inicios: number[], duracaoTotal: number, destino: string, volume = 0.8) {
+  const args = ["-y", "-loglevel", "error", "-f", "lavfi", "-i", `anullsrc=r=44100:cl=stereo:d=${duracaoTotal.toFixed(2)}`];
+  inicios.forEach(() => args.push("-i", path.resolve(vinheta)));
+  const atrasos = inicios.map((s, i) => `[${i + 1}:a]aresample=44100,volume=${volume},adelay=${Math.round(s * 1000)}|${Math.round(s * 1000)}[v${i}]`).join(";");
+  const filtro = `${atrasos};[0:a]${inicios.map((_, i) => `[v${i}]`).join("")}amix=inputs=${inicios.length + 1}:duration=first:normalize=0[a]`;
+  args.push("-filter_complex", filtro, "-map", "[a]", "-t", duracaoTotal.toFixed(2), path.resolve(destino));
+  await executar("ffmpeg", args);
+}
+
+/** Acrescenta silêncio no começo de um áudio (respiro para a vinheta e o título do capítulo). */
+export async function comPausaNoInicio(audio: string, segundos: number, destino: string) {
+  const ms = Math.round(segundos * 1000);
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", path.resolve(audio), "-af", `adelay=${ms}|${ms}`, "-ar", "44100", path.resolve(destino)]);
 }

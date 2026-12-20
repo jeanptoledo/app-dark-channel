@@ -82,8 +82,8 @@ visual:
   provedor: cloudflare
   modelo: "@cf/black-forest-labs/flux-1-schnell"
   estilo: >
-    cinematic documentary still, Brazilian landscapes and colonial history, deep forest greens and old gold tones,
-    moody natural light, film grain, historical atmosphere, dramatic shadows, highly detailed, no text, no watermark
+    oil painting in the style of 19th century Brazilian historical painters, visible brush strokes, aged canvas texture,
+    deep forest greens and old gold tones, dramatic chiaroscuro light, historical atmosphere, highly detailed, no text, no watermark
   negativo: text, letters, watermark, logo, cartoon, anime, gore
   proporcao: "16:9"
   movimento: zoom-lento

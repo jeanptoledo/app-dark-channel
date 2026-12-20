@@ -82,6 +82,14 @@ Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (ca
 Estrutura, na ordem:
 ${lista(t.formato.estrutura)}
 Termine a última cena com esta chamada, adaptada ao assunto: "${t.formato.chamada_final}"
+${t.formato.introducao_com_capitulos ? `
+Capítulos (obrigatório):
+- Divida a história em 4 a 7 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
+- Introdução (1 ou 2 cenas, antes do primeiro capítulo): pode abrir com UMA frase de impacto (até 15 palavras) e então o
+  narrador diz, com naturalidade: "Neste vídeo vamos contar a história de ..., com os seguintes capítulos: um, ...; dois, ...;
+  ... Estão prontos?" (cite todos os capítulos pelo título exato, na ordem).
+- Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas da introdução deixe "capitulo" vazio.
+- A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
 Para cada cena:
 - "narracao": o texto falado, pronto para a voz (números e datas por extenso quando ajudar a leitura).
@@ -137,8 +145,26 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
 
 // ---------------------------------------------------------------- 6. Capa e SEO
 
+/** Capítulos do roteiro com o tempo de início de cada um (a introdução vira o 0:00). */
+export function capitulosComTempo(roteiro: Roteiro, duracoes: number[]) {
+  const inicios: number[] = [];
+  duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
+  const lista: { titulo: string; inicio: number; cena: number }[] = [];
+  roteiro.cenas.forEach((c, i) => {
+    const titulo = (c.capitulo ?? "").trim();
+    if (!titulo || lista.at(-1)?.titulo === titulo) return;
+    lista.push({ titulo, inicio: inicios[i] ?? 0, cena: i });
+  });
+  if (lista.length && lista[0].inicio > 0) lista.unshift({ titulo: "Introdução", inicio: 0, cena: 0 });
+  return lista;
+}
+
 export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[]): Promise<{ metadados: Metadados; custo: Custo }> {
-  // Capítulos do YouTube: tempo de início de cada bloco (agrupa as cenas em ~6 capítulos).
+  const capitulos = capitulosComTempo(roteiro, duracoes);
+  // O YouTube só mostra capítulos com pelo menos 3 marcas, a primeira em 0:00 e cada uma com 10 s ou mais.
+  const capitulosValidos = capitulos.length >= 3 && capitulos.every((c, i) => i === 0 || c.inicio - capitulos[i - 1].inicio >= 10);
+  const blocoCapitulos = capitulosValidos ? `Capítulos:\n${capitulos.map((c) => `${fmtTempo(c.inicio)} ${c.titulo}`).join("\n")}` : "";
+  // Sem capítulos no roteiro: tempo de início de cada bloco (agrupa as cenas em ~6 capítulos).
   const inicios: number[] = [];
   duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
   const passo = Math.max(1, Math.ceil(roteiro.cenas.length / 6));
@@ -152,9 +178,9 @@ export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, du
 Regra do título: ${t.seo.modelo_titulo}
 A capa terá no máximo ${t.capa.texto_max_palavras} palavras. Estilo visual da capa: ${t.capa.estilo.trim()}
 
-Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.
+${blocoCapitulos ? "Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir. NÃO escreva capítulos (eles são acrescentados depois)." : `Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.
 Use estes tempos de início (o primeiro precisa ser 0:00) e escreva um nome curto para cada capítulo:
-${marcas}
+${marcas}`}
 
 Tags: 8 a 15, específicas do caso.
 
@@ -162,7 +188,7 @@ Roteiro:
 ${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
   const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
-  const descricao = [dados.descricao.trim(), fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
+  const descricao = [dados.descricao.trim(), blocoCapitulos, fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
   const tags = [...new Set([...dados.tags, ...t.seo.tags_fixas])].slice(0, 30);
   return { metadados: { ...dados, titulo: dados.titulo.slice(0, 100), descricao: descricao.slice(0, 4900), tags }, custo };
 }
@@ -189,6 +215,7 @@ export async function sugerirBuscas(t: Template, llm: Llm, roteiro: Roteiro): Pr
   const prompt = `Para cada cena do roteiro abaixo, escreva de 1 a 5 palavras para buscar no Wikimedia Commons uma imagem REAL
 ligada ao que a narração cita: pessoa histórica, lugar, construção, objeto, mapa, documento ou evento (com ano, se ajudar).
 Use nomes próprios como aparecem em acervos (ex.: "Vila Rica Ouro Preto", "Aleijadinho", "mapa Capitania Minas Gerais 1778").
+Meta: busca preenchida em cerca de 2 de cada 3 cenas (o resto é desenhado por IA em estilo de pintura).
 Não repita a mesma busca em cenas seguidas, a não ser que seja o mesmo assunto. Se a cena não cita nada concreto, devolva "".
 Devolva exatamente ${roteiro.cenas.length} itens.
 

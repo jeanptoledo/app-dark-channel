@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, sugerirBuscas } from "./etapas";
-import { clipeDaCena, concatenar, duracao, escreverLegendas, juntarAudios, montarCapa, montarFinal, trilhaSintetica } from "./render";
+import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, type Letreiro } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -91,12 +91,35 @@ export async function produzirVideo(
     passoVoz();
     return f;
   });
+  // Capítulos: respiro antes de cada um (para a vinheta e o título na tela) e lista na introdução.
+  const inicioCap = roteiro.cenas
+    .map((c, i) => ({ i, titulo: (c.capitulo ?? "").trim() }))
+    .filter((c, k, arr) => c.titulo && (c.i === 0 || (roteiro.cenas[c.i - 1].capitulo ?? "").trim() !== c.titulo) && arr.findIndex((x) => x.i === c.i) === k);
+  const comCapitulos = t.formato.introducao_com_capitulos && inicioCap.length >= 2;
+  const PAUSA = 2.8;
+  const pausas = roteiro.cenas.map(() => 0);
+  if (comCapitulos) {
+    for (const c of inicioCap) {
+      const comPausa = path.join(pasta, `cena-${String(c.i).padStart(3, "0")}-pausa.wav`);
+      if (!(await existe(comPausa))) await comPausaNoInicio(audios[c.i], PAUSA, comPausa);
+      audios[c.i] = comPausa;
+      pausas[c.i] = PAUSA;
+    }
+  }
   const duracoes = await Promise.all(audios.map(duracao));
+  const letreiros = new Map<number, Letreiro>();
+  if (comCapitulos) {
+    inicioCap.forEach((c, n) => letreiros.set(c.i, { topo: `CAPÍTULO ${n + 1}`, titulo: c.titulo }));
+    const ultimaIntro = inicioCap[0].i - 1;
+    if (ultimaIntro >= 0) {
+      letreiros.set(ultimaIntro, { topo: "NESTE VÍDEO", titulo: inicioCap.map((c, n) => `${n + 1}. ${c.titulo}`).join("\n"), pequeno: true, ate: duracoes[ultimaIntro] });
+    }
+  }
 
   const passoClipe = faixa(55, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
-    if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento);
+    if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i));
     passoClipe();
     return f;
   });
@@ -111,7 +134,7 @@ export async function produzirVideo(
     legendas = path.join(pasta, "legendas.ass");
     let inicio = 0;
     const blocos = roteiro.cenas.map((c, i) => {
-      const b = { texto: c.narracao, inicio, duracao: duracoes[i] };
+      const b = { texto: c.narracao, inicio: inicio + pausas[i], duracao: duracoes[i] - pausas[i] };
       inicio += duracoes[i];
       return b;
     });
@@ -123,7 +146,19 @@ export async function produzirVideo(
   const total = duracoes.reduce((a, b) => a + b, 0);
   const musica = await escolherMusica(t, roteiro.titulo, pasta, total);
   if (musica) progresso(`Vídeo final (trilha: ${path.basename(musica)})`, 81);
-  await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total });
+  let efeitos: string | undefined;
+  if (comCapitulos) {
+    let vinheta = t.visual.vinheta_capitulo ? path.resolve(t.visual.vinheta_capitulo) : "";
+    if (!vinheta || !(await existe(vinheta))) {
+      vinheta = path.join(pasta, "vinheta.wav");
+      if (!(await existe(vinheta))) await vinhetaSintetica(vinheta);
+    }
+    const inicios: number[] = [];
+    duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
+    efeitos = path.join(pasta, "vinhetas.wav");
+    await faixaDeVinhetas(vinheta, inicioCap.map((c) => inicios[c.i]), total, efeitos);
+  }
+  await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos });
 
   progresso("Título, descrição e capa", 92);
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);

@@ -21,6 +21,7 @@ export const TemplateSchema = z.object({
   }),
 
   formato: z.object({
+    introducao_com_capitulos: z.boolean().default(true).describe("Abre apresentando os capítulos e mostra o título de cada capítulo na tela"),
     tipo: z.enum(["longo", "short"]),
     duracao_minutos: z.number().positive(),
     palavras_por_minuto: z.number().positive().default(150),
@@ -58,6 +59,7 @@ export const TemplateSchema = z.object({
     reserva: z.enum(["wikimedia", "nenhuma"]).default("wikimedia").describe("De onde tirar imagens quando a cota grátis da IA acaba"),
     musica: z.string().optional().describe("MP3 sem direitos autorais ou PASTA com vários (um é sorteado por vídeo), relativo à raiz do projeto"),
     volume_musica: z.number().min(0).max(1).default(0.12),
+    vinheta_capitulo: z.string().optional().describe("Som curto tocado em cada título de capítulo (arquivo); sem ele, usa uma vinheta sintética"),
     musica_sintetica: z.boolean().default(true).describe("Sem arquivo de música, gera um fundo ambiente grave com FFmpeg (grátis, sem direitos)"),
   }),
 
