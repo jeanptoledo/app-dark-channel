@@ -21,7 +21,11 @@ async function testar(nome: string, vars: string[], teste?: () => Promise<string
 async function json(url: string, init?: RequestInit) {
   const resp = await fetch(url, init);
   const corpo = await resp.json().catch(() => ({}));
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  if (!resp.ok) {
+    const d = (corpo as { detail?: { status?: string } | string }).detail;
+    const motivo = typeof d === "object" && d?.status ? ` (${d.status})` : "";
+    throw new Error(`HTTP ${resp.status}${motivo}`);
+  }
   return corpo as Record<string, unknown>;
 }
 

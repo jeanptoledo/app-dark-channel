@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import * as fluxo from "@/lib/fluxo";
 import { responderBotao, tirarBotoes } from "@/lib/integracoes/telegram";
@@ -8,7 +8,9 @@ type Atualizacao = {
 };
 
 function segredoConfere(req: NextRequest) {
-  const esperado = process.env.TELEGRAM_WEBHOOK_SECRET ?? "";
+  // O Telegram só aceita A-Z, a-z, 0-9, _ e - no segredo; por isso usamos o hash (hex) do que foi cadastrado.
+  const bruto = process.env.TELEGRAM_WEBHOOK_SECRET?.trim() ?? "";
+  const esperado = bruto.length >= 16 ? createHash("sha256").update(bruto).digest("hex") : "";
   const recebido = req.headers.get("x-telegram-bot-api-secret-token") ?? "";
   return esperado.length >= 16 && recebido.length === esperado.length && timingSafeEqual(Buffer.from(recebido), Buffer.from(esperado));
 }
