@@ -117,6 +117,8 @@ O workflow **worker** roda sozinho a cada 2 horas no GitHub Actions: esvazia a f
 
 Para rodar no seu PC: Node 22+, FFmpeg, `npm install`, `.env` preenchido e `npm run worker`.
 
+Para conferir se todas as chaves estão certas, rode Actions → **verificar**: o resumo mostra o que falta, sem exibir nenhum valor.
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).
