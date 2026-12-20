@@ -1,0 +1,57 @@
+/**
+ * Confere se cada chave existe e funciona, sem mostrar nenhum valor. Rodado pelo workflow "verificar".
+ */
+import fs from "node:fs";
+
+type Resultado = [nome: string, ok: boolean, detalhe: string];
+const r: Resultado[] = [];
+const env = (n: string) => process.env[n]?.trim() ?? "";
+
+async function testar(nome: string, vars: string[], teste?: () => Promise<string>) {
+  const faltando = vars.filter((v) => !env(v));
+  if (faltando.length) return r.push([nome, false, `falta: ${faltando.join(", ")}`]);
+  if (!teste) return r.push([nome, true, "cadastrado"]);
+  try {
+    r.push([nome, true, await teste()]);
+  } catch (e) {
+    r.push([nome, false, e instanceof Error ? e.message.slice(0, 160) : String(e)]);
+  }
+}
+
+async function json(url: string, init?: RequestInit) {
+  const resp = await fetch(url, init);
+  const corpo = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  return corpo as Record<string, unknown>;
+}
+
+await testar("Supabase", ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SECRET_KEY"], async () => {
+  await json(`${env("NEXT_PUBLIC_SUPABASE_URL")}/rest/v1/canais?select=nome`, { headers: { apikey: env("SUPABASE_SECRET_KEY"), authorization: `Bearer ${env("SUPABASE_SECRET_KEY")}` } });
+  return "conectou";
+});
+await testar("APP_URL", ["APP_URL"], async () => `${env("APP_URL")}`);
+await testar("Anthropic", ["ANTHROPIC_API_KEY"], async () => {
+  await json("https://api.anthropic.com/v1/models?limit=1", { headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01" } });
+  return "chave válida";
+});
+await testar("ElevenLabs", ["ELEVENLABS_API_KEY"], async () => {
+  await json("https://api.elevenlabs.io/v1/voices?page_size=1", { headers: { "xi-api-key": env("ELEVENLABS_API_KEY") } }).catch(async () => {
+    await json("https://api.elevenlabs.io/v2/voices?page_size=1", { headers: { "xi-api-key": env("ELEVENLABS_API_KEY") } });
+  });
+  return "chave válida";
+});
+await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], async () => {
+  const j = await json("https://api.cloudflare.com/client/v4/user/tokens/verify", { headers: { authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` } });
+  if (!(j.result as { status?: string } | undefined)?.status?.includes("active")) throw new Error("token inativo");
+  return "token ativo";
+});
+await testar("Google (YouTube)", ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]);
+await testar("Telegram", ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"], async () => {
+  const j = await json(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/getMe`);
+  return `bot @${(j.result as { username?: string }).username}`;
+});
+await testar("Telegram (segredo do webhook)", ["TELEGRAM_WEBHOOK_SECRET"]);
+
+const tabela = ["| Serviço | OK | Detalhe |", "|---|---|---|", ...r.map(([n, ok, d]) => `| ${n} | ${ok ? "sim" : "NÃO"} | ${d} |`)].join("\n");
+console.log(r.map(([n, ok, d]) => `${ok ? "OK  " : "FALTA"} ${n}: ${d}`).join("\n"));
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Verificação das chaves\n\n${tabela}\n`);
