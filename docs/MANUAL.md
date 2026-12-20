@@ -81,7 +81,7 @@ Painel → **Canais** → **Conectar YouTube** → escolha a conta do canal (a c
 ## 6. Contas de IA (roteiro e voz)
 
 - **Anthropic (roteiros):** em [console.anthropic.com](https://console.anthropic.com), crie a conta, adicione créditos (US$ 5 bastam para começar) e crie uma API Key → Secret `ANTHROPIC_API_KEY` no GitHub. Custo aproximado: US$ 0,30 por vídeo.
-- **ElevenLabs (voz):** em [elevenlabs.io](https://elevenlabs.io), crie a conta e desenhe as vozes em Voices → Voice Design. Copie o **Voice ID** de cada uma (o ID não é senha). Crie uma API Key → Secret `ELEVENLABS_API_KEY` no GitHub. Custo aproximado: US$ 0,70 por vídeo de 10 minutos.
+- **ElevenLabs (voz):** em [elevenlabs.io](https://elevenlabs.io), crie a conta e desenhe as vozes em Voices → Voice Design. Copie o **Voice ID** de cada uma (o ID não é senha). Crie uma API Key (em Developers → API Keys) com a permissão **Text to Speech: Access** ligada (e, se quiser, Voices: Read) → Secret `ELEVENLABS_API_KEY` no GitHub. Sem essa permissão o ElevenLabs responde "missing_permissions". Custo aproximado: US$ 0,70 por vídeo de 10 minutos.
 
 ### Vozes do canal e escolha por vídeo
 
@@ -127,6 +127,8 @@ Para conferir se todas as chaves estão certas, rode Actions → **verificar**: 
 4. O app publica no próximo horário livre da agenda do template (padrão: 3 vídeos por semana, às 18h).
 
 ## Problemas conhecidos
+
+- **Telegram "secret token contains illegal characters":** corrigido no código; o app envia ao Telegram um hash do `TELEGRAM_WEBHOOK_SECRET`, então qualquer texto com 16+ caracteres serve (o mesmo valor na Vercel e no GitHub).
 
 | Sintoma | Causa | Solução |
 |---|---|---|
