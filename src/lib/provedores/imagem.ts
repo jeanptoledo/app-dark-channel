@@ -78,7 +78,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
   async function buscar(termos: string) {
     const u = new URL("https://commons.wikimedia.org/w/api.php");
     u.search = new URLSearchParams({
-      action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "20",
+      action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "12",
       gsrsearch: `${termos} filetype:bitmap`,
       prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920",
     }).toString();
@@ -92,7 +92,8 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
       return [];
     }
     ultimoStatus = "ok";
-    const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> } };
+    const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> }; error?: { code?: string; info?: string } };
+    if (j.error) ultimoStatus = `erro ${j.error.code}: ${j.error.info?.slice(0, 80)}`;
     return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   }
   const licenca = (p: InfoCommons) => p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value ?? "";
