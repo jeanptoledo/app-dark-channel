@@ -1,7 +1,7 @@
 # Configuração inicial sem terminal: cria as tabelas no Supabase, o seu login e (opcional) o primeiro canal.
 # Pode rodar de novo quando houver migração nova: nada é apagado.
-# Precisa dos segredos NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY e SUPABASE_DB_URL
-# (Supabase > botão "Connect" > Session pooler > URI, trocando [YOUR-PASSWORD] pela senha do banco).
+# Precisa dos segredos NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY e a senha do banco: SUPABASE_DB_URL
+# (URI do botão Connect > Direct > Session pooler) ou só a senha em SUPABASE_DB_URL/SUPABASE_DB_PASSWORD/DATABASE_PASSWORD.
 name: configurar
 
 on:
@@ -31,18 +31,22 @@ jobs:
           cache: npm
       - name: Cliente do Postgres
         run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client > /dev/null
-      - name: Criar ou atualizar as tabelas
+      - name: Conectar no banco
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL || vars.SUPABASE_DB_URL }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD || vars.SUPABASE_DB_PASSWORD }}
+          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD || vars.DATABASE_PASSWORD }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+        run: bash scripts/conectar-banco.sh
+      - name: Criar ou atualizar as tabelas
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then echo "Falta o segredo SUPABASE_DB_URL"; exit 1; fi
           for f in supabase/migrations/*.sql; do
             echo "Aplicando $f"
-            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q -f "$f"
+            if [ -n "${PGURI:-}" ]; then psql "$PGURI" -v ON_ERROR_STOP=1 -q -f "$f"; else psql -v ON_ERROR_STOP=1 -q -f "$f"; fi
           done
       - run: npm ci --no-audit --no-fund
       - name: Login e canal
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || vars.SUPABASE_SECRET_KEY }}
         run: npx tsx scripts/configurar.ts "${{ inputs.email }}" "${{ inputs.nome }}" "${{ inputs.canal }}"
