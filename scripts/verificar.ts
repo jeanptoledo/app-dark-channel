@@ -39,10 +39,17 @@ await testar("Anthropic", ["ANTHROPIC_API_KEY"], async () => {
   return "chave válida";
 });
 await testar("ElevenLabs", ["ELEVENLABS_API_KEY"], async () => {
-  await json("https://api.elevenlabs.io/v1/voices?page_size=1", { headers: { "xi-api-key": env("ELEVENLABS_API_KEY") } }).catch(async () => {
-    await json("https://api.elevenlabs.io/v2/voices?page_size=1", { headers: { "xi-api-key": env("ELEVENLABS_API_KEY") } });
+  // Gera "Oi" (2 caracteres) com uma voz pública: confere a permissão de texto para fala, a única que o app usa.
+  const resp = await fetch("https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_22050_32", {
+    method: "POST",
+    headers: { "xi-api-key": env("ELEVENLABS_API_KEY"), "content-type": "application/json" },
+    body: JSON.stringify({ text: "Oi", model_id: "eleven_multilingual_v2" }),
   });
-  return "chave válida";
+  if (!resp.ok) {
+    const d = ((await resp.json().catch(() => ({}))) as { detail?: { status?: string } }).detail;
+    throw new Error(`HTTP ${resp.status}${d?.status ? ` (${d.status})` : ""}`);
+  }
+  return "chave válida (texto para fala ok)";
 });
 await testar("Cloudflare", ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], async () => {
   const j = await json("https://api.cloudflare.com/client/v4/user/tokens/verify", { headers: { authorization: `Bearer ${env("CLOUDFLARE_API_TOKEN")}` } });
