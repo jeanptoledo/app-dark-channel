@@ -14,7 +14,7 @@ async function testar(nome: string, vars: string[], teste?: () => Promise<string
   try {
     r.push([nome, true, await teste()]);
   } catch (e) {
-    r.push([nome, false, e instanceof Error ? e.message.slice(0, 160) : String(e)]);
+    r.push([nome, false, e instanceof Error ? e.message.slice(0, 260) : String(e)]);
   }
 }
 
@@ -102,8 +102,10 @@ await testar("Higgsfield (clipes animados)", ["HIGGSFIELD_API_KEY"], async () =>
     const msg = e instanceof Error ? e.message.replace(/[A-Za-z0-9_-]{24,}/g, "***") : String(e);
     const k = env("HIGGSFIELD_API_KEY");
     const s = env("HIGGSFIELD_API_SECRET");
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const forma = (v: string) => `${v.length} car., ${v.includes(":") ? "com" : "sem"} ":", ${uuid.test(v) ? "UUID" : v.includes(":") && uuid.test(v.split(":")[0]) ? "UUID:segredo" : "não UUID"}${/\s/.test(v) ? ", tem espaço" : ""}`;
     throw new Error(
-      `${msg.slice(0, 120)} | segredo cadastrado: ${temSegredo ? "sim" : "não"} | HIGGSFIELD_API_KEY: ${k.length} caracteres, ${k.includes(":") ? "com" : "sem"} ":" | HIGGSFIELD_API_SECRET: ${s.length} caracteres, ${s.includes(":") ? "com" : "sem"} ":"`,
+      `KEY: ${forma(k)} | SECRET: ${s ? forma(s) : "vazio"} | ${msg.slice(0, 90)}`,
     );
   }
 });

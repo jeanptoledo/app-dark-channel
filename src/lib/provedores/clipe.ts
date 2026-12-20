@@ -14,21 +14,18 @@ const BASE = "https://api.higgsfield.ai";
 
 /** Formas de autenticação aceitas pelo Higgsfield; a primeira que funcionar fica valendo. */
 export function formasDeAutenticacao(): Record<string, string>[] {
-  const bruto = process.env.HIGGSFIELD_API_KEY?.trim();
-  if (!bruto) throw new Error("Falta HIGGSFIELD_API_KEY.");
-  let chave = bruto;
-  let segredo = process.env.HIGGSFIELD_API_SECRET?.trim() ?? "";
-  if (!segredo && bruto.includes(":")) [chave, segredo] = [bruto.slice(0, bruto.indexOf(":")), bruto.slice(bruto.indexOf(":") + 1)];
+  const k = process.env.HIGGSFIELD_API_KEY?.trim().replace(/^(Key|Bearer)\s+/i, "");
+  if (!k) throw new Error("Falta HIGGSFIELD_API_KEY.");
+  const s = process.env.HIGGSFIELD_API_SECRET?.trim().replace(/^(Key|Bearer)\s+/i, "") ?? "";
+  const dividir = (v: string) => (v.includes(":") ? [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1)] : null);
+  // Pares (id, segredo) possíveis: os dois campos, ou o texto completo "id:segredo" colado em qualquer um deles.
+  const pares: [string, string][] = [];
+  const add = (p: string[] | null) => { if (p && p[0] && p[1] && !pares.some((x) => x[0] === p[0] && x[1] === p[1])) pares.push([p[0], p[1]]); };
+  add(dividir(s)); add(dividir(k));
+  if (s && !s.includes(":") && !k.includes(":")) { add([k, s]); add([s, k]); }
   const formas: Record<string, string>[] = [];
-  if (segredo) {
-    formas.push({ authorization: `Key ${chave}:${segredo}` });
-    formas.push({ "hf-api-key": chave, "hf-secret": segredo });
-    formas.push({ authorization: `Key ${segredo}:${chave}` }); // caso tenham sido cadastrados trocados
-  }
-  formas.push({ authorization: `Key ${bruto}` }, { authorization: `Bearer ${bruto}` });
-  // Às vezes o texto completo "id:segredo" foi colado no campo do segredo.
-  const s2 = process.env.HIGGSFIELD_API_SECRET?.trim();
-  if (s2) formas.push({ authorization: `Key ${s2}` }, { authorization: `Bearer ${s2}` });
+  for (const [id, seg] of pares) formas.push({ authorization: `Key ${id}:${seg}` }, { "hf-api-key": id, "hf-secret": seg });
+  for (const v of [k, s].filter(Boolean)) formas.push({ authorization: `Key ${v}` }, { authorization: `Bearer ${v}` });
   return formas;
 }
 
@@ -41,7 +38,8 @@ async function api<T>(caminho: string, init: RequestInit = {}): Promise<T> {
   for (const forma of formas) {
     const r = await fetch(url, { ...init, headers: { ...forma, "content-type": "application/json", ...(init.headers ?? {}) } });
     const texto = await r.text();
-    if (r.status === 401 || r.status === 403) {
+    // 422 no cabeçalho = formato da chave não serve para essa forma; tenta a próxima.
+    if (r.status === 401 || r.status === 403 || (r.status === 422 && texto.includes('"header"'))) {
       ultimo = `Higgsfield ${r.status}: ${texto.slice(0, 200)}`;
       continue;
     }
