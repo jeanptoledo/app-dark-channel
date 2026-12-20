@@ -192,7 +192,8 @@ async function tarefaProducao(t: Tarefa) {
   // Quota do YouTube (grátis): videos.insert 1 unidade (limite de 100 envios/dia) + thumbnails.set 50. Total diário: 10.000.
   r.custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });
   await registrarCustos(canal.id, v.id, r.custos);
-  await fs.rm(pasta, { recursive: true, force: true });
+  // Guarda imagens, narração e clipes por 3 dias: "Só produzir de novo" remonta sem pagar de novo.
+  await fs.rm(path.join(pasta, "final.mp4"), { force: true }).catch(() => {});
 
   const { data: soma } = await db.from("custos").select("usd").eq("video_id", v.id);
   const total = (soma ?? []).reduce((a, x) => a + Number(x.usd), 0);
@@ -278,7 +279,17 @@ async function reporPautas() {
 
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+async function limparTrabalhosAntigos() {
+  const nomes = await fs.readdir(PASTA).catch(() => [] as string[]);
+  for (const n of nomes) {
+    const p = path.join(PASTA, n);
+    const info = await fs.stat(p).catch(() => null);
+    if (info?.isDirectory() && Date.now() - info.mtimeMs > 3 * 24 * 3600 * 1000) await fs.rm(p, { recursive: true, force: true });
+  }
+}
+
 async function principal() {
+  await limparTrabalhosAntigos();
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
   if (process.argv.includes("--agora")) {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
