@@ -139,6 +139,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
           await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", bruto, "-frames:v", "1", "-q:v", "3", destino]);
           await fs.rm(bruto, { force: true });
         }
+        await fs.writeFile(`${destino}.acervo`, escolhido.title);
         const l = licenca(escolhido);
         if (!livre(l)) {
           const autor = limparHtml(info.extmetadata?.Artist?.value) || "autor desconhecido";

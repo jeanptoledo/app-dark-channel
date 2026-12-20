@@ -6,7 +6,7 @@ import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
-import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
@@ -48,8 +48,8 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} /></div>
         )}
         {vinculo && (
-          <p className={`cartao mt-3 text-sm ${vinculo === "ok" ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
-            {vinculo === "ok" ? "Vídeo vinculado: título, descrição e capa aplicados. Assista e dê o OK." : vinculo}
+          <p className={`cartao mt-3 text-sm ${vinculo === "ok" || vinculo === "capa-ok" ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
+            {vinculo === "ok" ? "Vídeo vinculado: título, descrição e capa aplicados. Assista e dê o OK." : vinculo === "capa-ok" ? "Capa aplicada no YouTube." : vinculo}
           </p>
         )}
         {["produzindo", "erro", "aguardando_ok"].includes(v.status) && v.metadados && (
@@ -100,6 +100,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <div className="flex flex-wrap gap-2">
             <a className="botao-secundario" href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">Assistir</a>
             <a className="botao-secundario" href={linkStudio(v.youtube_video_id)} target="_blank" rel="noreferrer">Abrir no Studio</a>
+            <form action={aplicarCapa.bind(null, v.id)}><button className="botao-secundario">Aplicar capa no YouTube</button></form>
             <form action={aprovarFinal.bind(null, v.id)}><button className="botao-principal">Publicar na agenda</button></form>
           </div>
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">

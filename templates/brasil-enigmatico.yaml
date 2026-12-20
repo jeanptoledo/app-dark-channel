@@ -31,8 +31,8 @@ identidade:
 formato:
   tipo: longo
   duracao_minutos: 10
-  palavras_por_minuto: 145
-  segundos_por_cena: 14
+  palavras_por_minuto: 155
+  segundos_por_cena: 7
   estrutura:
     - "Gancho (20 a 30 s): a cena mais intrigante do caso, sem revelar a resposta"
     - "Contexto: onde, quando e quem"
@@ -75,7 +75,7 @@ voz:
     contadora: 0Ffa3qkn8fIEeVb3kCgM     # vovó, lenta e rouca
     investigador: FmkJi5mZLsgRxcVBJjWe  # firme e intenso
   modelo: eleven_multilingual_v2
-  velocidade: 1
+  velocidade: 1.08
   pronuncias: {}
 
 visual:

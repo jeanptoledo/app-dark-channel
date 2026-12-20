@@ -51,19 +51,76 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
   return partes.join(",");
 }
 
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro) {
+export type LinhaDoTempo = { anos: number[]; atual: number };
+
+/** Largura e altura de uma imagem. */
+async function tamanhoImagem(arquivo: string) {
+  const s = await executar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", arquivo]).catch(() => "");
+  const [w, h] = s.trim().split("x").map(Number);
+  return w && h ? { w, h } : null;
+}
+
+/** Linha do tempo no alto da tela: todos os anos do vídeo como marcas, o ano da cena em destaque (ouro). */
+async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: number, altura: number) {
+  const fonte = await arquivoFonte();
+  const anos = [...new Set(lt.anos)].sort((a, b) => a - b);
+  const min = anos[0];
+  const max = anos.at(-1)!;
+  const x0 = Math.round(largura * 0.12);
+  const x1 = Math.round(largura * 0.88);
+  const y = Math.round(altura * 0.09);
+  const posX = (a: number) => (max === min ? (x0 + x1) / 2 : x0 + ((a - min) / (max - min)) * (x1 - x0));
+  const ate = 5.5;
+  const alfa = `if(lt(t,0.4),t/0.4,if(lt(t,${ate - 0.5}),1,if(lt(t,${ate}),(${ate}-t)/0.5,0)))`;
+  const on = `enable='lt(t,${ate})'`;
+  const partes = [
+    `drawbox=x=0:y=${y - 46}:w=iw:h=104:color=black@0.45:t=fill:${on}`,
+    `drawbox=x=${x0}:y=${y - 2}:w=${x1 - x0}:h=4:color=0xECE3CF@0.7:t=fill:${on}`,
+  ];
+  for (const a of anos) {
+    const x = Math.round(posX(a));
+    const atual = a === lt.atual;
+    const lado = atual ? 18 : 10;
+    partes.push(`drawbox=x=${x - lado / 2}:y=${y - lado / 2}:w=${lado}:h=${lado}:color=${atual ? "0xE0B84A" : "0xECE3CF@0.8"}:t=fill:${on}`);
+    if (atual || anos.length <= 8) {
+      const f = `${destino}.ano${a}.txt`;
+      await fs.writeFile(f, String(a));
+      const tam = Math.round(altura * (atual ? 0.045 : 0.026));
+      partes.push(
+        `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=${atual ? "0xE0B84A" : "0xECE3CF"}:borderw=2:bordercolor=black:alpha='${alfa}':x=${x}-text_w/2:y=${y + (atual ? 14 : 12)}`,
+      );
+    }
+  }
+  return partes.join(",");
+}
+
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
-  const base = `scale=${largura * 2}:${altura * 2}:force_original_aspect_ratio=increase,crop=${largura * 2}:${altura * 2},setsar=1`;
+  // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
+  // em vez de recortar o meio (que pode cair numa assinatura ou numa borda).
+  const dim = await tamanhoImagem(imagem);
+  const proporcao = dim ? dim.w / dim.h : largura / altura;
+  const doAcervo = await fs.stat(`${imagem}.acervo`).then(() => true, () => false);
+  const encaixar = proporcao < 0.95 || proporcao > 2.3 || (doAcervo && proporcao < 1.3);
+  const L2 = largura * 2;
+  const A2 = altura * 2;
+  const base = encaixar
+    ? `split=2[bg][fg];[bg]scale=${L2}:${A2}:force_original_aspect_ratio=increase,crop=${L2}:${A2},boxblur=40:2,eq=brightness=-0.18[bgb];` +
+      `[fg]scale=${L2}:${A2}:force_original_aspect_ratio=decrease[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2,setsar=1`
+    : `scale=${L2}:${A2}:force_original_aspect_ratio=increase,crop=${L2}:${A2},setsar=1`;
+  // Zoom suave e sempre centralizado; menor quando a imagem foi encaixada.
+  const zmax = encaixar ? 0.06 : 0.1;
   const zoom =
     movimento === "nenhum"
       ? `scale=${largura}:${altura}`
-      : `zoompan=z='${indice % 2 === 0 ? `min(1+0.12*on/${quadros},1.12)` : `max(1.12-0.12*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
+      : `zoompan=z='${indice % 2 === 0 ? `min(1+${zmax}*on/${quadros},${1 + zmax})` : `max(${1 + zmax}-${zmax}*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
   let filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
+  else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", ...entrada,
-    "-vf", `${filtro},format=yuv420p`,
+    "-filter_complex", `[0:v]${filtro},format=yuv420p[v]`, "-map", "[v]",
     "-frames:v", String(quadros), "-r", String(FPS),
     "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
   ]);

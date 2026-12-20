@@ -93,7 +93,11 @@ Capítulos (obrigatório):
 
 Para cada cena:
 - "narracao": o texto falado, pronto para a voz (números e datas por extenso quando ajudar a leitura).
+- "ano": se a cena cita uma data, o ano em algarismos (vira a linha do tempo na tela); senão, vazio.
 - "imagem": descrição visual concreta em inglês (lugar, época, objetos, luz), sem pessoas famosas reconhecíveis e sem texto na imagem.
+
+Ritmo: frases curtas e cenas curtas, sempre avançando a história. Datas: só as essenciais, no máximo uma por cena;
+no resto prefira referências relativas ("dez anos depois", "naquele inverno"). A linha do tempo na tela mostra o ano.
 
 Use SOMENTE os fatos do material de pesquisa abaixo. Se o material não cobre algo, não invente: trate como lacuna ou teoria.
 Pontos sem documentação, contraditórios ou em aberto: o narrador NÃO assume nada como fato. Apresente-os como perguntas

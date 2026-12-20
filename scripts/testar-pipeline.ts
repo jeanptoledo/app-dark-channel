@@ -40,8 +40,8 @@ const llm = llmTeste((pedido) => {
     titulo: "O mistério de Roanoke",
     cenas: [
       { narracao: "Neste vídeo vamos contar a história de Roanoke, com os seguintes capítulos: um, A chegada; dois, A pista. Estão prontos?", imagem: "ship near a misty island, 16th century" },
-      { narracao: "Agosto de 1590. Um navio inglês ancora diante da ilha de Roanoke.", imagem: "ship near a misty island, 16th century", capitulo: "A chegada" },
-      { narracao: "Três anos antes, cerca de cento e quinze colonos tinham ficado ali. Agora, não havia ninguém.", imagem: "empty wooden fort in a forest", capitulo: "A chegada" },
+      { narracao: "Agosto de 1590. Um navio inglês ancora diante da ilha de Roanoke.", imagem: "ship near a misty island, 16th century", capitulo: "A chegada", ano: "1590" },
+      { narracao: "Três anos antes, cerca de cento e quinze colonos tinham ficado ali. Agora, não havia ninguém.", imagem: "empty wooden fort in a forest", capitulo: "A chegada", ano: "1587" },
       { narracao: "Só uma pista restava: a palavra Croatoan, gravada num poste de madeira.", imagem: "carved word on a wooden post, close-up", capitulo: "A pista" },
     ],
     fontes: material.fontes,

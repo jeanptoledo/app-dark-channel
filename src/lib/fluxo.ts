@@ -119,3 +119,23 @@ export async function vincularVideo(videoId: string, link: string, db = supabase
   await db.from("tarefas").update({ status: "feita", erro: "Substituída por vídeo enviado à mão" }).eq("video_id", v.id).eq("tipo", "producao").in("status", ["pendente", "falhou"]);
   return aviso ? "Vídeo vinculado, mas a capa não subiu (o canal precisa estar verificado em youtube.com/verify)." : null;
 }
+
+/** Sobe de novo a capa principal para o vídeo no YouTube (ex.: depois de verificar o canal por telefone). */
+export async function aplicarCapa(videoId: string, db = supabaseServico()): Promise<string | null> {
+  const yt = await import("./integracoes/youtube");
+  const { data: v } = await db.from("videos").select("canal_id, youtube_video_id, capa_caminho").eq("id", videoId).maybeSingle();
+  if (!v?.youtube_video_id || !v.capa_caminho) return "Este vídeo ainda não tem capa ou não está no YouTube.";
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", v.canal_id).maybeSingle();
+  if (!segredo?.youtube_refresh_token) return "Conecte o YouTube do canal primeiro.";
+  const { data: capa } = await db.storage.from("capas").download(v.capa_caminho);
+  if (!capa) return "Não achei a capa guardada.";
+  try {
+    await yt.definirCapa(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, Buffer.from(await capa.arrayBuffer()));
+    return null;
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return /permissions to upload and set custom video thumbnails/.test(msg)
+      ? "O YouTube ainda não liberou capas personalizadas: verifique o canal por telefone em youtube.com/verify (pode levar até 24 h)."
+      : msg.slice(0, 200);
+  }
+}

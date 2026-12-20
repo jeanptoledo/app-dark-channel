@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, sugerirBuscas } from "./etapas";
-import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, type Letreiro } from "./render";
+import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, type Letreiro, type LinhaDoTempo } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -120,10 +120,24 @@ export async function produzirVideo(
     }
   }
 
+  // Linha do tempo: aparece nas cenas que citam um ano (precisa de pelo menos 2 anos diferentes no vídeo).
+  const anoDe = (c: (typeof roteiro.cenas)[number]) => {
+    const m = (c.ano ?? "").match(/\d{3,4}/);
+    return m ? Number(m[0]) : null;
+  };
+  const anosDoVideo = roteiro.cenas.map(anoDe).filter((a): a is number => a !== null);
+  const linhas = new Map<number, LinhaDoTempo>();
+  if (new Set(anosDoVideo).size >= 2) {
+    roteiro.cenas.forEach((c, i) => {
+      const a = anoDe(c);
+      if (a !== null && (i === 0 || anoDe(roteiro.cenas[i - 1]) !== a)) linhas.set(i, { anos: anosDoVideo, atual: a });
+    });
+  }
+
   const passoClipe = faixa(55, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
-    if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i));
+    if (!(await existe(f))) await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i));
     passoClipe();
     return f;
   });
