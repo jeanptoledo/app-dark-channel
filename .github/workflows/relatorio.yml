@@ -35,25 +35,25 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}
         run: npx tsx scripts/aplicar-canal.ts tudo && npx tsx scripts/canal-youtube.ts
-      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal'
         uses: actions/cache/restore@v4
         with:
           path: saida
           key: trabalho-relatorio-${{ github.run_id }}
           restore-keys: trabalho-
-      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/relatorio.ts "$VIDEO"
-      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal'
         env:
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/diagnostico-audio.ts "$VIDEO"
-      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
