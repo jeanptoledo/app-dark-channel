@@ -27,25 +27,33 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}
         run: npx tsx scripts/canal-youtube.ts
-      - if: github.event.inputs.video != 'canal'
+      - if: github.event.inputs.video == 'aplicar-canal'
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}
+        run: npx tsx scripts/aplicar-canal.ts tudo && npx tsx scripts/canal-youtube.ts
+      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-      - if: github.event.inputs.video != 'canal'
+      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
         uses: actions/cache/restore@v4
         with:
           path: saida
           key: trabalho-relatorio-${{ github.run_id }}
           restore-keys: trabalho-
-      - if: github.event.inputs.video != 'canal'
+      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/relatorio.ts "$VIDEO"
-      - if: github.event.inputs.video != 'canal'
+      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
         env:
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/diagnostico-audio.ts "$VIDEO"
-      - if: github.event.inputs.video != 'canal'
+      - if: !contains(fromJSON('["canal","aplicar-canal"]'), github.event.inputs.video)
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
