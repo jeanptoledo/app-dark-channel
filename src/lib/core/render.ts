@@ -365,6 +365,17 @@ export async function comPausaNoInicio(audio: string, segundos: number, destino:
   await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", path.resolve(audio), "-af", `adelay=${ms}|${ms}`, "-ar", "44100", path.resolve(destino)]);
 }
 
+/** Abertura: `espera` s de silêncio (só música e vinheta), o título falado, um respiro e depois a fala da 1ª cena. */
+export async function comAbertura(titulo: string, cena: string, espera: number, respiro: number, destino: string) {
+  const ms = Math.round(espera * 1000);
+  const fmt = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono";
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error", "-i", path.resolve(titulo), "-i", path.resolve(cena),
+    "-filter_complex", `[0:a]${fmt},adelay=${ms}:all=1,apad=pad_dur=${respiro}[t];[1:a]${fmt}[c];[t][c]concat=n=2:v=0:a=1[a]`,
+    "-map", "[a]", "-ar", "44100", "-ac", "1", path.resolve(destino),
+  ]);
+}
+
 /**
  * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
  * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.

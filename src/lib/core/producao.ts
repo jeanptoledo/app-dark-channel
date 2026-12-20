@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
-import { clipeDaCena, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
+import { clipeDaCena, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -138,6 +138,18 @@ export async function produzirVideo(
       pausas[c.i] = PAUSA;
     }
   }
+  // Abertura: alguns segundos só com música e vinheta, o narrador fala o título e então começa a história.
+  let abertura = 0;
+  if (t.formato.abertura_com_titulo && roteiro.cenas.length) {
+    const falaTitulo = path.join(pasta, "titulo.mp3");
+    if (!(await existe(falaTitulo))) custos.push(await p.voz.sintetizar(`${roteiro.titulo.replace(/[?!.…]+$/, "")}.`, falaTitulo));
+    const RESPIRO = 1;
+    const comTitulo = path.join(pasta, "cena-000-abertura.wav");
+    await comAbertura(falaTitulo, audios[0], t.formato.abertura_segundos, RESPIRO, comTitulo);
+    abertura = t.formato.abertura_segundos + (await duracao(falaTitulo)) + RESPIRO;
+    audios[0] = comTitulo;
+    pausas[0] += abertura;
+  }
   const duracoes = await Promise.all(audios.map(duracao));
   const letreiros = new Map<number, Letreiro>();
   if (comCapitulos) {
@@ -147,6 +159,9 @@ export async function produzirVideo(
       letreiros.set(ultimaIntro, { topo: "NESTE VÍDEO", titulo: inicioCap.map((c, n) => `${n + 1}. ${c.titulo}`).join("\n"), pequeno: true, ate: duracoes[ultimaIntro] });
     }
   }
+
+  // Título do vídeo na tela durante a abertura (se a 1ª cena já não tiver letreiro de capítulo ou da lista).
+  if (abertura > 0 && !letreiros.has(0)) letreiros.set(0, { titulo: roteiro.titulo, ate: abertura });
 
   // Linha do tempo: aparece nas cenas que citam um ano (precisa de pelo menos 2 anos diferentes no vídeo).
   const anoDe = (c: (typeof roteiro.cenas)[number]) => {
@@ -229,7 +244,7 @@ export async function produzirVideo(
     const inicios: number[] = [];
     duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
     efeitos = path.join(pasta, "vinhetas.wav");
-    await faixaDeVinhetas(vinheta, inicioCap.map((c) => inicios[c.i]), total, efeitos);
+    await faixaDeVinhetas(vinheta, [...(abertura > 0 ? [0.3] : []), ...inicioCap.map((c) => inicios[c.i] + (c.i === 0 ? abertura : 0))], total, efeitos);
   }
   await montarFinal({ video: videoMudo, narracao, destino: video, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos });
 

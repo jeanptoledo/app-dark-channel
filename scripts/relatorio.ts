@@ -43,7 +43,8 @@ if (fs.existsSync(pasta)) {
   roteiro.cenas.forEach((_, i) => {
     inicio.push(t);
     const mp3 = path.join(pasta, `cena-${pad(i)}.mp3`);
-    t += (fs.existsSync(mp3) ? dur(mp3) : 0) + (comCap && caps.some((c) => c.i === i) ? 2.8 : 0);
+    const tit = path.join(pasta, "titulo.mp3");
+    t += (fs.existsSync(mp3) ? dur(mp3) : 0) + (comCap && caps.some((c) => c.i === i) ? 2.8 : 0) + (i === 0 && fs.existsSync(tit) ? 3 + dur(tit) + 1 : 0);
   });
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   console.log(`\n## Clipes animados (duração total ~${mmss(t)})`);

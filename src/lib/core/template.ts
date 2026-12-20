@@ -21,6 +21,8 @@ export const TemplateSchema = z.object({
   }),
 
   formato: z.object({
+    abertura_com_titulo: z.boolean().default(true).describe("Abre com alguns segundos só de música e vinheta, o narrador fala o título do vídeo e então começa"),
+    abertura_segundos: z.number().min(0).max(10).default(3),
     introducao_com_capitulos: z.boolean().default(true).describe("Abre apresentando os capítulos e mostra o título de cada capítulo na tela"),
     tipo: z.enum(["longo", "short"]),
     duracao_minutos: z.number().positive(),
