@@ -137,6 +137,8 @@ Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fa
 
 ## Problemas conhecidos
 
+- **"used up your daily free allocation of 10,000 neurons" (Cloudflare):** a cota grátis de imagens do dia acabou (cerca de 170 imagens, uns 3 vídeos de 10 min). O worker pausa sozinho e continua depois das 21h de Brasília, reaproveitando o que já fez (a pasta de trabalho fica guardada no cache do GitHub). Para não ter limite, ative o Workers Paid na Cloudflare (US$ 5/mês; cada vídeo passa a custar uns US$ 0,03 em imagens).
+
 - **Telegram "secret token contains illegal characters":** corrigido no código; o app envia ao Telegram um hash do `TELEGRAM_WEBHOOK_SECRET`, então qualquer texto com 16+ caracteres serve (o mesmo valor na Vercel e no GitHub).
 
 | Sintoma | Causa | Solução |

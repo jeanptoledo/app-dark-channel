@@ -236,6 +236,20 @@ async function executar(t: Tarefa) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error(`  erro: ${msg}`);
+    if (/daily free allocation|neurons/i.test(msg)) {
+      // Cota grátis diária da Cloudflare acabou: espera a renovação (00:00 UTC) sem gastar tentativa.
+      const amanha = new Date();
+      amanha.setUTCHours(24, 5, 0, 0);
+      await db
+        .from("tarefas")
+        .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: amanha.toISOString(), atualizado_em: new Date().toISOString() })
+        .eq("id", t.id);
+      if (t.video_id) {
+        await db.from("videos").update({ progresso: { etapa: "Pausado: acabou a cota grátis de imagens de hoje. Continua sozinho às 21h (Brasília)", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
+      }
+      await avisar("A cota grátis diária de imagens da Cloudflare acabou. A produção continua sozinha depois das 21h (Brasília), aproveitando o que já foi feito.");
+      return;
+    }
     const desistir = t.tentativas >= t.max_tentativas;
     const espera = new Date(Date.now() + 2 ** t.tentativas * 60_000);
     await db

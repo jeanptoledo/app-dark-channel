@@ -44,14 +44,23 @@ export async function produzirVideo(
   const custos: Custo[] = [];
   const existe = (f: string) => fs.stat(f).then((s) => s.size > 0, () => false);
 
-  // Faixas de % por etapa: narração 0-30, imagens 30-55, montagem 55-80, final 80-92, capa/SEO 92-95 (o envio vai até 100).
+  // Faixas de % por etapa: imagens 0-25, narração 25-55, montagem 55-80, final 80-92, capa/SEO 92-95 (o envio vai até 100).
   const n = roteiro.cenas.length;
   const faixa = (de: number, ate: number, nome: string) => {
     let feitos = 0;
     progresso(`${nome} (0 de ${n})`, de);
     return () => progresso(`${nome} (${++feitos} de ${n})`, de + ((ate - de) * feitos) / n);
   };
-  const passoVoz = faixa(0, 30, "Narração");
+  // Imagens primeiro: se a cota grátis da Cloudflare acabar, paramos antes de pagar a narração.
+  const passoImg = faixa(0, 25, "Imagens");
+  const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
+    const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+    if (!(await existe(f))) custos.push(await p.imagem.gerar(cena.imagem, f));
+    passoImg();
+    return f;
+  });
+
+  const passoVoz = faixa(25, 55, "Narração");
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
     if (!(await existe(f))) custos.push(await p.voz.sintetizar(cena.narracao, f));
@@ -59,14 +68,6 @@ export async function produzirVideo(
     return f;
   });
   const duracoes = await Promise.all(audios.map(duracao));
-
-  const passoImg = faixa(30, 55, "Imagens");
-  const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
-    const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
-    if (!(await existe(f))) custos.push(await p.imagem.gerar(cena.imagem, f));
-    passoImg();
-    return f;
-  });
 
   const passoClipe = faixa(55, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
@@ -104,7 +105,15 @@ export async function produzirVideo(
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
   custos.push(m.custo);
   const fundoCapa = path.join(pasta, "capa-fundo.jpg");
-  if (!(await existe(fundoCapa))) custos.push(await p.imagem.gerar(`${m.metadados.prompt_capa}. ${t.capa.estilo}`, fundoCapa));
+  if (!(await existe(fundoCapa))) {
+    try {
+      custos.push(await p.imagem.gerar(`${m.metadados.prompt_capa}. ${t.capa.estilo}`, fundoCapa));
+    } catch (e) {
+      // Sem imagem nova para a capa (ex.: cota diária acabou): usa a imagem da cena mais forte (a do meio).
+      progresso(`Capa com imagem de cena (${e instanceof Error ? e.message.slice(0, 60) : "erro"})`, 93);
+      await fs.copyFile(imagens[Math.floor(imagens.length / 2)], fundoCapa);
+    }
+  }
   const capa = path.join(pasta, "capa.jpg");
   await montarCapa(fundoCapa, m.metadados.texto_capa, capa);
 

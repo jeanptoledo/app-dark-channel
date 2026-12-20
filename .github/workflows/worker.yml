@@ -25,6 +25,14 @@ jobs:
       - name: FFmpeg e fontes
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
       - run: npm ci --no-audit --no-fund
+      # Guarda a pasta de trabalho entre execuções: se uma produção falhar no meio, a próxima reaproveita
+      # narração e imagens já pagas em vez de gerar tudo de novo.
+      - name: Restaurar trabalho em andamento
+        uses: actions/cache/restore@v4
+        with:
+          path: saida
+          key: trabalho-${{ github.run_id }}
+          restore-keys: trabalho-
       - name: Esvaziar a fila
         run: npx tsx worker/index.ts --uma-vez
         env:
@@ -39,3 +47,11 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - run: mkdir -p saida && touch saida/.manter
+        if: always()
+      - name: Guardar trabalho em andamento
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: saida
+          key: trabalho-${{ github.run_id }}

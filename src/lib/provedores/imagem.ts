@@ -21,7 +21,7 @@ export function promptCompleto(t: Template, cena: string) {
  */
 export function imagemCloudflare(t: Template, conta = process.env.CLOUDFLARE_ACCOUNT_ID, token = process.env.CLOUDFLARE_API_TOKEN): Imagem {
   if (!conta || !token) throw new Error("Faltam CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN.");
-  const passos = 6;
+  const passos = 4; // FLUX schnell foi feito para 4 passos; mais passos gastam a cota grátis sem ganho visível
   return {
     async gerar(prompt, destino) {
       const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/ai/run/${t.visual.modelo}`, {
