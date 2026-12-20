@@ -67,6 +67,15 @@ export async function produzirVideo(
       await fs.writeFile(arquivoBuscas, JSON.stringify(buscas));
     }
   }
+  // Trechos montados de uma rodada anterior podem estar velhos (sem clipe animado, letreiro antigo): remonta sempre.
+  for (const x of await fs.readdir(pasta).catch(() => [] as string[])) if (/^clipe-\d+\.mp4$/.test(x)) await fs.rm(path.join(pasta, x), { force: true });
+  // Imagens de acervo que não passaram pelo juiz de relevância (versões antigas) são refeitas.
+  for (let i = 0; i < n; i++) {
+    const g = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+    if ((await existe(`${g}.acervo`)) && !(await existe(`${g}.juiz`))) {
+      for (const x of [g, `${g}.acervo`, `${g}.credito`, path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`)]) await fs.rm(x, { force: true });
+    }
+  }
   const reais: number[] = [];
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");

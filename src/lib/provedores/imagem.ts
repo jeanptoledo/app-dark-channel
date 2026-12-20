@@ -161,6 +161,7 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
           await fs.rm(bruto, { force: true });
         }
         await fs.writeFile(`${destino}.acervo`, escolhido.title);
+        if (opcoes?.juiz) await fs.writeFile(`${destino}.juiz`, "aprovada");
         const l = licenca(escolhido);
         if (!livre(l)) {
           const autor = limparHtml(info.extmetadata?.Artist?.value) || "autor desconhecido";
