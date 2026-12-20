@@ -34,19 +34,29 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
   const ate = l.ate ?? 3.6;
   const alfa = `if(lt(t,0.5),t/0.5,if(lt(t,${ate - 0.6}),1,if(lt(t,${ate}),(${ate}-t)/0.6,0)))`;
   const partes = [`drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='lt(t,${ate})'`];
-  const tituloTxt = `${destino}.titulo.txt`;
-  await fs.writeFile(tituloTxt, l.titulo);
   const tam = Math.round(altura * (l.pequeno ? 0.045 : 0.085));
+  // Uma drawtext por linha: com quebras de linha no arquivo, o FFmpeg 6.1 (com shaping) desenha um quadrado no fim de cada linha.
+  const linhas = l.titulo.split(/\r?\n/).map((x) => x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028\u2029\ufeff]/g, "").trim()).filter(Boolean);
+  const altLinha = Math.round(tam * 1.5);
+  const blocoAlt = linhas.length * altLinha;
   if (l.topo) {
     const topoTxt = `${destino}.topo.txt`;
-    await fs.writeFile(topoTxt, l.topo);
+    await fs.writeFile(topoTxt, l.topo.replace(/[\r\n]+/g, " ").trim());
     partes.push(
       `drawtext=fontfile='${fonte}':textfile='${path.resolve(topoTxt)}':fontsize=${Math.round(altura * 0.04)}:fontcolor=0xD4AF37:alpha='${alfa}':x=(w-text_w)/2:y=h*0.36`,
     );
   }
-  partes.push(
-    `drawtext=fontfile='${fonte}':textfile='${path.resolve(tituloTxt)}':fontsize=${tam}:line_spacing=${Math.round(tam * 0.5)}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=(w-text_w)/2:y=${l.topo ? "h*0.45" : "(h-text_h)/2"}`,
-  );
+  // Lista (várias linhas): alinhada à esquerda num bloco centralizado; título (uma linha): centralizado.
+  const maior = Math.max(...linhas.map((x) => x.length));
+  const xBloco = linhas.length > 1 ? `(w-${Math.round(maior * tam * 0.55)})/2` : "(w-text_w)/2";
+  for (const [k, linha] of linhas.entries()) {
+    const f = `${destino}.titulo${k}.txt`;
+    await fs.writeFile(f, linha);
+    const y = l.topo ? `h*0.45+${k * altLinha}` : `(h-${blocoAlt})/2+${k * altLinha}`;
+    partes.push(
+      `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=${xBloco}:y=${y}`,
+    );
+  }
   void largura;
   return partes.join(",");
 }
@@ -234,7 +244,7 @@ export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; c
 
 /** Quebra o texto da capa em até 3 linhas: a última palavra (a da curiosidade) sozinha embaixo, em destaque. */
 export function linhasDaCapa(texto: string) {
-  const p = texto.toUpperCase().split(/\s+/).filter(Boolean);
+  const p = texto.replace(/[\u0000-\u001f\u007f\u200b-\u200f\ufeff]/g, " ").toUpperCase().split(/\s+/).filter(Boolean);
   if (p.length <= 1) return p;
   const ultima = p.pop()!;
   if (p.length <= 1) return [...p, ultima];
