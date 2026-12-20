@@ -85,11 +85,13 @@ ${lista(t.formato.estrutura)}
 Termine a última cena com esta chamada, adaptada ao assunto: "${t.formato.chamada_final}"
 ${t.formato.introducao_com_capitulos ? `
 Capítulos (obrigatório):
-- Divida a história em 4 a 7 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
-- Introdução (1 ou 2 cenas, antes do primeiro capítulo): pode abrir com UMA frase de impacto (até 15 palavras) e então o
-  narrador diz, com naturalidade: "Neste vídeo vamos contar a história de ..., com os seguintes capítulos: um, ...; dois, ...;
-  ... Estão prontos?" (cite todos os capítulos pelo título exato, na ordem).
-- Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas da introdução deixe "capitulo" vazio.
+- Divida a história em 4 a 6 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
+- Gancho (2 ou 3 cenas, antes da introdução, ~15 a 25 s): abra com o momento mais intrigante da história e termine com uma
+  pergunta ou mistério que prenda o ouvinte. Não entregue o final. Uma frase solta seguida da lista de capítulos soa abrupta.
+- Introdução (1 cena, logo depois do gancho): o narrador diz, com naturalidade: "Neste vídeo vamos contar a história de ...,
+  com os seguintes capítulos: ..., ..., ... e .... Estão prontos?" Cite todos os capítulos pelo título exato, na ordem,
+  separados por vírgula e "e" no último, SEM ler números ("um", "dois"): os números já aparecem na tela.
+- Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas do gancho e da introdução deixe "capitulo" vazio.
 - A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
 Para cada cena:

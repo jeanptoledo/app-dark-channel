@@ -152,6 +152,10 @@ Cada vídeo leva uma música de fundo baixa que **abaixa sozinha quando a voz fa
 - Cada vídeo gera 3 miniaturas. Na página do vídeo, cada uma tem **Usar no YouTube** (troca a capa do vídeo na hora) e **Baixar**.
 - Imagens reais (Wikimedia Commons): antes de aceitar uma foto, o Claude Haiku lê título, descrição, categorias e data e só aceita se ela mostra o assunto da cena. Fotos sem relação (animais, flores, paisagens genéricas) são recusadas e a cena é desenhada pela IA. Custo: frações de centavo por cena.
 
+## Relatório de um vídeo
+
+GitHub → Actions → **relatorio** → Run workflow, com o início do id do vídeo (aparece no endereço da página do vídeo). Mostra o custo por API, em que minuto entram os clipes animados e o começo do roteiro.
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).
