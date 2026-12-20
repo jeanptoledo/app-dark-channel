@@ -1,0 +1,32 @@
+# Relatório de um vídeo: custo por API, minutos dos clipes animados e começo do roteiro.
+name: relatorio
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Início do id do vídeo"
+        required: true
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/cache/restore@v4
+        with:
+          path: saida
+          key: trabalho-relatorio-${{ github.run_id }}
+          restore-keys: trabalho-
+      - env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VIDEO: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/relatorio.ts "$VIDEO"
