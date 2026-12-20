@@ -35,7 +35,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL || vars.SUPABASE_DB_URL }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD || vars.SUPABASE_DB_PASSWORD }}
-          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD || vars.DATABASE_PASSWORD }}
+          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD || vars.DATABASE_PASSWORD || secrets.SUPABASE_PASSWORD || vars.SUPABASE_PASSWORD || secrets.DB_PASSWORD || vars.DB_PASSWORD || secrets.POSTGRES_PASSWORD || vars.POSTGRES_PASSWORD || secrets.SENHA_BANCO || vars.SENHA_BANCO }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL }}
         run: bash scripts/conectar-banco.sh
       - name: Criar ou atualizar as tabelas
