@@ -12,21 +12,47 @@ export interface Animador {
 
 const BASE = "https://api.higgsfield.ai";
 
-function autorizacao() {
-  const chave = process.env.HIGGSFIELD_API_KEY?.trim();
-  const segredo = process.env.HIGGSFIELD_API_SECRET?.trim();
-  if (!chave) throw new Error("Falta HIGGSFIELD_API_KEY.");
-  return `Key ${chave.includes(":") || !segredo ? chave : `${chave}:${segredo}`}`;
+/** Formas de autenticação aceitas pelo Higgsfield; a primeira que funcionar fica valendo. */
+export function formasDeAutenticacao(): Record<string, string>[] {
+  const bruto = process.env.HIGGSFIELD_API_KEY?.trim();
+  if (!bruto) throw new Error("Falta HIGGSFIELD_API_KEY.");
+  let chave = bruto;
+  let segredo = process.env.HIGGSFIELD_API_SECRET?.trim() ?? "";
+  if (!segredo && bruto.includes(":")) [chave, segredo] = [bruto.slice(0, bruto.indexOf(":")), bruto.slice(bruto.indexOf(":") + 1)];
+  const formas: Record<string, string>[] = [];
+  if (segredo) {
+    formas.push({ authorization: `Key ${chave}:${segredo}` });
+    formas.push({ "hf-api-key": chave, "hf-secret": segredo });
+    formas.push({ authorization: `Key ${segredo}:${chave}` }); // caso tenham sido cadastrados trocados
+  }
+  formas.push({ authorization: `Key ${bruto}` }, { authorization: `Bearer ${bruto}` });
+  return formas;
 }
 
+let formaQueFunciona: Record<string, string> | null = null;
+
 async function api<T>(caminho: string, init: RequestInit = {}): Promise<T> {
-  const r = await fetch(caminho.startsWith("http") ? caminho : `${BASE}${caminho}`, {
-    ...init,
-    headers: { authorization: autorizacao(), "content-type": "application/json", ...(init.headers ?? {}) },
-  });
-  const texto = await r.text();
-  if (!r.ok) throw new Error(`Higgsfield ${r.status}: ${texto.slice(0, 300)}`);
-  return (texto ? JSON.parse(texto) : {}) as T;
+  const url = caminho.startsWith("http") ? caminho : `${BASE}${caminho}`;
+  const formas = formaQueFunciona ? [formaQueFunciona] : formasDeAutenticacao();
+  let ultimo = "";
+  for (const forma of formas) {
+    const r = await fetch(url, { ...init, headers: { ...forma, "content-type": "application/json", ...(init.headers ?? {}) } });
+    const texto = await r.text();
+    if (r.status === 401 || r.status === 403) {
+      ultimo = `Higgsfield ${r.status}: ${texto.slice(0, 200)}`;
+      continue;
+    }
+    if (!r.ok) throw new Error(`Higgsfield ${r.status}: ${texto.slice(0, 300)}`);
+    formaQueFunciona = forma;
+    return (texto ? JSON.parse(texto) : {}) as T;
+  }
+  throw new Error(ultimo || "Higgsfield: chave recusada");
+}
+
+/** Confere a chave sem gastar crédito (pede uma URL de upload). Devolve qual forma de autenticação funcionou. */
+export async function conferirChave() {
+  await api("/files/generate-upload-url", { method: "POST", body: JSON.stringify({ content_type: "image/jpeg" }) });
+  return Object.keys(formaQueFunciona ?? {}).includes("hf-api-key") ? "cabeçalhos hf-api-key/hf-secret" : (formaQueFunciona?.authorization ?? "").split(" ")[0];
 }
 
 /** Sobe a imagem para o armazenamento do Higgsfield e devolve a URL pública. */
