@@ -263,3 +263,13 @@ ${candidatas.map((c, i) => `[${i}] ${c.titulo}${c.data ? ` (${c.data})` : ""}\n 
       }
     };
 }
+
+const PlaylistSchema = z.object({ indice: z.number().int().describe("Número da playlist que mais combina, ou -1 se nenhuma") });
+
+/** Escolhe a playlist do canal que combina com o vídeo (Haiku). */
+export async function escolherPlaylist(t: Template, llm: Llm, titulo: string, resumo: string, playlists: string[]) {
+  if (!playlists.length) return { indice: -1, custo: null };
+  const prompt = `Vídeo: ${titulo}\n${resumo}\n\nEm qual destas playlists do canal ele se encaixa melhor?\n${playlists.map((p, i) => `[${i}] ${p}`).join("\n")}\nSe nenhuma combinar, devolva -1.`;
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: PlaylistSchema, maxTokens: 2000 });
+  return { indice: dados.indice >= 0 && dados.indice < playlists.length ? dados.indice : -1, custo };
+}

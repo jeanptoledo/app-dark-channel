@@ -168,3 +168,21 @@ export async function publicar(acesso: string, videoId: string, quando: Date | n
 
 export const linkStudio = (id: string) => `https://studio.youtube.com/video/${id}/edit`;
 export const linkVideo = (id: string) => `https://youtu.be/${id}`;
+
+/** Playlists do canal (título e id). */
+export async function listarPlaylists(acesso: string) {
+  const r = await fetch("https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50", { headers: { authorization: `Bearer ${acesso}` } });
+  if (!r.ok) throw new Error(`YouTube ${r.status} em playlists`);
+  const j = (await r.json()) as { items?: { id: string; snippet: { title: string } }[] };
+  return (j.items ?? []).map((p) => ({ id: p.id, titulo: p.snippet.title }));
+}
+
+/** Coloca o vídeo na playlist (vídeo privado fica oculto nela até ser publicado). */
+export async function adicionarNaPlaylist(acesso: string, playlistId: string, videoId: string) {
+  const r = await fetch("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", {
+    method: "POST",
+    headers: { authorization: `Bearer ${acesso}`, "content-type": "application/json" },
+    body: JSON.stringify({ snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } } }),
+  });
+  if (!r.ok) throw new Error(`YouTube ${r.status} em playlistItems: ${(await r.text()).slice(0, 200)}`);
+}

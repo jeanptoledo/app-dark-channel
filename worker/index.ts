@@ -8,7 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
-import { escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
+import { escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
@@ -176,6 +176,18 @@ async function tarefaProducao(t: Tarefa) {
       sintetico: tp.qualidade.conteudo_sintetico,
     });
     await db.from("videos").update({ youtube_video_id: videoId }).eq("id", v.id);
+  }
+  // Playlist por tema (o Haiku escolhe entre as playlists do canal).
+  try {
+    const lista = await yt.listarPlaylists(acesso);
+    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, r.metadados.titulo, r.metadados.descricao.slice(0, 600), lista.map((p) => p.titulo));
+    if (esc.custo) r.custos.push(esc.custo);
+    if (esc.indice >= 0) {
+      await yt.adicionarNaPlaylist(acesso, lista[esc.indice].id, videoId);
+      console.log(`  playlist: ${lista[esc.indice].titulo}`);
+    }
+  } catch (e) {
+    console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
   }
   let avisoCapa = "";
   try {
