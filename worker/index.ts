@@ -23,6 +23,15 @@ import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const db = supabaseServico();
 const UMA_VEZ = process.argv.includes("--uma-vez");
+// Nenhuma chamada externa pode ficar pendurada para sempre (uma API que não responde travava a rodada inteira):
+// 5 min por chamada; envios grandes (PUT, como o upload do YouTube) têm 40 min.
+const fetchOriginal = globalThis.fetch;
+globalThis.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) => {
+  if (init?.signal) return fetchOriginal(entrada, init);
+  const ms = (init?.method ?? "GET").toUpperCase() === "PUT" ? 40 * 60_000 : 5 * 60_000;
+  return fetchOriginal(entrada, { ...init, signal: AbortSignal.timeout(ms) });
+}) as typeof fetch;
+
 const PASTA = path.resolve(process.env.PASTA_TRABALHO || "saida");
 
 type Tarefa = { id: number; tipo: string; canal_id: string; video_id: string | null; tentativas: number; max_tentativas: number };
