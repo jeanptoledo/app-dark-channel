@@ -121,7 +121,7 @@ export async function escreverRoteiro(
   const cfg = t.qualidade.comite;
   aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
   let roteiro = await redigir(t, llm, ideia, material, custos, revisao);
-  const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false } : undefined;
+  const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false, meta: cfg.nota_minima } : undefined;
   let melhor: { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number } | null = null;
 
   for (let ciclo = 0; ; ciclo++) {
@@ -138,7 +138,7 @@ export async function escreverRoteiro(
       break;
     }
     aviso?.(`Comitê avaliando a versão ${ciclo + 1}`);
-    const parecer = await avaliarRoteiro(t, llm, roteiro, material, checagem);
+    const parecer = await avaliarRoteiro(t, llm, roteiro, material, checagem, cfg.nota_minima);
     custos.push(parecer.custo);
     const p = parecer.parecer;
     comite.ciclos.push({ versao: ciclo + 1, nota: p.nota_geral, resumo: p.resumo, membros: p.membros });
@@ -150,8 +150,16 @@ export async function escreverRoteiro(
       comite.aprovado = true;
       break;
     }
-    if (ciclo >= cfg.ciclos) break;
-    aviso?.(`Reescrevendo com as melhorias do comitê (ciclo ${ciclo + 1} de ${cfg.ciclos})`);
+    // O comitê avisa quando a meta não é alcançável (falta de material, tema fraco): para em vez de gastar à toa.
+    if (!p.pode_atingir_meta) {
+      comite.parada = `O comitê parou na nota ${p.nota_geral.toFixed(1)} (meta ${cfg.nota_minima}): ${p.limite || "não vê como melhorar mais com este material."}`;
+      break;
+    }
+    if (ciclo >= cfg.ciclos) {
+      comite.parada = `Atingiu o máximo de ${cfg.ciclos} reescritas sem chegar à meta ${cfg.nota_minima}.`;
+      break;
+    }
+    aviso?.(`Reescrevendo com as melhorias do comitê (ciclo ${ciclo + 1}, meta ${cfg.nota_minima})`);
     const pedidos = [
       ...graves.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
       ...p.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
@@ -273,9 +281,11 @@ function roteiroNumerado(roteiro: Roteiro) {
 }
 
 /** Comitê editorial: quatro especialistas dão nota e pedidos concretos de melhoria. */
-export async function avaliarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null) {
+export async function avaliarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null, meta = 8) {
   const prompt = `Você conduz o COMITÊ EDITORIAL do canal. Avalie o roteiro abaixo com o olhar de cada membro, de forma exigente:
 nota 10 = pronto para publicar num grande canal de história; 8 = bom, com ajustes; abaixo de 7 = precisa de reescrita.
+A meta do canal é nota ${meta}. Diga com honestidade se outra reescrita consegue chegar à meta ("pode_atingir_meta");
+se o limite é do material de pesquisa ou do próprio tema (e não do texto), responda false e explique em "limite".
 
 Membros (avalie todos, nesta ordem):
 1. "Historiador": precisão e honestidade. Afirmações batem com o material? Teorias e lendas estão marcadas como tais?

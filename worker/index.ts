@@ -125,7 +125,7 @@ async function tarefaRoteiro(t: Tarefa) {
   await registrarCustos(canal.id, v.id, custos);
 
   const graves = (checagem as Checagem | null)?.problemas.filter((p) => p.gravidade === "alta").length ?? 0;
-  if (!tp.aprovacao.roteiro && graves === 0) {
+  if (!tp.aprovacao.roteiro && graves === 0 && !(checagem as Checagem | null)?.comite?.parada) {
     await aprovarRoteiro(v.id, db);
     return;
   }
@@ -136,7 +136,8 @@ async function tarefaRoteiro(t: Tarefa) {
       ((checagem as Checagem | null)?.comite
         ? (() => {
             const c = (checagem as Checagem).comite!;
-            return `\nComitê: ${c.ciclos.map((x) => x.nota.toFixed(1)).join(" → ")} (${c.ciclos.length} versão(ões))${c.aprovado ? ", aprovado" : ""}. ${c.imagens} imagens reais recomendadas.`;
+            return `\nComitê: ${c.ciclos.map((x) => x.nota.toFixed(1)).join(" → ")} (${c.ciclos.length} versão(ões))${c.aprovado ? ", meta atingida" : ""}. ${c.imagens} imagens reais recomendadas.` +
+              (c.parada ? `\n<b>Atenção:</b> ${h(c.parada)}` : "");
           })()
         : "") +
       `\n\n<i>${h(roteiro.cenas[0]?.narracao ?? "")}</i>`,

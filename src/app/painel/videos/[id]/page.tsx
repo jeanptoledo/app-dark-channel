@@ -254,10 +254,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
             Comitê editorial{" "}
             <span className={`text-sm ${checagem.comite.aprovado ? "text-ok" : "text-alerta"}`}>
               notas {checagem.comite.ciclos.map((c) => c.nota.toFixed(1)).join(" → ")}
-              {checagem.comite.aprovado ? " (aprovado)" : " (limite de ciclos)"}
+              {checagem.comite.meta ? ` · meta ${checagem.comite.meta}` : ""}
+              {checagem.comite.aprovado ? " (meta atingida)" : " (abaixo da meta)"}
             </span>
           </h2>
           <p className="mb-3 text-sm text-suave">
+            {checagem.comite.parada ? <span className="block text-alerta">{checagem.comite.parada}</span> : null}
             {checagem.comite.ciclos.length} versão(ões) avaliada(s). {checagem.comite.imagens} cena(s) com imagem real recomendada pelo diretor de arte.
           </p>
           {checagem.comite.ciclos.map((c) => (

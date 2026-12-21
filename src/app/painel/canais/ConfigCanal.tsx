@@ -130,8 +130,8 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
       <Secao titulo="Comitê editorial do roteiro">
         <Liga nome="comite" rotulo="Comitê avalia e melhora o roteiro antes de você ler" ligado={c.comite} />
         <div className="grid grid-cols-2 gap-3">
-          <Campo rotulo="Ciclos de melhoria (máx.)" dica="Cada ciclo custa uns US$ 0,15."><input name="ciclos" type="number" min={0} max={4} defaultValue={c.ciclos} className="campo" /></Campo>
-          <Campo rotulo="Nota para aprovar" dica="De 0 a 10. Atingiu, para de reescrever."><input name="notaMinima" type="number" min={0} max={10} step={0.5} defaultValue={c.notaMinima} className="campo" /></Campo>
+          <Campo rotulo="Máximo de ciclos" dica="Trava de segurança. Cada ciclo custa uns US$ 0,15."><input name="ciclos" type="number" min={0} max={8} defaultValue={c.ciclos} className="campo" /></Campo>
+          <Campo rotulo="Meta de nota" dica="De 0 a 10. Reescreve até chegar; se o comitê vir que não chega, para e avisa."><input name="notaMinima" type="number" min={0} max={10} step={0.5} defaultValue={c.notaMinima} className="campo" /></Campo>
         </div>
         <Liga nome="arte" rotulo="Diretor de arte recomenda a imagem de cada cena" ligado={c.arte} />
         <p className="text-xs text-suave">Historiador, roteirista de retenção, editor de narração e diretor de arte dão nota e pedem melhorias.</p>
