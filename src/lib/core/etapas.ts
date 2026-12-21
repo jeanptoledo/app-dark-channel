@@ -58,6 +58,48 @@ Ordene da melhor para a pior pontuação.`;
   return { ideias: dados.ideias, custos: [custo] };
 }
 
+const AvaliacaoPautasSchema = z.object({
+  avaliacoes: z.array(
+    z.object({
+      indice: z.number().int().describe("Número da pauta na lista"),
+      views: z.number().describe("Potencial de views no YouTube Brasil, 0 a 10"),
+      integridade: z.number().describe("Quanto dá para contar com fontes confiáveis sem inventar, 0 a 10"),
+      titulo: z.string().describe("Título melhorado (até 70 caracteres) ou o mesmo"),
+      parecer: z.string().describe("Uma frase: por que traz views e como manter o conteúdo íntegro"),
+    }),
+  ),
+});
+
+/**
+ * Comitê de pautas: estrategista de audiência e historiador dão nota de views e de integridade.
+ * Pautas com integridade baixa (sem fonte confiável, que obrigariam a inventar) são descartadas.
+ */
+export async function avaliarPautas(t: Template, llm: Llm, ideias: Ideia[]): Promise<{ ideias: Ideia[]; custo: Custo }> {
+  const prompt = `Você conduz o COMITÊ DE PAUTAS do canal, com dois membros:
+- Estrategista de audiência do YouTube Brasil: a pauta gera curiosidade, busca e clique? Tem título e miniatura fortes?
+  O público brasileiro procura esse assunto? Já está saturado em português? Nota "views" de 0 a 10.
+- Historiador: existem fontes confiáveis (Wikipedia, livros, artigos, acervos) para contar sem inventar? Em origens de ditados
+  e mitos populares, a versão popular costuma não ter prova: a pauta só é íntegra se o vídeo puder comparar a versão popular
+  com o que os documentos e os especialistas dizem. Nota "integridade" de 0 a 10 (abaixo de 6 = arriscado demais).
+Se der para melhorar o título sem prometer o que não é fato, melhore. Avalie todas as pautas.
+
+${ideias.map((i, n) => `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}`).join("\n")}`;
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: AvaliacaoPautasSchema, maxTokens: 16000 });
+  const porIndice = new Map(dados.avaliacoes.map((a) => [a.indice, a]));
+  const avaliadas = ideias
+    .map((i, n) => {
+      const a = porIndice.get(n);
+      if (!a) return i;
+      const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.6 + a.integridade * 0.4)));
+      return a.integridade < 6
+        ? null
+        : { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota, motivo: `Comitê: views ${a.views}/10, integridade ${a.integridade}/10. ${a.parecer}` };
+    })
+    .filter((i): i is Ideia => !!i)
+    .sort((a, b) => b.pontuacao - a.pontuacao);
+  return { ideias: avaliadas, custo };
+}
+
 // ---------------------------------------------------------------- 2. Roteiro
 
 export type Revisao = { nota: string; roteiroAnterior: Roteiro; origem?: "dono" | "comite" };

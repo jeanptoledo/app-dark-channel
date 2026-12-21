@@ -8,7 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
-import { escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
+import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
@@ -57,7 +57,16 @@ async function tarefaGerarIdeias(t: Tarefa) {
     db.from("videos").select("titulo").eq("canal_id", canal.id).limit(300),
   ]);
   const jaFeitos = [...(ideias ?? []), ...(videos ?? [])].map((x) => x.titulo);
-  const { ideias: novas, custos } = await gerarIdeias(canal.template, llmAnthropic(), jaFeitos);
+  const g = await gerarIdeias(canal.template, llmAnthropic(), jaFeitos);
+  const custos = g.custos;
+  let novas = g.ideias;
+  try {
+    const c = await avaliarPautas(canal.template, llmAnthropic(), novas);
+    custos.push(c.custo);
+    novas = c.ideias;
+  } catch (e) {
+    console.warn("comitê de pautas:", e instanceof Error ? e.message.slice(0, 200) : e);
+  }
   const { data: gravadas, error } = await db
     .from("ideias")
     .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
