@@ -1,0 +1,44 @@
+# Deixa o vídeo pronto (final.mp4) disponível para baixar por 1 dia, para assistir antes de ir ao YouTube.
+# Atenção: o repositório é público, então quem estiver logado no GitHub e achar a execução também consegue baixar.
+name: baixar-video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Começo do id do vídeo (ex.: a84e5d2c). Vazio = o vídeo pronto mais recente"
+        type: string
+        default: ""
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Restaurar pasta de trabalho
+        uses: actions/cache/restore@v4
+        with:
+          path: saida
+          key: trabalho-nao-existe-${{ github.run_id }}
+          restore-keys: trabalho-
+      - name: Achar o vídeo
+        id: achar
+        env:
+          VIDEO: ${{ github.event.inputs.video }}
+        run: |
+          if [ -n "$VIDEO" ]; then
+            arquivo=$(ls -t saida/"$VIDEO"*/final.mp4 2>/dev/null | head -1)
+          else
+            arquivo=$(ls -t saida/*/final.mp4 2>/dev/null | head -1)
+          fi
+          if [ -z "$arquivo" ]; then echo "Nenhum vídeo pronto encontrado."; exit 1; fi
+          id=$(basename "$(dirname "$arquivo")")
+          echo "arquivo=$arquivo" >> "$GITHUB_OUTPUT"
+          echo "nome=video-${id:0:8}" >> "$GITHUB_OUTPUT"
+          ls -lh "$arquivo"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.achar.outputs.nome }}
+          path: ${{ steps.achar.outputs.arquivo }}
+          retention-days: 1
+          compression-level: 0
