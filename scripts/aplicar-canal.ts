@@ -23,6 +23,7 @@ export const PLAYLISTS = [
   { titulo: "Expedições e desaparecimentos", descricao: "Expedições que sumiram na mata, viajantes que nunca voltaram e buscas sem resposta." },
   { titulo: "Lendas com origem real", descricao: "Lendas brasileiras e a história verdadeira por trás delas." },
   { titulo: "Tesouros e cidades perdidas", descricao: "Tesouros escondidos, cidades abandonadas e lugares que o tempo apagou." },
+  { titulo: "Origens de ditados e mitos", descricao: "De onde vêm os ditados, expressões e crenças populares do Brasil, e o que os documentos dizem sobre a versão que todo mundo conta." },
 ];
 
 const db = supabaseServico();
@@ -38,6 +39,7 @@ for (const c of canais ?? []) {
     return t ? JSON.parse(t) : {};
   };
   const ch = (await api("channels?part=brandingSettings,contentDetails&mine=true")).items[0];
+  if (modo !== "playlists") {
   const branding = ch.brandingSettings ?? {};
   const canal = { ...(branding.channel ?? {}), description: DESCRICAO, keywords: PALAVRAS.map((k) => (k.includes(" ") ? `"${k}"` : k)).join(" "), country: "BR", defaultLanguage: "pt" };
   if (modo === "tudo") {
@@ -62,6 +64,8 @@ for (const c of canais ?? []) {
     ]);
     const r = await fetch(`https://www.googleapis.com/upload/youtube/v3/watermarks/set?channelId=${ch.id}&uploadType=multipart`, { method: "POST", headers: { authorization: `Bearer ${acesso}`, "content-type": `multipart/related; boundary=${limite}` }, body: corpo });
     console.log(`marca d'água: ${r.ok ? "aplicada" : `falhou ${r.status} ${(await r.text()).slice(0, 200)}`}`);
+  }
+
   }
 
   const existentes = ((await api("playlists?part=snippet&mine=true&maxResults=50")).items ?? []).map((p: any) => p.snippet.title); // eslint-disable-line @typescript-eslint/no-explicit-any
