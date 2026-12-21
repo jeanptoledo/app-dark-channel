@@ -132,7 +132,7 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
   const dim = await tamanhoImagem(imagem);
   const proporcao = dim ? dim.w / dim.h : largura / altura;
   const doAcervo = await fs.stat(`${imagem}.acervo`).then(() => true, () => false);
-  const encaixar = proporcao < 0.95 || proporcao > 2.3 || (doAcervo && proporcao < 1.3);
+  const encaixar = proporcao < 0.95 || proporcao > 2.3 || (doAcervo && proporcao < 1.3) || (altura > largura && doAcervo);
   const L2 = largura * 2;
   const A2 = altura * 2;
   const base = encaixar
@@ -260,11 +260,12 @@ export async function montarFinal(op: { video: string; narracao: string; destino
   const ganho = Math.min(1, (0.5 * op.volumeMusica) / 0.18).toFixed(3);
   const a = op.musica
     ? // Ducking suave: a música abaixa uns 5 dB enquanto a voz fala e volta nas pausas; entra e sai com fade.
-      `[1:a]aresample=44100,loudnorm=I=-16:TP=-2,asplit=2[voz][chave];` +
+      // apad: o loudnorm segura ~3 s (look-ahead) e o sidechain perdia esse fim; o -t corta o silêncio extra.
+      `[1:a]aresample=44100,apad=pad_dur=4,loudnorm=I=-16:TP=-2,asplit=2[voz][chave];` +
       `[2:a]aresample=44100,loudnorm=I=-16,volume=${ganho},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
       `[mus][chave]sidechaincompress=threshold=0.05:ratio=3:attack=80:release=1200[m];` +
       `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a0]`
-    : `[1:a]aresample=44100,loudnorm=I=-16:TP=-2[a0]`;
+    : `[1:a]aresample=44100,apad=pad_dur=4,loudnorm=I=-16:TP=-2[a0]`;
   // Vinhetas dos capítulos: por cima de tudo, sem ducking.
   const fx = op.efeitos
     ? `;[${idxFx}:a]aresample=44100,volume=0.6[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]`
@@ -273,7 +274,8 @@ export async function montarFinal(op: { video: string; narracao: string; destino
     "-filter_complex", `${v};${a}${fx}`,
     "-map", "[v]", "-map", "[a]",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+    // Sem -shortest: o loudnorm segura ~3 s de áudio (look-ahead) e o -shortest cortava o fim da narração.
+    "-c:a", "aac", "-b:a", "192k", "-t", op.duracao.toFixed(3), "-movflags", "+faststart",
     path.resolve(op.destino),
   );
   await executar("ffmpeg", args.map((x) => (x === op.video || x === op.narracao || x === op.musica || x === op.efeitos ? path.resolve(x) : x)), pasta);

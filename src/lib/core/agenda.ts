@@ -35,3 +35,11 @@ export function proximoHorario(agenda: Template["agenda"], ocupados: Date[], ago
   }
   return null;
 }
+
+/** Horário dos Shorts: `dias` depois da data local de `base`, às HH:MM do fuso (nunca no passado). */
+export function horarioDoShort(fuso: string, base: Date, dias: number, horario: string, agora = new Date()): Date | null {
+  const [hh, mm] = horario.split(":").map(Number);
+  const local = new Date(base.getTime() + deslocamento(fuso, base));
+  const c = noFuso(fuso, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias, hh, mm);
+  return c.getTime() - agora.getTime() < 3600e3 ? null : c;
+}

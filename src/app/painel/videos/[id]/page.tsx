@@ -6,6 +6,7 @@ import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
 import { validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
+import type { InfoShort } from "@/lib/core/shorts";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
 import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, refazer, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
 
@@ -29,6 +30,11 @@ export default async function Video({ params, searchParams }: { params: Promise<
     v.status === "aguardando_ok" && !v.youtube_video_id
       ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}.mp4`, 4 * 3600)).data?.signedUrl ?? null
       : null;
+  const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
+  const previasShorts =
+    v.status === "aguardando_ok" && !v.youtube_video_id
+      ? await Promise.all(shorts.map(async (s) => (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${s.n}.mp4`, 4 * 3600)).data?.signedUrl ?? null))
+      : [];
   // As 3 opções de capa: link para ver e link que baixa de verdade (Content-Disposition: attachment).
   const capas = v.capa_caminho
     ? (
@@ -146,7 +152,36 @@ export default async function Video({ params, searchParams }: { params: Promise<
             <input name="nota" className="campo" placeholder="Motivo (opcional)" />
             <Botao className="botao-secundario whitespace-nowrap" mensagem="Vídeo rejeitado.">Rejeitar</Botao>
           </form>
+          <form action={reenviar.bind(null, v.id)} className="flex flex-wrap items-center gap-2 text-xs text-suave">
+            <Botao className="botao-secundario" mensagem="A produção entrou na fila de novo.">Produzir de novo</Botao>
+            <span>Remonta o vídeo e os Shorts com a versão mais nova do app, reaproveitando imagens e narração (custa centavos).</span>
+          </form>
         </div>
+      )}
+
+      {shorts.length > 0 && (
+        <section className="cartao">
+          <h2 className="mb-1 font-semibold">Shorts ({shorts.length})</h2>
+          <p className="mb-3 text-sm text-suave">
+            Cortes verticais deste vídeo. Depois do OK, sobem 1 por dia, às {String((v.canais as { template?: { shorts?: { horario?: string } } } | null)?.template?.shorts?.horario ?? "12:00")}, a partir do dia seguinte ao vídeo longo.
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {shorts.map((s, k) => (
+              <div key={s.n} className="flex flex-col gap-1 text-xs">
+                {previasShorts[k] ? (
+                  <video controls preload="metadata" playsInline className="aspect-[9/16] w-full rounded-lg bg-black object-contain" src={previasShorts[k]!} />
+                ) : null}
+                <p className="font-medium text-texto">{s.titulo}</p>
+                <p className="text-suave">{s.segundos} s · cenas {s.cenas[0] + 1} a {s.cenas[1] + 1}</p>
+                {s.youtube_id && (
+                  <a className="underline" href={linkVideo(s.youtube_id)} target="_blank" rel="noreferrer">
+                    {s.publicar_em ? `Agendado ${new Date(s.publicar_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}` : "ver no YouTube"}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {v.status === "aguardando_ok" && v.youtube_video_id && (

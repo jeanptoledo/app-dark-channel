@@ -9,6 +9,7 @@ export type ConfigBasica = {
   vozes: string[]; vozAtual: string; velocidade: number;
   reais: boolean; clipes: boolean; qtdClipes: number; estilo: string;
   volume: number; variacoes: number;
+  shorts: boolean; qtdShorts: number; horaShorts: string;
   porSemana: number; horario: string;
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
   comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
@@ -88,6 +89,14 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
         <Campo rotulo="Estilo das imagens de IA" dica="Em inglês, vale para toda imagem desenhada.">
           <textarea name="estilo" defaultValue={c.estilo} rows={3} className="campo text-xs" />
         </Campo>
+      </Secao>
+
+      <Secao titulo="Shorts">
+        <Liga nome="shorts" rotulo="Cortar Shorts verticais de cada vídeo" ligado={c.shorts} />
+        <div className="grid grid-cols-2 gap-3">
+          <Campo rotulo="Shorts por vídeo"><input name="qtdShorts" type="number" min={0} max={6} defaultValue={c.qtdShorts} className="campo" /></Campo>
+          <Campo rotulo="Horário dos Shorts" dica="1 por dia, depois do vídeo longo."><input name="horaShorts" type="time" defaultValue={c.horaShorts} className="campo" /></Campo>
+        </div>
       </Secao>
 
       <Secao titulo="Som e miniatura">

@@ -77,6 +77,14 @@ export const TemplateSchema = z.object({
     musica_sintetica: z.boolean().default(true).describe("Sem arquivo de música, gera um fundo ambiente grave com FFmpeg (grátis, sem direitos)"),
   }),
 
+  shorts: z
+    .object({
+      ativo: z.boolean().default(true).describe("Corta Shorts verticais de cada vídeo longo"),
+      quantidade: z.number().int().min(0).max(6).default(4),
+      horario: z.string().regex(/^\d{2}:\d{2}$/).default("12:00").describe("Horário de publicação dos Shorts (1 por dia depois do vídeo longo)"),
+    })
+    .default({ ativo: true, quantidade: 4, horario: "12:00" }),
+
   capa: z.object({
     estilo: z.string(),
     texto_max_palavras: z.number().int().min(1).max(8).default(4),

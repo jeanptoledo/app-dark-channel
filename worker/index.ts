@@ -6,13 +6,14 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { proximoHorario } from "../src/lib/core/agenda";
+import { horarioDoShort, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
+import { produzirShorts, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
@@ -216,9 +217,27 @@ async function tarefaProducao(t: Tarefa) {
     }
   }
 
+  // Shorts verticais cortados do vídeo (sobem ao YouTube 1 por dia depois do OK do vídeo longo).
+  let shorts: InfoShort[] = [];
+  if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
+    try {
+      progresso("Cortando os Shorts", 97);
+      const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97));
+      r.custos.push(...s.custos);
+      await garantirBucketPrevias();
+      for (const [k, arq] of s.arquivos.entries()) {
+        const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${s.shorts[k].n}.mp4`, await fs.readFile(arq), { contentType: "video/mp4", upsert: true });
+        if (error) throw new Error(`upload do Short ${s.shorts[k].n}: ${error.message}`);
+      }
+      shorts = s.shorts;
+    } catch (e) {
+      console.warn("shorts:", e instanceof Error ? e.message.slice(0, 300) : e);
+    }
+  }
+
   await db
     .from("videos")
-    .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...r.metadados, shorts }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Guarda imagens, narração, clipes e o final.mp4 (que sobe ao YouTube depois do OK).
@@ -238,7 +257,7 @@ async function tarefaProducao(t: Tarefa) {
   }
   await avisar(
     `<b>Vídeo pronto para assistir:</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.\n` +
-      `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."} Ele só vai ao YouTube quando você aprovar.`,
+      `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."}${shorts.length ? ` ${shorts.length} Shorts prontos também.` : ""} Ele só vai ao YouTube quando você aprovar.`,
     [
       [{ texto: "Assistir no painel", url: linkPainel(`/painel/videos/${v.id}`) }],
       [{ texto: "Publicar na agenda", dados: `fa:${v.id}` }, { texto: "Rejeitar", dados: `fr:${v.id}` }],
@@ -332,15 +351,68 @@ async function tarefaPublicar(t: Tarefa) {
     await db.from("videos").update({ progresso: null }).eq("id", v.id);
   }
 
-  const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
-  const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
-  await conferirCanalYoutube(canal.template, segredo.youtube_refresh_token);
-  await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
-  await registrarCustos(canal.id, v.id, [{ provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" }]);
-  await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: (quando ?? new Date()).toISOString() }).eq("id", v.id);
-
   const fmt = (d: Date) => d.toLocaleString("pt-BR", { timeZone: canal.template.agenda.fuso, dateStyle: "short", timeStyle: "short" });
-  await avisar(quando ? `Agendado para ${fmt(quando)}: ${h(v.titulo)}` : `Publicado agora: ${h(v.titulo)}\n${yt.linkVideo(v.youtube_video_id)}`);
+  // Numa nova tentativa (ex.: limite de envios nos Shorts), o vídeo longo já pode estar agendado: não agenda de novo.
+  const { data: atual } = await db.from("videos").select("status, publicar_em").eq("id", v.id).single();
+  let base: Date;
+  if ((atual?.status === "agendado" || atual?.status === "publicado") && atual.publicar_em) {
+    base = new Date(atual.publicar_em);
+  } else {
+    const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
+    const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+    await conferirCanalYoutube(canal.template, segredo.youtube_refresh_token);
+    await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
+    await registrarCustos(canal.id, v.id, [{ provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" }]);
+    base = quando ?? new Date();
+    await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: base.toISOString() }).eq("id", v.id);
+    await avisar(quando ? `Agendado para ${fmt(quando)}: ${h(v.titulo)}` : `Publicado agora: ${h(v.titulo)}\n${yt.linkVideo(v.youtube_video_id)}`);
+  }
+  await enviarShorts(canal, v.id, v.youtube_video_id, base, segredo.youtube_refresh_token, fmt);
+}
+
+/** Envia os Shorts do vídeo, um por dia depois do vídeo longo, no horário dos Shorts. Retoma de onde parou. */
+async function enviarShorts(canal: Canal, videoId: string, longo: string, base: Date, refresh: string, fmt: (d: Date) => string) {
+  const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
+  const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
+  const shorts = meta?.shorts ?? [];
+  if (!meta || !shorts.some((s) => !s.youtube_id)) return;
+  const tp = canal.template;
+  const pasta = path.join(PASTA, videoId, "shorts");
+  await fs.mkdir(pasta, { recursive: true });
+  const acesso = await yt.accessToken(refresh);
+  const feitos: string[] = [];
+  for (const s of shorts) {
+    if (s.youtube_id) continue;
+    const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
+    let arquivo = path.join(pasta, `short-${s.n}.mp4`);
+    if (!(await fs.stat(arquivo).then(() => true, () => false))) {
+      const { data: blob } = await db.storage.from("previas").download(caminho);
+      if (!blob) {
+        console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
+        continue;
+      }
+      arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
+      await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
+    }
+    const quando = horarioDoShort(tp.agenda.fuso, base, s.n, tp.shorts.horario);
+    const id = await yt.enviarVideo(acesso, arquivo, {
+      titulo: s.titulo.slice(0, 95),
+      descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
+      tags: meta.tags,
+      categoria: tp.seo.categoria_youtube,
+      idioma: tp.idioma,
+      sintetico: tp.qualidade.conteudo_sintetico,
+    });
+    await yt.publicar(acesso, id, quando, tp.qualidade.conteudo_sintetico);
+    s.youtube_id = id;
+    s.publicar_em = (quando ?? new Date()).toISOString();
+    await db.from("videos").update({ metadados: { ...meta, shorts } }).eq("id", videoId);
+    await db.storage.from("previas").remove([caminho]);
+    await registrarCustos(canal.id, videoId, [{ provedor: "youtube", item: `Short ${s.n} (envio + agendamento)`, usd: 0, quantidade: 51, unidade: "unidades de quota" }]);
+    feitos.push(`${fmt(quando ?? new Date())}: ${h(s.titulo)}`);
+  }
+  await fs.rm(pasta, { recursive: true, force: true });
+  if (feitos.length) await avisar(`<b>Shorts agendados</b> (${feitos.length}):\n${feitos.join("\n")}`);
 }
 
 const TAREFAS: Record<string, (t: Tarefa) => Promise<void>> = {

@@ -5,6 +5,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { escreverRoteiro } from "../src/lib/core/etapas";
+import { produzirShorts } from "../src/lib/core/shorts";
 import { produzirVideo } from "../src/lib/core/producao";
 import { lerTemplate, type Template } from "../src/lib/core/template";
 import { imagemTeste } from "../src/lib/provedores/imagem";
@@ -34,6 +35,9 @@ const llm = llmTeste((pedido) => {
   }
   if (s.includes("Você é o diretor de arte")) {
     return { cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })) };
+  }
+  if (s.includes("YouTube Shorts verticais")) {
+    return { shorts: [{ cena_inicio: 1, cena_fim: 4, gancho: "Uma colônia inteira sumiu", titulo: "A colônia que desapareceu em 1590", descricao: "O mistério de Roanoke." }] };
   }
   if (s.includes("checador")) return { aprovado: true, problemas: [], resumo: "Sem problemas." };
   if (s.includes("metadados")) {
@@ -70,3 +74,7 @@ console.log(`Comitê: notas ${comite.ciclos.map((c) => c.nota).join(" → ")}, $
 const r = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, (m) => console.log(`- ${m}`));
 console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
 console.log(`Título: ${r.metadados.titulo}`);
+
+const sh = await produzirShorts(t, llm, roteiro, pasta, (m) => console.log(`- ${m}`));
+if (sh.shorts.length !== 1) throw new Error("Short não foi gerado");
+console.log(`Short: ${sh.arquivos[0]} (${sh.shorts[0].segundos} s, cenas ${sh.shorts[0].cenas.join("-")})`);

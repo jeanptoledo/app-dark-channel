@@ -181,6 +181,15 @@ envia o arquivo completo ao YouTube, põe na playlist, define a capa escolhida, 
 vídeos aprovados, o que poupa o limite diário de envios do canal. Se o YouTube recusar por limite diário, o app tenta de
 novo a cada 6 horas sozinho. Para baixar o arquivo completo, há o workflow "baixar-video" (fica 1 dia; repo público).
 
+## Shorts
+
+Cada vídeo longo gera de 3 a 6 Shorts verticais (padrão 4), de 20 a 58 segundos. O Haiku escolhe trechos de cenas seguidas
+que funcionam sozinhos (abrem com um fato forte e não usam a introdução com capítulos). O app monta em 1080x1920 com as
+mesmas imagens e narração (sem custo de voz ou imagem), legenda grande, frase-gancho fixa no topo, trilha baixa e
+"Vídeo completo no canal" no fim. As prévias aparecem na página do vídeo. Depois do OK, o worker envia o vídeo longo e os
+Shorts, agendando 1 Short por dia (horário em Canais > Shorts, padrão 12:00) a partir do dia seguinte ao vídeo longo, com o
+link do vídeo completo na descrição. Se o YouTube der limite de envios, retoma de onde parou.
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).

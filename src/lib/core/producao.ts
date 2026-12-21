@@ -17,7 +17,7 @@ export type ResultadoProducao = {
 };
 
 /** Roda `fn` em todos os itens com no máximo `limite` ao mesmo tempo (as APIs limitam chamadas simultâneas). */
-async function emParalelo<T, R>(itens: T[], limite: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
+export async function emParalelo<T, R>(itens: T[], limite: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
   const resultados: R[] = new Array(itens.length);
   let proximo = 0;
   async function trabalhador() {
@@ -307,7 +307,7 @@ export async function produzirVideo(
 }
 
 /** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */
-async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number): Promise<string | undefined> {
+export async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number): Promise<string | undefined> {
   if (t.visual.musica) {
     const alvo = path.resolve(t.visual.musica);
     const info = await fs.stat(alvo).catch(() => null);

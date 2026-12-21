@@ -105,7 +105,10 @@ export async function publicarAgora(videoId: string, db = supabaseServico()) {
 }
 
 export async function rejeitarFinal(videoId: string, nota: string, db = supabaseServico()) {
-  return !!(await mudarStatus(db, videoId, "aguardando_ok", "rejeitado", { nota_revisao: nota.trim() || null }));
+  const v = await mudarStatus(db, videoId, "aguardando_ok", "rejeitado", { nota_revisao: nota.trim() || null });
+  // Libera o espaço das prévias (vídeo e Shorts) no Storage.
+  if (v) await db.storage.from("previas").remove([`${v.canal_id}/${v.id}.mp4`, ...[1, 2, 3, 4, 5, 6].map((n) => `${v.canal_id}/${v.id}-short-${n}.mp4`)]);
+  return !!v;
 }
 
 /** Produz e envia de novo (ex.: subiu no canal errado). O vídeo antigo no YouTube não é apagado. */
