@@ -27,9 +27,12 @@ export async function descartarIdeia(id: string) {
   atualizar();
 }
 
-export async function pedirPautas(canalId: string) {
+export async function pedirPautas(canalId: string, form?: FormData) {
   await exigirAdmin();
-  await fluxo.pedirPautas(canalId);
+  const foco = form
+    ? [...form.getAll("tema").map(String), ...String(form.get("outro") ?? "").split("\n")].map((x) => x.trim()).filter(Boolean).slice(0, 12)
+    : [];
+  await fluxo.pedirPautas(canalId, undefined, foco);
   atualizar();
 }
 

@@ -6,10 +6,15 @@ import { aprovarIdeia, descartarIdeia, pedirPautas } from "../acoes";
 export const metadata: Metadata = { title: "Pautas" };
 export const dynamic = "force-dynamic";
 
+function temasDe(template: unknown): string[] {
+  const t = template as { pauta?: { temas?: unknown } } | null;
+  return Array.isArray(t?.pauta?.temas) ? (t!.pauta!.temas as unknown[]).map(String) : [];
+}
+
 export default async function Pautas() {
   const db = supabaseServico();
   const [{ data: canais }, { data: ideias }] = await Promise.all([
-    db.from("canais").select("id, nome").eq("ativo", true).order("criado_em"),
+    db.from("canais").select("id, nome, template").eq("ativo", true).order("criado_em"),
     db.from("ideias").select("id, canal_id, titulo, pergunta_central, resumo, pontuacao, motivo").eq("status", "nova").order("pontuacao", { ascending: false }),
   ]);
   if (!canais?.length) return <p className="text-suave">Nenhum canal ainda. Crie um com <code>npm run canal -- criar templates/historia-misterios.yaml &quot;Nome&quot;</code>.</p>;
@@ -22,10 +27,24 @@ export default async function Pautas() {
           <section key={c.id}>
             <div className="mb-3 flex items-center gap-3">
               <h2 className="text-lg font-semibold">{c.nome}</h2>
-              <form action={pedirPautas.bind(null, c.id)} className="ml-auto">
-                <Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Elas aparecem aqui quando o worker rodar.">Gerar mais pautas</Botao>
-              </form>
             </div>
+            <form action={pedirPautas.bind(null, c.id)} className="cartao mb-4 flex flex-col gap-3">
+              <p className="text-sm font-medium">Gerar pautas</p>
+              <details className="text-sm">
+                <summary className="cursor-pointer text-suave">Escolher temas (sem escolher, usa todos os temas do canal)</summary>
+                <div className="mt-2 flex flex-col gap-2">
+                  {temasDe(c.template).map((tema) => (
+                    <label key={tema} className="flex items-start gap-2">
+                      <input type="checkbox" name="tema" value={tema} className="mt-1" />
+                      <span>{tema}</span>
+                    </label>
+                  ))}
+                </div>
+              </details>
+              <input name="outro" className="campo text-sm" placeholder="Outro assunto (opcional). Ex.: origem de ditados populares do Nordeste" />
+              <p className="text-xs text-suave">O comitê de pautas dá nota de views e de integridade e descarta o que não tem fonte confiável.</p>
+              <div><Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Elas aparecem aqui em poucos minutos.">Gerar pautas</Botao></div>
+            </form>
             {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
             <ul className="flex flex-col gap-2">
               {doCanal.map((i) => (

@@ -57,7 +57,15 @@ async function tarefaGerarIdeias(t: Tarefa) {
     db.from("videos").select("titulo").eq("canal_id", canal.id).limit(300),
   ]);
   const jaFeitos = [...(ideias ?? []), ...(videos ?? [])].map((x) => x.titulo);
-  const g = await gerarIdeias(canal.template, llmAnthropic(), jaFeitos);
+  // Temas escolhidos no painel valem só para esta rodada.
+  const foco = canal.template.pauta.foco;
+  const tp = foco.length ? { ...canal.template, pauta: { ...canal.template.pauta, temas: foco } } : canal.template;
+  if (foco.length) {
+    const { data: bruto } = await db.from("canais").select("template").eq("id", canal.id).single();
+    const t0 = bruto?.template as { pauta: Record<string, unknown> };
+    await db.from("canais").update({ template: { ...t0, pauta: { ...t0.pauta, foco: [] } } }).eq("id", canal.id);
+  }
+  const g = await gerarIdeias(tp, llmAnthropic(), jaFeitos);
   const custos = g.custos;
   let novas = g.ideias;
   try {
@@ -363,6 +371,18 @@ async function executar(t: Tarefa) {
         await db.from("videos").update({ progresso: { etapa: "Pausado: acabou a cota grátis de imagens de hoje. Continua sozinho às 21h (Brasília)", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
       }
       await avisar("A cota grátis diária de imagens da Cloudflare acabou. A produção continua sozinha depois das 21h (Brasília), aproveitando o que já foi feito.");
+      return;
+    }
+    if (/credit balance is too low/i.test(msg)) {
+      // Acabou o crédito da API da Anthropic: espera 1 h sem gastar tentativa (continua sozinho quando houver crédito).
+      await db
+        .from("tarefas")
+        .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: new Date(Date.now() + 3600_000).toISOString(), atualizado_em: new Date().toISOString() })
+        .eq("id", t.id);
+      if (t.video_id) {
+        await db.from("videos").update({ progresso: { etapa: "Pausado: acabou o crédito da API da Anthropic (Claude). Continua sozinho depois da recarga", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
+      }
+      await avisar("Acabou o crédito da API da Anthropic (Claude). Recarregue em console.anthropic.com > Billing; o app continua sozinho em até 1 hora.");
       return;
     }
     if (/uploadLimitExceeded|exceeded the number of videos/i.test(msg)) {

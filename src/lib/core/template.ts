@@ -38,6 +38,7 @@ export const TemplateSchema = z.object({
     vetados: z.array(z.string()).default([]),
     ideias_por_rodada: z.number().int().min(1).max(30).default(10),
     pesquisar_wikipedia: z.boolean().default(true),
+    foco: z.array(z.string()).default([]).describe("Temas só da próxima rodada de pautas (escolhidos no painel; o worker limpa depois)"),
   }),
 
   voz: z.object({

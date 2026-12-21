@@ -17,7 +17,12 @@ export async function enfileirar(db: Banco, tipo: TipoTarefa, alvo: { canal_id: 
   }
 }
 
-export async function pedirPautas(canalId: string, db = supabaseServico()) {
+export async function pedirPautas(canalId: string, db = supabaseServico(), foco: string[] = []) {
+  if (foco.length) {
+    const { data: canal } = await db.from("canais").select("template").eq("id", canalId).single();
+    const t = canal?.template as { pauta?: Record<string, unknown> } | undefined;
+    if (t?.pauta) await db.from("canais").update({ template: { ...t, pauta: { ...t.pauta, foco } } }).eq("id", canalId);
+  }
   const { count } = await db.from("tarefas").select("id", { count: "exact", head: true }).eq("canal_id", canalId).eq("tipo", "gerar_ideias").in("status", ["pendente", "rodando"]);
   if (count) return false;
   await enfileirar(db, "gerar_ideias", { canal_id: canalId });
