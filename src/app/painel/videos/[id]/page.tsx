@@ -25,6 +25,10 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const checagem = v.checagem as Checagem | null;
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
+  const previa =
+    v.status === "aguardando_ok" && !v.youtube_video_id
+      ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}.mp4`, 4 * 3600)).data?.signedUrl ?? null
+      : null;
   // As 3 opções de capa: link para ver e link que baixa de verdade (Content-Disposition: attachment).
   const capas = v.capa_caminho
     ? (
@@ -123,6 +127,24 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />
             <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido enviado. A nova versão do roteiro entrou na fila.">Pedir nova versão</Botao>
+          </form>
+        </div>
+      )}
+
+      {v.status === "aguardando_ok" && !v.youtube_video_id && (
+        <div className="cartao flex flex-col gap-3 border-alerta">
+          <p className="text-sm">O vídeo está pronto. Assista à prévia (qualidade reduzida, só para conferir). Ele só vai ao YouTube quando você aprovar.</p>
+          {previa ? (
+            <video controls preload="metadata" playsInline className="w-full rounded-lg bg-black" src={previa} poster={capas[0]?.ver} />
+          ) : (
+            <p className="text-sm text-suave">A prévia não está disponível. Você pode aprovar mesmo assim e assistir no YouTube depois do envio (fica privado até o horário agendado).</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <form action={aprovarFinal.bind(null, v.id)}><Botao aguarde="Mandando para o YouTube..." mensagem="Aprovado! O app vai enviar ao YouTube e agendar (uns 15 minutos).">Publicar na agenda</Botao></form>
+          </div>
+          <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
+            <input name="nota" className="campo" placeholder="Motivo (opcional)" />
+            <Botao className="botao-secundario whitespace-nowrap" mensagem="Vídeo rejeitado.">Rejeitar</Botao>
           </form>
         </div>
       )}

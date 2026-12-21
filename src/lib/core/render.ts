@@ -432,3 +432,21 @@ export async function clipeDeVideo(video: string, segundos: number, destino: str
     "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
   ]);
 }
+
+/**
+ * Prévia leve do vídeo para assistir no painel antes de enviar ao YouTube.
+ * Cabe no limite de 50 MB por arquivo do Supabase Storage grátis: a taxa de bits é calculada pela duração.
+ */
+export async function gerarPrevia(video: string, destino: string, segundos: number, limiteMb = 45) {
+  const audioK = 64;
+  const totalK = Math.floor((limiteMb * 8 * 1000) / Math.max(1, segundos));
+  const videoK = Math.max(150, Math.min(900, totalK - audioK - 20));
+  const altura = videoK >= 400 ? 480 : 360;
+  await executar("ffmpeg", [
+    "-y", "-loglevel", "error", "-i", video,
+    "-vf", `scale=-2:${altura}`, "-c:v", "libx264", "-preset", "veryfast",
+    "-b:v", `${videoK}k`, "-maxrate", `${videoK}k`, "-bufsize", `${videoK * 2}k`,
+    "-c:a", "aac", "-b:a", `${audioK}k`, "-ac", "1", "-movflags", "+faststart", destino,
+  ]);
+  return destino;
+}

@@ -12,7 +12,8 @@ import { escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/
 import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
-import type { Checagem, Custo, Roteiro } from "../src/lib/core/tipos";
+import { gerarPrevia } from "../src/lib/core/render";
+import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
@@ -182,71 +183,137 @@ async function tarefaProducao(t: Tarefa) {
     await db.storage.from("capas").upload(`${canal.id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
   }
 
-  progresso("Enviando ao YouTube (privado)", 95);
-  const acesso = await yt.accessToken(segredo.youtube_refresh_token);
-  let videoId = v.youtube_video_id as string | null;
-  if (!videoId) {
-    videoId = await yt.enviarVideo(acesso, r.video, {
-      titulo: r.metadados.titulo,
-      descricao: r.metadados.descricao,
-      tags: r.metadados.tags,
-      categoria: tp.seo.categoria_youtube,
-      idioma: tp.idioma,
-      sintetico: tp.qualidade.conteudo_sintetico,
-    });
-    await db.from("videos").update({ youtube_video_id: videoId }).eq("id", v.id);
-  }
-  // Playlist por tema (o Haiku escolhe entre as playlists do canal).
-  try {
-    const lista = await yt.listarPlaylists(acesso);
-    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, r.metadados.titulo, r.metadados.descricao.slice(0, 600), lista.map((p) => p.titulo));
-    if (esc.custo) r.custos.push(esc.custo);
-    if (esc.indice >= 0) {
-      await yt.adicionarNaPlaylist(acesso, lista[esc.indice].id, videoId);
-      console.log(`  playlist: ${lista[esc.indice].titulo}`);
+  // Prévia leve no painel: o vídeo só vai ao YouTube depois do seu OK (economiza envios do limite diário do canal).
+  progresso("Gerando a prévia para o painel", 96);
+  let temPrevia = false;
+  if (!v.youtube_video_id) {
+    try {
+      const previa = await gerarPrevia(r.video, path.join(pasta, "previa.mp4"), r.duracaoTotal);
+      await garantirBucketPrevias();
+      const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}.mp4`, await fs.readFile(previa), { contentType: "video/mp4", upsert: true });
+      if (error) throw new Error(error.message);
+      temPrevia = true;
+      await fs.rm(previa, { force: true });
+    } catch (e) {
+      console.warn("prévia:", e instanceof Error ? e.message.slice(0, 200) : e);
     }
-  } catch (e) {
-    console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
-  }
-  let avisoCapa = "";
-  try {
-    await yt.definirCapa(acesso, videoId, r.capa);
-  } catch (e) {
-    avisoCapa = "\nA capa não subiu (o canal precisa estar verificado por telefone em youtube.com/verify).";
-    console.warn(e);
   }
 
   await db
     .from("videos")
     .update({ metadados: r.metadados, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
-  // Quota do YouTube (grátis): videos.insert 1 unidade (limite de 100 envios/dia) + thumbnails.set 50. Total diário: 10.000.
-  r.custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });
   await registrarCustos(canal.id, v.id, r.custos);
-  // Guarda imagens, narração e clipes por 3 dias: "Só produzir de novo" remonta sem pagar de novo.
-  // Apaga só o que é pesado e se refaz rápido (montagem); fica o que custa dinheiro (imagens, narração, clipes).
-  for (const n of await fs.readdir(pasta).catch(() => [] as string[])) {
-    if (/^(clipe-\d+\.mp4|video-mudo\.mp4|final\.mp4|narracao\.wav|vinhetas\.wav|cena-\d+-pausa.*)$/.test(n)) await fs.rm(path.join(pasta, n), { force: true });
-  }
+  // Guarda imagens, narração, clipes e o final.mp4 (que sobe ao YouTube depois do OK).
+  await limparPesados(pasta, true);
 
   const { data: soma } = await db.from("custos").select("usd").eq("video_id", v.id);
   const total = (soma ?? []).reduce((a, x) => a + Number(x.usd), 0);
+  if (v.youtube_video_id) {
+    await avisar(
+      `<b>Vídeo pronto:</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.\nAssista e dê o OK para publicar.`,
+      [
+        [{ texto: "Assistir", url: yt.linkVideo(v.youtube_video_id) }],
+        [{ texto: "Publicar na agenda", dados: `fa:${v.id}` }, { texto: "Rejeitar", dados: `fr:${v.id}` }],
+      ],
+    );
+    return;
+  }
   await avisar(
-    `<b>Vídeo no YouTube (privado):</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.${avisoCapa}\nAssista e dê o OK para publicar.`,
+    `<b>Vídeo pronto para assistir:</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.\n` +
+      `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."} Ele só vai ao YouTube quando você aprovar.`,
     [
-      [{ texto: "Assistir", url: yt.linkVideo(videoId) }, { texto: "Abrir no Studio", url: yt.linkStudio(videoId) }],
+      [{ texto: "Assistir no painel", url: linkPainel(`/painel/videos/${v.id}`) }],
       [{ texto: "Publicar na agenda", dados: `fa:${v.id}` }, { texto: "Rejeitar", dados: `fr:${v.id}` }],
     ],
   );
 }
 
+async function garantirBucketPrevias() {
+  const { data } = await db.storage.getBucket("previas");
+  if (!data) await db.storage.createBucket("previas", { public: false, fileSizeLimit: "50MB" });
+}
+
+/** Apaga o que é pesado e se refaz rápido (montagem); fica o que custa dinheiro (imagens, narração, clipes). */
+async function limparPesados(pasta: string, manterFinal: boolean) {
+  for (const n of await fs.readdir(pasta).catch(() => [] as string[])) {
+    if (manterFinal && n === "final.mp4") continue;
+    if (/^(clipe-\d+\.mp4|video-mudo\.mp4|final\.mp4|previa\.mp4|narracao\.wav|vinhetas\.wav|cena-\d+-pausa.*)$/.test(n)) await fs.rm(path.join(pasta, n), { force: true });
+  }
+}
+
+/** Envia o final.mp4 ao YouTube (privado), põe na playlist do tema e define a capa. Devolve o id do vídeo. */
+async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, arquivo: string, meta: Metadados, capa: string | null, custos: Custo[], acesso: string) {
+  const ytId = await yt.enviarVideo(acesso, arquivo, {
+    titulo: meta.titulo,
+    descricao: meta.descricao,
+    tags: meta.tags,
+    categoria: tp.seo.categoria_youtube,
+    idioma: tp.idioma,
+    sintetico: tp.qualidade.conteudo_sintetico,
+  });
+  await db.from("videos").update({ youtube_video_id: ytId }).eq("id", videoId);
+  try {
+    const lista = await yt.listarPlaylists(acesso);
+    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
+    if (esc.custo) custos.push(esc.custo);
+    if (esc.indice >= 0) {
+      await yt.adicionarNaPlaylist(acesso, lista[esc.indice].id, ytId);
+      console.log(`  playlist: ${lista[esc.indice].titulo}`);
+    }
+  } catch (e) {
+    console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
+  }
+  if (capa) {
+    try {
+      await yt.definirCapa(acesso, ytId, capa);
+    } catch (e) {
+      console.warn("capa:", e instanceof Error ? e.message.slice(0, 200) : e);
+    }
+  }
+  // Quota do YouTube (grátis): videos.insert + thumbnails.set.
+  custos.push({ provedor: "youtube", item: "envio + capa", usd: 0, quantidade: 51, unidade: "unidades de quota" });
+  void canalId;
+  return ytId;
+}
+
 // ---------------------------------------------------------------- 8. Publicação depois do OK
 async function tarefaPublicar(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
-  const { data: v } = await db.from("videos").select("id, titulo, youtube_video_id").eq("id", t.video_id!).single();
-  if (!v?.youtube_video_id) throw new Error("Vídeo ainda não foi enviado ao YouTube");
+  const { data: v } = await db.from("videos").select("id, titulo, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
+  if (!v) throw new Error("Vídeo não encontrado");
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado");
+
+  if (!v.youtube_video_id) {
+    // Aprovado pela prévia: agora sim envia o arquivo completo ao YouTube.
+    await conferirCanalYoutube(canal.template, segredo.youtube_refresh_token);
+    const pasta = path.join(PASTA, v.id);
+    const progresso = medidorDeProgresso(v.id);
+    let arquivo = path.join(pasta, "final.mp4");
+    const custos: Custo[] = [];
+    if (!(await fs.stat(arquivo).then(() => true, () => false))) {
+      // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
+      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, criarProvedores(canal.template, v.voz, v.clipes), pasta, progresso);
+      arquivo = r.video;
+      custos.push(...r.custos);
+    }
+    progresso("Enviando ao YouTube", 95);
+    let capa: string | null = null;
+    if (v.capa_caminho) {
+      const { data: blob } = await db.storage.from("capas").download(String(v.capa_caminho));
+      if (blob) {
+        capa = path.join(pasta, "capa-escolhida.jpg");
+        await fs.writeFile(capa, Buffer.from(await blob.arrayBuffer()));
+      }
+    }
+    const acesso = await yt.accessToken(segredo.youtube_refresh_token);
+    v.youtube_video_id = await enviarAoYoutube(canal.id, canal.template, v.id, arquivo, v.metadados as Metadados, capa, custos, acesso);
+    await registrarCustos(canal.id, v.id, custos);
+    await limparPesados(pasta, false);
+    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`]);
+    await db.from("videos").update({ progresso: null }).eq("id", v.id);
+  }
 
   const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
   const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));

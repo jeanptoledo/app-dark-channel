@@ -58,6 +58,13 @@ export async function pedirNovoRoteiro(videoId: string, nota: string, db = supab
 export async function aprovarFinal(videoId: string, db = supabaseServico()) {
   const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando");
   if (!v) return false;
+  // Aprovado pela prévia: o arquivo completo está no worker, que envia ao YouTube e agenda.
+  const { data: atual } = await db.from("videos").select("youtube_video_id").eq("id", v.id).single();
+  if (!atual?.youtube_video_id) {
+    await db.from("videos").update({ progresso: { etapa: "Na fila para enviar ao YouTube", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
+    await enfileirar(db, "publicar", { canal_id: v.canal_id, video_id: v.id });
+    return true;
+  }
   // Publicar/agendar é só uma chamada à API do YouTube: faz na hora, sem esperar o worker.
   // Se der algum erro aqui, cai na fila e o worker tenta de novo.
   try {

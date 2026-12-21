@@ -173,6 +173,14 @@ sem erro grave de fatos, depois a de maior nota. No fim, o diretor de arte escol
 - Onde configurar: Canais, seção "Comitê editorial do roteiro" (ligar/desligar, ciclos, nota para aprovar, diretor de arte).
 - Custo: cerca de US$ 0,15 por ciclo (Sonnet) e uns US$ 0,05 do diretor de arte. O roteiro leva de 5 a 15 minutos.
 
+## Prévia antes do YouTube
+
+O vídeo pronto não sobe mais direto ao YouTube. O worker gera uma prévia leve (360p ou 480p, até 45 MB) e guarda no
+Supabase Storage (bucket "previas", privado). Na página do vídeo aparece o player. Ao tocar em "Publicar na agenda", o worker
+envia o arquivo completo ao YouTube, põe na playlist, define a capa escolhida, agenda e apaga a prévia. Assim só sobem
+vídeos aprovados, o que poupa o limite diário de envios do canal. Se o YouTube recusar por limite diário, o app tenta de
+novo a cada 6 horas sozinho. Para baixar o arquivo completo, há o workflow "baixar-video" (fica 1 dia; repo público).
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).
