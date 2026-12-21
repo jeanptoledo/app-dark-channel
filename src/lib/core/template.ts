@@ -96,6 +96,14 @@ export const TemplateSchema = z.object({
   qualidade: z.object({
     exigir_fontes: z.boolean().default(true),
     checagem_de_fatos: z.boolean().default(true),
+    comite: z
+      .object({
+        ativo: z.boolean().default(true).describe("Comitê editorial avalia o roteiro e pede melhorias antes de você ler"),
+        ciclos: z.number().int().min(0).max(4).default(2).describe("Máximo de reescritas pedidas pelo comitê"),
+        nota_minima: z.number().min(0).max(10).default(8.5).describe("Nota que encerra os ciclos"),
+        imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
+      })
+      .default({ ativo: true, ciclos: 2, nota_minima: 8.5, imagens: true }),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),
 

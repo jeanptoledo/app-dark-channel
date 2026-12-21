@@ -59,7 +59,11 @@ export async function produzirVideo(
   const arquivoBuscas = path.join(pasta, "buscas.json");
   if (p.acervo) {
     if (await existe(arquivoBuscas)) buscas = JSON.parse(await fs.readFile(arquivoBuscas, "utf8"));
-    else {
+    else if (roteiro.cenas.some((c) => c.busca !== undefined)) {
+      // O diretor de arte do comitê já recomendou as buscas de cada cena.
+      buscas = roteiro.cenas.map((c) => (c.busca ?? "").trim());
+      await fs.writeFile(arquivoBuscas, JSON.stringify(buscas));
+    } else {
       progresso("Procurando imagens reais da história", 0);
       const b = await sugerirBuscas(t, p.llm, roteiro);
       buscas = b.buscas;

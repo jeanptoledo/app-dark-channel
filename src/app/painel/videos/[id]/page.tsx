@@ -191,6 +191,39 @@ export default async function Video({ params, searchParams }: { params: Promise<
         </section>
       )}
 
+      {checagem?.comite && checagem.comite.ciclos.length > 0 && (
+        <section className="cartao">
+          <h2 className="mb-2 font-semibold">
+            Comitê editorial{" "}
+            <span className={`text-sm ${checagem.comite.aprovado ? "text-ok" : "text-alerta"}`}>
+              notas {checagem.comite.ciclos.map((c) => c.nota.toFixed(1)).join(" → ")}
+              {checagem.comite.aprovado ? " (aprovado)" : " (limite de ciclos)"}
+            </span>
+          </h2>
+          <p className="mb-3 text-sm text-suave">
+            {checagem.comite.ciclos.length} versão(ões) avaliada(s). {checagem.comite.imagens} cena(s) com imagem real recomendada pelo diretor de arte.
+          </p>
+          {checagem.comite.ciclos.map((c) => (
+            <details key={c.versao} className="mb-2 text-sm" open={c.versao === checagem.comite!.ciclos.length}>
+              <summary className="cursor-pointer font-medium">Versão {c.versao}: nota {c.nota.toFixed(1)}</summary>
+              <p className="my-2 text-suave">{c.resumo}</p>
+              <ul className="flex flex-col gap-2">
+                {c.membros.map((m) => (
+                  <li key={m.membro} className="border-l-2 border-linha pl-3">
+                    <span className="font-medium">{m.membro}</span> <span className="text-suave">({m.nota.toFixed(1)})</span>: {m.pontos_fortes}
+                    {m.melhorias.length > 0 && (
+                      <ul className="mt-1 list-disc pl-5 text-suave">
+                        {m.melhorias.map((x, i) => <li key={i}>{x}</li>)}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </section>
+      )}
+
       {checagem && (
         <section className="cartao">
           <h2 className="mb-2 font-semibold">Checagem de fatos {checagem.aprovado ? <span className="text-sm text-ok">sem erro grave</span> : <span className="text-sm text-destaque">com problemas</span>}</h2>
@@ -213,7 +246,8 @@ export default async function Video({ params, searchParams }: { params: Promise<
               <li key={i} className="cartao">
                 <p className="text-xs text-suave">Cena {i + 1}</p>
                 <p className="mt-1 leading-relaxed">{c.narracao}</p>
-                <p className="mt-2 text-xs italic text-suave">Imagem: {c.imagem}</p>
+                {c.busca ? <p className="mt-2 text-xs text-suave">Imagem real (acervo): {c.busca}</p> : null}
+                <p className="mt-1 text-xs italic text-suave">Imagem{c.busca ? " (se o acervo não tiver)" : ""}: {c.imagem}</p>
               </li>
             ))}
           </ol>

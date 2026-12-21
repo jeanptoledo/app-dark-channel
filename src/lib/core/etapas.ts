@@ -8,7 +8,9 @@ import {
   ListaIdeiasSchema,
   MetadadosSchema,
   RoteiroSchema,
+  ParecerComiteSchema,
   type Checagem,
+  type Comite,
   type Custo,
   type Ideia,
   type Metadados,
@@ -58,21 +60,100 @@ Ordene da melhor para a pior pontuação.`;
 
 // ---------------------------------------------------------------- 2. Roteiro
 
-export type Revisao = { nota: string; roteiroAnterior: Roteiro };
+export type Revisao = { nota: string; roteiroAnterior: Roteiro; origem?: "dono" | "comite" };
+type IdeiaBase = Pick<Ideia, "titulo" | "pergunta_central" | "resumo">;
 
+/**
+ * Roteiro completo: o Sonnet escreve, o checador confere os fatos e o comitê editorial avalia e pede melhorias
+ * (até `qualidade.comite.ciclos` reescritas ou até a nota mínima). No fim, o diretor de arte recomenda a imagem de cada cena.
+ */
 export async function escreverRoteiro(
   t: Template,
   llm: Llm,
-  ideia: Pick<Ideia, "titulo" | "pergunta_central" | "resumo">,
+  ideia: IdeiaBase,
   material: Material,
   revisao?: Revisao,
+  aviso?: (etapa: string) => void,
 ): Promise<{ roteiro: Roteiro; checagem: Checagem | null; custos: Custo[] }> {
+  const custos: Custo[] = [];
+  const cfg = t.qualidade.comite;
+  aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
+  let roteiro = await redigir(t, llm, ideia, material, custos, revisao);
+  const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false } : undefined;
+  let melhor: { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number } | null = null;
+
+  for (let ciclo = 0; ; ciclo++) {
+    let checagem: Checagem | null = null;
+    if (t.qualidade.checagem_de_fatos && material.texto) {
+      aviso?.(`Checando os fatos (versão ${ciclo + 1})`);
+      const c = await checarRoteiro(t, llm, roteiro, material);
+      checagem = c.checagem;
+      custos.push(c.custo);
+    }
+    const graves = checagem?.problemas.filter((p) => p.gravidade === "alta") ?? [];
+    if (!comite) {
+      melhor = { roteiro, checagem, nota: 0, graves: graves.length };
+      break;
+    }
+    aviso?.(`Comitê avaliando a versão ${ciclo + 1}`);
+    const parecer = await avaliarRoteiro(t, llm, roteiro, material, checagem);
+    custos.push(parecer.custo);
+    const p = parecer.parecer;
+    comite.ciclos.push({ versao: ciclo + 1, nota: p.nota_geral, resumo: p.resumo, membros: p.membros });
+    // Fica com a melhor versão: primeiro a sem erro grave, depois a de maior nota.
+    if (!melhor || graves.length < melhor.graves || (graves.length === melhor.graves && p.nota_geral >= melhor.nota)) {
+      melhor = { roteiro, checagem, nota: p.nota_geral, graves: graves.length };
+    }
+    if (p.nota_geral >= cfg.nota_minima && graves.length === 0) {
+      comite.aprovado = true;
+      break;
+    }
+    if (ciclo >= cfg.ciclos) break;
+    aviso?.(`Reescrevendo com as melhorias do comitê (ciclo ${ciclo + 1} de ${cfg.ciclos})`);
+    const pedidos = [
+      ...graves.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
+      ...p.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
+    ];
+    const nota = `Nota da versão anterior: ${p.nota_geral}/10. ${p.resumo}\nPedidos do comitê:\n${lista(pedidos)}\n` +
+      `Pontos fortes que devem ser mantidos:\n${lista(p.membros.map((m) => `${m.membro}: ${m.pontos_fortes}`))}`;
+    try {
+      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: roteiro, origem: "comite" });
+    } catch (e) {
+      console.warn(`  reescrita do comitê falhou, fica a melhor versão: ${(e as Error).message}`);
+      break;
+    }
+  }
+
+  roteiro = melhor!.roteiro;
+  let checagem = melhor!.checagem;
+  if (comite) {
+    if (cfg.imagens) {
+      aviso?.("Diretor de arte escolhendo as imagens das cenas");
+      try {
+        const arte = await dirigirArte(t, llm, roteiro);
+        custos.push(arte.custo);
+        roteiro = arte.roteiro;
+        comite.imagens = roteiro.cenas.filter((c) => c.busca).length;
+      } catch (e) {
+        console.warn(`  diretor de arte falhou (a produção escolhe as imagens): ${(e as Error).message}`);
+      }
+    }
+    checagem = { ...(checagem ?? { aprovado: true, problemas: [], resumo: "Checagem de fatos desligada." }), comite };
+  }
+  return { roteiro, checagem, custos };
+}
+
+async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], revisao?: Revisao): Promise<Roteiro> {
   const palavras = palavrasAlvo(t);
   const cenas = cenasAlvo(t);
-  const pedidoRevisao = revisao
-    ? `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`
-    : "";
-
+  const pedidoRevisao = !revisao
+    ? ""
+    : revisao.origem === "comite"
+      ? `\n\nEsta é uma NOVA VERSÃO. O comitê editorial do canal avaliou a versão anterior. Aplique todos os pedidos abaixo,
+mantendo os pontos fortes e todas as regras acima (fatos só do material, estrutura, capítulos, tamanho).
+${revisao.nota}
+Versão anterior (JSON):\n${JSON.stringify({ ...revisao.roteiroAnterior, cenas: revisao.roteiroAnterior.cenas.map(({ busca: _b, ...c }) => c) })}`
+      : `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`;
   const prompt = `Escreva o roteiro completo de um vídeo sobre:
 Título provisório: ${ideia.titulo}
 Pergunta central: ${ideia.pergunta_central}
@@ -113,25 +194,18 @@ Em "fontes", liste apenas URLs que aparecem no material.
 ${material.texto || "(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"}
 </material_de_pesquisa>${pedidoRevisao}`;
 
-  const custos: Custo[] = [];
   const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RoteiroSchema, maxTokens: 48000 });
   custos.push(r.custo);
 
   // Só valem fontes que estavam no material de pesquisa.
   const permitidas = new Set(material.fontes.map((f) => f.url));
-  const roteiro: Roteiro = { ...r.dados, fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
+  const roteiro: Roteiro = { ...r.dados, cenas: r.dados.cenas.map(({ busca: _b, ...c }) => c), fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
   if (!roteiro.fontes.length) roteiro.fontes = material.fontes;
   if (t.qualidade.exigir_fontes && !roteiro.fontes.length) {
     throw new Error("Roteiro sem fontes: a pesquisa não achou material. Escolha outra pauta ou adicione termos de busca.");
   }
 
-  let checagem: Checagem | null = null;
-  if (t.qualidade.checagem_de_fatos && material.texto) {
-    const c = await checarRoteiro(t, llm, roteiro, material);
-    checagem = c.checagem;
-    custos.push(c.custo);
-  }
-  return { roteiro, checagem, custos };
+  return roteiro;
 }
 
 export async function checarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material) {
@@ -148,6 +222,79 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
 </roteiro>`;
   const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: ChecagemSchema, maxTokens: 16000 });
   return { checagem: dados, custo };
+}
+
+function roteiroNumerado(roteiro: Roteiro) {
+  return roteiro.cenas
+    .map((c, i) => `[${i + 1}]${c.capitulo ? ` (capítulo: ${c.capitulo})` : ""}${c.ano ? ` (ano: ${c.ano})` : ""} ${c.narracao}\n    imagem: ${c.imagem}`)
+    .join("\n");
+}
+
+/** Comitê editorial: quatro especialistas dão nota e pedidos concretos de melhoria. */
+export async function avaliarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null) {
+  const prompt = `Você conduz o COMITÊ EDITORIAL do canal. Avalie o roteiro abaixo com o olhar de cada membro, de forma exigente:
+nota 10 = pronto para publicar num grande canal de história; 8 = bom, com ajustes; abaixo de 7 = precisa de reescrita.
+
+Membros (avalie todos, nesta ordem):
+1. "Historiador": precisão e honestidade. Afirmações batem com o material? Teorias e lendas estão marcadas como tais?
+   Lacunas viraram perguntas ao ouvinte em vez de suposições? Falta algum fato forte do material que enriqueceria a história?
+2. "Roteirista de retenção": o gancho prende nos primeiros 20 segundos? O ritmo avança sem barriga? Há viradas e perguntas
+   que seguram até o fim? O final entrega e deixa vontade de ver outro vídeo? A chamada final soa natural?
+3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
+   entre cenas e capítulos, introdução com capítulos natural, nada de frases proibidas, datas e números fáceis de acompanhar.
+4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
+   As descrições de imagem são específicas, variadas e coerentes com a época? Aponte cenas abstratas demais para ilustrar.
+
+Para cada membro: nota, pontos fortes e melhorias. Cada melhoria é um pedido concreto e aplicável que cita a cena ("[12] ..."),
+no máximo 6 por membro, só o que realmente aumenta a qualidade. Não peça para mudar a duração, a estrutura obrigatória
+nem para inventar fatos fora do material. A nota geral não é a média: reflete o vídeo como um todo.
+${checagem?.problemas.length ? `\nO checador de fatos apontou:\n${lista(checagem.problemas.map((p) => `(${p.gravidade}) "${p.trecho}": ${p.problema}`))}\n` : ""}
+<material_de_pesquisa>
+${material.texto || "(sem material)"}
+</material_de_pesquisa>
+
+<roteiro titulo="${roteiro.titulo}">
+${roteiroNumerado(roteiro)}
+</roteiro>`;
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ParecerComiteSchema, maxTokens: 16000 });
+  return { parecer: dados, custo };
+}
+
+const ArteSchema = z.object({
+  cenas: z.array(
+    z.object({
+      busca: z.string().describe("1 a 5 palavras para achar uma imagem REAL no Wikimedia Commons, ou vazio"),
+      imagem: z.string().describe("Descrição visual em inglês para a IA desenhar, estilo pintura histórica"),
+    }),
+  ).describe("Um item por cena, na mesma ordem"),
+});
+
+/**
+ * Diretor de arte: para cada cena, recomenda a imagem real do acervo (termos de busca) e reescreve a descrição
+ * para a IA, com coerência de época e variedade de planos.
+ */
+export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro): Promise<{ roteiro: Roteiro; custo: Custo }> {
+  const prompt = `Você é o diretor de arte do canal. Planeje a imagem de cada cena do roteiro abaixo.
+
+Para cada cena:
+- "busca": de 1 a 5 palavras para achar no Wikimedia Commons uma imagem REAL ligada ao que a narração cita: pessoa histórica,
+  lugar, construção, objeto, mapa, documento ou evento (com ano, se ajudar). Use nomes próprios como aparecem em acervos
+  (ex.: "Vila Rica Ouro Preto", "Aleijadinho", "mapa Capitania Minas Gerais 1778"). Nunca palavras genéricas sozinhas
+  ("ouro", "rio", "floresta", "mina"), que trazem fotos sem relação. Meta: busca em cerca de 2 de cada 3 cenas,
+  priorizando as cenas que citam algo concreto. Vazio quando a cena é só clima ou emoção.
+- "imagem": descrição em inglês para a IA desenhar caso o acervo não tenha nada: concreta (lugar, época, objetos, luz,
+  enquadramento), em estilo de pintura histórica, coerente com a época e a região da história, sem pessoas famosas
+  reconhecíveis e sem texto. Varie os planos (geral, médio, detalhe) e evite repetir a mesma composição em cenas seguidas.
+
+Devolva exatamente ${roteiro.cenas.length} itens, na ordem das cenas.
+
+<roteiro titulo="${roteiro.titulo}">
+${roteiroNumerado(roteiro)}
+</roteiro>`;
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ArteSchema, maxTokens: 32000 });
+  if (dados.cenas.length !== roteiro.cenas.length) throw new Error(`diretor de arte devolveu ${dados.cenas.length} de ${roteiro.cenas.length} cenas`);
+  const cenas = roteiro.cenas.map((c, i) => ({ ...c, busca: dados.cenas[i].busca.trim(), imagem: dados.cenas[i].imagem.trim() || c.imagem }));
+  return { roteiro: { ...roteiro, cenas }, custo };
 }
 
 // ---------------------------------------------------------------- 6. Capa e SEO

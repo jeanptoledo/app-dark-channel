@@ -160,6 +160,19 @@ Cada vídeo abre com 3 segundos só de música e vinheta; o narrador fala o tít
 
 GitHub → Actions → **relatorio** → Run workflow, com o início do id do vídeo (aparece no endereço da página do vídeo). Mostra o custo por API, em que minuto entram os clipes animados e o começo do roteiro.
 
+## Comitê editorial do roteiro
+
+Depois que o roteiro é escrito, um comitê de quatro especialistas (historiador, roteirista de retenção, editor de narração e
+diretor de arte) dá nota de 0 a 10 e pede melhorias concretas, cena por cena. O roteiro é reescrito com esses pedidos e
+avaliado de novo, até atingir a nota mínima (padrão 8,5) ou o máximo de ciclos (padrão 2). Fica a melhor versão: primeiro a
+sem erro grave de fatos, depois a de maior nota. No fim, o diretor de arte escolhe a imagem de cada cena: a busca no acervo
+(Wikimedia Commons) e a descrição para a IA, caso o acervo não tenha nada.
+
+- Onde ver: página do vídeo, cartão "Comitê editorial" (notas de cada versão e pedidos de cada membro). Em cada cena aparece
+  a imagem real recomendada.
+- Onde configurar: Canais, seção "Comitê editorial do roteiro" (ligar/desligar, ciclos, nota para aprovar, diretor de arte).
+- Custo: cerca de US$ 0,15 por ciclo (Sonnet) e uns US$ 0,05 do diretor de arte. O roteiro leva de 5 a 15 minutos.
+
 ## Uso diário
 
 1. O worker mantém pelo menos 3 pautas novas por canal. Escolha uma em **Pautas** ou no Telegram (**Produzir**).

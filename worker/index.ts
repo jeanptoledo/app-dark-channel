@@ -86,13 +86,18 @@ async function tarefaRoteiro(t: Tarefa) {
   const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[] } | null;
   const base = ideia ?? { titulo: v.titulo, pergunta_central: "", resumo: "", termos_de_busca: [] };
   const tp = canal.template;
-  await db.from("videos").update({ progresso: { etapa: "Pesquisando e escrevendo o roteiro (3 a 8 min)", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
+  await db.from("videos").update({ progresso: { etapa: "Pesquisando e escrevendo o roteiro (5 a 15 min com o comitê)", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
 
   const material = tp.pauta.pesquisar_wikipedia
     ? await pesquisarWikipedia(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
     : { fontes: [], texto: "" };
   const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
-  const { roteiro, checagem, custos } = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao);
+  const inicioRoteiro = new Date().toISOString();
+  const aviso = (etapa: string) => {
+    console.log(`  [${v.id.slice(0, 8)}] ${etapa}`);
+    void db.from("videos").update({ progresso: { etapa, pct: null, inicio: inicioRoteiro } }).eq("id", v.id).then(() => {});
+  };
+  const { roteiro, checagem, custos } = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao, aviso);
 
   await db
     .from("videos")
@@ -109,6 +114,12 @@ async function tarefaRoteiro(t: Tarefa) {
   await avisar(
     `<b>Roteiro pronto:</b> ${h(roteiro.titulo)}\n${roteiro.cenas.length} cenas, ${palavras} palavras, ${roteiro.fontes.length} fontes, ${usd(somar(custos))}.\n` +
       (checagem ? `Checagem: ${checagem.aprovado ? "sem erro grave" : `${graves} problema(s) grave(s)`}. ${h(checagem.resumo)}` : "") +
+      ((checagem as Checagem | null)?.comite
+        ? (() => {
+            const c = (checagem as Checagem).comite!;
+            return `\nComitê: ${c.ciclos.map((x) => x.nota.toFixed(1)).join(" → ")} (${c.ciclos.length} versão(ões))${c.aprovado ? ", aprovado" : ""}. ${c.imagens} imagens reais recomendadas.`;
+          })()
+        : "") +
       `\n\n<i>${h(roteiro.cenas[0]?.narracao ?? "")}</i>`,
     [
       [{ texto: "Ler no painel", url: linkPainel(`/painel/videos/${v.id}`) }],

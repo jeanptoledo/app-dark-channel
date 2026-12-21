@@ -126,7 +126,7 @@ export async function salvarConfiguracoes(canalId: string, _: string | null, for
   t.capa = { ...t.capa, variacoes: num("variacoes") };
   t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
   t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
-  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem") };
+  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), imagens: liga("arte") } };
   t.pauta = { ...t.pauta, ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };
   try {
     const valido = validarTemplate(t);

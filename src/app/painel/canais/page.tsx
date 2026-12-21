@@ -19,6 +19,7 @@ function configDe(bruto: unknown): ConfigBasica | null {
       volume: t.visual.volume_musica, variacoes: t.capa.variacoes,
       porSemana: t.agenda.videos_por_semana, horario: t.agenda.horario_publicacao,
       aprovaPauta: t.aprovacao.pauta, aprovaRoteiro: t.aprovacao.roteiro, checagem: t.qualidade.checagem_de_fatos,
+      comite: t.qualidade.comite.ativo, ciclos: t.qualidade.comite.ciclos, notaMinima: t.qualidade.comite.nota_minima, arte: t.qualidade.comite.imagens,
       ideias: t.pauta.ideias_por_rodada, temas: t.pauta.temas.join("\n"), vetados: t.pauta.vetados.join("\n"),
     };
   } catch {

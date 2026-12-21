@@ -24,8 +24,17 @@ const material = {
   texto: "### Colônia de Roanoke\nEm 1587, cerca de 115 colonos ingleses chegaram à ilha de Roanoke. Em 1590 a colônia estava vazia; a palavra CROATOAN estava gravada num poste.",
 };
 
+let avaliacoes = 0;
 const llm = llmTeste((pedido) => {
   const s = pedido.sistema + pedido.prompt;
+  if (s.includes("Você conduz o COMITÊ EDITORIAL")) {
+    avaliacoes++;
+    const nota = avaliacoes === 1 ? 7 : 9;
+    return { membros: [{ membro: "Roteirista de retenção", nota, pontos_fortes: "Bom gancho.", melhorias: nota < 8 ? ["[1] Abrir com a palavra no poste."] : [] }], nota_geral: nota, resumo: `Nota ${nota}.` };
+  }
+  if (s.includes("Você é o diretor de arte")) {
+    return { cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })) };
+  }
   if (s.includes("checador")) return { aprovado: true, problemas: [], resumo: "Sem problemas." };
   if (s.includes("metadados")) {
     return {
@@ -53,6 +62,11 @@ await fs.rm(pasta, { recursive: true, force: true });
 const ideia = { titulo: "Roanoke", pergunta_central: "Para onde foram os colonos?", resumo: "Colônia inglesa desaparecida em 1590." };
 const { roteiro, checagem } = await escreverRoteiro(t, llm, ideia, material);
 console.log(`Roteiro: ${roteiro.cenas.length} cenas, checagem: ${checagem?.resumo}`);
+const comite = checagem?.comite;
+if (!comite || comite.ciclos.map((c) => c.nota).join(",") !== "7,9" || !comite.aprovado || comite.imagens !== 1 || roteiro.cenas[1].busca !== "Roanoke Island 1590") {
+  throw new Error(`Comitê não funcionou como esperado: ${JSON.stringify(comite)}`);
+}
+console.log(`Comitê: notas ${comite.ciclos.map((c) => c.nota).join(" → ")}, ${comite.imagens} imagem real recomendada`);
 const r = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, (m) => console.log(`- ${m}`));
 console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
 console.log(`Título: ${r.metadados.titulo}`);

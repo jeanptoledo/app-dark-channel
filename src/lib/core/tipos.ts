@@ -17,6 +17,7 @@ export const CenaSchema = z.object({
   imagem: z.string().describe("Descrição visual da cena em inglês, concreta, sem texto na imagem"),
   ano: z.string().optional().describe("Ano principal citado nesta cena, só os algarismos (ex.: 1789); vazio se a cena não cita data"),
   capitulo: z.string().optional().describe("Título exato do capítulo a que a cena pertence; vazio nas cenas da introdução"),
+  busca: z.string().optional().describe("Termos de busca de imagem real no Wikimedia Commons, recomendados pelo diretor de arte; vazio = IA desenha"),
 });
 export type Cena = z.infer<typeof CenaSchema>;
 
@@ -41,7 +42,29 @@ export const ChecagemSchema = z.object({
   ),
   resumo: z.string(),
 });
-export type Checagem = z.infer<typeof ChecagemSchema>;
+
+/** Parecer do comitê editorial sobre um roteiro (uma rodada). */
+export const ParecerComiteSchema = z.object({
+  membros: z.array(
+    z.object({
+      membro: z.string().describe("Nome do papel no comitê"),
+      nota: z.number().describe("Nota de 0 a 10"),
+      pontos_fortes: z.string().describe("Uma ou duas frases"),
+      melhorias: z.array(z.string()).describe("Pedidos concretos de mudança, citando a cena [n] quando couber; vazio se nada a mudar"),
+    }),
+  ),
+  nota_geral: z.number().describe("Nota de 0 a 10 do roteiro como um todo"),
+  resumo: z.string().describe("Duas ou três frases com o veredito do comitê"),
+});
+export type ParecerComite = z.infer<typeof ParecerComiteSchema>;
+
+export type Comite = {
+  ciclos: { versao: number; nota: number; resumo: string; membros: ParecerComite["membros"] }[];
+  imagens: number;
+  aprovado: boolean;
+};
+
+export type Checagem = z.infer<typeof ChecagemSchema> & { comite?: Comite };
 
 export const MetadadosSchema = z.object({
   titulo: z.string().describe("Título final do YouTube, até 70 caracteres"),
