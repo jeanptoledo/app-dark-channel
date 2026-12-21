@@ -60,7 +60,18 @@ const somar = (c: Custo[]) => c.reduce((a, x) => a + x.usd, 0);
 const usd = (n: number) => `US$ ${n.toFixed(2)}`;
 
 // ---------------------------------------------------------------- 1. Pauta
-async function tarefaGerarIdeias(t: Tarefa) {
+/**
+ * Andamento da geração de pautas, mostrado na tela Pautas. A tabela tarefas não tem coluna de progresso,
+ * então enquanto a tarefa roda o campo `erro` guarda um JSON {etapa, pct, inicio}; ao terminar, {resumo}.
+ */
+function andamentoPautas(id: number, inicio: string) {
+  return (etapa: string, pct: number) =>
+    void db.from("tarefas").update({ erro: JSON.stringify({ etapa, pct, inicio }), atualizado_em: new Date().toISOString() }).eq("id", id).then(({ error }) => error && console.warn("andamento:", error.message));
+}
+
+async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
+  const andamento = andamentoPautas(t.id, new Date().toISOString());
+  andamento("Lendo o canal e as pautas já feitas", 5);
   const canal = await carregarCanal(t.canal_id);
   const [{ data: ideias }, { data: videos }] = await Promise.all([
     db.from("ideias").select("titulo").eq("canal_id", canal.id).order("criado_em", { ascending: false }).limit(300),
@@ -75,17 +86,22 @@ async function tarefaGerarIdeias(t: Tarefa) {
     const t0 = bruto?.template as { pauta: Record<string, unknown> };
     await db.from("canais").update({ template: { ...t0, pauta: { ...t0.pauta, foco: [] } } }).eq("id", canal.id);
   }
+  andamento(foco.length ? `Pensando em pautas sobre: ${foco.join(", ").slice(0, 120)}` : "Pensando em pautas novas", 15);
   const g = await gerarIdeias(tp, llmAnthropic(), jaFeitos);
   const custos = g.custos;
   let novas = g.ideias;
+  const sugeridas = novas.length;
   try {
+    andamento(`Medindo o material de pesquisa de ${novas.length} pautas`, 45);
     const materiais = await Promise.all(novas.map((i) => medirMaterial(i.termos_de_busca.length ? i.termos_de_busca : [i.titulo], canal.template.idioma.split("-")[0]).catch(() => null)));
+    andamento(`Comitê avaliando views, integridade e material de ${novas.length} pautas`, 65);
     const c = await avaliarPautas(canal.template, llmAnthropic(), novas, materiais);
     custos.push(c.custo);
     novas = c.ideias;
   } catch (e) {
     console.warn("comitê de pautas:", e instanceof Error ? e.message.slice(0, 200) : e);
   }
+  andamento("Salvando as pautas aprovadas", 95);
   const { data: gravadas, error } = await db
     .from("ideias")
     .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
@@ -93,11 +109,13 @@ async function tarefaGerarIdeias(t: Tarefa) {
     .order("pontuacao", { ascending: false });
   if (error) throw new Error(error.message);
   await registrarCustos(canal.id, null, custos);
+  const descartadas = sugeridas - (gravadas?.length ?? 0);
+  const resumo = `${gravadas?.length ?? 0} pautas novas${descartadas > 0 ? `, ${descartadas} descartadas pelo comitê` : ""} (${usd(somar(custos))})`;
 
   if (!canal.template.aprovacao.pauta && gravadas?.[0]) {
     await aprovarIdeia(gravadas[0].id, db);
     await avisar(`<b>${h(canal.nome)}</b>: escolhi a pauta "${h(gravadas[0].titulo)}" e já comecei o roteiro.`);
-    return;
+    return `${resumo}. A melhor já foi para o roteiro.`;
   }
   const top = (gravadas ?? []).slice(0, 5);
   await avisar(
@@ -105,6 +123,7 @@ async function tarefaGerarIdeias(t: Tarefa) {
       top.map((i, n) => `${n + 1}. ${h(i.titulo)} (${i.pontuacao}/10)`).join("\n"),
     [...top.map((i, n) => [{ texto: `Produzir ${n + 1}`, dados: `ia:${i.id}` }]), [{ texto: "Ver todas no painel", url: linkPainel("/painel/pautas") }]],
   );
+  return resumo;
 }
 
 // ---------------------------------------------------------------- 2. Roteiro
@@ -426,7 +445,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   if (feitos.length) await avisar(`<b>Shorts agendados</b> (${feitos.length}):\n${feitos.join("\n")}`);
 }
 
-const TAREFAS: Record<string, (t: Tarefa) => Promise<void>> = {
+const TAREFAS: Record<string, (t: Tarefa) => Promise<void | string>> = {
   gerar_ideias: tarefaGerarIdeias,
   roteiro: tarefaRoteiro,
   producao: tarefaProducao,
@@ -436,8 +455,8 @@ const TAREFAS: Record<string, (t: Tarefa) => Promise<void>> = {
 async function executar(t: Tarefa) {
   console.log(`> tarefa ${t.id} ${t.tipo} (tentativa ${t.tentativas})`);
   try {
-    await TAREFAS[t.tipo](t);
-    await db.from("tarefas").update({ status: "feita", erro: null, atualizado_em: new Date().toISOString() }).eq("id", t.id);
+    const resumo = await TAREFAS[t.tipo](t);
+    await db.from("tarefas").update({ status: "feita", erro: resumo ? JSON.stringify({ resumo }) : null, atualizado_em: new Date().toISOString() }).eq("id", t.id);
     console.log(`  ok`);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);

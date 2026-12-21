@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AndamentoPautas, type TarefaPautas } from "@/components/AndamentoPautas";
 import { Botao } from "@/components/Botao";
 import { supabaseServico } from "@/lib/core/banco";
 import { aprovarIdeia, descartarIdeia, pedirPautas } from "../acoes";
@@ -13,9 +14,10 @@ function temasDe(template: unknown): string[] {
 
 export default async function Pautas() {
   const db = supabaseServico();
-  const [{ data: canais }, { data: ideias }] = await Promise.all([
+  const [{ data: canais }, { data: ideias }, { data: tarefas }] = await Promise.all([
     db.from("canais").select("id, nome, template").eq("ativo", true).order("criado_em"),
     db.from("ideias").select("id, canal_id, titulo, pergunta_central, resumo, pontuacao, motivo").eq("status", "nova").order("pontuacao", { ascending: false }),
+    db.from("tarefas").select("canal_id, status, erro, tentativas, max_tentativas, executar_apos, criado_em, atualizado_em").eq("tipo", "gerar_ideias").order("criado_em", { ascending: false }).limit(20),
   ]);
   if (!canais?.length) return <p className="text-suave">Nenhum canal ainda. Crie um com <code>npm run canal -- criar templates/historia-misterios.yaml &quot;Nome&quot;</code>.</p>;
 
@@ -23,6 +25,8 @@ export default async function Pautas() {
     <div className="flex flex-col gap-10">
       {canais.map((c) => {
         const doCanal = (ideias ?? []).filter((i) => i.canal_id === c.id);
+        const tarefa = ((tarefas ?? []).find((t) => t.canal_id === c.id) ?? null) as TarefaPautas;
+        const emAndamento = tarefa?.status === "pendente" || tarefa?.status === "rodando";
         return (
           <section key={c.id}>
             <div className="mb-3 flex items-center gap-3">
@@ -43,7 +47,12 @@ export default async function Pautas() {
               </details>
               <input name="outro" className="campo text-sm" placeholder="Outro assunto (opcional). Ex.: origem de ditados populares do Nordeste" />
               <p className="text-xs text-suave">O comitê de pautas dá nota de views e de integridade e descarta o que não tem fonte confiável.</p>
-              <div><Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Elas aparecem aqui em poucos minutos.">Gerar pautas</Botao></div>
+              <AndamentoPautas tarefa={tarefa} />
+              {emAndamento ? (
+                <p className="text-xs text-suave">Já tem um pedido em andamento. As pautas aparecem logo abaixo quando ele terminar.</p>
+              ) : (
+                <div><Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Acompanhe o andamento aqui.">Gerar pautas</Botao></div>
+              )}
             </form>
             {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
             <ul className="flex flex-col gap-2">
