@@ -44,30 +44,35 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}
         run: npx tsx scripts/pautas-novos-temas.ts
+      - if: github.event.inputs.video == 'saldo'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npx tsx scripts/saldo.ts
       - if: github.event.inputs.video == 'custos'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: npx tsx scripts/custos-por-video.ts
-      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas'
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas' && github.event.inputs.video != 'saldo'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas'
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas' && github.event.inputs.video != 'saldo'
         uses: actions/cache/restore@v4
         with:
           path: saida
           key: trabalho-relatorio-${{ github.run_id }}
           restore-keys: trabalho-
-      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas'
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas' && github.event.inputs.video != 'saldo'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/relatorio.ts "$VIDEO"
-      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas'
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas' && github.event.inputs.video != 'saldo'
         env:
           VIDEO: ${{ github.event.inputs.video }}
         run: npx tsx scripts/diagnostico-audio.ts "$VIDEO"
-      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas'
+      - if: github.event.inputs.video != 'canal' && github.event.inputs.video != 'aplicar-canal' && github.event.inputs.video != 'custos' && github.event.inputs.video != 'pautas-novas' && github.event.inputs.video != 'saldo'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
