@@ -80,7 +80,7 @@ export async function avaliarPautas(
   llm: Llm,
   ideias: Ideia[],
   materiais: ({ artigos: string[]; caracteres: number } | null)[] = [],
-): Promise<{ ideias: Ideia[]; custo: Custo }> {
+): Promise<{ ideias: Ideia[]; descartadas: Ideia[]; custo: Custo }> {
   const minimo = Math.round((palavrasAlvo(t) * 7) / 1000) * 1000;
   const prompt = `Você conduz o COMITÊ DE PAUTAS do canal, com três critérios:
 - Estrategista de audiência do YouTube Brasil: a pauta gera curiosidade, busca e clique? Tem título e miniatura fortes?
@@ -97,24 +97,29 @@ Se der para melhorar o título sem prometer o que não é fato, melhore. Avalie 
 ${ideias
   .map((i, n) => {
     const m = materiais[n];
-    const mat = m ? `${m.artigos.length} artigo(s), ${Math.round(m.caracteres / 1000)} mil caracteres: ${m.artigos.join("; ") || "nenhum"}` : "não medido";
+    const mat = m
+      ? `${m.artigos.length} artigo(s), ${Math.round(m.caracteres / 1000)} mil caracteres: ${m.artigos.join("; ") || "nenhum"}`
+      : "não medido (falha de acesso à Wikipedia; avalie a profundidade pelo seu conhecimento das fontes)";
     return `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}\n    Material encontrado: ${mat}`;
   })
   .join("\n")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: AvaliacaoPautasSchema, maxTokens: 16000 });
   const porIndice = new Map(dados.avaliacoes.map((a) => [a.indice, a]));
-  const avaliadas = ideias
-    .map((i, n) => {
-      const a = porIndice.get(n);
-      if (!a) return i;
-      const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.4 + a.integridade * 0.3 + a.profundidade * 0.3)));
-      return a.integridade < 6 || a.profundidade < 5
-        ? null
-        : { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota, motivo: `Comitê: views ${a.views}/10, integridade ${a.integridade}/10, material ${a.profundidade}/10. ${a.parecer}` };
-    })
-    .filter((i): i is Ideia => !!i)
-    .sort((a, b) => b.pontuacao - a.pontuacao);
-  return { ideias: avaliadas, custo };
+  const aprovadas: Ideia[] = [];
+  const descartadas: Ideia[] = [];
+  ideias.forEach((i, n) => {
+    const a = porIndice.get(n);
+    if (!a) return aprovadas.push(i);
+    const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.4 + a.integridade * 0.3 + a.profundidade * 0.3)));
+    const notas = `views ${a.views}/10, integridade ${a.integridade}/10, material ${a.profundidade}/10`;
+    // Material só derruba a pauta quando foi medido de verdade.
+    const motivoDescarte = a.integridade < 6 ? "integridade abaixo de 6" : a.profundidade < 5 && materiais[n] ? "material de pesquisa abaixo de 5" : "";
+    const base = { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota };
+    if (motivoDescarte) descartadas.push({ ...base, motivo: `Descartada pelo comitê (${motivoDescarte}): ${notas}. ${a.parecer}` });
+    else aprovadas.push({ ...base, motivo: `Comitê: ${notas}. ${a.parecer}` });
+  });
+  aprovadas.sort((a, b) => b.pontuacao - a.pontuacao);
+  return { ideias: aprovadas, descartadas, custo };
 }
 
 // ---------------------------------------------------------------- 2. Roteiro

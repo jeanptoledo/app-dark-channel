@@ -2,14 +2,41 @@ import type { Fonte } from "./tipos";
 
 export type Material = { fontes: Fonte[]; texto: string };
 
-const UA = { "user-agent": "DarkStudio/0.1 (gerador de roteiros documentais; uso de baixo volume)" };
+// A Wikimedia exige user-agent com contato (sem isso pode responder 403); o link do repositório serve de contato.
+const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch", "api-user-agent": "DarkStudioBot/1.0" };
+const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+let ultimaChamada = 0;
+/** Falhas de acesso à Wikipedia desde o início do processo (para distinguir "sem material" de "não consegui medir"). */
+export const falhasWikipedia = { total: 0, ultima: "" };
 
 async function api(params: Record<string, string>, idioma: string) {
   const url = new URL(`https://${idioma}.wikipedia.org/w/api.php`);
-  for (const [k, v] of Object.entries({ format: "json", formatversion: "2", ...params })) url.searchParams.set(k, v);
-  const r = await fetch(url, { headers: UA });
-  if (!r.ok) throw new Error(`Wikipedia ${r.status}`);
-  return r.json();
+  for (const [k, v] of Object.entries({ format: "json", formatversion: "2", maxlag: "5", ...params })) url.searchParams.set(k, v);
+  let erro = "";
+  for (let n = 0; n < 4; n++) {
+    // Espaça as chamadas: rajadas levam HTTP 429 e o material sai vazio.
+    const espera = ultimaChamada + 300 - Date.now();
+    if (espera > 0) await dormir(espera);
+    ultimaChamada = Date.now();
+    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30_000) }).catch((e) => e as Error);
+    if (r instanceof Error) erro = `sem conexão (${r.message})`;
+    else if (r.status === 429 || r.status >= 500) {
+      erro = `HTTP ${r.status}`;
+      const pedido = Number(r.headers.get("retry-after"));
+      await dormir(Math.min(Number.isFinite(pedido) && pedido > 0 ? pedido * 1000 : 2000 * 2 ** n, 15_000));
+      continue;
+    } else if (!r.ok) erro = `HTTP ${r.status}`;
+    else {
+      const j = await r.json();
+      if (j?.error?.code === "maxlag") { erro = "maxlag"; await dormir(3000); continue; }
+      return j;
+    }
+    if (!/sem conexão/.test(erro)) break;
+    await dormir(2000);
+  }
+  falhasWikipedia.total++;
+  falhasWikipedia.ultima = erro;
+  throw new Error(`Wikipedia: ${erro}`);
 }
 
 /**
@@ -51,6 +78,9 @@ export async function pesquisarAmpla(termos: string[], idioma = "pt"): Promise<M
 
 /** Quanto material uma pauta tem: artigos achados e caracteres de texto (para o comitê de pautas). */
 export async function medirMaterial(termos: string[], idioma = "pt") {
+  const antes = falhasWikipedia.total;
   const m = await pesquisarAmpla(termos, idioma).catch(() => ({ fontes: [], texto: "" }));
+  // Se não achou nada porque a Wikipedia recusou o acesso, a medição não vale (o comitê não deve descartar por isso).
+  if (!m.texto && falhasWikipedia.total > antes) throw new Error(`não consegui medir: ${falhasWikipedia.ultima}`);
   return { artigos: m.fontes.map((f) => f.titulo.replace(/^Wikipedia: /, "")), caracteres: m.texto.length };
 }

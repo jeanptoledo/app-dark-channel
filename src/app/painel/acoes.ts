@@ -27,6 +27,13 @@ export async function descartarIdeia(id: string) {
   atualizar();
 }
 
+/** Traz de volta uma pauta que o comitê descartou (o dono discorda do comitê). */
+export async function recuperarIdeia(id: string) {
+  await exigirAdmin();
+  await supabaseServico().from("ideias").update({ status: "nova" }).eq("id", id).eq("status", "descartada");
+  atualizar();
+}
+
 export async function pedirPautas(canalId: string, form?: FormData) {
   await exigirAdmin();
   const foco = form

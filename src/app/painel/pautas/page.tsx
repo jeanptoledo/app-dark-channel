@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AndamentoPautas, type TarefaPautas } from "@/components/AndamentoPautas";
 import { Botao } from "@/components/Botao";
 import { supabaseServico } from "@/lib/core/banco";
-import { aprovarIdeia, descartarIdeia, pedirPautas } from "../acoes";
+import { aprovarIdeia, descartarIdeia, pedirPautas, recuperarIdeia } from "../acoes";
 
 export const metadata: Metadata = { title: "Pautas" };
 export const dynamic = "force-dynamic";
@@ -14,10 +14,12 @@ function temasDe(template: unknown): string[] {
 
 export default async function Pautas() {
   const db = supabaseServico();
-  const [{ data: canais }, { data: ideias }, { data: tarefas }] = await Promise.all([
+  const [{ data: canais }, { data: ideias }, { data: tarefas }, { data: recusadas }] = await Promise.all([
     db.from("canais").select("id, nome, template").eq("ativo", true).order("criado_em"),
     db.from("ideias").select("id, canal_id, titulo, pergunta_central, resumo, pontuacao, motivo").eq("status", "nova").order("pontuacao", { ascending: false }),
     db.from("tarefas").select("canal_id, status, erro, tentativas, max_tentativas, executar_apos, criado_em, atualizado_em").eq("tipo", "gerar_ideias").order("criado_em", { ascending: false }).limit(20),
+    db.from("ideias").select("id, canal_id, titulo, pergunta_central, pontuacao, motivo").eq("status", "descartada").like("motivo", "Descartada pelo comitê%")
+      .gte("criado_em", new Date(Date.now() - 7 * 24 * 3600_000).toISOString()).order("criado_em", { ascending: false }).limit(60),
   ]);
   if (!canais?.length) return <p className="text-suave">Nenhum canal ainda. Crie um com <code>npm run canal -- criar templates/historia-misterios.yaml &quot;Nome&quot;</code>.</p>;
 
@@ -75,6 +77,29 @@ export default async function Pautas() {
                 </li>
               ))}
             </ul>
+            {(() => {
+              const desc = (recusadas ?? []).filter((i) => i.canal_id === c.id);
+              if (!desc.length) return null;
+              return (
+                <details className="mt-4">
+                  <summary className="cursor-pointer text-sm text-suave">Descartadas pelo comitê nos últimos 7 dias ({desc.length})</summary>
+                  <ul className="mt-2 flex flex-col gap-2">
+                    {desc.map((i) => (
+                      <li key={i.id} className="cartao flex flex-col gap-2 opacity-80 sm:flex-row sm:items-start">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium">{i.titulo} <span className="ml-2 text-xs text-suave">{i.pontuacao}/10</span></p>
+                          <p className="mt-1 text-sm text-texto/80">{i.pergunta_central}</p>
+                          <p className="mt-1 text-xs text-suave">{i.motivo.replace(/^Descartada pelo comitê /, "Motivo ")}</p>
+                        </div>
+                        <form action={recuperarIdeia.bind(null, i.id)}>
+                          <Botao className="botao-secundario" mensagem="Pauta recuperada. Ela voltou para a lista acima.">Recuperar</Botao>
+                        </form>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              );
+            })()}
           </section>
         );
       })}

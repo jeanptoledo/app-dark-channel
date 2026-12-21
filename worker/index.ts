@@ -90,18 +90,36 @@ async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
   const g = await gerarIdeias(tp, llmAnthropic(), jaFeitos);
   const custos = g.custos;
   let novas = g.ideias;
-  const sugeridas = novas.length;
+  let recusadas: typeof novas = [];
   try {
-    andamento(`Medindo o material de pesquisa de ${novas.length} pautas`, 45);
-    const materiais = await Promise.all(novas.map((i) => medirMaterial(i.termos_de_busca.length ? i.termos_de_busca : [i.titulo], canal.template.idioma.split("-")[0]).catch(() => null)));
-    andamento(`Comitê avaliando views, integridade e material de ${novas.length} pautas`, 65);
+    // Uma pauta por vez: medir todas juntas gera rajada na Wikipedia (HTTP 429) e o material sai vazio.
+    const materiais: ({ artigos: string[]; caracteres: number } | null)[] = [];
+    for (const [n, i] of novas.entries()) {
+      andamento(`Medindo o material de pesquisa (${n + 1} de ${novas.length})`, 25 + Math.round((n / novas.length) * 40));
+      materiais.push(
+        await medirMaterial(i.termos_de_busca.length ? i.termos_de_busca : [i.titulo], canal.template.idioma.split("-")[0]).catch((e) => {
+          console.warn(`  material de "${i.titulo}": ${e instanceof Error ? e.message : e}`);
+          return null;
+        }),
+      );
+    }
+    andamento(`Comitê avaliando views, integridade e material de ${novas.length} pautas`, 70);
     const c = await avaliarPautas(canal.template, llmAnthropic(), novas, materiais);
     custos.push(c.custo);
+    for (const [n, i] of novas.entries()) console.log(`  pauta ${n}: ${i.titulo} | material: ${materiais[n] ? `${materiais[n]!.artigos.length} artigos, ${Math.round(materiais[n]!.caracteres / 1000)} mil car.` : "não medido"}`);
+    for (const i of c.ideias) console.log(`  aprovada: ${i.titulo} (${i.pontuacao}/10) ${i.motivo.slice(0, 160)}`);
+    for (const i of c.descartadas) console.log(`  descartada: ${i.titulo} ${i.motivo.slice(0, 200)}`);
     novas = c.ideias;
+    recusadas = c.descartadas;
   } catch (e) {
     console.warn("comitê de pautas:", e instanceof Error ? e.message.slice(0, 200) : e);
   }
   andamento("Salvando as pautas aprovadas", 95);
+  // As descartadas ficam guardadas (status "descartada") para o painel mostrar o motivo e permitir recuperar.
+  if (recusadas.length) {
+    const { error: e2 } = await db.from("ideias").insert(recusadas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo, status: "descartada" })));
+    if (e2) console.warn("descartadas:", e2.message);
+  }
   const { data: gravadas, error } = await db
     .from("ideias")
     .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
@@ -109,8 +127,8 @@ async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
     .order("pontuacao", { ascending: false });
   if (error) throw new Error(error.message);
   await registrarCustos(canal.id, null, custos);
-  const descartadas = sugeridas - (gravadas?.length ?? 0);
-  const resumo = `${gravadas?.length ?? 0} pautas novas${descartadas > 0 ? `, ${descartadas} descartadas pelo comitê` : ""} (${usd(somar(custos))})`;
+  const descartadas = recusadas.length;
+  const resumo = `${gravadas?.length ?? 0} pautas novas${descartadas > 0 ? `, ${descartadas} descartadas pelo comitê (veja o motivo em "Descartadas pelo comitê")` : ""} (${usd(somar(custos))})`;
 
   if (!canal.template.aprovacao.pauta && gravadas?.[0]) {
     await aprovarIdeia(gravadas[0].id, db);
