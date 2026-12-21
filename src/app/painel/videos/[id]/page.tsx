@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
-import { validarTemplate } from "@/lib/core/template";
+import { TagVoz } from "@/components/TagVoz";
+import { nomeDaVoz, validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import type { InfoShort } from "@/lib/core/shorts";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
@@ -51,6 +52,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const capa = capas[0]?.ver ?? null;
   const canal = v.canais as { nome: string; template: unknown } | null;
   const vozes = canal ? Object.keys(validarTemplate(canal.template).voz.vozes) : [];
+  const vozAtual = canal ? nomeDaVoz(validarTemplate(canal.template), v.voz) : (v.voz ?? "padrão");
   const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
 
   return (
@@ -61,7 +63,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-suave">
           <Status status={v.status} />
           {roteiro && <span>Roteiro v{v.versao_roteiro} · {roteiro.cenas.length} cenas · {palavras} palavras</span>}
-          {v.voz && <span>Voz: {v.voz}</span>}
+          <TagVoz nome={vozAtual} vozes={vozes} />
           {v.duracao_seg && <span>{Math.round(v.duracao_seg / 60)} min</span>}
           <span>Custo: {usd(total)}</span>
         </div>
@@ -114,11 +116,11 @@ export default async function Video({ params, searchParams }: { params: Promise<
 
       {v.status === "aguardando_roteiro" && (
         <div className="cartao flex flex-col gap-3 border-alerta">
-          <p className="text-sm">Leia o roteiro abaixo. Ao aprovar, a narração, as imagens e o vídeo são produzidos e enviados ao YouTube como privado.</p>
+          <p className="text-sm">Leia o roteiro abaixo. Escolha a voz e aprove: a narração, as imagens e o vídeo são produzidos e você recebe uma prévia aqui antes de ir ao YouTube.</p>
           <div className="flex flex-wrap gap-2">
             <form action={aprovarRoteiro.bind(null, v.id)} className="flex flex-wrap items-center gap-2">
               {vozes.length > 0 && (
-                <select name="voz" defaultValue={v.voz ?? vozes[0]} className="campo w-auto" aria-label="Voz do narrador">
+                <select name="voz" defaultValue={vozAtual} className="campo w-auto" aria-label="Voz do narrador">
                   {vozes.map((n) => <option key={n} value={n}>Voz: {n}</option>)}
                 </select>
               )}

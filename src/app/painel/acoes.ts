@@ -156,3 +156,4 @@ export async function alternarCanal(canalId: string, ativo: boolean) {
   atualizar();
 }
 
+

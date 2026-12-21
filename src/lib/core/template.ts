@@ -146,6 +146,12 @@ export function idDaVoz(t: Template, nome?: string | null) {
   return (nome && t.voz.vozes[nome]) || t.voz.voz_id;
 }
 
+/** Nome da voz do vídeo como aparece no painel: a escolhida ou, sem escolha, o nome da voz padrão do canal. */
+export function nomeDaVoz(t: Template, nome?: string | null) {
+  if (nome && t.voz.vozes[nome]) return nome;
+  return Object.keys(t.voz.vozes).find((n) => t.voz.vozes[n] === t.voz.voz_id) ?? "padrão";
+}
+
 export function dimensoes(t: Template) {
   return t.visual.proporcao === "16:9" ? { largura: 1920, altura: 1080 } : { largura: 1080, altura: 1920 };
 }

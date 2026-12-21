@@ -1,12 +1,24 @@
 import Link from "next/link";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
+import { TagVoz } from "@/components/TagVoz";
 import { supabaseServico } from "@/lib/core/banco";
+import { nomeDaVoz, validarTemplate } from "@/lib/core/template";
 import { resumir, total, type LinhaCusto } from "@/lib/consumo";
 
 export const dynamic = "force-dynamic";
 
-type Linha = { id: string; titulo: string; status: string; atualizado_em: string; erro: string | null; progresso: DadosProgresso; canais: { nome: string } | null };
+type Linha = { id: string; titulo: string; status: string; atualizado_em: string; erro: string | null; progresso: DadosProgresso; voz: string | null; canais: { nome: string; template: unknown } | null };
+
+/** Voz do vídeo (escolhida ou a padrão do canal) e as opções do canal. */
+function vozDe(v: Linha) {
+  try {
+    const t = validarTemplate(v.canais?.template);
+    return { nome: nomeDaVoz(t, v.voz), opcoes: Object.keys(t.voz.vozes) };
+  } catch {
+    return { nome: v.voz ?? "padrão", opcoes: [] };
+  }
+}
 
 function Lista({ titulo, videos, vazio }: { titulo: string; videos: Linha[]; vazio: string }) {
   return (
@@ -16,19 +28,25 @@ function Lista({ titulo, videos, vazio }: { titulo: string; videos: Linha[]; vaz
         <p className="text-sm text-suave">{vazio}</p>
       ) : (
         <ul className="flex flex-col gap-2">
-          {videos.map((v) => (
-            <li key={v.id}>
-              <Link href={`/painel/videos/${v.id}`} className="cartao flex items-center gap-4 hover:border-suave">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{v.titulo}</p>
-                  <p className="text-xs text-suave">{v.canais?.nome} · {new Date(v.atualizado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}</p>
-                  {v.erro && <p className="mt-1 truncate text-xs text-destaque">{v.erro}</p>}
-                </div>
-                {["pesquisando", "produzindo", "publicando"].includes(v.status) && <Progresso dados={v.progresso} compacto />}
-                <Status status={v.status} />
-              </Link>
-            </li>
-          ))}
+          {videos.map((v) => {
+            const voz = vozDe(v);
+            return (
+              <li key={v.id}>
+                <Link href={`/painel/videos/${v.id}`} className="cartao flex items-center gap-4 hover:border-suave">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{v.titulo}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-suave">
+                      <span>{v.canais?.nome} · {new Date(v.atualizado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}</span>
+                      <TagVoz nome={voz.nome} vozes={voz.opcoes} />
+                    </div>
+                    {v.erro && <p className="mt-1 truncate text-xs text-destaque">{v.erro}</p>}
+                  </div>
+                  {["pesquisando", "produzindo", "publicando"].includes(v.status) && <Progresso dados={v.progresso} compacto />}
+                  <Status status={v.status} />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
@@ -41,7 +59,7 @@ export default async function Aprovacoes() {
   inicioMes.setUTCDate(1);
   inicioMes.setUTCHours(0, 0, 0, 0);
   const [{ data: videos }, { data: custos }, { count: pautas }] = await Promise.all([
-    db.from("videos").select("id, titulo, status, atualizado_em, erro, progresso, canais(nome)").order("atualizado_em", { ascending: false }).limit(100),
+    db.from("videos").select("id, titulo, status, atualizado_em, erro, progresso, voz, canais(nome, template)").order("atualizado_em", { ascending: false }).limit(100),
     db.from("custos").select("provedor, item, usd, tokens_entrada, tokens_saida, quantidade, unidade, video_id, criado_em").gte("criado_em", inicioMes.toISOString()),
     db.from("ideias").select("id", { count: "exact", head: true }).eq("status", "nova"),
   ]);
