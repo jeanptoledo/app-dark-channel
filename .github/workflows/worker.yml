@@ -17,10 +17,14 @@ concurrency:
   group: worker
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   fila:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +45,7 @@ jobs:
       - name: Esvaziar a fila
         run: npx tsx worker/index.ts --uma-vez ${{ github.event.inputs.agora == 'true' && '--agora' || '' }}
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}

@@ -504,6 +504,19 @@ async function limparTrabalhosAntigos() {
   }
 }
 
+/** Dispara outra execução do workflow (o GITHUB_TOKEN pode disparar workflow_dispatch). */
+async function chamarNovaRodada() {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const token = process.env.GITHUB_TOKEN;
+  if (!repo || !token) return;
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/worker.yml/dispatches`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" },
+    body: JSON.stringify({ ref: "main", inputs: { agora: "false" } }),
+  });
+  console.log(`Tempo da rodada esgotado: nova rodada ${r.ok ? "chamada" : `não chamada (${r.status})`}.`);
+}
+
 async function principal() {
   await limparTrabalhosAntigos();
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
@@ -511,18 +524,25 @@ async function principal() {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
     const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").gt("executar_apos", new Date().toISOString()).select("id");
     if (data?.length) console.log(`  ${data.length} tarefa(s) adiantada(s) para agora.`);
-    // No GitHub Actions só roda um worker por vez (concurrency "worker"): o que estiver "rodando" ficou órfão
-    // de uma rodada interrompida. Libera já em vez de esperar a trava de 90 min (o trabalho feito está no cache).
-    if (process.env.GITHUB_ACTIONS === "true" && !process.env.WORKER_LOCAL_TAMBEM) {
-      const { data: soltas } = await db.from("tarefas").update({ travada_ate: new Date().toISOString() }).eq("status", "rodando").select("id");
-      if (soltas?.length) console.log(`  ${soltas.length} tarefa(s) de rodada interrompida liberada(s).`);
-    }
   }
+  // No GitHub Actions só roda um worker por vez (concurrency "worker"): o que estiver "rodando" ficou órfão
+  // de uma rodada interrompida. Libera já em vez de esperar a trava de 90 min (o trabalho feito está no cache).
+  if (process.env.GITHUB_ACTIONS === "true" && !process.env.WORKER_LOCAL_TAMBEM) {
+    const { data: soltas } = await db.from("tarefas").update({ travada_ate: new Date().toISOString() }).eq("status", "rodando").select("id");
+    if (soltas?.length) console.log(`  ${soltas.length} tarefa(s) de rodada interrompida liberada(s).`);
+  }
+  const inicioRodada = Date.now();
   let ultimaReposicao = 0;
   for (;;) {
     if (Date.now() - ultimaReposicao > 30 * 60_000) {
       await reporPautas().catch((e) => console.warn("reporPautas:", e));
       ultimaReposicao = Date.now();
+    }
+    // Limite de tempo do GitHub: depois de 70 min não começa outra tarefa; chama uma rodada nova para continuar.
+    if (UMA_VEZ && process.env.GITHUB_ACTIONS === "true" && Date.now() - inicioRodada > 70 * 60_000) {
+      const { count } = await db.from("tarefas").select("id", { count: "exact", head: true }).eq("status", "pendente").lte("executar_apos", new Date().toISOString());
+      if (count) await chamarNovaRodada();
+      break;
     }
     const { data, error } = await db.rpc("pegar_tarefa");
     if (error) throw new Error(`Fila: ${error.message}`);
