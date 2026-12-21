@@ -31,7 +31,7 @@ const llm = llmTeste((pedido) => {
   if (s.includes("Você conduz o COMITÊ EDITORIAL")) {
     avaliacoes++;
     const nota = avaliacoes === 1 ? 7 : 9;
-    return { membros: [{ membro: "Roteirista de retenção", nota, pontos_fortes: "Bom gancho.", melhorias: nota < 8 ? ["[1] Abrir com a palavra no poste."] : [] }], nota_geral: nota, resumo: `Nota ${nota}.`, pode_atingir_meta: true, limite: "" };
+    return { membros: [{ membro: "Roteirista de retenção", nota, pontos_fortes: "Bom gancho.", melhorias: nota < 8 ? ["[1] Abrir com a palavra no poste."] : [] }], nota_geral: nota, resumo: `Nota ${nota}.`, pode_atingir_meta: true, limite: "", pesquisar_mais: [] };
   }
   if (s.includes("Você é o diretor de arte")) {
     return { cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })) };

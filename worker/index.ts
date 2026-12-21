@@ -9,7 +9,7 @@ import path from "node:path";
 import { horarioDoShort, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
-import { pesquisarWikipedia } from "../src/lib/core/pesquisa";
+import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
@@ -70,7 +70,8 @@ async function tarefaGerarIdeias(t: Tarefa) {
   const custos = g.custos;
   let novas = g.ideias;
   try {
-    const c = await avaliarPautas(canal.template, llmAnthropic(), novas);
+    const materiais = await Promise.all(novas.map((i) => medirMaterial(i.termos_de_busca.length ? i.termos_de_busca : [i.titulo], canal.template.idioma.split("-")[0]).catch(() => null)));
+    const c = await avaliarPautas(canal.template, llmAnthropic(), novas, materiais);
     custos.push(c.custo);
     novas = c.ideias;
   } catch (e) {
@@ -108,7 +109,7 @@ async function tarefaRoteiro(t: Tarefa) {
   await db.from("videos").update({ progresso: { etapa: "Pesquisando e escrevendo o roteiro (5 a 15 min com o comitê)", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
 
   const material = tp.pauta.pesquisar_wikipedia
-    ? await pesquisarWikipedia(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
+    ? await pesquisarAmpla(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
     : { fontes: [], texto: "" };
   const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
   const inicioRoteiro = new Date().toISOString();

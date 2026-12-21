@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Llm } from "../provedores/llm";
 import type { Juiz } from "../provedores/imagem";
-import type { Material } from "./pesquisa";
+import { pesquisarAmpla, type Material } from "./pesquisa";
 import { cenasAlvo, palavrasAlvo, type Template } from "./template";
 import {
   ChecagemSchema,
@@ -64,6 +64,7 @@ const AvaliacaoPautasSchema = z.object({
       indice: z.number().int().describe("Número da pauta na lista"),
       views: z.number().describe("Potencial de views no YouTube Brasil, 0 a 10"),
       integridade: z.number().describe("Quanto dá para contar com fontes confiáveis sem inventar, 0 a 10"),
+      profundidade: z.number().describe("Se o material encontrado sustenta o vídeo inteiro sem encher linguiça, 0 a 10"),
       titulo: z.string().describe("Título melhorado (até 70 caracteres) ou o mesmo"),
       parecer: z.string().describe("Uma frase: por que traz views e como manter o conteúdo íntegro"),
     }),
@@ -74,26 +75,42 @@ const AvaliacaoPautasSchema = z.object({
  * Comitê de pautas: estrategista de audiência e historiador dão nota de views e de integridade.
  * Pautas com integridade baixa (sem fonte confiável, que obrigariam a inventar) são descartadas.
  */
-export async function avaliarPautas(t: Template, llm: Llm, ideias: Ideia[]): Promise<{ ideias: Ideia[]; custo: Custo }> {
-  const prompt = `Você conduz o COMITÊ DE PAUTAS do canal, com dois membros:
+export async function avaliarPautas(
+  t: Template,
+  llm: Llm,
+  ideias: Ideia[],
+  materiais: ({ artigos: string[]; caracteres: number } | null)[] = [],
+): Promise<{ ideias: Ideia[]; custo: Custo }> {
+  const minimo = Math.round((palavrasAlvo(t) * 7) / 1000) * 1000;
+  const prompt = `Você conduz o COMITÊ DE PAUTAS do canal, com três critérios:
 - Estrategista de audiência do YouTube Brasil: a pauta gera curiosidade, busca e clique? Tem título e miniatura fortes?
   O público brasileiro procura esse assunto? Já está saturado em português? Nota "views" de 0 a 10.
 - Historiador: existem fontes confiáveis (Wikipedia, livros, artigos, acervos) para contar sem inventar? Em origens de ditados
   e mitos populares, a versão popular costuma não ter prova: a pauta só é íntegra se o vídeo puder comparar a versão popular
   com o que os documentos e os especialistas dizem. Nota "integridade" de 0 a 10 (abaixo de 6 = arriscado demais).
+- Roteirista: o MATERIAL DE PESQUISA que o app achou (listado em cada pauta) sustenta um vídeo de ${t.formato.duracao_minutos} minutos
+  com fatos novos a cada cena? Considere só artigos que são de fato sobre o assunto (ignore homônimos e temas vizinhos).
+  Um vídeo deste tamanho precisa de uns ${minimo} caracteres de material relevante; com menos, o roteiro enche linguiça,
+  repete contexto e não passa de nota 7 no comitê de roteiro. Nota "profundidade" de 0 a 10.
 Se der para melhorar o título sem prometer o que não é fato, melhore. Avalie todas as pautas.
 
-${ideias.map((i, n) => `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}`).join("\n")}`;
+${ideias
+  .map((i, n) => {
+    const m = materiais[n];
+    const mat = m ? `${m.artigos.length} artigo(s), ${Math.round(m.caracteres / 1000)} mil caracteres: ${m.artigos.join("; ") || "nenhum"}` : "não medido";
+    return `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}\n    Material encontrado: ${mat}`;
+  })
+  .join("\n")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: AvaliacaoPautasSchema, maxTokens: 16000 });
   const porIndice = new Map(dados.avaliacoes.map((a) => [a.indice, a]));
   const avaliadas = ideias
     .map((i, n) => {
       const a = porIndice.get(n);
       if (!a) return i;
-      const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.6 + a.integridade * 0.4)));
-      return a.integridade < 6
+      const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.4 + a.integridade * 0.3 + a.profundidade * 0.3)));
+      return a.integridade < 6 || a.profundidade < 5
         ? null
-        : { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota, motivo: `Comitê: views ${a.views}/10, integridade ${a.integridade}/10. ${a.parecer}` };
+        : { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota, motivo: `Comitê: views ${a.views}/10, integridade ${a.integridade}/10, material ${a.profundidade}/10. ${a.parecer}` };
     })
     .filter((i): i is Ideia => !!i)
     .sort((a, b) => b.pontuacao - a.pontuacao);
@@ -113,10 +130,11 @@ export async function escreverRoteiro(
   t: Template,
   llm: Llm,
   ideia: IdeiaBase,
-  material: Material,
+  materialInicial: Material,
   revisao?: Revisao,
   aviso?: (etapa: string) => void,
 ): Promise<{ roteiro: Roteiro; checagem: Checagem | null; custos: Custo[] }> {
+  let material = materialInicial;
   const custos: Custo[] = [];
   const cfg = t.qualidade.comite;
   aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
@@ -166,6 +184,13 @@ export async function escreverRoteiro(
     ];
     const nota = `Nota da versão anterior: ${p.nota_geral}/10. ${p.resumo}\nPedidos do comitê:\n${lista(pedidos)}\n` +
       `Pontos fortes que devem ser mantidos:\n${lista(p.membros.map((m) => `${m.membro}: ${m.pontos_fortes}`))}`;
+    // O comitê pode pedir mais pesquisa: o material novo entra antes da reescrita.
+    if (p.pesquisar_mais.length && !/^\(sem material/.test(material.texto)) {
+      aviso?.(`Pesquisando mais: ${p.pesquisar_mais.slice(0, 4).join(", ")}`);
+      const extra = await pesquisarAmpla(p.pesquisar_mais.slice(0, 4), t.idioma.split("-")[0]).catch(() => null);
+      const novas = extra?.fontes.filter((f) => !material.fontes.some((x) => x.url === f.url)) ?? [];
+      if (extra && novas.length) material = { fontes: [...material.fontes, ...novas], texto: `${material.texto}\n\n${extra.texto}`.slice(0, 120000) };
+    }
     try {
       roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: roteiro, origem: "comite" });
     } catch (e) {
@@ -199,8 +224,11 @@ async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Materi
   const pedidoRevisao = !revisao
     ? ""
     : revisao.origem === "comite"
-      ? `\n\nEsta é uma NOVA VERSÃO. O comitê editorial do canal avaliou a versão anterior. Aplique todos os pedidos abaixo,
-mantendo os pontos fortes e todas as regras acima (fatos só do material, estrutura, capítulos, tamanho).
+      ? `\n\nEsta é uma NOVA VERSÃO. O comitê editorial do canal avaliou a versão anterior. Faça uma REVISÃO CIRÚRGICA:
+- aplique todos os pedidos abaixo, mexendo só nas cenas citadas (e nas vizinhas, se precisar de transição);
+- copie todas as outras cenas EXATAMENTE como estão, palavra por palavra: reescrever o que já está bom cria erros novos;
+- pode cortar ou fundir as cenas que o comitê apontou como barriga ou repetição (o vídeo pode ficar mais curto);
+- mantenha as regras acima (fatos só do material, estrutura, capítulos).
 ${revisao.nota}
 Versão anterior (JSON):\n${JSON.stringify({ ...revisao.roteiroAnterior, cenas: revisao.roteiroAnterior.cenas.map(({ busca: _b, ...c }) => c) })}`
       : `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`;
@@ -210,6 +238,8 @@ Pergunta central: ${ideia.pergunta_central}
 Resumo: ${ideia.resumo}
 
 Duração: ${t.formato.duracao_minutos} minutos, cerca de ${palavras} palavras de narração no total.
+Se o material não sustenta essa duração com fatos novos a cada cena, faça um vídeo mais curto (até 60% do tamanho):
+é melhor um vídeo mais curto e denso do que encher com contexto genérico, biografia longa ou repetição.
 Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (cada cena = 1 imagem na tela).
 Estrutura, na ordem:
 ${lista(t.formato.estrutura)}
@@ -284,6 +314,8 @@ function roteiroNumerado(roteiro: Roteiro) {
 export async function avaliarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null, meta = 8) {
   const prompt = `Você conduz o COMITÊ EDITORIAL do canal. Avalie o roteiro abaixo com o olhar de cada membro, de forma exigente:
 nota 10 = pronto para publicar num grande canal de história; 8 = bom, com ajustes; abaixo de 7 = precisa de reescrita.
+Ajude o roteiro a chegar lá: cada melhoria deve dizer exatamente o que escrever ou cortar. Se faltar fato para melhorar
+(contexto raso, lacunas), sugira em "pesquisar_mais" termos para buscar mais material.
 A meta do canal é nota ${meta}. Diga com honestidade se outra reescrita consegue chegar à meta ("pode_atingir_meta");
 se o limite é do material de pesquisa ou do próprio tema (e não do texto), responda false e explique em "limite".
 
@@ -297,8 +329,15 @@ Membros (avalie todos, nesta ordem):
 4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
    As descrições de imagem são específicas, variadas e coerentes com a época? Aponte cenas abstratas demais para ilustrar.
 
+Observações importantes:
+- A introdução que lista os capítulos e termina com uma pergunta ao ouvinte é FORMATO FIXO do canal, pedido pelo dono.
+  Não tire nota por ela existir; no máximo peça para soar mais natural, em frases curtas.
+- As descrições de imagem do roteiro são rascunho: depois o diretor de arte escolhe as imagens reais e refaz as descrições.
+  O Diretor de arte avalia se a NARRAÇÃO de cada cena oferece algo concreto para mostrar, não a repetição dos rascunhos.
+- Cortar cenas de barriga é permitido (o vídeo pode ficar mais curto que o previsto).
+
 Para cada membro: nota, pontos fortes e melhorias. Cada melhoria é um pedido concreto e aplicável que cita a cena ("[12] ..."),
-no máximo 6 por membro, só o que realmente aumenta a qualidade. Não peça para mudar a duração, a estrutura obrigatória
+no máximo 6 por membro, só o que realmente aumenta a qualidade. Não peça para aumentar a duração, para remover a estrutura obrigatória
 nem para inventar fatos fora do material. A nota geral não é a média: reflete o vídeo como um todo.
 ${checagem?.problemas.length ? `\nO checador de fatos apontou:\n${lista(checagem.problemas.map((p) => `(${p.gravidade}) "${p.trecho}": ${p.problema}`))}\n` : ""}
 <material_de_pesquisa>

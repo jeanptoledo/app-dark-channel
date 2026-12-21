@@ -181,6 +181,19 @@ envia o arquivo completo ao YouTube, põe na playlist, define a capa escolhida, 
 vídeos aprovados, o que poupa o limite diário de envios do canal. Se o YouTube recusar por limite diário, o app tenta de
 novo a cada 6 horas sozinho. Para baixar o arquivo completo, há o workflow "baixar-video" (fica 1 dia; repo público).
 
+### Por que um roteiro não chega à meta (e o que o app faz)
+
+Análise de 21/12 em 6 roteiros: as notas paravam em 7 a 7,6 por quatro motivos repetidos. O app agora trata cada um:
+1. Pouco material (só um artigo da Wikipedia) obrigava a "encher linguiça". A pesquisa agora usa artigos maiores, também a
+   Wikipedia em inglês, e o comitê pode pedir mais pesquisa ("pesquisar_mais") antes de reescrever. O roteiro pode ficar
+   até 40% mais curto se o material não sustentar a duração.
+2. Cada reescrita refazia o roteiro inteiro e criava erros novos (notas subiam e desciam). Agora a revisão é cirúrgica: só
+   as cenas citadas mudam.
+3. O comitê tirava nota pela introdução com capítulos (formato fixo do canal) e pelos rascunhos de imagem (que o diretor
+   de arte refaz depois). Agora isso não pesa.
+4. Pautas: o comitê de pautas mede o material de pesquisa de cada pauta (artigos e caracteres) e dá nota de "material";
+   pauta com material fraco (abaixo de 5) é descartada. A nota da pauta = views 40% + integridade 30% + material 30%.
+
 ## Shorts
 
 Cada vídeo longo gera de 3 a 6 Shorts verticais (padrão 4), de 20 a 58 segundos. O Haiku escolhe trechos de cenas seguidas

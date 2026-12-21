@@ -56,6 +56,7 @@ export const ParecerComiteSchema = z.object({
   nota_geral: z.number().describe("Nota de 0 a 10 do roteiro como um todo"),
   pode_atingir_meta: z.boolean().describe("true se mais uma reescrita pode levar o roteiro à meta; false se o limite é do material ou do tema"),
   limite: z.string().describe("Se não dá para atingir a meta, o motivo em uma frase; senão vazio"),
+  pesquisar_mais: z.array(z.string()).describe("Até 4 termos para buscar mais material na Wikipedia (nomes próprios, eventos), se faltar fato para melhorar; senão vazio"),
   resumo: z.string().describe("Duas ou três frases com o veredito do comitê"),
 });
 export type ParecerComite = z.infer<typeof ParecerComiteSchema>;

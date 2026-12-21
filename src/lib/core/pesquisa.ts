@@ -35,3 +35,22 @@ export async function pesquisarWikipedia(termos: string[], idioma = "pt", maxArt
   }
   return { fontes, texto: partes.join("\n\n") };
 }
+
+/**
+ * Pesquisa para o roteiro: Wikipedia no idioma do canal (mais texto por artigo) e, quando não é inglês,
+ * também a Wikipedia em inglês, que costuma ter artigos mais completos sobre história do Brasil colonial.
+ */
+export async function pesquisarAmpla(termos: string[], idioma = "pt"): Promise<Material> {
+  const principal = await pesquisarWikipedia(termos, idioma, 4, 16000);
+  if (idioma === "en") return principal;
+  const extra = await pesquisarWikipedia(termos, "en", 2, 12000).catch(() => ({ fontes: [], texto: "" }));
+  const novas = extra.fontes.filter((f) => !principal.fontes.some((p) => p.url === f.url));
+  if (!novas.length) return principal;
+  return { fontes: [...principal.fontes, ...novas], texto: `${principal.texto}\n\n(Fontes em inglês: use os fatos, narre em português.)\n\n${extra.texto}` };
+}
+
+/** Quanto material uma pauta tem: artigos achados e caracteres de texto (para o comitê de pautas). */
+export async function medirMaterial(termos: string[], idioma = "pt") {
+  const m = await pesquisarAmpla(termos, idioma).catch(() => ({ fontes: [], texto: "" }));
+  return { artigos: m.fontes.map((f) => f.titulo.replace(/^Wikipedia: /, "")), caracteres: m.texto.length };
+}

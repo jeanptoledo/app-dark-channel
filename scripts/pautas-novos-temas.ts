@@ -7,6 +7,7 @@ import fs from "node:fs";
 import { parse } from "yaml";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, gerarIdeias } from "../src/lib/core/etapas";
+import { medirMaterial } from "../src/lib/core/pesquisa";
 import { validarTemplate } from "../src/lib/core/template";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import { llmAnthropic } from "../src/lib/provedores/llm";
@@ -33,7 +34,8 @@ const [{ data: ideias }, { data: videos }] = await Promise.all([
 const jaFeitos = [...(ideias ?? []), ...(videos ?? [])].map((x) => x.titulo);
 const llm = llmAnthropic();
 const g = await gerarIdeias({ ...t, pauta: { ...t.pauta, temas: foco, ideias_por_rodada: 12 } }, llm, jaFeitos);
-const c = await avaliarPautas(t, llm, g.ideias);
+const materiais = await Promise.all(g.ideias.map((i) => medirMaterial(i.termos_de_busca.length ? i.termos_de_busca : [i.titulo], t.idioma.split("-")[0]).catch(() => null)));
+const c = await avaliarPautas(t, llm, g.ideias, materiais);
 const custos = [...g.custos, c.custo];
 console.log(`Geradas ${g.ideias.length}, aprovadas pelo comitê ${c.ideias.length}`);
 for (const i of c.ideias) console.log(`- (${i.pontuacao}) ${i.titulo} | ${i.motivo}`);
