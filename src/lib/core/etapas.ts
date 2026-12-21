@@ -173,6 +173,13 @@ export async function escreverRoteiro(
       comite.parada = `O comitê parou na nota ${p.nota_geral.toFixed(1)} (meta ${cfg.nota_minima}): ${p.limite || "não vê como melhorar mais com este material."}`;
       break;
     }
+    // Estabilizou: duas reescritas seguidas sem superar a melhor nota em pelo menos 0,2. Mais ciclos só gastariam.
+    const notas = comite.ciclos.map((c) => c.nota);
+    const melhorAntes = Math.max(...notas.slice(0, -2));
+    if (notas.length >= 3 && Math.max(...notas.slice(-2)) < melhorAntes + 0.2) {
+      comite.parada = `As notas estabilizaram em ${Math.max(...notas).toFixed(1)} (meta ${cfg.nota_minima}): duas reescritas seguidas não melhoraram. Fica a melhor versão.`;
+      break;
+    }
     if (ciclo >= cfg.ciclos) {
       comite.parada = `Atingiu o máximo de ${cfg.ciclos} reescritas sem chegar à meta ${cfg.nota_minima}.`;
       break;
