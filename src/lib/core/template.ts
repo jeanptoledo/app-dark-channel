@@ -109,10 +109,10 @@ export const TemplateSchema = z.object({
       .object({
         ativo: z.boolean().default(true).describe("Comitê editorial avalia o roteiro e pede melhorias antes de você ler"),
         ciclos: z.number().int().min(0).max(8).default(5).describe("Trava de segurança: máximo de reescritas mesmo sem atingir a meta"),
-        nota_minima: z.number().min(0).max(10).default(8).describe("Meta: reescreve até o comitê dar esta nota"),
+        nota_minima: z.number().min(0).max(10).default(7.5).describe("Meta: reescreve até o comitê dar esta nota"),
         imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
       })
-      .default({ ativo: true, ciclos: 5, nota_minima: 8, imagens: true }),
+      .default({ ativo: true, ciclos: 5, nota_minima: 7.5, imagens: true }),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),
 

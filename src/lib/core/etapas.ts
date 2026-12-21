@@ -256,9 +256,10 @@ Capítulos (obrigatório):
 - Divida a história em 4 a 6 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
 - Gancho (2 ou 3 cenas, antes da introdução, ~15 a 25 s): abra com o momento mais intrigante da história e termine com uma
   pergunta ou mistério que prenda o ouvinte. Não entregue o final. Uma frase solta seguida da lista de capítulos soa abrupta.
-- Introdução (1 cena, logo depois do gancho): o narrador diz, com naturalidade: "Neste vídeo vamos contar a história de ...,
-  com os seguintes capítulos: ..., ..., ... e .... Estão prontos?" Cite todos os capítulos pelo título exato, na ordem,
-  separados por vírgula e "e" no último, SEM ler números ("um", "dois"): os números já aparecem na tela.
+- Introdução (1 cena, logo depois do gancho): o narrador apresenta o caminho da história em frases curtas e naturais,
+  como quem conversa, citando todos os capítulos pelo título exato e na ordem (os títulos aparecem na tela ao mesmo tempo).
+  Varie a forma a cada vídeo; evite fórmulas fixas como "Neste vídeo vamos contar" ou "Estão prontos?" e não leia números
+  ("um", "dois"). Termine passando a bola para o primeiro capítulo, sem pergunta de apresentador de palco.
 - Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas do gancho e da introdução deixe "capitulo" vazio.
 - A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
@@ -337,7 +338,7 @@ Membros (avalie todos, nesta ordem):
    As descrições de imagem são específicas, variadas e coerentes com a época? Aponte cenas abstratas demais para ilustrar.
 
 Observações importantes:
-- A introdução que lista os capítulos e termina com uma pergunta ao ouvinte é FORMATO FIXO do canal, pedido pelo dono.
+- A introdução que apresenta os capítulos é FORMATO FIXO do canal, pedido pelo dono.
   Não tire nota por ela existir; no máximo peça para soar mais natural, em frases curtas.
 - As descrições de imagem do roteiro são rascunho: depois o diretor de arte escolhe as imagens reais e refaz as descrições.
   O Diretor de arte avalia se a NARRAÇÃO de cada cena oferece algo concreto para mostrar, não a repetição dos rascunhos.
