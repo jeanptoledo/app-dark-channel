@@ -88,27 +88,47 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
     fila = r.catch(() => undefined);
     return r;
   }
+  // Proteção contra o limite do Commons (HTTP 429): intervalo mínimo entre buscas e, se o limite insistir,
+  // pausa o acervo por alguns minutos (a IA desenha essas cenas) em vez de perder ~45 s por cena esperando.
+  let ultimaBusca = 0;
+  let limitadasSeguidas = 0;
+  let pausaAte = 0;
+  const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
   async function buscarAgora(termos: string) {
+    if (Date.now() < pausaAte) { ultimoStatus = "Commons em pausa (limite de acessos)"; return []; }
     const u = new URL("https://commons.wikimedia.org/w/api.php");
     u.search = new URLSearchParams({
       action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "12",
       gsrsearch: `${termos} filetype:bitmap`,
       prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1920", maxlag: "5",
     }).toString();
-    for (let n = 0; n < 5; n++) {
-      if (n) await new Promise((ok) => setTimeout(ok, 3000 * 2 ** (n - 1)));
-      const r = await fetch(u, { headers: UA }).catch(() => null);
-      if (!r) { ultimoStatus = "sem conexão"; continue; }
-      if (r.status === 429 || r.status >= 500) { ultimoStatus = `HTTP ${r.status}`; continue; }
+    for (let n = 0; n < 3; n++) {
+      const intervalo = ultimaBusca + 1200 - Date.now();
+      if (intervalo > 0) await dormir(intervalo);
+      ultimaBusca = Date.now();
+      const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30_000) }).catch(() => null);
+      if (!r) { ultimoStatus = "sem conexão"; await dormir(2000); continue; }
+      if (r.status === 429 || r.status >= 500) {
+        ultimoStatus = `HTTP ${r.status}`;
+        const pedido = Number(r.headers.get("retry-after"));
+        await dormir(Math.min(Number.isFinite(pedido) && pedido > 0 ? pedido * 1000 : 3000 * (n + 1), 10_000));
+        continue;
+      }
       if (!r.ok) { ultimoStatus = `HTTP ${r.status}`; return []; }
       const j = (await r.json()) as { query?: { pages?: Record<string, InfoCommons & { index?: number }> }; error?: { code?: string; info?: string } };
       if (j.error) {
         ultimoStatus = `erro ${j.error.code}`;
-        if (/busy|maxlag|ratelimit|toomany/i.test(j.error.code ?? "")) continue;
+        if (/busy|maxlag|ratelimit|toomany/i.test(j.error.code ?? "")) { await dormir(3000 * (n + 1)); continue; }
         return [];
       }
       ultimoStatus = "ok";
+      limitadasSeguidas = 0;
       return Object.values(j.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+    }
+    if (/429|5\d\d|busy|maxlag|ratelimit|toomany/i.test(ultimoStatus) && ++limitadasSeguidas >= 2) {
+      pausaAte = Date.now() + 3 * 60_000;
+      limitadasSeguidas = 0;
+      console.warn(`Commons limitando acessos (${ultimoStatus}): acervo em pausa por 3 min`);
     }
     return [];
   }
