@@ -289,6 +289,20 @@ async function executar(t: Tarefa) {
       await avisar("A cota grátis diária de imagens da Cloudflare acabou. A produção continua sozinha depois das 21h (Brasília), aproveitando o que já foi feito.");
       return;
     }
+    if (/uploadLimitExceeded|exceeded the number of videos/i.test(msg)) {
+      // Limite diário de envios do canal no YouTube: o vídeo está pronto; tenta de novo em 6 h sem gastar tentativa.
+      const depois = new Date(Date.now() + 6 * 3600_000);
+      await db
+        .from("tarefas")
+        .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: depois.toISOString(), atualizado_em: new Date().toISOString() })
+        .eq("id", t.id);
+      const hora = depois.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+      if (t.video_id) {
+        await db.from("videos").update({ progresso: { etapa: `Vídeo pronto, aguardando o YouTube: o canal atingiu o limite de envios do dia. Tenta de novo às ${hora} (Brasília)`, pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
+      }
+      await avisar(`O YouTube recusou o envio: o canal atingiu o limite diário de vídeos enviados. O vídeo está pronto e o app tenta de novo sozinho às ${hora} (Brasília).`);
+      return;
+    }
     const desistir = t.tentativas >= t.max_tentativas;
     const espera = new Date(Date.now() + 2 ** t.tentativas * 60_000);
     await db
