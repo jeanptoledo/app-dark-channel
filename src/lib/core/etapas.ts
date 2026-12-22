@@ -11,6 +11,7 @@ import {
   ParecerComiteSchema,
   type Checagem,
   type Comite,
+  type ParecerComite,
   type Custo,
   type Ideia,
   type Metadados,
@@ -145,7 +146,10 @@ export async function escreverRoteiro(
   aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
   let roteiro = await redigir(t, llm, ideia, material, custos, revisao);
   const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false, meta: cfg.nota_minima } : undefined;
-  let melhor: { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number } | null = null;
+  type Melhor = { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number; versao: number; parecer?: ParecerComite };
+  let melhor: Melhor | null = null;
+  let recusa = ""; // por que a última versão não virou a melhor (vai para a próxima reescrita)
+  const QUEDA_MAX = 0.5; // variação natural das notas entre avaliações do mesmo texto
 
   for (let ciclo = 0; ; ciclo++) {
     let checagem: Checagem | null = null;
@@ -157,19 +161,40 @@ export async function escreverRoteiro(
     }
     const graves = checagem?.problemas.filter((p) => p.gravidade === "alta") ?? [];
     if (!comite) {
-      melhor = { roteiro, checagem, nota: 0, graves: graves.length };
+      melhor = { roteiro, checagem, nota: 0, graves: graves.length, versao: ciclo + 1 };
       break;
     }
     aviso?.(`Comitê avaliando a versão ${ciclo + 1}`);
     const parecer = await avaliarRoteiro(t, llm, roteiro, material, checagem, cfg.nota_minima);
     custos.push(parecer.custo);
     const p = parecer.parecer;
-    comite.ciclos.push({ versao: ciclo + 1, nota: p.nota_geral, resumo: p.resumo, membros: p.membros });
-    // Fica com a melhor versão: primeiro a sem erro grave, depois a de maior nota.
-    if (!melhor || graves.length < melhor.graves || (graves.length === melhor.graves && p.nota_geral >= melhor.nota)) {
-      melhor = { roteiro, checagem, nota: p.nota_geral, graves: graves.length };
+    // A versão nova só vira a melhor se: tem menos erros graves; ou, com os mesmos erros, sobe a nota geral
+    // sem nenhum membro cair mais que a variação natural. Assim uma reescrita não troca o elogio de um membro
+    // pela queda de outro. Chegar à meta sem erro grave também vale.
+    const quedas = melhor?.parecer
+      ? p.membros
+          .map((m) => ({ m, antes: melhor!.parecer!.membros.find((x) => x.membro === m.membro) }))
+          .filter(({ m, antes }) => antes && antes.nota - m.nota > QUEDA_MAX)
+          .map(({ m, antes }) => ({ membro: m.membro, de: antes!.nota, para: m.nota, motivo: m.melhorias.slice(0, 2).join("; "), elogio: antes!.pontos_fortes }))
+      : [];
+    const bateMeta = p.nota_geral >= cfg.nota_minima && graves.length === 0;
+    let motivoRecusa = "";
+    if (melhor && !bateMeta) {
+      if (graves.length > melhor.graves) motivoRecusa = `tem mais erros graves (${graves.length}) que a versão ${melhor.versao}`;
+      else if (graves.length === melhor.graves && p.nota_geral <= melhor.nota) motivoRecusa = `nota ${p.nota_geral.toFixed(1)} não superou ${melhor.nota.toFixed(1)} da versão ${melhor.versao}`;
+      else if (graves.length === melhor.graves && quedas.length) motivoRecusa = `caiu a nota de ${quedas.map((q) => `${q.membro} (${q.de} → ${q.para})`).join(", ")}`;
     }
-    if (p.nota_geral >= cfg.nota_minima && graves.length === 0) {
+    comite.ciclos.push({ versao: ciclo + 1, nota: p.nota_geral, resumo: p.resumo, membros: p.membros, base: ciclo ? melhor?.versao : undefined, recusada: motivoRecusa || undefined });
+    if (!motivoRecusa) {
+      melhor = { roteiro, checagem, nota: p.nota_geral, graves: graves.length, versao: ciclo + 1, parecer: p };
+      recusa = "";
+    } else {
+      recusa =
+        `A última tentativa de reescrita foi DESCARTADA porque ${motivoRecusa}.` +
+        (quedas.length ? `\n${quedas.map((q) => `- ${q.membro} tinha elogiado: "${q.elogio}". Na tentativa reclamou: ${q.motivo || "piorou"}. Preserve o que ele elogiava.`).join("\n")}` : "") +
+        "\nVocê está partindo de novo da melhor versão: faça mudanças menores e mais cirúrgicas.";
+    }
+    if (bateMeta) {
       comite.aprovado = true;
       break;
     }
@@ -190,12 +215,17 @@ export async function escreverRoteiro(
       break;
     }
     aviso?.(`Reescrevendo com as melhorias do comitê (ciclo ${ciclo + 1}, meta ${cfg.nota_minima})`);
+    // A reescrita sempre parte da MELHOR versão até aqui, com o parecer dela (nunca de uma versão que piorou).
+    const base = melhor!;
+    const pb = base.parecer ?? p;
+    const gravesBase = base.checagem?.problemas.filter((x) => x.gravidade === "alta") ?? [];
     const pedidos = [
-      ...graves.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
-      ...p.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
+      ...gravesBase.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
+      ...pb.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
     ];
-    const nota = `Nota da versão anterior: ${p.nota_geral}/10. ${p.resumo}\nPedidos do comitê:\n${lista(pedidos)}\n` +
-      `Pontos fortes que devem ser mantidos:\n${lista(p.membros.map((m) => `${m.membro}: ${m.pontos_fortes}`))}`;
+    const nota = `Nota da versão de partida: ${pb.nota_geral}/10. ${pb.resumo}\nPedidos do comitê:\n${lista(pedidos)}\n` +
+      `Pontos fortes que NÃO podem piorar (cada membro precisa manter ou subir a nota):\n${lista(pb.membros.map((m) => `${m.membro} (${m.nota}/10): ${m.pontos_fortes}`))}` +
+      (recusa ? `\n\n${recusa}` : "");
     // O comitê pode pedir mais pesquisa: o material novo entra antes da reescrita.
     if (p.pesquisar_mais.length && !/^\(sem material/.test(material.texto)) {
       aviso?.(`Pesquisando mais: ${p.pesquisar_mais.slice(0, 4).join(", ")}`);
@@ -204,7 +234,7 @@ export async function escreverRoteiro(
       if (extra && novas.length) material = { fontes: [...material.fontes, ...novas], texto: `${material.texto}\n\n${extra.texto}`.slice(0, 120000) };
     }
     try {
-      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: roteiro, origem: "comite" });
+      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" });
     } catch (e) {
       console.warn(`  reescrita do comitê falhou, fica a melhor versão: ${(e as Error).message}`);
       break;

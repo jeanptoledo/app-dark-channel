@@ -62,7 +62,8 @@ export const ParecerComiteSchema = z.object({
 export type ParecerComite = z.infer<typeof ParecerComiteSchema>;
 
 export type Comite = {
-  ciclos: { versao: number; nota: number; resumo: string; membros: ParecerComite["membros"] }[];
+  /** base: versão de onde a reescrita partiu; recusada: motivo quando a versão não virou a melhor. */
+  ciclos: { versao: number; nota: number; resumo: string; membros: ParecerComite["membros"]; base?: number; recusada?: string }[];
   imagens: number;
   aprovado: boolean;
   meta?: number;

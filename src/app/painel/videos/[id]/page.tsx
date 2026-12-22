@@ -266,7 +266,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
           </p>
           {checagem.comite.ciclos.map((c) => (
             <details key={c.versao} className="mb-2 text-sm" open={c.versao === checagem.comite!.ciclos.length}>
-              <summary className="cursor-pointer font-medium">Versão {c.versao}: nota {c.nota.toFixed(1)}</summary>
+              <summary className="cursor-pointer font-medium">
+                Versão {c.versao}: nota {c.nota.toFixed(1)}
+                {c.base && <span className="ml-2 text-xs font-normal text-suave">(reescrita a partir da versão {c.base})</span>}
+                {c.recusada && <span className="ml-2 text-xs font-normal text-alerta">descartada</span>}
+              </summary>
+              {c.recusada && <p className="mt-2 text-xs text-alerta">Não virou a melhor versão: {c.recusada}.</p>}
               <p className="my-2 text-suave">{c.resumo}</p>
               <ul className="flex flex-col gap-2">
                 {c.membros.map((m) => (

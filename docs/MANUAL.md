@@ -181,7 +181,14 @@ envia o arquivo completo ao YouTube, põe na playlist, define a capa escolhida, 
 vídeos aprovados, o que poupa o limite diário de envios do canal. Se o YouTube recusar por limite diário, o app tenta de
 novo a cada 6 horas sozinho. Para baixar o arquivo completo, há o workflow "baixar-video" (fica 1 dia; repo público).
 
-### Por que um roteiro não chega à meta (e o que o app faz)
+#### Proteção por membro (desde 22/12)
+
+Cada reescrita parte sempre da melhor versão até ali, nunca de uma que piorou. Uma versão nova só vira a melhor se
+subir a nota geral sem nenhum membro cair mais de 0,5 (a variação natural das notas). Se cair, ela é descartada
+(aparece "descartada" no cartão do comitê com o motivo) e a próxima reescrita recebe o que aquele membro elogiava
+como regra de "não mexer". Chegar à meta sem erro grave sempre vale.
+
+## Por que um roteiro não chega à meta (e o que o app faz)
 
 Análise de 21/12 em 6 roteiros: as notas paravam em 7 a 7,6 por quatro motivos repetidos. O app agora trata cada um:
 1. Pouco material (só um artigo da Wikipedia) obrigava a "encher linguiça". A pesquisa agora usa artigos maiores, também a
