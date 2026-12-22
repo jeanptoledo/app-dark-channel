@@ -60,8 +60,9 @@ export async function pedirNovoRoteiro(videoId: string, nota: string, db = supab
   return !!v;
 }
 
-export async function aprovarFinal(videoId: string, db = supabaseServico()) {
-  const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando");
+/** OK final. `quando`: data de publicação escolhida (sem ela, o worker usa o próximo horário livre da agenda). */
+export async function aprovarFinal(videoId: string, db = supabaseServico(), quando?: Date) {
+  const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando", { publicar_em: quando ? quando.toISOString() : null });
   if (!v) return false;
   // Aprovado pela prévia: o arquivo completo está no worker, que envia ao YouTube e agenda.
   const { data: atual } = await db.from("videos").select("youtube_video_id").eq("id", v.id).single();

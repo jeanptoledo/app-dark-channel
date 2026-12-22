@@ -406,8 +406,15 @@ async function tarefaPublicar(t: Tarefa) {
   if ((atual?.status === "agendado" || atual?.status === "publicado") && atual.publicar_em) {
     base = new Date(atual.publicar_em);
   } else {
-    const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
-    const quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+    // Data escolhida pelo dono (gravada em publicar_em antes de aprovar) vale mais que a agenda automática;
+    // se ela já passou (ex.: envio atrasou pelo limite do YouTube), publica na hora.
+    const escolhida = atual?.status === "publicando" && atual.publicar_em ? new Date(atual.publicar_em) : null;
+    let quando: Date | null;
+    if (escolhida) quando = escolhida.getTime() - Date.now() < 3600e3 ? null : escolhida;
+    else {
+      const { data: outros } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).in("status", ["agendado", "publicado"]).not("publicar_em", "is", null);
+      quando = proximoHorario(canal.template.agenda, (outros ?? []).map((o) => new Date(o.publicar_em)));
+    }
     await conferirCanalYoutube(canal.template, segredo.youtube_refresh_token);
     await yt.publicar(await yt.accessToken(segredo.youtube_refresh_token), v.youtube_video_id, quando, canal.template.qualidade.conteudo_sintetico);
     await registrarCustos(canal.id, v.id, [{ provedor: "youtube", item: "publicação (videos.update)", usd: 0, quantidade: 50, unidade: "unidades de quota" }]);
