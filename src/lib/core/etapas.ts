@@ -464,6 +464,13 @@ export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, du
 
   const prompt = `Crie os metadados do vídeo para o YouTube.
 Regra do título: ${t.seo.modelo_titulo}
+Título de trabalho (da pauta aprovada): "${roteiro.titulo}"
+Regras do comitê de embalagem (aprendidas com o canal):
+- O título PRECISA conter o nome que o brasileiro digita na busca: o nome do caso, lugar, personagem ou a expressão popular
+  (ex.: "Fordlândia", "Minas dos Martírios", "para inglês ver", "a cobra vai fumar"). Se o título de trabalho já é forte, mantenha-o.
+- Evite "O que aconteceu com...?" genérico: use o gancho mais estranho da história.
+- Até 60 caracteres. Não prometa mais que o vídeo prova ("inventou", "não existe", "ninguém respondeu" só se for fato).
+- Quando houver duelo de versões ou nomes (Florence x Daguerre, Amazonas ou Orinoco), use o duelo na capa.
 Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
 (título "O que aconteceu com Percy Fawcett?" → capa "A expedição que sumiu"); a última palavra é a da curiosidade. Estilo visual da capa: ${t.capa.estilo.trim()}
 
