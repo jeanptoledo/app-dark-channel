@@ -24,6 +24,7 @@ export const PLAYLISTS = [
   { titulo: "Lendas com origem real", descricao: "Lendas brasileiras e a história verdadeira por trás delas." },
   { titulo: "Tesouros e cidades perdidas", descricao: "Tesouros escondidos, cidades abandonadas e lugares que o tempo apagou." },
   { titulo: "Origens de ditados e mitos", descricao: "De onde vêm os ditados, expressões e crenças populares do Brasil, e o que os documentos dizem sobre a versão que todo mundo conta." },
+  { titulo: "Impérios e fortunas que ruíram", descricao: "Empresas, negócios e fortunas do Brasil que chegaram ao topo e desapareceram, do Barão de Mauá às grandes marcas do século XX." },
 ];
 
 const db = supabaseServico();
