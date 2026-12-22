@@ -1,0 +1,48 @@
+/**
+ * Põe no canal um tema e pautas escolhidas a dedo (templates/pautas/<nome>.yaml) e já manda escrever os roteiros.
+ * Use só com pautas que o dono do canal aprovou. Roteiro e vídeo final continuam esperando o OK dele.
+ * Rodar de novo não duplica: pauta com título já existente é pulada.
+ * Uso: npx tsx scripts/pautas-arquivo.ts imperios-que-ruiram
+ */
+import fs from "node:fs";
+import { parse } from "yaml";
+import { supabaseServico } from "../src/lib/core/banco";
+import { medirMaterial } from "../src/lib/core/pesquisa";
+import { validarTemplate } from "../src/lib/core/template";
+import { aprovarIdeia } from "../src/lib/fluxo";
+
+type Arquivo = { canal: string; tema: string; pautas: { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[] }[] };
+
+const nome = process.argv[2] ?? "";
+if (!/^[a-z0-9-]+$/.test(nome)) throw new Error("Informe o nome do arquivo em templates/pautas, sem .yaml");
+const a = parse(fs.readFileSync(`templates/pautas/${nome}.yaml`, "utf8")) as Arquivo;
+
+const db = supabaseServico();
+const { data: canal, error } = await db.from("canais").select("id, nome, template").eq("template_slug", a.canal).single();
+if (error || !canal) throw new Error(`Canal não encontrado: ${error?.message ?? a.canal}`);
+
+const t = validarTemplate(canal.template);
+if (!t.pauta.temas.includes(a.tema)) {
+  t.pauta.temas.push(a.tema);
+  const { error: e } = await db.from("canais").update({ template: t }).eq("id", canal.id);
+  if (e) throw new Error(e.message);
+  console.log("tema incluído");
+} else console.log("tema já estava no canal");
+
+for (const p of a.pautas) {
+  const { data: ja, error: e1 } = await db.from("ideias").select("id, status").eq("canal_id", canal.id).eq("titulo", p.titulo).limit(1);
+  if (e1) throw new Error(e1.message);
+  if (ja?.length) {
+    console.log(`pulada (já existe, ${ja[0].status}): ${p.titulo}`);
+    continue;
+  }
+  const material = await medirMaterial(p.termos_de_busca, t.idioma.split("-")[0]).catch(() => null);
+  const { data: ideia, error: e2 } = await db
+    .from("ideias")
+    .insert({ canal_id: canal.id, titulo: p.titulo, pergunta_central: p.pergunta_central, resumo: p.resumo.trim(), termos_de_busca: p.termos_de_busca, motivo: `Escolhida pelo dono do canal (${nome})` })
+    .select("id")
+    .single();
+  if (e2) throw new Error(e2.message);
+  const video = await aprovarIdeia(ideia.id, db);
+  console.log(`roteiro na fila: ${p.titulo} | vídeo ${video?.slice(0, 8)} | material ${JSON.stringify(material)}`);
+}
