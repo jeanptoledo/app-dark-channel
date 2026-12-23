@@ -408,7 +408,8 @@ async function tarefaPublicar(t: Tarefa) {
     const custos: Custo[] = [];
     if (!(await fs.stat(arquivo).then(() => true, () => false))) {
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
-      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, criarProvedores(canal.template, v.voz, v.clipes), pasta, progresso);
+      // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
+      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso);
       arquivo = r.video;
       custos.push(...r.custos);
     }
