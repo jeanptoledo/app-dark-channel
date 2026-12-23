@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
-import { baixarItemAcervo, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
+import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
 import { renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
@@ -88,7 +88,7 @@ export async function produzirVideo(
         const freq = new Map<string, number>();
         for (const b of buscas.filter(Boolean)) freq.set(b, (freq.get(b) ?? 0) + 1);
         const termos = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([b]) => b);
-        const r = await pesquisarAcervoDoTema(roteiro.fontes.map((f) => f.url), termos);
+        const r = await pesquisarAcervoDoTema(roteiro.fontes.map((f) => f.url), termos, 300, palavrasDoAssunto([roteiro.titulo, ...termos]));
         const d = await distribuirAcervo(t, p.llm, roteiro, r.itens);
         if (d.custo) custos.push(d.custo);
         tema = { atribuicoes: d.atribuicoes, itens: r.itens };

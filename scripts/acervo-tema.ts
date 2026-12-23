@@ -6,7 +6,7 @@ import { supabaseServico } from "../src/lib/core/banco";
 import { distribuirAcervo } from "../src/lib/core/etapas";
 import { validarTemplate } from "../src/lib/core/template";
 import type { Roteiro } from "../src/lib/core/tipos";
-import { pesquisarAcervoDoTema } from "../src/lib/provedores/acervo-tema";
+import { palavrasDoAssunto, pesquisarAcervoDoTema } from "../src/lib/provedores/acervo-tema";
 import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const db = supabaseServico();
@@ -19,7 +19,7 @@ for (const prefixo of (process.argv[2] ?? "").split(",").map((x) => x.trim()).fi
   const freq = new Map<string, number>();
   for (const c of roteiro.cenas) if (c.busca?.trim()) freq.set(c.busca.trim(), (freq.get(c.busca.trim()) ?? 0) + 1);
   const termos = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([b]) => b);
-  const r = await pesquisarAcervoDoTema(roteiro.fontes.map((f) => f.url), termos);
+  const r = await pesquisarAcervoDoTema(roteiro.fontes.map((f) => f.url), termos, 300, palavrasDoAssunto([roteiro.titulo, ...termos]));
   console.log(`\n=== ${prefixo} | ${v.titulo}`);
   console.log(`fontes do roteiro: ${roteiro.fontes.length} (${roteiro.fontes.filter((f) => /wikipedia/.test(f.url)).length} da Wikipédia)`);
   console.log(`arquivos achados: artigos ${r.origem.artigos}, categorias ${r.origem.categorias}, buscas ${r.origem.buscas}; com licença boa e 640px+: ${r.itens.length}`);

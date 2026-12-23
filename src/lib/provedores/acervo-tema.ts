@@ -122,8 +122,24 @@ async function detalhes(arquivos: string[]): Promise<ItemAcervo[]> {
   return itens;
 }
 
+async function subcategorias(cat: string): Promise<string[]> {
+  const j = (await api(COMMONS, { action: "query", list: "categorymembers", cmtitle: cat, cmtype: "subcat", cmlimit: "15" })) as {
+    query?: { categorymembers?: { title: string }[] };
+  } | null;
+  return (j?.query?.categorymembers ?? []).map((x) => x.title);
+}
+
+const VAZIAS = new Set("para pela pelo como entre sobre depois antes onde quando quem porque essa esse isso esta este muito mais menos gigantes grande grandes floresta escondeu historia história the and with from that".split(" "));
+/** Palavras que dizem o assunto (nomes próprios e termos do tema), para pôr as categorias certas primeiro. */
+export function palavrasDoAssunto(textos: string[]) {
+  const norm = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const conta = new Map<string, number>();
+  for (const t of textos) for (const w of new Set(norm(t).split(/[^a-z0-9]+/))) if (w.length >= 4 && !VAZIAS.has(w)) conta.set(w, (conta.get(w) ?? 0) + 1);
+  return [...conta.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([w]) => w);
+}
+
 /** Monta o acervo do tema: até ~`limite` imagens com licença boa, das fontes do roteiro, das categorias e das buscas. */
-export async function pesquisarAcervoDoTema(urlsFontes: string[], buscas: string[], limite = 220) {
+export async function pesquisarAcervoDoTema(urlsFontes: string[], buscas: string[], limite = 300, assunto: string[] = []) {
   const vistos = new Set<string>();
   const ordem: string[] = [];
   const add = (xs: string[]) => { for (const x of xs) if (!vistos.has(x)) { vistos.add(x); ordem.push(x); } };
@@ -134,8 +150,17 @@ export async function pesquisarAcervoDoTema(urlsFontes: string[], buscas: string
     add(a);
   }
   const dosArtigos = [...ordem];
-  const cats = dosArtigos.length ? (await categoriasDe(dosArtigos.slice(0, 100))).slice(0, 10) : [];
-  for (const c of cats) {
+  // Categorias do próprio assunto primeiro (ex.: "Acre geoglyphs" antes de "Geoglyphs in Chile"), com subcategorias.
+  const norm = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const pontos = (c: string) => assunto.filter((w) => norm(c).includes(w.slice(0, 5))).length;
+  const todas = dosArtigos.length ? await categoriasDe(dosArtigos.slice(0, 100)) : [];
+  const ordenadas = todas.map((c, k) => ({ c, k, p: pontos(c) })).sort((a, b) => b.p - a.p || a.k - b.k);
+  const cats: string[] = [];
+  for (const { c, p } of ordenadas.slice(0, 12)) {
+    cats.push(c);
+    if (p > 0 && cats.length < 18) for (const sc of (await subcategorias(c)).slice(0, 6)) if (!cats.includes(sc)) cats.push(sc);
+  }
+  for (const c of cats.slice(0, 20)) {
     const a = await arquivosDaCategoria(c);
     origem.categorias += a.length;
     add(a);
