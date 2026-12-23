@@ -307,6 +307,14 @@ Para cada cena:
 - "ano": se a cena cita uma data, o ano em algarismos (vira a linha do tempo na tela); senão, vazio.
 - "imagem": descrição visual concreta em inglês (lugar, época, objetos, luz), sem pessoas famosas reconhecíveis e sem texto na imagem.
 
+Retenção (gancho, história que prende e recompensa):
+- Gancho: abra com UMA promessa clara, a pergunta central do vídeo, tirada do fato mais intrigante do material.
+- História que prende: conte como uma narrativa, com personagem, objetivo, obstáculo e virada. Cada capítulo abre uma
+  pergunta menor e a responde ao longo dele, deixando outra no ar para o próximo (ciclos abertos). Evite listar fatos soltos.
+- Recompensa: guarde a revelação mais forte do material para o último capítulo e responda ali, com clareza, a pergunta
+  do gancho (ou mostre honestamente por que ela continua sem resposta, com o que se sabe de concreto). Nunca prometa no
+  gancho o que o material não entrega.
+
 Ritmo: frases curtas e cenas curtas, sempre avançando a história. Datas: só as essenciais, no máximo uma por cena;
 no resto prefira referências relativas ("dez anos depois", "naquele inverno"). A linha do tempo na tela mostra o ano.
 
@@ -371,8 +379,10 @@ se o limite é do material de pesquisa ou do próprio tema (e não do texto), re
 Membros (avalie todos, nesta ordem):
 1. "Historiador": precisão e honestidade. Afirmações batem com o material? Teorias e lendas estão marcadas como tais?
    Lacunas viraram perguntas ao ouvinte em vez de suposições? Falta algum fato forte do material que enriqueceria a história?
-2. "Roteirista de retenção": o gancho prende nos primeiros 20 segundos? O ritmo avança sem barriga? Há viradas e perguntas
-   que seguram até o fim? O final entrega e deixa vontade de ver outro vídeo? A chamada final soa natural?
+2. "Roteirista de retenção": o gancho prende nos primeiros 20 segundos com uma promessa clara? O ritmo avança sem barriga?
+   É uma narrativa (personagem, objetivo, obstáculo, virada) e não uma lista de fatos? Cada capítulo abre e fecha uma pergunta
+   e deixa outra no ar? O último capítulo entrega a recompensa, respondendo com clareza a pergunta do gancho? O final deixa
+   vontade de ver outro vídeo? A chamada final soa natural?
 3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
    entre cenas e capítulos, introdução com capítulos natural, nada de frases proibidas, datas e números fáceis de acompanhar.
 4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
