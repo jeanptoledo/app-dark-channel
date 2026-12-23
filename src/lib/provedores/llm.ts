@@ -30,14 +30,29 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
   return {
     async gerar<T>({ tarefa, sistema, prompt, schema, maxTokens = 16000 }: PedidoLlm<T>) {
       const model = MODELOS[tarefa];
-      const resposta = await client.beta.messages.parse({
+      // Resposta cortada no meio (o raciocínio gastou o limite) chega como JSON incompleto: tenta de novo com o dobro do limite.
+      const pedir = async (limite: number) => client.beta.messages.parse({
         model,
-        max_tokens: maxTokens,
+        max_tokens: limite,
         system: sistema,
         messages: [{ role: "user", content: prompt }],
         output_config: { effort: tarefa === "roteiro" ? "high" : "low", format: betaZodOutputFormat(schema) },
         ...(tarefa === "roteiro" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       }, { timeout: 20 * 60 * 1000 });
+      let limite = maxTokens;
+      let resposta: Awaited<ReturnType<typeof pedir>> | undefined;
+      for (;;) {
+        try {
+          resposta = await pedir(limite);
+          if (resposta.stop_reason !== "max_tokens") break;
+        } catch (e) {
+          if (!/Failed to parse structured output/i.test(String(e))) throw e;
+        }
+        if (limite >= 64000) break;
+        limite = Math.min(limite * 2, 64000);
+        console.log(`  resposta do modelo cortada (${tarefa}); tentando com ${limite} tokens`);
+      }
+      if (!resposta) throw new Error("Resposta cortada mesmo com 64000 tokens; o pedido está grande demais.");
       if (resposta.stop_reason === "refusal") {
         throw new Error(`O modelo recusou a tarefa (${resposta.stop_details?.category ?? "sem categoria"}). Ajuste a pauta.`);
       }
