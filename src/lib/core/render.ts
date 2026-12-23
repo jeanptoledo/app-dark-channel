@@ -155,7 +155,11 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
     const atual = a === lt.atual;
     const lado = atual ? 18 : 10;
     partes.push(`drawbox=x=${x - lado / 2}:y=${y - lado / 2}:w=${lado}:h=${lado}:color=${atual ? "0xE0B84A" : "0xECE3CF@0.8"}:t=fill:${on}`);
-    if (atual || anos.length <= 8) {
+    // Só o ano da cena em destaque e as pontas (primeiro e último ano), quando não encostam em outro rótulo:
+    // anos próximos (1927, 1928...) viravam números sobrepostos.
+    const longe = (b: number) => Math.abs(posX(b) - x) > (x1 - x0) * 0.12;
+    const ponta = (a === min || a === max) && !atual && longe(lt.atual) && (a === min || longe(min));
+    if (atual || ponta) {
       const f = `${destino}.ano${a}.txt`;
       await fs.writeFile(f, String(a));
       const tam = Math.round(altura * (atual ? 0.045 : 0.026));
