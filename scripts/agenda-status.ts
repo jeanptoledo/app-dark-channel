@@ -6,5 +6,5 @@ for (const c of canais ?? []) console.log("canal", c.nome, JSON.stringify((c.tem
 const { data } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, duracao_seg, atualizado_em, metadados").order("atualizado_em", { ascending: false }).limit(60);
 for (const v of data ?? []) {
   const shorts = ((v.metadados as { shorts?: { n: number; publicar_em?: string; youtube_id?: string }[] } | null)?.shorts ?? []).map((s) => `${s.n}:${s.publicar_em?.slice(0, 16) ?? "-"}${s.youtube_id ? "*" : ""}`).join(" ");
-  console.log(v.id.slice(0, 8), v.status.padEnd(18), (v.publicar_em ?? "").slice(0, 16).padEnd(16), v.youtube_video_id ? "YT" : "--", Math.round((v.duracao_seg ?? 0) / 60) + "min", v.titulo.slice(0, 70), "|", shorts);
+  console.log(v.id.slice(0, 8), v.status.padEnd(18), (v.publicar_em ?? "").slice(0, 16).padEnd(16), v.youtube_video_id ? "YT" : "--", Math.round((v.duracao_seg ?? 0) / 60) + "min", v.titulo.slice(0, 50), "| YT:", ((v.metadados as { titulo?: string; texto_capa?: string } | null)?.titulo ?? "").slice(0, 60), "| capa:", (v.metadados as { texto_capa?: string } | null)?.texto_capa ?? "", "|", shorts);
 }
