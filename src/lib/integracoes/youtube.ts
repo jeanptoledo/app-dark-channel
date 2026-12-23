@@ -166,6 +166,21 @@ export async function publicar(acesso: string, videoId: string, quando: Date | n
   });
 }
 
+/** Tira o agendamento: o vídeo fica privado, sem data de estreia (reversível com publicar()). */
+export async function suspender(acesso: string, videoId: string, sintetico: boolean) {
+  await api(acesso, "/youtube/v3/videos?part=status", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id: videoId, status: { privacyStatus: "private", selfDeclaredMadeForKids: false, containsSyntheticMedia: sintetico, embeddable: true, publicStatsViewable: true } }),
+  });
+}
+
+/** Situação de publicação de vídeos (privacidade e data agendada). */
+export async function situacao(acesso: string, ids: string[]) {
+  const j = await api<{ items?: { id: string; status: { privacyStatus: string; publishAt?: string } }[] }>(acesso, `/youtube/v3/videos?part=status&id=${ids.map(encodeURIComponent).join(",")}`);
+  return j.items ?? [];
+}
+
 export const linkStudio = (id: string) => `https://studio.youtube.com/video/${id}/edit`;
 export const linkVideo = (id: string) => `https://youtu.be/${id}`;
 
