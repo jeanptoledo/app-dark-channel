@@ -231,8 +231,9 @@ async function conferirCanalYoutube(tp: Template, refreshToken: string) {
 async function tarefaProducao(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const tp = canal.template;
-  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes, metadados").eq("id", t.video_id!).single();
   if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
+  const versaoAnterior = (v.metadados as { versao_anterior_youtube?: string } | null)?.versao_anterior_youtube;
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
@@ -288,7 +289,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...r.metadados, shorts }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...r.metadados, shorts, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Guarda imagens, narração, clipes e o final.mp4 (que sobe ao YouTube depois do OK).
