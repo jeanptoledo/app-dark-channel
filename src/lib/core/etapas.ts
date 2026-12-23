@@ -690,6 +690,45 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao.slice(0, 220)}`).join("\n
   return { atribuicoes, custo };
 }
 
+const AnimacaoProntaSchema = z.object({
+  html: z.string().describe("Documento HTML completo da animação, com window.quadro(t) definido"),
+  ideia: z.string().describe("Em uma frase, o que a animação mostra e por que ajuda a entender a cena"),
+});
+
+/**
+ * Animação sob medida (teste com o Opus 5.6): em vez de preencher um modelo pronto, o modelo escreve a página HTML
+ * da animação inteira para aquele trecho, com a paleta do vídeo. O app renderiza quadro a quadro como as outras.
+ */
+export async function animacaoSobMedida(
+  t: Template,
+  llm: Llm,
+  a: { tipo: string; titulo: string; pontos: unknown[]; eventos: unknown[]; trecho: string; destaque: string; fonte: string },
+  narracao: string,
+  segundos: number,
+  cores: Record<string, string>,
+  temMapa: boolean,
+) {
+  const prompt = `Você é animador de documentários históricos (estilo motion design de canal de história no YouTube).
+Escreva UMA animação de ${segundos.toFixed(1)} segundos que acompanha este trecho narrado:
+"""${narracao}"""
+
+Plano do diretor de arte (dados conferidos com a pesquisa; não invente fatos, datas, nomes ou números fora disto e da narração):
+${JSON.stringify(a)}
+
+Regras técnicas (obrigatórias):
+- Devolva um documento HTML completo, 1920x1080, fundo opaco, sem nada externo (sem fontes, imagens, scripts ou CSS de fora).
+- Defina window.quadro = function(t) { ... } que desenha o instante t (0 a ${segundos.toFixed(1)} s) de forma DETERMINÍSTICA:
+  o app chama quadro(t) para cada quadro (30 por segundo) e tira uma foto. Nada de requestAnimationFrame, setTimeout,
+  transições CSS ou animações CSS; nada de Math.random sem semente fixa. Tudo depende só de t.
+- Pode usar SVG, canvas 2D ou DOM. Fontes disponíveis: "DejaVu Serif", "DejaVu Sans".
+- Paleta do vídeo (use só estas cores e variações de transparência): ${JSON.stringify(cores)}.
+${temMapa ? "- Há um mapa-múndi carregado em window.MUNDO = { terra: [[ [lon,lat], ... ], ...], lagos: [...], rios: [{ p: [[lon,lat],...] }] } (polígonos em graus). Use para desenhar o mapa real da região, com projeção simples (x = lon*cos(latMédia), y = -lat).\n" : ""}- Texto em português do Brasil, grande e legível (título 56-72 px, rótulos 30-40 px), dentro de margens de 90 px.
+- Ritmo: entra em 0,5 s, a informação principal se revela até ~70% do tempo, e os últimos ~20% ficam estáveis para leitura.
+- Movimento elegante e com intenção (revelar percurso, contar números, aproximar o detalhe), sem efeitos gratuitos.
+Faça melhor do que um modelo genérico: escolha a forma visual que mais ajuda o espectador a entender ESTE trecho.`;
+  return llm.gerar({ tarefa: "animador", sistema: sistemaCanal(t), prompt, schema: AnimacaoProntaSchema, maxTokens: 32000 });
+}
+
 const PlaylistSchema = z.object({ indice: z.number().int().describe("Número da playlist que mais combina, ou -1 se nenhuma") });
 
 /** Escolhe a playlist do canal que combina com o vídeo (Haiku). */

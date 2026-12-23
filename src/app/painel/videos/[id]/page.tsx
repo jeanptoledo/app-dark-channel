@@ -36,6 +36,10 @@ export default async function Video({ params, searchParams }: { params: Promise<
     v.status === "aguardando_ok" && !v.youtube_video_id
       ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-antes.mp4`, 4 * 3600)).data?.signedUrl ?? null
       : null;
+  // Teste das animações sob medida (Opus 5.6): vídeo com a animação atual e a nova, uma depois da outra.
+  const comparacaoAnimacoes = (meta as { animacoes_opus?: unknown } | null)?.animacoes_opus
+    ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-comparacao.mp4`, 4 * 3600)).data?.signedUrl ?? null
+    : null;
   const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
   const previasShorts =
     v.status === "aguardando_ok" && !v.youtube_video_id
@@ -156,6 +160,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
             <details className="text-sm">
               <summary className="cursor-pointer text-suave">Comparar com a versão anterior</summary>
               <video controls preload="none" playsInline className="mt-2 w-full rounded-lg bg-black" src={previaAntes} />
+            </details>
+          )}
+          {comparacaoAnimacoes && (
+            <details className="text-sm" open>
+              <summary className="cursor-pointer text-suave">Teste: animações atuais × Opus 5.6 (sob medida)</summary>
+              <video controls preload="none" playsInline className="mt-2 w-full rounded-lg bg-black" src={comparacaoAnimacoes} />
             </details>
           )}
           <div className="flex flex-wrap gap-2">

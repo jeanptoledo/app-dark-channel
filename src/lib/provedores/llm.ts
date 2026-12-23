@@ -5,9 +5,9 @@ import { custoClaude } from "../core/precos";
 import type { Custo } from "../core/tipos";
 
 export type PedidoLlm<T> = {
-  /** "roteiro" = Sonnet 5.5 (escrita); "rapido" = Haiku 5.5 (classificar, checar, SEO). */
+  /** "roteiro" = Sonnet 5.5 (escrita); "rapido" = Haiku 5.5 (classificar, checar, SEO); "animador" = Opus 5.6 (animações sob medida, em teste). */
   // maxTokens inclui o raciocínio do modelo (thinking), por isso os limites são folgados.
-  tarefa: "roteiro" | "rapido";
+  tarefa: "roteiro" | "rapido" | "animador";
   sistema: string;
   prompt: string;
   schema: z.ZodType<T>;
@@ -18,7 +18,7 @@ export interface Llm {
   gerar<T>(pedido: PedidoLlm<T>): Promise<{ dados: T; custo: Custo }>;
 }
 
-const MODELOS = { roteiro: "claude-sonnet-5-5", rapido: "claude-haiku-5-5" } as const;
+const MODELOS = { roteiro: "claude-sonnet-5-5", rapido: "claude-haiku-5-5", animador: "claude-opus-5-6" } as const;
 
 /**
  * Claude com saída estruturada (JSON validado pelo schema Zod).
@@ -36,8 +36,8 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
         max_tokens: limite,
         system: sistema,
         messages: [{ role: "user", content: prompt }],
-        output_config: { effort: tarefa === "roteiro" ? "high" : "low", format: betaZodOutputFormat(schema) },
-        ...(tarefa === "roteiro" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+        output_config: { effort: tarefa === "rapido" ? "low" : "high", format: betaZodOutputFormat(schema) },
+        ...(tarefa !== "rapido" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       }, { timeout: 20 * 60 * 1000 });
       let limite = maxTokens;
       let resposta: Awaited<ReturnType<typeof pedir>> | undefined;

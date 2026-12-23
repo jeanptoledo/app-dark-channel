@@ -32,7 +32,7 @@ export function coresDaAnimacao(d?: DirecaoArte | null): Cores {
 }
 
 let mundo: string | null = null;
-async function dadosDoMapa() {
+export async function dadosDoMapa() {
   if (!mundo) mundo = await fs.readFile(path.join(process.cwd(), "assets/mapas/mundo-50m.json"), "utf8");
   return mundo;
 }
@@ -196,9 +196,9 @@ window.quadro=t=>{
 }
 
 /** Renderiza a animação em MP4 (libx264, yuv420p, 30 fps) com a duração exata da cena. */
-export async function renderizarAnimacao(a: Animacao, segundos: number, destino: string, largura: number, altura: number, direcao?: DirecaoArte | null) {
+export async function renderizarAnimacao(a: Animacao, segundos: number, destino: string, largura: number, altura: number, direcao?: DirecaoArte | null, htmlProprio?: string) {
   const { chromium } = await import("playwright-core");
-  const html = await pagina(a, segundos, largura, altura, coresDaAnimacao(direcao));
+  const html = htmlProprio ?? (await pagina(a, segundos, largura, altura, coresDaAnimacao(direcao)));
   const arquivoHtml = `${destino}.html`;
   await fs.writeFile(arquivoHtml, html);
   let erro: unknown;
@@ -209,7 +209,7 @@ export async function renderizarAnimacao(a: Animacao, segundos: number, destino:
     try {
       const pag = await nav.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 1 });
       await pag.goto(`file://${path.resolve(arquivoHtml)}`);
-      await pag.waitForFunction(() => typeof (window as unknown as { quadro?: unknown }).quadro === "function");
+      await pag.waitForFunction(() => typeof (window as unknown as { quadro?: unknown }).quadro === "function", null, { timeout: 15_000 });
       const quadros = Math.max(1, Math.round(segundos * FPS));
       const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", `scale=${largura}:${altura},format=yuv420p`, "-r", String(FPS), "-frames:v", String(quadros), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino], { stdio: ["pipe", "ignore", "pipe"] });
       let stderr = "";

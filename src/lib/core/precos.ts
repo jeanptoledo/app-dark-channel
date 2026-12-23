@@ -10,6 +10,7 @@ export const PRECOS = {
     "claude-sonnet-5-5": { entrada: 2 / 1e6, saida: 10 / 1e6 },
     "claude-haiku-5-5": { entrada: 0.1 / 1e6, saida: 0.5 / 1e6 },
     "claude-opus-5-5": { entrada: 4 / 1e6, saida: 20 / 1e6 },
+    "claude-opus-5-6": { entrada: 4 / 1e6, saida: 20 / 1e6 },
   } as Record<string, { entrada: number; saida: number }>,
   elevenlabs: {
     eleven_multilingual_v2: 0.08 / 1000,
