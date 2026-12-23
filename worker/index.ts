@@ -627,6 +627,9 @@ async function chamarNovaRodada() {
 async function principal() {
   await limparTrabalhosAntigos();
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
+  // Status certo no app: vídeo agendado cuja estreia já passou está no ar.
+  const { data: noAr } = await db.from("videos").update({ status: "publicado" }).eq("status", "agendado").lt("publicar_em", new Date().toISOString()).select("id");
+  if (noAr?.length) console.log(`  ${noAr.length} vídeo(s) agendado(s) que já estrearam marcados como publicados.`);
   if (process.argv.includes("--agora")) {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
     // Envios ao YouTube marcados para a véspera da estreia (agenda do app) continuam esperando.
