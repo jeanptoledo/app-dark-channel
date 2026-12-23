@@ -157,3 +157,26 @@ export async function alternarCanal(canalId: string, ativo: boolean) {
 }
 
 
+
+// ---------------------------------------------------------------- Agenda do app
+
+/** Marca a data de estreia (campo "dia" do formulário, AAAA-MM-DD) ou tira da agenda (sem "dia"). */
+export async function marcarNaAgenda(videoId: string, form?: FormData) {
+  await exigirAdmin();
+  const { marcarNaAgenda } = await import("@/lib/agenda");
+  const dia = String(form?.get("dia") ?? "").trim() || null;
+  const erro = await marcarNaAgenda(videoId, dia);
+  revalidatePath("/painel/agenda");
+  atualizar(videoId);
+  if (erro) redirect(`/painel/agenda?erro=${encodeURIComponent(erro)}`);
+}
+
+/** Preenche os dias livres com os vídeos sem data, sem repetir playlist em dias seguidos. */
+export async function organizarAgenda(canalId: string) {
+  await exigirAdmin();
+  const { organizarAgenda } = await import("@/lib/agenda");
+  const feitos = await organizarAgenda(canalId);
+  revalidatePath("/painel/agenda");
+  atualizar();
+  redirect(`/painel/agenda?ok=${encodeURIComponent(feitos.length ? `${feitos.length} vídeo(s) marcados na agenda.` : "Nenhum vídeo sem data para marcar.")}`);
+}

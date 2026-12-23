@@ -62,13 +62,21 @@ export async function pedirNovoRoteiro(videoId: string, nota: string, db = supab
 
 /** OK final. `quando`: data de publicação escolhida (sem ela, o worker usa o próximo horário livre da agenda). */
 export async function aprovarFinal(videoId: string, db = supabaseServico(), quando?: Date) {
-  const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando", { publicar_em: quando ? quando.toISOString() : null });
+  // Sem data escolhida na aprovação, vale a data já marcada na agenda do app (se houver).
+  const { data: antes } = await db.from("videos").select("publicar_em").eq("id", videoId).maybeSingle();
+  const marcada = !quando && antes?.publicar_em && new Date(antes.publicar_em) > new Date() ? new Date(antes.publicar_em) : null;
+  const data = quando ?? marcada;
+  const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando", { publicar_em: data ? data.toISOString() : null });
   if (!v) return false;
-  // Aprovado pela prévia: o arquivo completo está no worker, que envia ao YouTube e agenda.
+  // Aprovado pela prévia: o arquivo completo está no worker, que envia ao YouTube na véspera da estreia e agenda.
   const { data: atual } = await db.from("videos").select("youtube_video_id").eq("id", v.id).single();
   if (!atual?.youtube_video_id) {
-    await db.from("videos").update({ progresso: { etapa: "Na fila para enviar ao YouTube", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
-    await enfileirar(db, "publicar", { canal_id: v.canal_id, video_id: v.id });
+    const { momentoDoEnvio } = await import("./core/agenda");
+    const envio = data ? momentoDoEnvio(data) : new Date();
+    const depois = envio.getTime() - Date.now() > 60_000;
+    const fmt = envio.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+    await db.from("videos").update({ progresso: { etapa: depois ? `Aprovado: sobe ao YouTube na véspera (${fmt})` : "Na fila para enviar ao YouTube", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
+    await enfileirar(db, "publicar", { canal_id: v.canal_id, video_id: v.id }, depois ? envio : undefined);
     return true;
   }
   // Publicar/agendar é só uma chamada à API do YouTube: faz na hora, sem esperar o worker.

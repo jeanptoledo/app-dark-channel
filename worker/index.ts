@@ -6,7 +6,7 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { horarioDoShort, proximoHorario } from "../src/lib/core/agenda";
+import { horarioDoShort, momentoDoEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
@@ -292,6 +292,18 @@ async function tarefaProducao(t: Tarefa) {
     .update({ metadados: { ...r.metadados, shorts, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
+  // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
+  try {
+    const lista = await yt.listarPlaylists(await yt.accessToken(segredo.youtube_refresh_token));
+    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, r.metadados.titulo, r.metadados.descricao.slice(0, 600), lista.map((p) => p.titulo));
+    if (esc.custo) await registrarCustos(canal.id, v.id, [esc.custo]);
+    if (esc.indice >= 0) {
+      const { data: atual } = await db.from("videos").select("metadados").eq("id", v.id).single();
+      await db.from("videos").update({ metadados: { ...(atual?.metadados as object), playlist: lista[esc.indice] } }).eq("id", v.id);
+    }
+  } catch (e) {
+    console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
+  }
   // Guarda imagens, narração, clipes e o final.mp4 (que sobe ao YouTube depois do OK).
   await limparPesados(pasta, true);
 
@@ -342,12 +354,18 @@ async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, a
   });
   await db.from("videos").update({ youtube_video_id: ytId }).eq("id", videoId);
   try {
-    const lista = await yt.listarPlaylists(acesso);
-    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
-    if (esc.custo) custos.push(esc.custo);
-    if (esc.indice >= 0) {
-      await yt.adicionarNaPlaylist(acesso, lista[esc.indice].id, ytId);
-      console.log(`  playlist: ${lista[esc.indice].titulo}`);
+    const escolhida = (meta as Metadados & { playlist?: { id: string; titulo: string } }).playlist;
+    if (escolhida?.id) {
+      await yt.adicionarNaPlaylist(acesso, escolhida.id, ytId);
+      console.log(`  playlist: ${escolhida.titulo}`);
+    } else {
+      const lista = await yt.listarPlaylists(acesso);
+      const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
+      if (esc.custo) custos.push(esc.custo);
+      if (esc.indice >= 0) {
+        await yt.adicionarNaPlaylist(acesso, lista[esc.indice].id, ytId);
+        console.log(`  playlist: ${lista[esc.indice].titulo}`);
+      }
     }
   } catch (e) {
     console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
@@ -368,8 +386,16 @@ async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, a
 // ---------------------------------------------------------------- 8. Publicação depois do OK
 async function tarefaPublicar(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
-  const { data: v } = await db.from("videos").select("id, titulo, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
   if (!v) throw new Error("Vídeo não encontrado");
+  // Agenda do app: o vídeo só sobe ao YouTube na véspera da estreia (o limite de envios do canal é por dia).
+  if (!v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
+    const envio = momentoDoEnvio(new Date(v.publicar_em));
+    if (envio.getTime() - Date.now() > 2 * 3600e3) {
+      await db.from("tarefas").insert({ tipo: "publicar", canal_id: t.canal_id, video_id: v.id, executar_apos: envio.toISOString() });
+      return `envio remarcado para a véspera da estreia (${envio.toISOString().slice(0, 16)}Z)`;
+    }
+  }
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado");
 
@@ -425,8 +451,30 @@ async function tarefaPublicar(t: Tarefa) {
     base = quando ?? new Date();
     await db.from("videos").update({ status: quando ? "agendado" : "publicado", publicar_em: base.toISOString() }).eq("id", v.id);
     await avisar(quando ? `Agendado para ${fmt(quando)}: ${h(v.titulo)}` : `Publicado agora: ${h(v.titulo)}\n${yt.linkVideo(v.youtube_video_id)}`);
+    await excluirVersaoAnterior(v.id, v.youtube_video_id, segredo.youtube_refresh_token);
   }
   await enviarShorts(canal, v.id, v.youtube_video_id, base, segredo.youtube_refresh_token, fmt);
+}
+
+/**
+ * Vídeo refeito: a versão nova já está no YouTube, então a antiga (privada, guardada em metadados.versao_anterior_youtube)
+ * é excluída, a pedido do dono (canal limpo). Nunca exclui vídeo público nem o próprio vídeo novo.
+ */
+async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: string) {
+  try {
+    const { data } = await db.from("videos").select("metadados").eq("id", videoId).single();
+    const m = (data?.metadados ?? {}) as { versao_anterior_youtube?: string; excluido_do_youtube?: string };
+    const antigo = m.versao_anterior_youtube;
+    if (!antigo || antigo === novoYt || m.excluido_do_youtube) return;
+    const acesso = await yt.accessToken(refresh);
+    const [it] = await yt.situacao(acesso, [antigo]);
+    if (it && it.status.privacyStatus !== "private") return void console.log(`  versão anterior ${antigo} está ${it.status.privacyStatus}: não excluo`);
+    if (it) await yt.excluir(acesso, antigo);
+    await db.from("videos").update({ metadados: { ...m, excluido_do_youtube: new Date().toISOString() } }).eq("id", videoId);
+    console.log(`  versão anterior ${antigo} excluída do YouTube`);
+  } catch (e) {
+    console.warn("excluir versão anterior:", e instanceof Error ? e.message.slice(0, 160) : e);
+  }
 }
 
 /** Envia os Shorts do vídeo, um por dia depois do vídeo longo, no horário dos Shorts. Retoma de onde parou. */
@@ -581,7 +629,8 @@ async function principal() {
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
   if (process.argv.includes("--agora")) {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
-    const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").gt("executar_apos", new Date().toISOString()).select("id");
+    // Envios ao YouTube marcados para a véspera da estreia (agenda do app) continuam esperando.
+    const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").neq("tipo", "publicar").gt("executar_apos", new Date().toISOString()).select("id");
     if (data?.length) console.log(`  ${data.length} tarefa(s) adiantada(s) para agora.`);
   }
   // No GitHub Actions só roda um worker por vez (concurrency "worker"): o que estiver "rodando" ficou órfão

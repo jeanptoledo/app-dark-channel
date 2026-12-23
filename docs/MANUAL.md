@@ -256,3 +256,20 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 - **Refazer um vídeo pronto com a arte nova:** workflow relatorio, input `refazer-arte:ID`. A prévia atual fica em
   "Comparar com a versão anterior" na página do vídeo; a narração é reaproveitada. `refazer-arte:ID:manter-paleta` mantém
   a direção de arte e as imagens e refaz só as animações.
+
+## Agenda do app (desde 23/12)
+
+- **Painel > Agenda:** os próximos 35 dias, um vídeo por dia, com a situação de cada um (escrevendo roteiro, roteiro
+  esperando OK, em produção, pronto esperando OK, aprovado, agendado no YouTube) e a playlist. Marque a data com o
+  calendário de cada vídeo, mude ou tire da agenda. Vídeo já no YouTube só muda pelo YouTube Studio.
+- **Organizar automaticamente:** põe os vídeos sem data nos dias livres, os mais adiantados primeiro, sem repetir a
+  mesma playlist em dias seguidos. A playlist é escolhida no fim da produção (ou com o relatorio `playlists-planejar`).
+- **Envio na véspera:** ao dar o OK final, o vídeo fica "Aprovado: sobe na véspera" e só vai ao YouTube 30 h antes da
+  estreia (1 vídeo e 4 Shorts por dia, dentro do limite de ~6 envios do canal). Sem data, sobe na hora e entra no
+  próximo horário livre, como antes.
+- **Fila na ordem da agenda:** roteiros e produções de estreias mais próximas passam na frente.
+- **Vídeo refeito:** a versão nova sobe como vídeo novo; quando ela fica agendada, a versão antiga (privada) é excluída
+  do YouTube (pedido do dono: canal limpo). Vídeo público nunca é excluído.
+- Relatorio (Actions): `agenda-marcar:ID=AAAA-MM-DD;...`, `agenda-organizar`, `playlists-planejar`, `suspender:ID`,
+  `segurar:IDs`, `reproduzir:ID`, `reavaliar:IDs`, `reescrever:IDs`, `nova-versao:ID`, `priorizar:ID[:substitui=ID]`,
+  `excluir-antiga:ANTIGO=NOVO`.

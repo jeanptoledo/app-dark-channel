@@ -181,6 +181,12 @@ export async function situacao(acesso: string, ids: string[]) {
   return j.items ?? [];
 }
 
+/** Exclui um vídeo do canal (não tem volta). */
+export async function excluir(acesso: string, videoId: string) {
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${encodeURIComponent(videoId)}`, { method: "DELETE", headers: { authorization: `Bearer ${acesso}` } });
+  if (!r.ok && r.status !== 404) throw new Error(`YouTube ${r.status} ao excluir: ${(await r.text()).slice(0, 200)}`);
+}
+
 export const linkStudio = (id: string) => `https://studio.youtube.com/video/${id}/edit`;
 export const linkVideo = (id: string) => `https://youtu.be/${id}`;
 

@@ -12,7 +12,7 @@ function deslocamento(fuso: string, instante: Date) {
 }
 
 /** Instante UTC de "dia local às HH:MM" no fuso. */
-function noFuso(fuso: string, ano: number, mes: number, dia: number, hh: number, mm: number) {
+export function noFuso(fuso: string, ano: number, mes: number, dia: number, hh: number, mm: number) {
   const chute = new Date(Date.UTC(ano, mes, dia, hh, mm));
   return new Date(chute.getTime() - deslocamento(fuso, chute));
 }
@@ -42,4 +42,26 @@ export function horarioDoShort(fuso: string, base: Date, dias: number, horario: 
   const local = new Date(base.getTime() + deslocamento(fuso, base));
   const c = noFuso(fuso, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias, hh, mm);
   return c.getTime() - agora.getTime() < 3600e3 ? null : c;
+}
+
+/** Data local "AAAA-MM-DD" de um instante no fuso. */
+export function diaLocal(fuso: string, instante: Date) {
+  const d = new Date(instante.getTime() + deslocamento(fuso, instante));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Instante UTC da publicação num dia local "AAAA-MM-DD", no horário da agenda do canal. */
+export function horarioDoDia(agenda: Template["agenda"], dia: string) {
+  const [hh, mm] = agenda.horario_publicacao.split(":").map(Number);
+  const [a, m, d] = dia.split("-").map(Number);
+  return noFuso(agenda.fuso, a, m - 1, d, hh, mm);
+}
+
+/** Antecedência do envio ao YouTube: o vídeo sobe na véspera (1 vídeo e os Shorts por dia, dentro do limite de envios). */
+export const ANTECEDENCIA_ENVIO_H = 30;
+
+/** Quando o envio ao YouTube deve acontecer para uma estreia (nunca no passado). */
+export function momentoDoEnvio(estreia: Date, agora = new Date()) {
+  const t = estreia.getTime() - ANTECEDENCIA_ENVIO_H * 3600e3;
+  return new Date(Math.max(t, agora.getTime()));
 }
