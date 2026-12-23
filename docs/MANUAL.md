@@ -246,7 +246,13 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
   imagens, inclusive fotos e gravuras do acervo.
 - **Animações por código** (template `visual.animacoes`, grátis): mapa com a rota se desenhando (Natural Earth, domínio
   público), linha do tempo e documento com trecho destacado (só com texto literal do material de pesquisa). O diretor de
-  arte escolhe de 2 a 5 cenas. Renderiza com o Chromium (no GitHub Actions usa o Chrome do runner; `CHROME_PATH` opcional).
+  arte escolhe cerca de 1 animação a cada 8 a 12 cenas, em todos os capítulos, e cada uma cobre 2 ou 3 cenas seguidas
+  (10 a 20 s). Renderiza com o Chromium (no GitHub Actions usa o Chrome do runner; `CHROME_PATH` opcional).
   Cena com animação não gasta clipe do Higgsfield.
+- **Fichas:** nome de personagem, lugar ou número marcante surge sobre a imagem (canto inferior esquerdo), na primeira vez
+  que a narração o apresenta.
+- **Movimento das imagens paradas:** cada cena alterna aproximar, afastar e atravessar a imagem para um lado ou para o
+  outro, com começo e fim suaves (imagens encaixadas, como retratos e documentos, só aproximam de leve).
 - **Refazer um vídeo pronto com a arte nova:** workflow relatorio, input `refazer-arte:ID`. A prévia atual fica em
-  "Comparar com a versão anterior" na página do vídeo; a narração é reaproveitada.
+  "Comparar com a versão anterior" na página do vídeo; a narração é reaproveitada. `refazer-arte:ID:manter-paleta` mantém
+  a direção de arte e as imagens e refaz só as animações.

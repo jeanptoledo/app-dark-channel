@@ -3,7 +3,7 @@ import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { renderizarAnimacao } from "./animacoes";
-import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
+import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -223,40 +223,62 @@ export async function produzirVideo(
     });
   }
 
-  // Animações por código (mapa, linha do tempo, documento) nas cenas escolhidas pelo diretor de arte.
-  // Se o navegador falhar, a cena fica com a imagem.
-  const comAnimacao = t.visual.animacoes ? roteiro.cenas.map((c, i) => (c.animacao ? i : -1)).filter((i) => i >= 0) : [];
-  const animacoes = new Map<number, string>();
-  if (comAnimacao.length) {
+  // Animações por código (mapa, linha do tempo, documento) nas cenas escolhidas pelo diretor de arte. Cada uma pode cobrir
+  // várias cenas seguidas: vira um clipe só, com a duração somada, e as cenas cobertas não ganham clipe próprio.
+  // Fichas (nome ou número surgindo) entram sobre a imagem da cena. Se o navegador falhar, a cena fica com a imagem.
+  const fichas = new Map<number, Ficha>();
+  const cobertas = new Set<number>();
+  const longas: { i: number; k: number; segundos: number }[] = [];
+  if (t.visual.animacoes) {
+    roteiro.cenas.forEach((c, i) => {
+      const a = c.animacao;
+      if (!a || cobertas.has(i)) return;
+      if (a.tipo === "ficha") return void fichas.set(i, { titulo: a.titulo, linha: a.destaque });
+      let k = 1;
+      while (k < Math.min(3, a.cenas_seguidas ?? 1) && i + k < n && !letreiros.has(i + k) && !roteiro.cenas[i + k].animacao) k++;
+      longas.push({ i, k, segundos: duracoes.slice(i, i + k).reduce((x, y) => x + y, 0) });
+      for (let j = i + 1; j < i + k; j++) cobertas.add(j);
+    });
+  }
+  const animacoes = new Map<number, { arquivo: string; segundos: number }>();
+  if (longas.length) {
     let feitas = 0;
-    progresso(`Animações (0 de ${comAnimacao.length})`, 55);
-    for (const i of comAnimacao) {
+    progresso(`Animações (0 de ${longas.length})`, 55);
+    for (const { i, k, segundos } of longas) {
       const f = path.join(pasta, `animacao-${String(i).padStart(3, "0")}.mp4`);
+      // Refaz quando a animação ou a duração mudou (o arquivo .json guarda o que foi renderizado).
+      const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao });
       try {
-        if (!(await existe(f))) await renderizarAnimacao(roteiro.cenas[i].animacao!, duracoes[i], f, largura, altura, direcao);
-        animacoes.set(i, f);
-        animados.delete(i);
+        if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
+          await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
+          await fs.writeFile(`${f}.json`, assinatura);
+        }
+        animacoes.set(i, { arquivo: f, segundos });
+        for (let j = i; j < i + k; j++) animados.delete(j);
       } catch (e) {
         console.warn(`animação da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);
+        for (let j = i + 1; j < i + k; j++) cobertas.delete(j);
       }
-      progresso(`Animações (${++feitas} de ${comAnimacao.length})`, 55);
+      progresso(`Animações (${++feitas} de ${longas.length})`, 55);
     }
   }
   const acabamento = t.visual.acabamento ? filtroAcabamento(direcao?.tom) : undefined;
 
   const passoClipe = faixa(56, 80, "Montagem das cenas");
-  const clipes = await emParalelo(imagens, 2, async (img, i) => {
+  const clipesTodos = await emParalelo(imagens, 2, async (img, i) => {
+    if (cobertas.has(i)) return passoClipe(), null;
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
     const animado = animados.get(i);
     const animacao = animacoes.get(i);
     if (!(await existe(f))) {
-      if (animacao) await clipeDeVideo(animacao, duracoes[i], f, largura, altura, letreiros.get(i));
-      else if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i), acabamento);
-      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento);
+      if (animacao) await clipeDeVideo(animacao.arquivo, animacao.segundos, f, largura, altura, letreiros.get(i));
+      else if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i));
+      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i));
     }
     passoClipe();
     return f;
   });
+  const clipes = clipesTodos.filter((x): x is string => !!x);
 
   const videoMudo = path.join(pasta, "video-mudo.mp4");
   const narracao = path.join(pasta, "narracao.wav");

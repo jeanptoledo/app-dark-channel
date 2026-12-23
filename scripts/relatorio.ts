@@ -55,11 +55,13 @@ if (fs.existsSync(pasta)) {
     console.log(`cena ${i + 1}: ${mmss(inicio[i])} a ${mmss(inicio[i + 1] ?? t)} | ${roteiro.cenas[i].narracao.slice(0, 120)}`);
   }
   const comAnim = roteiro.cenas.map((c, i) => (c.animacao ? i : -1)).filter((i) => i >= 0);
-  const somaAnim = comAnim.reduce((a, i) => a + ((inicio[i + 1] ?? t) - inicio[i]), 0);
-  console.log(`\n## Animações por código: ${comAnim.length}, ${somaAnim.toFixed(1)} s de ${t.toFixed(0)} s (${((100 * somaAnim) / t).toFixed(1)}%)`);
+  const fimAnim = (i: number) => inicio[i + (roteiro.cenas[i].animacao!.cenas_seguidas ?? 1)] ?? t;
+  const longas = comAnim.filter((i) => roteiro.cenas[i].animacao!.tipo !== "ficha");
+  const somaAnim = longas.reduce((a, i) => a + (fimAnim(i) - inicio[i]), 0);
+  console.log(`\n## Animações por código: ${longas.length} longas + ${comAnim.length - longas.length} fichas, ${somaAnim.toFixed(1)} s de ${t.toFixed(0)} s (${((100 * somaAnim) / t).toFixed(1)}%)`);
   for (const i of comAnim) {
     const f = path.join(pasta, `animacao-${pad(i)}.mp4`);
-    console.log(`cena ${i + 1}: ${mmss(inicio[i])} a ${mmss(inicio[i + 1] ?? t)} (${((inicio[i + 1] ?? t) - inicio[i]).toFixed(1)} s) ${roteiro.cenas[i].animacao!.tipo} "${roteiro.cenas[i].animacao!.titulo}" | arquivo: ${fs.existsSync(f) ? `${dur(f).toFixed(1)} s` : "NÃO EXISTE"}`);
+    console.log(`cena ${i + 1}: ${mmss(inicio[i])} a ${mmss(fimAnim(i))} (${(fimAnim(i) - inicio[i]).toFixed(1)} s) ${roteiro.cenas[i].animacao!.tipo} "${roteiro.cenas[i].animacao!.titulo}" | arquivo: ${fs.existsSync(f) ? `${dur(f).toFixed(1)} s` : "NÃO EXISTE"}`);
   }
   const durs = roteiro.cenas.map((_, i) => (inicio[i + 1] ?? t) - inicio[i]);
   console.log(`cenas: ${durs.length}, média ${(t / durs.length).toFixed(1)} s; capítulos: ${caps.length}`);

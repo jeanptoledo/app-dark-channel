@@ -408,7 +408,14 @@ const ArteSchema = z.object({
       imagem: z.string().describe("SÓ o conteúdo da cena em inglês (lugar, época, objetos, enquadramento), sem palavras de estilo ou cor"),
     }),
   ).describe("Um item por cena, na mesma ordem"),
-  animacoes: z.array(AnimacaoSchema.extend({ cena: z.number().int().describe("número da cena, começando em 1") })).describe("2 a 5 animações nas cenas certas"),
+  animacoes: z
+    .array(
+      AnimacaoSchema.extend({
+        cena: z.number().int().describe("número da cena onde começa, começando em 1"),
+        cenas_seguidas: z.number().int().describe("mapa/linha do tempo/documento: quantas cenas seguidas a animação cobre (2 ou 3); ficha: 1"),
+      }),
+    )
+    .describe("animações e fichas espalhadas pelo vídeo inteiro"),
 });
 
 /**
@@ -416,6 +423,10 @@ const ArteSchema = z.object({
  * de cada cena, descreve o conteúdo das imagens de IA e escolhe as cenas que viram animação (mapa, linha do tempo, documento).
  */
 export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro, material = ""): Promise<{ roteiro: Roteiro; custo: Custo }> {
+  const capitulos = Math.max(1, new Set(roteiro.cenas.map((c) => (c.capitulo ?? "").trim()).filter(Boolean)).size);
+  const n = roteiro.cenas.length;
+  const metaAnim = `${Math.max(3, Math.round(n / 12))} a ${Math.max(4, Math.round(n / 8))}`;
+  const metaFichas = `${Math.max(2, Math.round(n / 15))} a ${Math.max(3, Math.round(n / 10))}`;
   const prompt = `Você é o diretor de arte do canal. Planeje o visual do vídeo abaixo.
 
 1. "direcao": UMA direção visual para o vídeo inteiro, escolhida pelo contexto da história (época, região, clima, emoção):
@@ -433,13 +444,22 @@ export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro, mater
   NÃO escreva estilo, cores, luz ou técnica (isso vem da direção). Sem pessoas famosas reconhecíveis e sem texto.
   Varie os planos (geral, médio, detalhe) e evite repetir a mesma composição em cenas seguidas.
 
-3. "animacoes": de 2 a 5 cenas que ficam melhores como animação do que como imagem:
-- "mapa": quando a narração fala de um percurso, viagem, expedição ou de onde fica um lugar. Pontos na ordem do percurso,
-  com latitude e longitude reais aproximadas (graus decimais, sul e oeste negativos).
+3. "animacoes": o vídeo precisa de MOVIMENTO de verdade, não de imagens paradas uma atrás da outra.
+   Meta para este vídeo (${roteiro.cenas.length} cenas, ${capitulos} capítulo(s)): de ${metaAnim} animações longas
+   (mapa, linha do tempo ou documento) e de ${metaFichas} fichas, espalhadas por TODOS os capítulos (pelo menos 2 itens por capítulo).
+- "mapa": quando a narração fala de um percurso, viagem, expedição, fronteira ou de onde fica um lugar. Pontos na ordem do percurso,
+  com latitude e longitude reais aproximadas (graus decimais, sul e oeste negativos). Pode repetir o mapa em outro capítulo
+  com outro trecho da rota.
 - "linha_do_tempo": quando a narração resume vários anos ou uma sequência de fatos com datas.
 - "documento": SÓ quando o material de pesquisa traz o texto literal de um documento, lei, carta ou relato citado na cena.
   Copie o trecho exatamente como está no material; se não houver texto literal, não use este tipo.
-  Prefira cenas do meio dos capítulos (não a primeira cena de um capítulo) e não use duas animações seguidas.
+- "ficha": nome de pessoa, lugar ou número importante que SURGE sobre a imagem da cena (como num documentário), no momento
+  em que a narração o apresenta. "titulo" = o nome ou número; "destaque" = uma linha de apoio curta e verdadeira. Use na
+  primeira vez que um personagem ou número marcante aparece.
+- "cenas_seguidas": mapa, linha do tempo e documento devem cobrir 2 ou 3 cenas seguidas (10 a 20 segundos), o tempo
+  todo em que a narração fala daquilo; ficha cobre 1 cena.
+  Não comece animação na primeira cena de um capítulo (ali entra o título do capítulo) e deixe pelo menos 1 cena de imagem
+  entre duas animações longas.
 
 Devolva exatamente ${roteiro.cenas.length} itens em "cenas", na ordem das cenas.
 
@@ -448,18 +468,44 @@ ${roteiroNumerado(roteiro)}
 </roteiro>${material ? `\n\n<material>\n${material.slice(0, 40000)}\n</material>` : ""}`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ArteSchema, maxTokens: 32000 });
   if (dados.cenas.length !== roteiro.cenas.length) throw new Error(`diretor de arte devolveu ${dados.cenas.length} de ${roteiro.cenas.length} cenas`);
-  const anims = new Map<number, Animacao>();
-  for (const { cena, ...a } of dados.animacoes) {
-    const i = cena - 1;
-    if (i < 0 || i >= roteiro.cenas.length || anims.has(i) || anims.has(i - 1) || anims.has(i + 1)) continue;
-    if (a.tipo === "mapa" && a.pontos.length < 1) continue;
-    if (a.tipo === "linha_do_tempo" && a.eventos.length < 2) continue;
-    // Documento só com trecho literal do material (integridade): se não achar o texto, descarta.
-    if (a.tipo === "documento" && (!a.trecho || (material && !normalizar(material).includes(normalizar(a.trecho).slice(0, 60))))) continue;
-    anims.set(i, a);
-  }
+  const anims = validarAnimacoes(roteiro, dados.animacoes, material);
   const cenas = roteiro.cenas.map((c, i) => ({ ...c, busca: dados.cenas[i].busca.trim(), imagem: dados.cenas[i].imagem.trim() || c.imagem, animacao: anims.get(i) }));
   return { roteiro: { ...roteiro, cenas, direcao_arte: dados.direcao }, custo };
+}
+
+/**
+ * Valida as animações do diretor de arte: posição, dados mínimos, trecho literal do documento e o espaço entre elas.
+ * Animações longas cobrem 1 a 3 cenas e não passam do capítulo; fichas ocupam uma cena sem outra animação.
+ */
+export function validarAnimacoes(roteiro: Roteiro, lista: (Animacao & { cena: number })[], material = "") {
+  const n = roteiro.cenas.length;
+  const cap = (i: number) => (roteiro.cenas[i]?.capitulo ?? "").trim();
+  const inicioCapitulo = (i: number) => i > 0 && cap(i) !== "" && cap(i) !== cap(i - 1);
+  const anims = new Map<number, Animacao>();
+  const ocupada = new Set<number>();
+  const ordenada = [...lista].sort((a, b) => Number(a.tipo === "ficha") - Number(b.tipo === "ficha") || a.cena - b.cena);
+  for (const { cena, ...a } of ordenada) {
+    const i = cena - 1;
+    if (i < 0 || i >= n || ocupada.has(i)) continue;
+    if (a.tipo === "mapa" && a.pontos.length < 1) continue;
+    if (a.tipo === "linha_do_tempo" && a.eventos.length < 2) continue;
+    if (a.tipo === "ficha" && !a.titulo.trim()) continue;
+    // Documento só com trecho literal do material (integridade): se não achar o texto, descarta.
+    if (a.tipo === "documento" && (!a.trecho || (material && !normalizar(material).includes(normalizar(a.trecho).slice(0, 60))))) continue;
+    if (a.tipo === "ficha") {
+      anims.set(i, { ...a, cenas_seguidas: 1 });
+      ocupada.add(i);
+      continue;
+    }
+    if (ocupada.has(i - 1)) continue;
+    let k = 1;
+    const pedido = Math.min(3, Math.max(1, a.cenas_seguidas ?? 1));
+    while (k < pedido && i + k < n && !inicioCapitulo(i + k) && !ocupada.has(i + k) && !ocupada.has(i + k + 1)) k++;
+    if (ocupada.has(i + k)) continue;
+    anims.set(i, { ...a, cenas_seguidas: k });
+    for (let j = i; j < i + k; j++) ocupada.add(j);
+  }
+  return anims;
 }
 
 const normalizar = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();

@@ -14,13 +14,15 @@ export const ListaIdeiasSchema = z.object({ ideias: z.array(IdeiaSchema) });
 
 /** Animação feita por código (mapa, linha do tempo, documento), no lugar da imagem da cena. */
 export const AnimacaoSchema = z.object({
-  tipo: z.enum(["mapa", "linha_do_tempo", "documento"]),
-  titulo: z.string().describe("Título curto na tela (ex.: 'A marcha de Aleixo Garcia, 1524')"),
+  tipo: z.enum(["mapa", "linha_do_tempo", "documento", "ficha"]),
+  titulo: z.string().describe("Título curto na tela (ex.: 'A marcha de Aleixo Garcia, 1524'); na ficha, o nome ou número que surge sobre a imagem (ex.: 'Aleixo Garcia', '2.000 homens')"),
   pontos: z.array(z.object({ nome: z.string(), lat: z.number(), lon: z.number(), ano: z.string() })).describe("mapa: lugares na ordem do percurso (2 a 7), com coordenadas reais aproximadas; vazio nos outros tipos"),
   eventos: z.array(z.object({ ano: z.string(), texto: z.string() })).describe("linha_do_tempo: 3 a 6 marcos em ordem, texto de até 8 palavras; vazio nos outros tipos"),
   trecho: z.string().describe("documento: trecho REAL e literal do documento, como está no material de pesquisa (até 45 palavras); vazio nos outros"),
-  destaque: z.string().describe("documento: parte exata do trecho a destacar; vazio nos outros"),
+  destaque: z.string().describe("documento: parte exata do trecho a destacar; ficha: linha de apoio curta (ex.: 'náufrago português, morto em 1525'); vazio nos outros"),
   fonte: z.string().describe("documento: de onde vem o trecho (ex.: 'Lei de 7 de novembro de 1831'); vazio nos outros"),
+  /** Quantas cenas seguidas a animação cobre (1 a 3), para ela durar o trecho inteiro da narração. */
+  cenas_seguidas: z.number().int().optional(),
 });
 export type Animacao = z.infer<typeof AnimacaoSchema>;
 

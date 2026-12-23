@@ -96,6 +96,36 @@ export function quebrarEmLinhas(texto: string, max: number) {
 
 export type LinhaDoTempo = { anos: number[]; atual: number };
 
+export type Ficha = { titulo: string; linha?: string };
+
+/** Nome ou número que surge sobre a imagem, no canto inferior esquerdo (estilo documentário), deslizando e sumindo. */
+async function filtroFicha(f: Ficha, destino: string, largura: number, altura: number, segundos: number) {
+  const fonte = await arquivoFonte();
+  const ini = Math.min(0.6, segundos * 0.15);
+  const fim = Number(Math.max(ini + 1.5, segundos - 0.3).toFixed(2));
+  const alfa = `if(lt(t,${ini}),0,if(lt(t,${ini + 0.5}),(t-${ini})/0.5,if(lt(t,${fim - 0.5}),1,if(lt(t,${fim}),(${fim}-t)/0.5,0))))`;
+  const desliza = `if(lt(t,${ini}),40,if(lt(t,${ini + 0.6}),40*(1-(t-${ini})/0.6),0))`;
+  const x0 = Math.round(largura * 0.07);
+  const tamNome = Math.round(altura * 0.068);
+  const tamLinha = Math.round(altura * 0.034);
+  const yNome = Math.round(altura * 0.74);
+  const yLinha = yNome + Math.round(tamNome * 1.25);
+  const on = `enable='between(t,${ini + 0.15},${fim - 0.1})'`;
+  const nome = `${destino}.ficha.txt`;
+  await fs.writeFile(nome, f.titulo.replace(/[\r\n]+/g, " ").trim());
+  const partes = [
+    `drawbox=x=0:y=${yNome - Math.round(altura * 0.03)}:w=iw*0.62:h=${Math.round(tamNome * 1.25 + (f.linha ? tamLinha * 1.6 : 0) + altura * 0.05)}:color=black@0.45:t=fill:${on}`,
+    `drawbox=x=${x0 - Math.round(largura * 0.012)}:y=${yNome - Math.round(altura * 0.01)}:w=${Math.max(4, Math.round(largura * 0.003))}:h=${Math.round(tamNome * 1.15 + (f.linha ? tamLinha * 1.5 : 0))}:color=0xE0B84A:t=fill:${on}`,
+    `drawtext=fontfile='${fonte}':textfile='${path.resolve(nome)}':fontsize=${tamNome}:fontcolor=white:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+${desliza}':y=${yNome}`,
+  ];
+  if (f.linha?.trim()) {
+    const linha = `${destino}.ficha2.txt`;
+    await fs.writeFile(linha, f.linha.replace(/[\r\n]+/g, " ").trim());
+    partes.push(`drawtext=fontfile='${fonte}':textfile='${path.resolve(linha)}':fontsize=${tamLinha}:fontcolor=0xE0B84A:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+(${desliza})*1.5':y=${yLinha}`);
+  }
+  return partes.join(",");
+}
+
 /** Largura e altura de uma imagem. */
 async function tamanhoImagem(arquivo: string) {
   const s = await executar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", arquivo]).catch(() => "");
@@ -137,7 +167,7 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
   return partes.join(",");
 }
 
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string) {
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
   // em vez de recortar o meio (que pode cair numa assinatura ou numa borda).
@@ -151,16 +181,26 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
     ? `split=2[bg][fg];[bg]scale=${L2}:${A2}:force_original_aspect_ratio=increase,crop=${L2}:${A2},boxblur=40:2,eq=brightness=-0.18[bgb];` +
       `[fg]scale=${L2}:${A2}:force_original_aspect_ratio=decrease[fgs];[bgb][fgs]overlay=(W-w)/2:(H-h)/2,setsar=1`
     : `scale=${L2}:${A2}:force_original_aspect_ratio=increase,crop=${L2}:${A2},setsar=1`;
-  // Zoom suave e sempre centralizado; menor quando a imagem foi encaixada.
-  const zmax = encaixar ? 0.06 : 0.1;
-  const zoom =
-    movimento === "nenhum"
-      ? `scale=${largura}:${altura}`
-      : `zoompan=z='${indice % 2 === 0 ? `min(1+${zmax}*on/${quadros},${1 + zmax})` : `max(${1 + zmax}-${zmax}*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
+  // Movimento de câmera bem visível e variado: aproximar, afastar e atravessar a imagem (para um lado e para o outro),
+  // com aceleração suave. Imagem encaixada (retrato, documento) só aproxima de leve, para não cortar o conteúdo.
+  const k = `(1-cos(PI*on/${quadros}))/2`; // 0→1 com início e fim suaves
+  const centro = `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'`;
+  const tipo = encaixar ? indice % 2 : indice % 4;
+  const zm = 0.2;
+  const zoomExpr =
+    tipo === 0
+      ? `z='1+${encaixar ? 0.06 : zm}*${k}':${centro}`
+      : tipo === 1
+        ? `z='${1 + (encaixar ? 0.06 : zm)}-${encaixar ? 0.06 : zm}*${k}':${centro}`
+        : tipo === 2
+          ? `z='1.18+0.04*${k}':x='(iw-iw/zoom)*(0.05+0.9*${k})':y='ih/2-(ih/zoom/2)'`
+          : `z='1.18+0.04*${k}':x='(iw-iw/zoom)*(0.95-0.9*${k})':y='ih/2-(ih/zoom/2)'`;
+  const zoom = movimento === "nenhum" ? `scale=${largura}:${altura}` : `zoompan=${zoomExpr}:d=${quadros}:s=${largura}x${altura}:fps=${FPS}`;
   let filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
   if (acabamento) filtro += `,${acabamento}`;
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
+  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", ...entrada,
@@ -430,7 +470,7 @@ export async function comAbertura(titulo: string, cena: string, espera: number, 
  * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
  * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.
  */
-export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string) {
+export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha) {
   const original = await duracao(video);
   const fator = Math.min(1.6, Math.max(1, segundos / original));
   const sobra = Math.max(0, segundos - original * fator);
@@ -440,6 +480,7 @@ export async function clipeDeVideo(video: string, segundos: number, destino: str
     (acabamento ? `,${acabamento}` : "");
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
+  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
   const quadros = Math.max(1, Math.round(segundos * FPS));
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", "-i", video, "-an",

@@ -37,7 +37,7 @@ const llm = llmTeste((pedido) => {
     return {
       direcao: { paleta: ["#1B2A1F", "#4F6B3A", "#C9A45C", "#E8DCC0"], tom: "frio", luz: "névoa", textura: "óleo", estilo_ingles: "misty cold greens, oil on canvas", justificativa: "ilha enevoada" },
       cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })),
-      animacoes: [{ cena: 3, tipo: "mapa", titulo: "Roanoke, 1587-1590", pontos: [{ nome: "Plymouth", lat: 50.37, lon: -4.14, ano: "1587" }, { nome: "Roanoke", lat: 35.9, lon: -75.7, ano: "1590" }], eventos: [], trecho: "", destaque: "", fonte: "" }],
+      animacoes: [{ cena: 3, cenas_seguidas: 2, tipo: "mapa", titulo: "Roanoke, 1587-1590", pontos: [{ nome: "Plymouth", lat: 50.37, lon: -4.14, ano: "1587" }, { nome: "Roanoke", lat: 35.9, lon: -75.7, ano: "1590" }], eventos: [], trecho: "", destaque: "", fonte: "" }, { cena: 2, cenas_seguidas: 1, tipo: "ficha", titulo: "John White", destaque: "governador da colônia, 1587", pontos: [], eventos: [], trecho: "", fonte: "" }],
     };
   }
   if (s.includes("YouTube Shorts verticais")) {
