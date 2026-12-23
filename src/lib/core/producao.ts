@@ -3,6 +3,7 @@ import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { renderizarAnimacao } from "./animacoes";
+import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
@@ -12,6 +13,8 @@ export type ResultadoProducao = {
   capa: string;
   /** Variações da miniatura para o teste A/B (a primeira é a capa principal). */
   capas: string[];
+  /** Origem das imagens: cenas reais por acervo e cenas desenhadas pela IA. */
+  fontes?: { reais: number; ia: number; commons: number; openverse: number; creditos: number; lista: string[] };
   metadados: Metadados;
   duracaoTotal: number;
   custos: Custo[];
@@ -110,6 +113,18 @@ export async function produzirVideo(
   };
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+    // Cena que ficou com imagem de IA porque os acervos de antes não acharam nada: tenta os acervos novos.
+    if (p.acervo && buscas[i] && (await existe(f)) && !(await existe(`${f}.acervo`)) && (await fs.readFile(`${f}.sem-acervo`, "utf8").catch(() => "")) !== ACERVOS_VERSAO) {
+      const tmp = `${f}.novo.jpg`;
+      try {
+        custos.push(await p.acervo.gerar(buscas[i], tmp, { juiz: juiz(cena.narracao, buscas[i]) }));
+        await fs.rename(tmp, f);
+        for (const x of [".acervo", ".juiz", ".credito"]) await fs.rename(`${tmp}${x}`, `${f}${x}`).catch(() => fs.rm(`${f}${x}`, { force: true }));
+        await fs.rm(path.join(pasta, `animado-${String(i).padStart(3, "0")}.mp4`), { force: true });
+      } catch {
+        await fs.writeFile(`${f}.sem-acervo`, ACERVOS_VERSAO);
+      }
+    }
     if (!(await existe(f))) {
       let feito = false;
       if (p.acervo && buscas[i]) {
@@ -117,7 +132,8 @@ export async function produzirVideo(
           custos.push(await p.acervo.gerar(buscas[i], f, { juiz: juiz(cena.narracao, buscas[i]) }));
           feito = true;
         } catch {
-          // nada no acervo: a IA desenha
+          // nada nos acervos: a IA desenha (e a cena guarda quais acervos já foram tentados)
+          await fs.writeFile(`${f}.sem-acervo`, ACERVOS_VERSAO);
         }
       }
       if (!feito) {
@@ -336,7 +352,7 @@ export async function produzirVideo(
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
   const creditos = [...new Set((await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => "")))).filter(Boolean))];
   if (creditos.length) {
-    const bloco = `Créditos das imagens (Wikimedia Commons):\n${creditos.join("\n")}`;
+    const bloco = `Créditos das imagens (licenças abertas):\n${creditos.join("\n")}`;
     m.metadados.descricao = `${m.metadados.descricao}\n\n${bloco}`.slice(0, 4990);
   }
   const fundoCapa = path.join(pasta, "capa-fundo.jpg");
@@ -360,7 +376,17 @@ export async function produzirVideo(
   }
   const capa = capas[0];
 
-  return { video, capa, capas, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
+  // Fontes: quantas cenas são imagem real (e de qual acervo) e quantas a IA desenhou, com a lista das origens.
+  const origens = await Promise.all(imagens.map((f) => fs.readFile(`${f}.acervo`, "utf8").catch(() => "")));
+  const fontes = {
+    reais: origens.filter(Boolean).length,
+    ia: origens.filter((o) => !o).length,
+    commons: origens.filter((o) => o && !o.startsWith("openverse:")).length,
+    openverse: origens.filter((o) => o.startsWith("openverse:")).length,
+    creditos: creditos.length,
+    lista: [...new Set(origens.filter(Boolean))].slice(0, 120),
+  };
+  return { video, capa, capas, fontes, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
 }
 
 /**

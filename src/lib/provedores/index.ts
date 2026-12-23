@@ -1,5 +1,5 @@
 import { idDaVoz, type Template } from "../core/template";
-import { imagemCloudflare, imagemComReserva, imagemTeste, imagemWikimedia, type Imagem } from "./imagem";
+import { imagemCloudflare, imagemComReserva, imagemTeste, imagemWikimedia, imagemAcervos, imagemOpenverse, type Imagem } from "./imagem";
 import { animadorHiggsfield, type Animador } from "./clipe";
 import { llmAnthropic, type Llm } from "./llm";
 import { vozElevenLabs, vozOpenAICompativel, vozTeste, type Voz } from "./voz";
@@ -18,7 +18,7 @@ export function criarProvedores(t: Template, nomeDaVoz?: string | null, clipes?:
       : principal;
   // Clipes: liga pelo template ou por vídeo (clipes = true/false no vídeo vence o template). Sem chave, fica desligado.
   const querClipes = (clipes ?? t.visual.clipes.ativo) && !!process.env.HIGGSFIELD_API_KEY;
-  return { llm: llmAnthropic(), voz, imagem, acervo: t.visual.imagens_reais ? imagemWikimedia("termos") : undefined, animador: querClipes ? animadorHiggsfield(t) : undefined };
+  return { llm: llmAnthropic(), voz, imagem, acervo: t.visual.imagens_reais ? imagemAcervos([imagemWikimedia("termos"), imagemOpenverse()]) : undefined, animador: querClipes ? animadorHiggsfield(t) : undefined };
 }
 
 export type { Imagem, Llm, Voz };

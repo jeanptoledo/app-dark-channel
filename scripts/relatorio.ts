@@ -63,6 +63,11 @@ if (fs.existsSync(pasta)) {
     const f = path.join(pasta, `animacao-${pad(i)}.mp4`);
     console.log(`cena ${i + 1}: ${mmss(inicio[i])} a ${mmss(fimAnim(i))} (${(fimAnim(i) - inicio[i]).toFixed(1)} s) ${roteiro.cenas[i].animacao!.tipo} "${roteiro.cenas[i].animacao!.titulo}" | arquivo: ${fs.existsSync(f) ? `${dur(f).toFixed(1)} s` : "NÃO EXISTE"}`);
   }
+  const origem = roteiro.cenas.map((_, i) => { try { return fs.readFileSync(path.join(pasta, `cena-${pad(i)}.jpg.acervo`), "utf8"); } catch { return ""; } });
+  const ov = origem.filter((o) => o.startsWith("openverse:")).length;
+  const reais = origem.filter(Boolean).length;
+  console.log(`\n## Fontes das imagens: ${reais} reais (${reais - ov} Commons, ${ov} Openverse) e ${origem.length - reais} de IA`);
+  for (const [i, o] of origem.entries()) if (o) console.log(`cena ${i + 1}: ${o.slice(0, 140)}`);
   const durs = roteiro.cenas.map((_, i) => (inicio[i + 1] ?? t) - inicio[i]);
   console.log(`cenas: ${durs.length}, média ${(t / durs.length).toFixed(1)} s; capítulos: ${caps.length}`);
 } else console.log("\n(pasta de trabalho não está no cache: sem tempos)");

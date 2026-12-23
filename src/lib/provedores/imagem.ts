@@ -195,6 +195,94 @@ export function imagemWikimedia(modo: "descricao" | "termos" = "descricao"): Ima
   };
 }
 
+/**
+ * Segundo acervo: Openverse (catálogo aberto do WordPress/Creative Commons, junta Flickr, museus, agências e o
+ * próprio Commons). Só licenças que permitem uso comercial (CC0, domínio público, CC BY, CC BY-SA); o crédito vai
+ * em `destino.credito` para a descrição do vídeo. Sem cadastro, a API tem limite por dia: se recusar, pausa.
+ */
+export function imagemOpenverse(): Imagem {
+  const usadas = new Set<string>();
+  let pausado = false;
+  let ultima = 0;
+  const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+  type Resultado = { id: string; title?: string; url: string; thumbnail?: string; creator?: string; license: string; license_version?: string; foreign_landing_url?: string; width?: number; height?: number; tags?: { name: string }[]; source?: string; provider?: string };
+  async function buscar(termos: string): Promise<Resultado[]> {
+    if (pausado) return [];
+    const u = new URL("https://api.openverse.org/v1/images/");
+    u.search = new URLSearchParams({ q: termos, license_type: "commercial", page_size: "12", mature: "false" }).toString();
+    const espera = ultima + 3500 - Date.now();
+    if (espera > 0) await dormir(espera);
+    ultima = Date.now();
+    const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    if (!r) return [];
+    if (r.status === 429 || r.status === 401) {
+      pausado = true;
+      console.warn(`Openverse recusou (HTTP ${r.status}): segundo acervo em pausa nesta rodada`);
+      return [];
+    }
+    if (!r.ok) return [];
+    const j = (await r.json()) as { results?: Resultado[] };
+    return j.results ?? [];
+  }
+  const permitida = (l: string) => ["cc0", "pdm", "by", "by-sa"].includes(l.toLowerCase());
+  return {
+    async gerar(prompt, destino, opcoes) {
+      const palavras = prompt.trim().split(/\s+/).filter(Boolean);
+      for (const ts of [palavras, palavras.length > 3 ? palavras.slice(0, 3) : []]) {
+        if (!ts.length) continue;
+        const achados = (await buscar(ts.join(" "))).filter((x) => permitida(x.license) && (x.width ?? 0) >= 800 && !usadas.has(x.id)).slice(0, 8);
+        if (!achados.length) continue;
+        let escolhido: Resultado | undefined = achados[0];
+        if (opcoes?.juiz) {
+          const k = await opcoes.juiz(achados.map((x) => ({ titulo: x.title ?? "", descricao: (x.tags ?? []).map((t) => t.name).slice(0, 15).join(", "), categorias: `${x.source ?? x.provider ?? ""}`, data: "" })));
+          escolhido = achados[k];
+        }
+        if (!escolhido) continue;
+        let r = await fetch(escolhido.url, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch(() => null);
+        if (!r?.ok && escolhido.thumbnail) r = await fetch(escolhido.thumbnail, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch(() => null);
+        if (!r?.ok) continue;
+        usadas.add(escolhido.id);
+        const bruto = `${destino}.orig`;
+        await fs.writeFile(bruto, Buffer.from(await r.arrayBuffer()));
+        try {
+          await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", bruto, "-frames:v", "1", "-vf", "scale='min(2560,iw)':-2", "-q:v", "3", destino]);
+        } finally {
+          await fs.rm(bruto, { force: true });
+        }
+        await fs.writeFile(`${destino}.acervo`, `openverse:${escolhido.source ?? ""}:${escolhido.id}`);
+        if (opcoes?.juiz) await fs.writeFile(`${destino}.juiz`, "aprovada");
+        const l = escolhido.license.toLowerCase();
+        if (l !== "cc0" && l !== "pdm") {
+          const nome = `CC ${l.toUpperCase()}${escolhido.license_version ? ` ${escolhido.license_version}` : ""}`;
+          await fs.writeFile(`${destino}.credito`, `${escolhido.creator || "autor desconhecido"}, ${nome}, ${escolhido.foreign_landing_url ?? escolhido.url}`);
+        } else await fs.rm(`${destino}.credito`, { force: true });
+        return { provedor: "openverse", item: escolhido.source ?? "openverse", usd: 0, quantidade: 1, unidade: "imagens" };
+      }
+      throw new Error(`Openverse: nada utilizável para "${palavras.join(" ")}"`);
+    },
+  };
+}
+
+/** Versão do conjunto de acervos: cenas que ficaram com IA numa versão anterior tentam de novo os acervos novos. */
+export const ACERVOS_VERSAO = "commons+openverse";
+
+/** Vários acervos em ordem: o primeiro que achar imagem relevante e com licença boa vence. */
+export function imagemAcervos(lista: Imagem[]): Imagem {
+  return {
+    async gerar(prompt, destino, opcoes) {
+      const erros: string[] = [];
+      for (const a of lista) {
+        try {
+          return await a.gerar(prompt, destino, opcoes);
+        } catch (e) {
+          erros.push(e instanceof Error ? e.message.slice(0, 120) : String(e));
+        }
+      }
+      throw new Error(erros.join(" | "));
+    },
+  };
+}
+
 /** Tenta o provedor principal; se a cota acabar (ou ele falhar), usa a reserva. Depois da 1ª falha de cota, vai direto à reserva. */
 export function imagemComReserva(principal: Imagem, reserva: Imagem, aoTrocar: (motivo: string) => void = () => {}): Imagem {
   let semCota = false;
