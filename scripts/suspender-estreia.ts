@@ -27,5 +27,5 @@ const depois = await yt.situacao(acesso, ids);
 for (const it of depois) console.log(it.id === ytId ? "vídeo" : "short", it.status.privacyStatus, it.status.publishAt ?? "sem data");
 const shorts = (meta.shorts ?? []).map((x) => (depois.find((d) => d.id === x.youtube_id)?.status.privacyStatus === "public" ? x : { ...x, publicar_em: undefined }));
 // Só mexe no app se o vídeo ainda estava agendado (se já está sendo refeito, o status atual fica).
-if (v.status === "agendado" || v.status === "publicado") await db.from("videos").update({ status: "aguardando_ok", publicar_em: null, metadados: { ...meta, shorts } }).eq("id", v.id);
+if (v.status === "agendado") await db.from("videos").update({ status: "aguardando_ok", publicar_em: null, metadados: { ...meta, shorts } }).eq("id", v.id);
 console.log(`"${v.titulo}": estreia suspensa (estava ${v.status})`);
