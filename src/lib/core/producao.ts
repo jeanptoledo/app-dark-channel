@@ -98,7 +98,6 @@ export async function produzirVideo(
     }
   }
   const descricaoIA = (d: string) => (direcao ? `${direcao.estilo_ingles.trim()}. Scene: ${d}` : d);
-  const reais: number[] = [];
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
   const imagemVizinha = async (i: number) => {
@@ -117,7 +116,6 @@ export async function produzirVideo(
         try {
           custos.push(await p.acervo.gerar(buscas[i], f, { juiz: juiz(cena.narracao, buscas[i]) }));
           feito = true;
-          reais.push(i);
         } catch {
           // nada no acervo: a IA desenha
         }
@@ -353,12 +351,7 @@ export async function produzirVideo(
   }
   // Miniaturas: de preferência imagens reais da história à esquerda; a de IA entra como alternativa.
   const estiloCapa = { moldura: t.capa.moldura, fonte: t.capa.fonte, corTexto: t.capa.cor_texto, corDestaque: t.capa.cor_destaque };
-  const reaisOrdenadas = [...reais].sort((a, b) => a - b);
-  const fundos = [...new Set([
-    ...(reaisOrdenadas.length ? [imagens[reaisOrdenadas[0]]] : []),
-    fundoCapa,
-    ...reaisOrdenadas.slice(1).filter((_, k) => k % 3 === 0).map((i) => imagens[i]),
-  ])].slice(0, t.capa.variacoes);
+  const fundos = await fundosDasCapas(pasta, n, fundoCapa, t.capa.variacoes);
   const capas: string[] = [];
   for (const [k, fundo] of fundos.entries()) {
     const destino = path.join(pasta, k === 0 ? "capa.jpg" : `capa-${k + 1}.jpg`);
@@ -368,6 +361,21 @@ export async function produzirVideo(
   const capa = capas[0];
 
   return { video, capa, capas, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
+}
+
+/**
+ * Fundos das miniaturas: a primeira imagem real da história (acervo), o fundo de IA da capa e outras imagens reais.
+ * Olha as marcas .acervo da pasta (e não só as imagens baixadas nesta rodada), para refazer um vídeo dar as mesmas opções.
+ */
+export async function fundosDasCapas(pasta: string, n: number, fundoCapa: string, variacoes: number) {
+  const existe = (f: string) => fs.stat(f).then(() => true, () => false);
+  const reais: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const g = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+    if ((await existe(g)) && (await existe(`${g}.acervo`))) reais.push(g);
+  }
+  const lista = [...(reais.length ? [reais[0]] : []), ...((await existe(fundoCapa)) ? [fundoCapa] : []), ...reais.slice(1).filter((_, k) => k % 3 === 0)];
+  return [...new Set(lista)].slice(0, Math.max(1, variacoes));
 }
 
 /** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */

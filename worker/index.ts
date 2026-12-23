@@ -248,6 +248,9 @@ async function tarefaProducao(t: Tarefa) {
   for (const [k, extra] of r.capas.slice(1).entries()) {
     await db.storage.from("capas").upload(`${canal.id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
   }
+  // Opções que não existem mais nesta versão saem do armazenamento (senão a página mostra miniatura antiga repetida).
+  const sobras = [2, 3, 4].filter((k) => k > r.capas.length).map((k) => `${canal.id}/${v.id}-${k}.jpg`);
+  if (sobras.length) await db.storage.from("capas").remove(sobras);
 
   // Prévia leve no painel: o vídeo só vai ao YouTube depois do seu OK (economiza envios do limite diário do canal).
   progresso("Gerando a prévia para o painel", 96);
