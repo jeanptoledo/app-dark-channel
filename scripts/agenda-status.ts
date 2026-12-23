@@ -8,3 +8,6 @@ for (const v of data ?? []) {
   const shorts = ((v.metadados as { shorts?: { n: number; publicar_em?: string; youtube_id?: string }[] } | null)?.shorts ?? []).map((s) => `${s.n}:${s.publicar_em?.slice(0, 16) ?? "-"}${s.youtube_id ? "*" : ""}`).join(" ");
   console.log(v.id.slice(0, 8), v.status.padEnd(18), (v.publicar_em ?? "").slice(0, 16).padEnd(16), v.youtube_video_id ? "YT" : "--", Math.round((v.duracao_seg ?? 0) / 60) + "min", v.titulo.slice(0, 50), "| YT:", ((v.metadados as { titulo?: string; texto_capa?: string } | null)?.titulo ?? "").slice(0, 60), "| capa:", (v.metadados as { texto_capa?: string } | null)?.texto_capa ?? "", "|", shorts);
 }
+const { data: tarefas } = await db.from("tarefas").select("id, tipo, status, tentativas, video_id, erro, criado_em").order("criado_em", { ascending: false }).limit(15);
+console.log("--- tarefas recentes");
+for (const t of tarefas ?? []) console.log("tarefa", t.id, t.tipo.padEnd(12), t.status.padEnd(10), "tent", t.tentativas, (t.video_id ?? "").slice(0, 8), t.criado_em?.slice(0, 16), "|", String(t.erro ?? "").slice(0, 500));
