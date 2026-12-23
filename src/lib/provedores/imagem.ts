@@ -15,7 +15,7 @@ export type Candidata = { titulo: string; descricao: string; categorias: string;
 export type Juiz = (candidatas: Candidata[]) => Promise<number>;
 export type OpcoesImagem = { juiz?: Juiz };
 
-/** Junta a descrição da cena com o estilo fixo do canal. */
+/** Junta a descrição da cena (que pode começar com a direção de arte do vídeo) com o estilo fixo do canal. */
 export function promptCompleto(t: Template, cena: string) {
   const negativo = t.visual.negativo ? ` Avoid: ${t.visual.negativo}.` : "";
   return `${cena.trim()}. Style: ${t.visual.estilo.trim()}.${negativo}`;

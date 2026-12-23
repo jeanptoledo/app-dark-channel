@@ -34,7 +34,11 @@ const llm = llmTeste((pedido) => {
     return { membros: [{ membro: "Roteirista de retenção", nota, pontos_fortes: "Bom gancho.", melhorias: nota < 8 ? ["[1] Abrir com a palavra no poste."] : [] }], nota_geral: nota, resumo: `Nota ${nota}.`, pode_atingir_meta: true, limite: "", pesquisar_mais: [] };
   }
   if (s.includes("Você é o diretor de arte")) {
-    return { cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })) };
+    return {
+      direcao: { paleta: ["#1B2A1F", "#4F6B3A", "#C9A45C", "#E8DCC0"], tom: "frio", luz: "névoa", textura: "óleo", estilo_ingles: "misty cold greens, oil on canvas", justificativa: "ilha enevoada" },
+      cenas: [0, 1, 2, 3].map((i) => ({ busca: i === 1 ? "Roanoke Island 1590" : "", imagem: `painted scene ${i}` })),
+      animacoes: [{ cena: 3, tipo: "mapa", titulo: "Roanoke, 1587-1590", pontos: [{ nome: "Plymouth", lat: 50.37, lon: -4.14, ano: "1587" }, { nome: "Roanoke", lat: 35.9, lon: -75.7, ano: "1590" }], eventos: [], trecho: "", destaque: "", fonte: "" }],
+    };
   }
   if (s.includes("YouTube Shorts verticais")) {
     return { shorts: [{ cena_inicio: 1, cena_fim: 4, gancho: "Uma colônia inteira sumiu", titulo: "A colônia que desapareceu em 1590", descricao: "O mistério de Roanoke." }] };

@@ -236,3 +236,17 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 | Produção falha com `invalid_grant` depois de uma semana | App do Google em modo de teste expira a conexão em 7 dias | Painel → Canais → Reconectar YouTube |
 | Vídeo sobe sem a capa | Canal sem verificação por telefone | [youtube.com/verify](https://www.youtube.com/verify) |
 | "Canal sem YouTube conectado" | Conexão não feita ou removida | Painel → Canais → Conectar YouTube |
+
+## Direção de arte e animações (desde 23/12)
+
+- **Direção de arte única por vídeo:** o diretor de arte escolhe paleta (4 a 5 cores), tom (quente/frio/neutro), luz e
+  textura pelo contexto da história. A frase de estilo vai no começo de TODAS as imagens de IA, e as descrições das cenas
+  trazem só o conteúdo (sem cores próprias). Mudou a direção? As imagens de IA antigas do vídeo são refeitas.
+- **Tratamento de cor comum** (template `visual.acabamento`): mesma saturação, temperatura, vinheta e grão em todas as
+  imagens, inclusive fotos e gravuras do acervo.
+- **Animações por código** (template `visual.animacoes`, grátis): mapa com a rota se desenhando (Natural Earth, domínio
+  público), linha do tempo e documento com trecho destacado (só com texto literal do material de pesquisa). O diretor de
+  arte escolhe de 2 a 5 cenas. Renderiza com o Chromium (no GitHub Actions usa o Chrome do runner; `CHROME_PATH` opcional).
+  Cena com animação não gasta clipe do Higgsfield.
+- **Refazer um vídeo pronto com a arte nova:** workflow relatorio, input `refazer-arte:ID`. A prévia atual fica em
+  "Comparar com a versão anterior" na página do vídeo; a narração é reaproveitada.

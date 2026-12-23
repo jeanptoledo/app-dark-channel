@@ -31,6 +31,11 @@ export default async function Video({ params, searchParams }: { params: Promise<
     v.status === "aguardando_ok" && !v.youtube_video_id
       ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}.mp4`, 4 * 3600)).data?.signedUrl ?? null
       : null;
+  // Versão anterior guardada quando o vídeo é refeito (para comparar com a nova).
+  const previaAntes =
+    v.status === "aguardando_ok" && !v.youtube_video_id
+      ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-antes.mp4`, 4 * 3600)).data?.signedUrl ?? null
+      : null;
   const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
   const previasShorts =
     v.status === "aguardando_ok" && !v.youtube_video_id
@@ -146,6 +151,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
             <video controls preload="metadata" playsInline className="w-full rounded-lg bg-black" src={previa} poster={capas[0]?.ver} />
           ) : (
             <p className="text-sm text-suave">A prévia não está disponível. Você pode aprovar mesmo assim e assistir no YouTube depois do envio (fica privado até o horário agendado).</p>
+          )}
+          {previaAntes && (
+            <details className="text-sm">
+              <summary className="cursor-pointer text-suave">Comparar com a versão anterior</summary>
+              <video controls preload="none" playsInline className="mt-2 w-full rounded-lg bg-black" src={previaAntes} />
+            </details>
           )}
           <div className="flex flex-wrap gap-2">
             <form action={aprovarFinal.bind(null, v.id)}><Botao aguarde="Mandando para o YouTube..." mensagem="Aprovado! O app vai enviar ao YouTube e agendar (uns 15 minutos).">Publicar na agenda</Botao></form>

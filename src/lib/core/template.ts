@@ -74,6 +74,8 @@ export const TemplateSchema = z.object({
     musica: z.string().optional().describe("MP3 sem direitos autorais ou PASTA com vários (um é sorteado por vídeo), relativo à raiz do projeto"),
     volume_musica: z.number().min(0).max(1).default(0.12),
     vinheta_capitulo: z.string().optional().describe("Som curto tocado em cada título de capítulo (arquivo); sem ele, usa uma vinheta sintética"),
+    acabamento: z.boolean().default(true).describe("Tratamento de cor igual em todas as imagens (saturação, temperatura, vinheta, grão)"),
+    animacoes: z.boolean().default(true).describe("Mapas, linhas do tempo e documentos animados por código nas cenas escolhidas pelo diretor de arte"),
     musica_sintetica: z.boolean().default(true).describe("Sem arquivo de música, gera um fundo ambiente grave com FFmpeg (grátis, sem direitos)"),
   }),
 

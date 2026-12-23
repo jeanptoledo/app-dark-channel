@@ -10,8 +10,12 @@ import {
   RoteiroSchema,
   ParecerComiteSchema,
   type Checagem,
+  CenaSchema,
   type Comite,
   type ParecerComite,
+  type Animacao,
+  DirecaoArteSchema,
+  AnimacaoSchema,
   type Custo,
   type Ideia,
   type Metadados,
@@ -247,7 +251,7 @@ export async function escreverRoteiro(
     if (cfg.imagens) {
       aviso?.("Diretor de arte escolhendo as imagens das cenas");
       try {
-        const arte = await dirigirArte(t, llm, roteiro);
+        const arte = await dirigirArte(t, llm, roteiro, material.texto);
         custos.push(arte.custo);
         roteiro = arte.roteiro;
         comite.imagens = roteiro.cenas.filter((c) => c.busca).length;
@@ -272,7 +276,7 @@ async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Materi
 - pode cortar ou fundir as cenas que o comitê apontou como barriga ou repetição (o vídeo pode ficar mais curto);
 - mantenha as regras acima (fatos só do material, estrutura, capítulos).
 ${revisao.nota}
-Versão anterior (JSON):\n${JSON.stringify({ ...revisao.roteiroAnterior, cenas: revisao.roteiroAnterior.cenas.map(({ busca: _b, ...c }) => c) })}`
+Versão anterior (JSON):\n${JSON.stringify({ ...revisao.roteiroAnterior, direcao_arte: undefined, cenas: revisao.roteiroAnterior.cenas.map(({ busca: _b, animacao: _a, ...c }) => c) })}`
       : `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`;
   const prompt = `Escreva o roteiro completo de um vídeo sobre:
 Título provisório: ${ideia.titulo}
@@ -317,12 +321,14 @@ Em "fontes", liste apenas URLs que aparecem no material.
 ${material.texto || "(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"}
 </material_de_pesquisa>${pedidoRevisao}`;
 
-  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RoteiroSchema, maxTokens: 48000 });
+  // O redator escreve só texto e descrição; busca, animação e direção de arte são do diretor de arte.
+  const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
+  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RedacaoSchema, maxTokens: 48000 });
   custos.push(r.custo);
 
   // Só valem fontes que estavam no material de pesquisa.
   const permitidas = new Set(material.fontes.map((f) => f.url));
-  const roteiro: Roteiro = { ...r.dados, cenas: r.dados.cenas.map(({ busca: _b, ...c }) => c), fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
+  const roteiro: Roteiro = { ...r.dados, direcao_arte: undefined, cenas: r.dados.cenas, fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
   if (!roteiro.fontes.length) roteiro.fontes = material.fontes;
   if (t.qualidade.exigir_fontes && !roteiro.fontes.length) {
     throw new Error("Roteiro sem fontes: a pesquisa não achou material. Escolha outra pauta ou adicione termos de busca.");
@@ -395,41 +401,68 @@ ${roteiroNumerado(roteiro)}
 }
 
 const ArteSchema = z.object({
+  direcao: DirecaoArteSchema,
   cenas: z.array(
     z.object({
       busca: z.string().describe("1 a 5 palavras para achar uma imagem REAL no Wikimedia Commons, ou vazio"),
-      imagem: z.string().describe("Descrição visual em inglês para a IA desenhar, estilo pintura histórica"),
+      imagem: z.string().describe("SÓ o conteúdo da cena em inglês (lugar, época, objetos, enquadramento), sem palavras de estilo ou cor"),
     }),
   ).describe("Um item por cena, na mesma ordem"),
+  animacoes: z.array(AnimacaoSchema.extend({ cena: z.number().int().describe("número da cena, começando em 1") })).describe("2 a 5 animações nas cenas certas"),
 });
 
 /**
- * Diretor de arte: para cada cena, recomenda a imagem real do acervo (termos de busca) e reescreve a descrição
- * para a IA, com coerência de época e variedade de planos.
+ * Diretor de arte: define a direção visual única do vídeo (paleta, luz, textura), recomenda a imagem real do acervo
+ * de cada cena, descreve o conteúdo das imagens de IA e escolhe as cenas que viram animação (mapa, linha do tempo, documento).
  */
-export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro): Promise<{ roteiro: Roteiro; custo: Custo }> {
-  const prompt = `Você é o diretor de arte do canal. Planeje a imagem de cada cena do roteiro abaixo.
+export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro, material = ""): Promise<{ roteiro: Roteiro; custo: Custo }> {
+  const prompt = `Você é o diretor de arte do canal. Planeje o visual do vídeo abaixo.
 
-Para cada cena:
+1. "direcao": UMA direção visual para o vídeo inteiro, escolhida pelo contexto da história (época, região, clima, emoção):
+   paleta de 4 a 5 cores, tom (quente/frio/neutro), luz e textura. Todas as imagens de IA vão seguir exatamente isso,
+   para o vídeo não misturar uma imagem envelhecida com outra de cores fortes. Base do canal: ${t.visual.estilo.trim()}
+   Ajuste a base ao assunto (ex.: Amazônia úmida = verdes profundos e névoa; sertão = ocres e luz dura; Corte imperial = dourados e vermelhos escuros).
+
+2. Para cada cena:
 - "busca": de 1 a 5 palavras para achar no Wikimedia Commons uma imagem REAL ligada ao que a narração cita: pessoa histórica,
   lugar, construção, objeto, mapa, documento ou evento (com ano, se ajudar). Use nomes próprios como aparecem em acervos
   (ex.: "Vila Rica Ouro Preto", "Aleijadinho", "mapa Capitania Minas Gerais 1778"). Nunca palavras genéricas sozinhas
   ("ouro", "rio", "floresta", "mina"), que trazem fotos sem relação. Meta: busca em cerca de 2 de cada 3 cenas,
   priorizando as cenas que citam algo concreto. Vazio quando a cena é só clima ou emoção.
-- "imagem": descrição em inglês para a IA desenhar caso o acervo não tenha nada: concreta (lugar, época, objetos, luz,
-  enquadramento), em estilo de pintura histórica, coerente com a época e a região da história, sem pessoas famosas
-  reconhecíveis e sem texto. Varie os planos (geral, médio, detalhe) e evite repetir a mesma composição em cenas seguidas.
+- "imagem": em inglês, SÓ o conteúdo para a IA desenhar caso o acervo não tenha nada: lugar, época, objetos, enquadramento.
+  NÃO escreva estilo, cores, luz ou técnica (isso vem da direção). Sem pessoas famosas reconhecíveis e sem texto.
+  Varie os planos (geral, médio, detalhe) e evite repetir a mesma composição em cenas seguidas.
 
-Devolva exatamente ${roteiro.cenas.length} itens, na ordem das cenas.
+3. "animacoes": de 2 a 5 cenas que ficam melhores como animação do que como imagem:
+- "mapa": quando a narração fala de um percurso, viagem, expedição ou de onde fica um lugar. Pontos na ordem do percurso,
+  com latitude e longitude reais aproximadas (graus decimais, sul e oeste negativos).
+- "linha_do_tempo": quando a narração resume vários anos ou uma sequência de fatos com datas.
+- "documento": SÓ quando o material de pesquisa traz o texto literal de um documento, lei, carta ou relato citado na cena.
+  Copie o trecho exatamente como está no material; se não houver texto literal, não use este tipo.
+  Prefira cenas do meio dos capítulos (não a primeira cena de um capítulo) e não use duas animações seguidas.
+
+Devolva exatamente ${roteiro.cenas.length} itens em "cenas", na ordem das cenas.
 
 <roteiro titulo="${roteiro.titulo}">
 ${roteiroNumerado(roteiro)}
-</roteiro>`;
+</roteiro>${material ? `\n\n<material>\n${material.slice(0, 40000)}\n</material>` : ""}`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ArteSchema, maxTokens: 32000 });
   if (dados.cenas.length !== roteiro.cenas.length) throw new Error(`diretor de arte devolveu ${dados.cenas.length} de ${roteiro.cenas.length} cenas`);
-  const cenas = roteiro.cenas.map((c, i) => ({ ...c, busca: dados.cenas[i].busca.trim(), imagem: dados.cenas[i].imagem.trim() || c.imagem }));
-  return { roteiro: { ...roteiro, cenas }, custo };
+  const anims = new Map<number, Animacao>();
+  for (const { cena, ...a } of dados.animacoes) {
+    const i = cena - 1;
+    if (i < 0 || i >= roteiro.cenas.length || anims.has(i) || anims.has(i - 1) || anims.has(i + 1)) continue;
+    if (a.tipo === "mapa" && a.pontos.length < 1) continue;
+    if (a.tipo === "linha_do_tempo" && a.eventos.length < 2) continue;
+    // Documento só com trecho literal do material (integridade): se não achar o texto, descarta.
+    if (a.tipo === "documento" && (!a.trecho || (material && !normalizar(material).includes(normalizar(a.trecho).slice(0, 60))))) continue;
+    anims.set(i, a);
+  }
+  const cenas = roteiro.cenas.map((c, i) => ({ ...c, busca: dados.cenas[i].busca.trim(), imagem: dados.cenas[i].imagem.trim() || c.imagem, animacao: anims.get(i) }));
+  return { roteiro: { ...roteiro, cenas, direcao_arte: dados.direcao }, custo };
 }
+
+const normalizar = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 // ---------------------------------------------------------------- 6. Capa e SEO
 

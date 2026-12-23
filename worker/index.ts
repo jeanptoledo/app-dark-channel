@@ -395,7 +395,7 @@ async function tarefaPublicar(t: Tarefa) {
     v.youtube_video_id = await enviarAoYoutube(canal.id, canal.template, v.id, arquivo, v.metadados as Metadados, capa, custos, acesso);
     await registrarCustos(canal.id, v.id, custos);
     await limparPesados(pasta, false);
-    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`]);
+    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`]);
     await db.from("videos").update({ progresso: null }).eq("id", v.id);
   }
 

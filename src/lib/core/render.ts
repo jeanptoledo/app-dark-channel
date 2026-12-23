@@ -23,6 +23,18 @@ export async function arquivoFonte() {
 const FPS = 30;
 
 /**
+ * Tratamento de cor comum a todas as imagens do vídeo (IA e acervo): mesma saturação, temperatura, vinheta e grão.
+ * Aproxima fotos reais, gravuras e pinturas de IA, para o vídeo não parecer uma colagem de estilos.
+ */
+export function filtroAcabamento(tom: "quente" | "frio" | "neutro" = "quente") {
+  const cor =
+    tom === "quente" ? "colorbalance=rs=0.06:gs=0.02:bs=-0.07:rm=0.04:gm=0.01:bm=-0.05:rh=0.03:bh=-0.03"
+    : tom === "frio" ? "colorbalance=rs=-0.04:gs=0.0:bs=0.06:rm=-0.03:bm=0.04"
+    : "colorbalance=rs=0.02:bs=-0.02";
+  return `eq=saturation=0.78:contrast=1.05:gamma=0.97,${cor},vignette=angle=PI/5,noise=alls=5:allf=t`;
+}
+
+/**
  * Uma cena: imagem parada com zoom lento (efeito "Ken Burns"), na duração exata da narração.
  * Cenas pares aproximam, ímpares afastam, para não ficar repetitivo.
  */
@@ -125,7 +137,7 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
   return partes.join(",");
 }
 
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo) {
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
   // em vez de recortar o meio (que pode cair numa assinatura ou numa borda).
@@ -146,6 +158,7 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
       ? `scale=${largura}:${altura}`
       : `zoompan=z='${indice % 2 === 0 ? `min(1+${zmax}*on/${quadros},${1 + zmax})` : `max(${1 + zmax}-${zmax}*on/${quadros},1)`}':d=${quadros}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${largura}x${altura}:fps=${FPS}`;
   let filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
+  if (acabamento) filtro += `,${acabamento}`;
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
@@ -417,13 +430,14 @@ export async function comAbertura(titulo: string, cena: string, espera: number, 
  * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
  * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.
  */
-export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo) {
+export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string) {
   const original = await duracao(video);
   const fator = Math.min(1.6, Math.max(1, segundos / original));
   const sobra = Math.max(0, segundos - original * fator);
   let filtro =
     `setpts=${fator.toFixed(4)}*PTS,fps=${FPS},scale=${largura}:${altura}:force_original_aspect_ratio=increase,crop=${largura}:${altura},setsar=1` +
-    (sobra > 0 ? `,tpad=stop_mode=clone:stop_duration=${(sobra + 0.1).toFixed(3)}` : "");
+    (sobra > 0 ? `,tpad=stop_mode=clone:stop_duration=${(sobra + 0.1).toFixed(3)}` : "") +
+    (acabamento ? `,${acabamento}` : "");
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   const quadros = Math.max(1, Math.round(segundos * FPS));

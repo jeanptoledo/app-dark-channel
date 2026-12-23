@@ -2,7 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
 import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
-import { clipeDaCena, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
+import { renderizarAnimacao } from "./animacoes";
+import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
 
@@ -80,6 +81,23 @@ export async function produzirVideo(
       for (const x of [g, `${g}.acervo`, `${g}.credito`, path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`)]) await fs.rm(x, { force: true });
     }
   }
+  // Direção de arte nova (paleta/luz/textura do vídeo): as imagens de IA feitas antes dela são refeitas para seguir o mesmo estilo.
+  const direcao = roteiro.direcao_arte;
+  const arquivoDirecao = path.join(pasta, "direcao.json");
+  if (direcao) {
+    const atual = await fs.readFile(arquivoDirecao, "utf8").catch(() => "");
+    if (atual !== JSON.stringify(direcao)) {
+      for (let i = 0; i < n; i++) {
+        const g = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+        if ((await existe(g)) && !(await existe(`${g}.acervo`))) {
+          for (const x of [g, `${g}.juiz`, path.join(pasta, `animado-${String(i).padStart(3, "0")}.mp4`)]) await fs.rm(x, { force: true });
+        }
+      }
+      for (const x of await fs.readdir(pasta).catch(() => [] as string[])) if (/^animacao-\d+\.mp4$/.test(x)) await fs.rm(path.join(pasta, x), { force: true });
+      await fs.writeFile(arquivoDirecao, JSON.stringify(direcao));
+    }
+  }
+  const descricaoIA = (d: string) => (direcao ? `${direcao.estilo_ingles.trim()}. Scene: ${d}` : d);
   const reais: number[] = [];
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
@@ -106,7 +124,7 @@ export async function produzirVideo(
       }
       if (!feito) {
         try {
-          custos.push(await p.imagem.gerar(cena.imagem, f, { juiz: juiz(cena.narracao, cena.imagem) }));
+          custos.push(await p.imagem.gerar(descricaoIA(cena.imagem), f, { juiz: juiz(cena.narracao, cena.imagem) }));
         } catch (e) {
           // Sem IA e sem imagem relevante no acervo: repete a imagem real mais próxima (com outro enquadramento)
           // em vez de usar uma foto sem relação.
@@ -188,7 +206,8 @@ export async function produzirVideo(
     const q = Math.min(t.visual.clipes.quantidade, n);
     const alvos = [0, Math.round(n * 0.75), Math.round(n * 0.4), n - 2, Math.round(n * 0.2), Math.round(n * 0.6)]
       .map((i) => Math.min(Math.max(i, 0), n - 1))
-      .filter((i, k, arr) => arr.indexOf(i) === k)
+      .map((i) => (roteiro.cenas[i]?.animacao && t.visual.animacoes ? Math.min(i + 1, n - 1) : i)) // cena com animação não gasta clipe
+      .filter((i, k, arr) => arr.indexOf(i) === k && !(roteiro.cenas[i]?.animacao && t.visual.animacoes))
       .slice(0, q);
     progresso(`Clipes animados (0 de ${alvos.length})`, 55);
     let feitos = 0;
@@ -204,13 +223,36 @@ export async function produzirVideo(
     });
   }
 
+  // Animações por código (mapa, linha do tempo, documento) nas cenas escolhidas pelo diretor de arte.
+  // Se o navegador falhar, a cena fica com a imagem.
+  const comAnimacao = t.visual.animacoes ? roteiro.cenas.map((c, i) => (c.animacao ? i : -1)).filter((i) => i >= 0) : [];
+  const animacoes = new Map<number, string>();
+  if (comAnimacao.length) {
+    let feitas = 0;
+    progresso(`Animações (0 de ${comAnimacao.length})`, 55);
+    for (const i of comAnimacao) {
+      const f = path.join(pasta, `animacao-${String(i).padStart(3, "0")}.mp4`);
+      try {
+        if (!(await existe(f))) await renderizarAnimacao(roteiro.cenas[i].animacao!, duracoes[i], f, largura, altura, direcao);
+        animacoes.set(i, f);
+        animados.delete(i);
+      } catch (e) {
+        console.warn(`animação da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);
+      }
+      progresso(`Animações (${++feitas} de ${comAnimacao.length})`, 55);
+    }
+  }
+  const acabamento = t.visual.acabamento ? filtroAcabamento(direcao?.tom) : undefined;
+
   const passoClipe = faixa(56, 80, "Montagem das cenas");
   const clipes = await emParalelo(imagens, 2, async (img, i) => {
     const f = path.join(pasta, `clipe-${String(i).padStart(3, "0")}.mp4`);
     const animado = animados.get(i);
+    const animacao = animacoes.get(i);
     if (!(await existe(f))) {
-      if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i));
-      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i));
+      if (animacao) await clipeDeVideo(animacao, duracoes[i], f, largura, altura, letreiros.get(i));
+      else if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i), acabamento);
+      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento);
     }
     passoClipe();
     return f;

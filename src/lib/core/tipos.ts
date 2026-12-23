@@ -12,12 +12,36 @@ export const IdeiaSchema = z.object({
 export type Ideia = z.infer<typeof IdeiaSchema>;
 export const ListaIdeiasSchema = z.object({ ideias: z.array(IdeiaSchema) });
 
+/** Animação feita por código (mapa, linha do tempo, documento), no lugar da imagem da cena. */
+export const AnimacaoSchema = z.object({
+  tipo: z.enum(["mapa", "linha_do_tempo", "documento"]),
+  titulo: z.string().describe("Título curto na tela (ex.: 'A marcha de Aleixo Garcia, 1524')"),
+  pontos: z.array(z.object({ nome: z.string(), lat: z.number(), lon: z.number(), ano: z.string() })).describe("mapa: lugares na ordem do percurso (2 a 7), com coordenadas reais aproximadas; vazio nos outros tipos"),
+  eventos: z.array(z.object({ ano: z.string(), texto: z.string() })).describe("linha_do_tempo: 3 a 6 marcos em ordem, texto de até 8 palavras; vazio nos outros tipos"),
+  trecho: z.string().describe("documento: trecho REAL e literal do documento, como está no material de pesquisa (até 45 palavras); vazio nos outros"),
+  destaque: z.string().describe("documento: parte exata do trecho a destacar; vazio nos outros"),
+  fonte: z.string().describe("documento: de onde vem o trecho (ex.: 'Lei de 7 de novembro de 1831'); vazio nos outros"),
+});
+export type Animacao = z.infer<typeof AnimacaoSchema>;
+
+/** Direção de arte única do vídeo: todas as imagens de IA seguem a mesma paleta, luz e textura. */
+export const DirecaoArteSchema = z.object({
+  paleta: z.array(z.string()).describe("4 a 5 cores em hexadecimal (#RRGGBB) tiradas do contexto da história: época, lugar e clima"),
+  tom: z.enum(["quente", "frio", "neutro"]).describe("temperatura geral de cor do vídeo"),
+  luz: z.string().describe("luz dominante, em português (ex.: 'fim de tarde enevoado')"),
+  textura: z.string().describe("textura e técnica, em português (ex.: 'óleo sobre tela envelhecido')"),
+  estilo_ingles: z.string().describe("frase em inglês com paleta, luz, textura e época, para ir em TODAS as imagens de IA"),
+  justificativa: z.string().describe("por que essas cores combinam com a história, em uma frase"),
+});
+export type DirecaoArte = z.infer<typeof DirecaoArteSchema>;
+
 export const CenaSchema = z.object({
   narracao: z.string().describe("Texto falado nesta cena"),
   imagem: z.string().describe("Descrição visual da cena em inglês, concreta, sem texto na imagem"),
   ano: z.string().optional().describe("Ano principal citado nesta cena, só os algarismos (ex.: 1789); vazio se a cena não cita data"),
   capitulo: z.string().optional().describe("Título exato do capítulo a que a cena pertence; vazio nas cenas da introdução"),
   busca: z.string().optional().describe("Termos de busca de imagem real no Wikimedia Commons, recomendados pelo diretor de arte; vazio = IA desenha"),
+  animacao: AnimacaoSchema.optional(),
 });
 export type Cena = z.infer<typeof CenaSchema>;
 
@@ -28,6 +52,7 @@ export const RoteiroSchema = z.object({
   titulo: z.string(),
   cenas: z.array(CenaSchema),
   fontes: z.array(FonteSchema).describe("Somente fontes que estavam no material de pesquisa"),
+  direcao_arte: DirecaoArteSchema.optional(),
 });
 export type Roteiro = z.infer<typeof RoteiroSchema>;
 
