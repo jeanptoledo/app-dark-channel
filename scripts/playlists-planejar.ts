@@ -9,7 +9,7 @@ import { escolherPlaylist } from "../src/lib/core/etapas";
 import { validarTemplate } from "../src/lib/core/template";
 import type { Metadados } from "../src/lib/core/tipos";
 import * as yt from "../src/lib/integracoes/youtube";
-import { criarProvedores } from "../src/lib/provedores";
+import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const db = supabaseServico();
 const { data: canais } = await db.from("canais").select("id, template").eq("ativo", true);
@@ -22,7 +22,7 @@ for (const c of canais ?? []) {
   for (const v of vs ?? []) {
     const m = v.metadados as (Metadados & { playlist?: unknown }) | null;
     if (!m?.titulo || m.playlist) continue;
-    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, m.titulo, (m.descricao ?? "").slice(0, 600), lista.map((p) => p.titulo));
+    const esc = await escolherPlaylist(tp, llmAnthropic(), m.titulo, (m.descricao ?? "").slice(0, 600), lista.map((p) => p.titulo));
     if (esc.indice < 0) { console.log(v.id.slice(0, 8), m.titulo, ": sem playlist"); continue; }
     await db.from("videos").update({ metadados: { ...m, playlist: lista[esc.indice] } }).eq("id", v.id);
     console.log(v.id.slice(0, 8), m.titulo, ":", lista[esc.indice].titulo);
