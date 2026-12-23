@@ -1,7 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
-import { gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
+import { distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
+import { baixarItemAcervo, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
 import { renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
@@ -75,6 +76,28 @@ export async function produzirVideo(
       await fs.writeFile(arquivoBuscas, JSON.stringify(buscas));
     }
   }
+  // Pesquisa de imagens do tema inteiro (artigos da Wikipédia usados, categorias do Commons e buscas), e um
+  // pesquisador (Sonnet) decide qual imagem real mostra o que cada cena narra. Feita uma vez por vídeo.
+  let tema: { atribuicoes: number[]; itens: ItemAcervo[] } = { atribuicoes: [], itens: [] };
+  const arquivoTema = path.join(pasta, "acervo-tema.json");
+  if (p.acervo) {
+    if (await existe(arquivoTema)) tema = JSON.parse(await fs.readFile(arquivoTema, "utf8"));
+    else {
+      progresso("Pesquisando imagens reais do tema (Wikipédia, categorias e buscas no Commons)", 0);
+      try {
+        const freq = new Map<string, number>();
+        for (const b of buscas.filter(Boolean)) freq.set(b, (freq.get(b) ?? 0) + 1);
+        const termos = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([b]) => b);
+        const r = await pesquisarAcervoDoTema(roteiro.fontes.map((f) => f.url), termos);
+        const d = await distribuirAcervo(t, p.llm, roteiro, r.itens);
+        if (d.custo) custos.push(d.custo);
+        tema = { atribuicoes: d.atribuicoes, itens: r.itens };
+        await fs.writeFile(arquivoTema, JSON.stringify({ ...tema, categorias: r.categorias, origem: r.origem }));
+      } catch (e) {
+        console.warn("pesquisa de imagens do tema falhou:", e instanceof Error ? e.message.slice(0, 200) : e);
+      }
+    }
+  }
   // Trechos montados de uma rodada anterior podem estar velhos (sem clipe animado, letreiro antigo): remonta sempre.
   for (const x of await fs.readdir(pasta).catch(() => [] as string[])) if (/^clipe-\d+\.mp4$/.test(x)) await fs.rm(path.join(pasta, x), { force: true });
   // Imagens de acervo que não passaram pelo juiz de relevância (versões antigas) são refeitas.
@@ -113,6 +136,18 @@ export async function produzirVideo(
   };
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
+    // Imagem real escolhida pela pesquisa do tema: entra no lugar da imagem de IA (ou de uma cena ainda vazia).
+    const escolhida = tema.itens[tema.atribuicoes[i] ?? -1];
+    if (escolhida && (!(await existe(f)) || !(await existe(`${f}.acervo`)))) {
+      try {
+        await baixarItemAcervo(escolhida, `${f}.novo.jpg`);
+        await fs.rename(`${f}.novo.jpg`, f);
+        for (const x of [".acervo", ".juiz", ".credito"]) await fs.rename(`${f}.novo.jpg${x}`, `${f}${x}`).catch(() => fs.rm(`${f}${x}`, { force: true }));
+        await fs.rm(path.join(pasta, `animado-${String(i).padStart(3, "0")}.mp4`), { force: true });
+      } catch (e) {
+        console.warn(`cena ${i + 1}: imagem do acervo do tema falhou (${e instanceof Error ? e.message : e})`);
+      }
+    }
     // Cena que ficou com imagem de IA porque os acervos de antes não acharam nada: tenta os acervos novos.
     if (p.acervo && buscas[i] && (await existe(f)) && !(await existe(`${f}.acervo`)) && (await fs.readFile(`${f}.sem-acervo`, "utf8").catch(() => "")) !== ACERVOS_VERSAO) {
       const tmp = `${f}.novo.jpg`;

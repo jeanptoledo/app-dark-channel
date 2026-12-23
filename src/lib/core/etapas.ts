@@ -627,6 +627,8 @@ Busca usada: ${busca}
 
 Escolha a imagem do Wikimedia Commons que mostra DIRETAMENTE o assunto do trecho (a pessoa, o lugar, o objeto,
 o documento, o mapa ou o evento citado, ou algo claramente da mesma época e lugar).
+Recuse imagens de outro país ou região quando a história é de um lugar específico, mesmo que pareçam parecidas
+(ex.: linhas de Nazca, no Peru, não servem para geoglifos do Acre).
 Rejeite com rigor: animais, plantas, flores, paisagens genéricas, pessoas ou lugares sem relação, fotos modernas
 sem ligação com a história, logotipos e imagens cujo único vínculo é uma palavra em comum. Na dúvida, devolva -1.
 
@@ -639,6 +641,53 @@ ${candidatas.map((c, i) => `[${i}] ${c.titulo}${c.data ? ` (${c.data})` : ""}\n 
         return -1; // sem conferência não arrisca: a IA desenha
       }
     };
+}
+
+const DistribuicaoSchema = z.object({
+  escolhas: z.array(z.object({ cena: z.number().int().describe("Número da cena"), imagem: z.number().int().describe("Número da imagem do acervo") })),
+});
+
+/**
+ * Pesquisa de imagens: com o acervo real do tema em mãos (fotos de campo, mapas, documentos, retratos),
+ * decide qual imagem mostra o que cada cena narra. Só põe imagem que é mesmo do assunto; o resto fica para a IA.
+ */
+export async function distribuirAcervo(
+  t: Template,
+  llm: Llm,
+  roteiro: Roteiro,
+  itens: { arquivo: string; descricao: string; categorias: string; data: string }[],
+) {
+  if (!itens.length) return { atribuicoes: roteiro.cenas.map(() => -1), custo: null };
+  const prompt = `Você é o pesquisador de imagens de um documentário sobre: ${roteiro.titulo}
+Abaixo estão as imagens REAIS que a pesquisa achou (Wikimedia Commons, licenças abertas) e as cenas do roteiro.
+Escolha, para cada cena em que isso faça sentido, a imagem real que mostra o que a narração está dizendo:
+o lugar exato, a pessoa, o objeto, o documento, o mapa, o sítio arqueológico, a pesquisa de campo, a época.
+Regras:
+- Só imagens do mesmo assunto, lugar e época da história. Recuse imagens de outro país ou região
+  (ex.: Nazca, no Peru, não serve para os geoglifos do Acre), mesmo que pareçam parecidas.
+- Uma cena de contexto geral (o estado, a floresta da região, a cidade da história) pode usar foto real do lugar.
+- Cada imagem pode aparecer no máximo 2 vezes no vídeo, nunca em cenas seguidas.
+- Cena sem imagem real adequada: não inclua (a IA desenha).
+- Prefira cobrir o máximo de cenas com imagem que realmente corresponda; não force.
+
+IMAGENS:
+${itens.map((x, k) => `[${k}] ${x.arquivo.replace(/^File:/, "")}${x.data ? ` (${x.data})` : ""} | ${x.descricao || "-"} | categorias: ${x.categorias || "-"}`).join("\n")}
+
+CENAS:
+${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao.slice(0, 220)}`).join("\n")}`;
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: DistribuicaoSchema, maxTokens: 12000 });
+  const atribuicoes = roteiro.cenas.map(() => -1);
+  const usos = new Map<number, number[]>();
+  for (const e of dados.escolhas) {
+    const i = e.cena - 1;
+    if (i < 0 || i >= atribuicoes.length || e.imagem < 0 || e.imagem >= itens.length || atribuicoes[i] >= 0) continue;
+    const u = usos.get(e.imagem) ?? [];
+    if (u.length >= 2 || u.some((j) => Math.abs(j - i) <= 1)) continue;
+    u.push(i);
+    usos.set(e.imagem, u);
+    atribuicoes[i] = e.imagem;
+  }
+  return { atribuicoes, custo };
 }
 
 const PlaylistSchema = z.object({ indice: z.number().int().describe("Número da playlist que mais combina, ou -1 se nenhuma") });
