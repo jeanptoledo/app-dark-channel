@@ -546,7 +546,7 @@ async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: s
   }
 }
 
-/** Envia os Shorts do vídeo, um por dia depois do vídeo longo, no horário dos Shorts. Retoma de onde parou. */
+/** Envia os Shorts do vídeo, um por dia depois do vídeo longo, no primeiro horário livre do dia. Retoma de onde parou. */
 async function enviarShorts(canal: Canal, videoId: string, longo: string, base: Date, refresh: string, fmt: (d: Date) => string) {
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
@@ -557,6 +557,9 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   await fs.mkdir(pasta, { recursive: true });
   const acesso = await yt.accessToken(refresh);
   const feitos: string[] = [];
+  // Shorts que o canal já tem no YouTube: dois não saem no mesmo horário.
+  const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
+  const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
   for (const s of shorts) {
     if (s.youtube_id) continue;
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
@@ -570,7 +573,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
       arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
       await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
     }
-    const quando = horarioDoShort(tp.agenda.fuso, base, s.n, tp.shorts.horario);
+    const quando = horarioDoShort(tp.agenda.fuso, base, s.n, tp.shorts.horarios, ocupados);
     const id = await yt.enviarVideo(acesso, arquivo, {
       titulo: s.titulo.slice(0, 95),
       descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
@@ -582,6 +585,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
     await yt.publicar(acesso, id, quando, tp.qualidade.conteudo_sintetico);
     s.youtube_id = id;
     s.publicar_em = (quando ?? new Date()).toISOString();
+    ocupados.push(new Date(s.publicar_em));
     await db.from("videos").update({ metadados: { ...meta, shorts } }).eq("id", videoId);
     await db.storage.from("previas").remove([caminho]);
     await registrarCustos(canal.id, videoId, [{ provedor: "youtube", item: `Short ${s.n} (envio + agendamento)`, usd: 0, quantidade: 51, unidade: "unidades de quota" }]);

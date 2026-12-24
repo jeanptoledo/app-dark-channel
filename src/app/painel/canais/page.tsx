@@ -17,7 +17,7 @@ function configDe(bruto: unknown): ConfigBasica | null {
       vozes: vozes.length ? vozes : ["padrão"], vozAtual: vozes.find((v) => t.voz.vozes[v] === t.voz.voz_id) ?? vozes[0] ?? "padrão", velocidade: t.voz.velocidade,
       reais: t.visual.imagens_reais, clipes: t.visual.clipes.ativo, qtdClipes: t.visual.clipes.quantidade, estilo: t.visual.estilo,
       volume: t.visual.volume_musica, variacoes: t.capa.variacoes,
-      shorts: t.shorts.ativo, qtdShorts: t.shorts.quantidade, horaShorts: t.shorts.horario,
+      shorts: t.shorts.ativo, qtdShorts: t.shorts.quantidade, horaShorts: t.shorts.horarios.join(", "),
       porSemana: t.agenda.videos_por_semana, horario: t.agenda.horario_publicacao,
       aprovaPauta: t.aprovacao.pauta, aprovaRoteiro: t.aprovacao.roteiro, checagem: t.qualidade.checagem_de_fatos, revisaoFinal: t.qualidade.revisao_final, pesquisaFunda: t.pauta.pesquisa_funda, esqueleto: t.qualidade.comite.esqueleto,
       comite: t.qualidade.comite.ativo, ciclos: t.qualidade.comite.ciclos, notaMinima: t.qualidade.comite.nota_minima, arte: t.qualidade.comite.imagens,

@@ -207,7 +207,8 @@ Cada vídeo longo gera de 3 a 6 Shorts verticais (padrão 4), de 20 a 58 segundo
 que funcionam sozinhos (abrem com um fato forte e não usam a introdução com capítulos). O app monta em 1080x1920 com as
 mesmas imagens e narração (sem custo de voz ou imagem), legenda grande, frase-gancho fixa no topo, trilha baixa e
 "Vídeo completo no canal" no fim. As prévias aparecem na página do vídeo. Depois do OK, o worker envia o vídeo longo e os
-Shorts, agendando 1 Short por dia (horário em Canais > Shorts, padrão 12:00) a partir do dia seguinte ao vídeo longo, com o
+Shorts, agendando 1 Short por dia a partir do dia seguinte ao vídeo longo, no primeiro horário livre do dia (Canais > Shorts, padrão
+12:00, 15:00, 20:00 e 09:00; `shorts-espalhar` no workflow relatorio separa os que já estão agendados juntos), com o
 link do vídeo completo na descrição. Se o YouTube der limite de envios, retoma de onde parou.
 
 ## Uso diário

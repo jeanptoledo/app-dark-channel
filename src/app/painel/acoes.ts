@@ -140,7 +140,8 @@ export async function salvarConfiguracoes(canalId: string, _: string | null, for
   t.voz = { ...t.voz, velocidade: num("velocidade"), ...(t.voz?.vozes?.[voz] ? { voz_id: t.voz.vozes[voz] } : {}) };
   t.visual = { ...t.visual, legendas: liga("legendas"), imagens_reais: liga("reais"), estilo: String(form.get("estilo") ?? t.visual.estilo), volume_musica: num("volume"), clipes: { ...(t.visual?.clipes ?? {}), ativo: liga("clipes"), quantidade: num("qtdClipes") } };
   t.capa = { ...t.capa, variacoes: num("variacoes") };
-  t.shorts = { ...(t.shorts ?? {}), ativo: liga("shorts"), quantidade: num("qtdShorts"), horario: String(form.get("horaShorts") || "12:00") };
+  const horarios = String(form.get("horaShorts") ?? "").split(/[\s,;]+/).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+  t.shorts = { ...(t.shorts ?? {}), ativo: liga("shorts"), quantidade: num("qtdShorts"), horarios: horarios.length ? horarios : undefined };
   t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
   t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
   t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), esqueleto: liga("esqueleto"), imagens: liga("arte") } };

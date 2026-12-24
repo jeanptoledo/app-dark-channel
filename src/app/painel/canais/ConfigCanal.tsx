@@ -95,7 +95,7 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
         <Liga nome="shorts" rotulo="Cortar Shorts verticais de cada vídeo" ligado={c.shorts} />
         <div className="grid grid-cols-2 gap-3">
           <Campo rotulo="Shorts por vídeo"><input name="qtdShorts" type="number" min={0} max={6} defaultValue={c.qtdShorts} className="campo" /></Campo>
-          <Campo rotulo="Horário dos Shorts" dica="1 por dia, depois do vídeo longo."><input name="horaShorts" type="time" defaultValue={c.horaShorts} className="campo" /></Campo>
+          <Campo rotulo="Horários dos Shorts" dica="Cada vídeo solta 1 por dia, no primeiro horário livre."><input name="horaShorts" placeholder="12:00, 15:00, 20:00, 09:00" defaultValue={c.horaShorts} className="campo" /></Campo>
         </div>
       </Secao>
 

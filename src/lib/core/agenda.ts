@@ -36,12 +36,21 @@ export function proximoHorario(agenda: Template["agenda"], ocupados: Date[], ago
   return null;
 }
 
-/** Horário dos Shorts: `dias` depois da data local de `base`, às HH:MM do fuso (nunca no passado). */
-export function horarioDoShort(fuso: string, base: Date, dias: number, horario: string, agora = new Date()): Date | null {
-  const [hh, mm] = horario.split(":").map(Number);
+/**
+ * Horário de um Short: `dias` depois da data local de `base`, no primeiro horário da lista que ainda está livre naquele dia
+ * (`ocupados` são os Shorts já agendados do canal). Com todos ocupados, repete o que tiver menos Shorts. Nunca no passado.
+ */
+export function horarioDoShort(fuso: string, base: Date, dias: number, horarios: string[], ocupados: Date[] = [], agora = new Date()): Date | null {
   const local = new Date(base.getTime() + deslocamento(fuso, base));
-  const c = noFuso(fuso, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias, hh, mm);
-  return c.getTime() - agora.getTime() < 3600e3 ? null : c;
+  const opcoes = horarios
+    .map((h) => {
+      const [hh, mm] = h.split(":").map(Number);
+      const c = noFuso(fuso, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias, hh, mm);
+      return { c, usos: ocupados.filter((o) => Math.abs(o.getTime() - c.getTime()) < 60_000).length };
+    })
+    .filter((x) => x.c.getTime() - agora.getTime() >= 3600e3);
+  // sort é estável: no empate vale a ordem de preferência.
+  return opcoes.sort((a, b) => a.usos - b.usos)[0]?.c ?? null;
 }
 
 /** Data local "AAAA-MM-DD" de um instante no fuso. */
