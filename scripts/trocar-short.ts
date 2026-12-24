@@ -44,6 +44,17 @@ if (modo === "gerar") {
   await db.from("videos").update({ metadados: { ...(await lerMeta()), troca_short: r.shorts[0] } }).eq("id", v.id);
   console.log(`TROCA pronto para assistir: ${r.shorts[0].segundos} s, US$ ${r.custos.reduce((a, c) => a + c.usd, 0).toFixed(2)}`);
 }
+// "baixar": deixa o arquivo final e os textos prontos, para o dono subir pelo celular. Não envia nem muda nada.
+if (modo === "baixar") {
+  const meta = await lerMeta();
+  if (meta.troca_short?.n !== n) throw new Error("não há Short novo esperando troca");
+  const { data: blob } = await db.storage.from("previas").download(previa);
+  if (!blob) throw new Error("prévia do Short novo não encontrada");
+  await fs.writeFile("/tmp/short-novo.mp4", Buffer.from(await blob.arrayBuffer()));
+  console.log(`BAIXAR título: ${meta.troca_short.titulo.slice(0, 95)}`);
+  for (const l of `${meta.troca_short.descricao}\n\nA história completa: ${yt.linkVideo(v.youtube_video_id!)}\n\n#shorts #historiadobrasil #misterios`.split("\n")) console.log(`BAIXAR | ${l}`);
+  console.log(`BAIXAR tags: ${meta.tags.join(", ")} | categoria ${tp.seo.categoria_youtube} | sintético ${tp.qualidade.conteudo_sintetico}`);
+}
 if (modo === "enviar") {
   const meta = await lerMeta();
   const novo = meta.troca_short;

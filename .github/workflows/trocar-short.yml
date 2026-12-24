@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "ver:ID:N, gerar:ID:N ou enviar:ID:N (enviar só depois do OK do dono)"
+        description: "ver:ID:N, gerar:ID:N, baixar:ID:N ou enviar:ID:N (enviar só depois do OK do dono)"
         type: string
         required: true
 
@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
       - run: npm ci --no-audit --no-fund
-      - if: "!startsWith(github.event.inputs.acao, 'enviar:')"
+      - if: "!startsWith(github.event.inputs.acao, 'enviar:') && !startsWith(github.event.inputs.acao, 'baixar:')"
         uses: actions/cache/restore@v4
         with:
           path: saida
@@ -41,3 +41,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      - if: "startsWith(github.event.inputs.acao, 'baixar:')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-novo
+          path: /tmp/short-novo.mp4
+          retention-days: 1
+          compression-level: 0
