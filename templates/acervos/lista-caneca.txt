@@ -1,1 +1,5 @@
-busca:Forte das cinco pontas Recife
+busca:cinco pontas
+busca:"Cinco Pontas" Recife
+busca:"Museu da Cidade do Recife"
+commons:Forte das cinco pontas - Recife 1.JPG
+commons:Forte das cinco pontas - Recife 2.JPG
