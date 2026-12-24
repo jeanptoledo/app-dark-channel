@@ -245,6 +245,8 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
   errado (cerca de US$ 0,20 por roteiro). O que a pesquisa não resolve vira dúvida, sem mudar o texto.
 - Onde ver: página do vídeo, cartão "Revisão final (Opus)". Onde ligar ou desligar: Canais, "Revisão final com o Opus".
 - Testar em um roteiro pronto, sem mudar o vídeo: workflow relatorio com `revisao-teste:ID`.
+- **Short animado**: 1 dos Shorts de cada vídeo é animado do começo ao fim pelo Opus (template `shorts.animados`). "Refazer só as
+  animações" também anima o Short 1, com o mesmo trecho, título e gancho.
 - Imagens: refazer as animações ou enviar um vídeo cujas imagens saíram do cache não troca mais fotos reais por desenhos. O
   app pesquisa as fotos de novo, e um vídeo já aprovado volta a esperar o seu OK.
 

@@ -40,6 +40,9 @@ const llm = llmTeste((pedido) => {
       animacoes: [{ cena: 3, cenas_seguidas: 2, tipo: "mapa", titulo: "Roanoke, 1587-1590", pontos: [{ nome: "Plymouth", lat: 50.37, lon: -4.14, ano: "1587" }, { nome: "Roanoke", lat: 35.9, lon: -75.7, ano: "1590" }], eventos: [], trecho: "", destaque: "", fonte: "" }, { cena: 2, cenas_seguidas: 1, tipo: "ficha", titulo: "John White", destaque: "governador da colônia, 1587", pontos: [], eventos: [], trecho: "", fonte: "" }],
     };
   }
+  if (s.includes("UM Short vertical animado")) {
+    return { ideia: "teste", html: `<!doctype html><html><head></head><body style="margin:0;background:#0F2219;color:#E9DFC7;font:80px 'DejaVu Sans'"><div id="a" style="position:absolute;top:700px">0</div><script>window.quadro=function(t){var a=document.getElementById("a");a.style.left=(80+t*20)+"px";a.textContent=t.toFixed(1)}</script></body></html>` };
+  }
   if (s.includes("YouTube Shorts verticais")) {
     return { shorts: [{ cena_inicio: 1, cena_fim: 4, gancho: "Uma colônia inteira sumiu", titulo: "A colônia que desapareceu em 1590", descricao: "O mistério de Roanoke." }] };
   }
@@ -92,5 +95,6 @@ console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
 console.log(`Título: ${r.metadados.titulo}`);
 
 const sh = await produzirShorts(t, llm, roteiro, pasta, (m) => console.log(`- ${m}`));
+if (!sh.shorts[0]?.animado) console.warn("AVISO: Short não saiu animado (sem navegador?)");
 if (sh.shorts.length !== 1) throw new Error("Short não foi gerado");
 console.log(`Short: ${sh.arquivos[0]} (${sh.shorts[0].segundos} s, cenas ${sh.shorts[0].cenas.join("-")})`);

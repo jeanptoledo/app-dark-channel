@@ -794,6 +794,42 @@ Faça melhor do que um modelo genérico: escolha a forma visual que mais ajuda o
   return llm.gerar({ tarefa: "animador", sistema: sistemaCanal(t), prompt, schema: AnimacaoProntaSchema, maxTokens: 32000 });
 }
 
+/** Short vertical animado do começo ao fim: uma página HTML só, com os tempos reais da narração de cada cena. */
+export async function animacaoDeShort(
+  t: Template,
+  llm: Llm,
+  titulo: string,
+  trechos: { ini: number; fim: number; narracao: string; dados?: unknown }[],
+  segundos: number,
+  cores: Record<string, string>,
+) {
+  const prompt = `Você é animador de documentários históricos (estilo motion design de canal de história no YouTube).
+Escreva UM Short vertical animado do começo ao fim, de ${segundos.toFixed(1)} segundos, sobre: ${titulo}
+A animação acompanha a narração, com os tempos (em segundos) em que cada trecho é falado:
+${trechos.map((x) => `[${x.ini.toFixed(1)} a ${x.fim.toFixed(1)}] ${x.narracao}${x.dados ? `\n   dados conferidos: ${JSON.stringify(x.dados)}` : ""}`).join("\n")}
+
+Não invente fatos, datas, nomes ou números fora da narração e dos dados conferidos.
+
+Regras técnicas (obrigatórias):
+- Devolva um documento HTML completo, 1080x1920 (vertical), fundo opaco, sem nada externo (sem fontes, imagens, scripts ou CSS de fora).
+- Defina window.quadro = function(t) { ... } que desenha o instante t (0 a ${segundos.toFixed(1)} s) de forma DETERMINÍSTICA:
+  o app chama quadro(t) para cada quadro (30 por segundo) e tira uma foto. Nada de requestAnimationFrame, setTimeout,
+  transições CSS ou animações CSS; nada de Math.random sem semente fixa. Tudo depende só de t.
+- Pode usar SVG, canvas 2D ou DOM. Fontes disponíveis: "DejaVu Serif", "DejaVu Sans".
+- Paleta do vídeo (use só estas cores e variações de transparência): ${JSON.stringify(cores)}.
+- Há um mapa-múndi em window.MUNDO = { terra: [[ [lon,lat], ... ], ...], lagos: [...], rios: [{ p: [[lon,lat],...] }] } (polígonos
+  em graus). Se o trecho pedir mapa, use-o com projeção simples (x = lon*cos(latMédia), y = -lat).
+- Áreas ocupadas pelo app: y de 200 a 430 (frase do topo), y de 1190 a 1500 (legenda) e y acima de 1500 (botões do YouTube).
+  Texto, rótulos, números e o desenho principal ficam entre y = 450 e y = 1170, com 80 px de margem dos lados.
+  Fundo e cenário continuam na tela inteira, sem informação nas áreas ocupadas.
+- Textos curtos em português do Brasil, grandes (títulos 64-90 px, rótulos 40 px ou mais). Não repita a narração por escrito.
+
+Ritmo de Short: movimento forte já no primeiro segundo; algo novo acontece na tela a cada 2 ou 3 segundos; cada trecho tem a sua
+cena, com passagens contínuas entre elas (o elemento de uma vira o da outra), e a imagem mais marcante fica para a revelação final.
+Conte a história com desenho e movimento (silhuetas, mapas, objetos, contadores), não com texto.`;
+  return llm.gerar({ tarefa: "animador", sistema: sistemaCanal(t), prompt, schema: AnimacaoProntaSchema, maxTokens: 48000 });
+}
+
 const PlaylistSchema = z.object({ indice: z.number().int().describe("Número da playlist que mais combina, ou -1 se nenhuma") });
 
 /** Escolhe a playlist do canal que combina com o vídeo (Haiku). */

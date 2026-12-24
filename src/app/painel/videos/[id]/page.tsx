@@ -196,7 +196,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
                   <video controls preload="metadata" playsInline className="aspect-[9/16] w-full rounded-lg bg-black object-contain" src={previasShorts[k]!} />
                 ) : null}
                 <p className="font-medium text-texto">{s.titulo}</p>
-                <p className="text-suave">{s.segundos} s · cenas {s.cenas[0] + 1} a {s.cenas[1] + 1}</p>
+                <p className="text-suave">{s.segundos} s · cenas {s.cenas[0] + 1} a {s.cenas[1] + 1}{s.animado ? " · todo animado (Opus)" : ""}</p>
                 {s.youtube_id && (
                   <a className="underline" href={linkVideo(s.youtube_id)} target="_blank" rel="noreferrer">
                     {s.publicar_em ? `Agendado ${new Date(s.publicar_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}` : "ver no YouTube"}

@@ -84,9 +84,10 @@ export const TemplateSchema = z.object({
     .object({
       ativo: z.boolean().default(true).describe("Corta Shorts verticais de cada vídeo longo"),
       quantidade: z.number().int().min(0).max(6).default(4),
+      animados: z.number().int().min(0).max(6).default(1).describe("Quantos dos Shorts são animados do começo ao fim (Opus 5.6)"),
       horario: z.string().regex(/^\d{2}:\d{2}$/).default("12:00").describe("Horário de publicação dos Shorts (1 por dia depois do vídeo longo)"),
     })
-    .default({ ativo: true, quantidade: 4, horario: "12:00" }),
+    .default({ ativo: true, quantidade: 4, animados: 1, horario: "12:00" }),
 
   capa: z.object({
     estilo: z.string(),

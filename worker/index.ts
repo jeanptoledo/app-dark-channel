@@ -291,7 +291,25 @@ async function tarefaProducao(t: Tarefa) {
   // Shorts verticais cortados do vídeo (sobem ao YouTube 1 por dia depois do OK do vídeo longo).
   let shorts: InfoShort[] = [];
   const shortsAntigos = (antigos.shorts as InfoShort[] | undefined) ?? [];
-  if (soAnimacoes && shortsAntigos.length) shorts = shortsAntigos; // Shorts já aprovados não mudam
+  if (soAnimacoes && shortsAntigos.length) {
+    // Os Shorts ficam como estão, menos o que falta animar: mesmo trecho, título e gancho, agora desenhado pelo Opus.
+    shorts = shortsAntigos;
+    const faltam = tp.shorts.animados - shorts.filter((s) => s.animado).length;
+    if (faltam > 0 && antigos.manter_htmls !== true && !v.youtube_video_id) {
+      try {
+        const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), shorts.filter((x) => !x.animado && !x.youtube_id).slice(0, faltam));
+        r.custos.push(...s.custos);
+        for (const [k, novo] of s.shorts.entries()) {
+          if (!novo.animado) continue;
+          const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${novo.n}.mp4`, await fs.readFile(s.arquivos[k]), { contentType: "video/mp4", upsert: true });
+          if (error) throw new Error(`upload do Short ${novo.n}: ${error.message}`);
+          shorts = shorts.map((x) => (x.n === novo.n ? novo : x));
+        }
+      } catch (e) {
+        console.warn("short animado:", e instanceof Error ? e.message.slice(0, 300) : e);
+      }
+    }
+  }
   else if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
     try {
       progresso("Cortando os Shorts", 97);
