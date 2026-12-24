@@ -67,6 +67,12 @@ if (modo === "registrar") {
   const [novoNoAr] = await yt.situacao(acesso, [idNovo]);
   if (!novoNoAr) throw new Error("o YouTube não achou o Short informado");
   if (novoNoAr.status.privacyStatus !== "public" && !novoNoAr.status.publishAt) throw new Error(`o Short novo está ${novoNoAr.status.privacyStatus} e sem data; o antigo não foi tocado`);
+  // É mesmo o arquivo novo? O YouTube diz ao dono o nome e o tamanho do que foi enviado.
+  const { data: blob } = await db.storage.from("previas").download(previa);
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status,fileDetails&id=${idNovo}`, { headers: { authorization: `Bearer ${acesso}` } });
+  const y = ((await r.json()) as { items?: { snippet: { title: string; description: string }; status: { containsSyntheticMedia?: boolean; madeForKids?: boolean }; fileDetails?: { fileName?: string; fileSize?: string } }[] }).items?.[0];
+  console.log(`TROCA no canal: ${JSON.stringify(y)} | arquivo novo: ${blob?.size} bytes`);
+  if (blob && y?.fileDetails?.fileSize && Number(y.fileDetails.fileSize) !== blob.size && process.env.CONFERIDO !== "1") throw new Error("o arquivo enviado não tem o tamanho do Short novo; nada foi trocado");
   const [antes] = await yt.situacao(acesso, [atual.youtube_id]);
   await db.from("videos").update({ metadados: { ...meta, troca_short: undefined, shorts: meta.shorts!.map((s) => (s.n === n ? { ...meta.troca_short!, youtube_id: idNovo, publicar_em: novoNoAr.status.publishAt ?? new Date().toISOString() } : s)) } }).eq("id", v.id);
   if (antes && antes.status.privacyStatus === "private") {
