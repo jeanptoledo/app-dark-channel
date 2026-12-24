@@ -302,3 +302,6 @@ Elas valem mais que as do acervo e entram também nos Shorts com imagens. Ajudam
 
 ### Trocar um Short que já está no YouTube
 O workflow `trocar-short` refaz um Short como animação completa, sem mexer no vídeo longo: `gerar:ID:N` cria a versão nova, que aparece na página do vídeo para assistir. Depois do seu OK, `enviar:ID:N` envia e agenda a nova no mesmo dia e horário e só então exclui a antiga, que precisa estar privada.
+
+### Corrigir poucas cenas sem reescrever o roteiro
+Escreva as trocas em `templates/correcoes/<8 primeiros do id>.json` (cena, trecho atual, trecho novo e fonte). O relatório `corrigir-cenas:ID` mostra como fica; `corrigir-cenas:ID:aplicar` grava. Na próxima montagem (`reproduzir:ID:animacoes` ou `reproduzir:ID:short`), só o áudio dessas cenas é gravado de novo, e os Shorts que passam por elas são refeitos. O vídeo volta para "aguardando OK".

@@ -266,10 +266,16 @@ async function tarefaProducao(t: Tarefa) {
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
   const curadoria = await lerCuradoria(v.id);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes && antigos.manter_htmls !== true ? undefined : htmlsGuardados, curadoria });
+  // Cenas com o texto corrigido (scripts/corrigir-cenas.ts): só o áudio delas é gravado de novo.
+  const cenas = (v.roteiro as Roteiro).cenas;
+  const regravar = Array.isArray(antigos.regravar) ? (antigos.regravar as number[]) : [];
+  for (const i of regravar) for (const f of [".mp3", ".mp3.tempos.json", "-pausa.wav"]) await fs.rm(path.join(pasta, `cena-${String(i).padStart(3, "0")}${f}`), { force: true });
+  if (regravar.length) console.log(`  narração regravada nas cenas ${regravar.map((i) => i + 1).join(", ")}`);
+  const tocaAnimacao = Object.keys(htmlsGuardados ?? {}).some((k) => regravar.some((i) => i >= Number(k) && i < Number(k) + (cenas[Number(k)]?.animacao?.cenas_seguidas ?? 1)));
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, curadoria });
   if (soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
-    for (const k of ["titulo", ...(refazerImagens || curadoria ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
@@ -304,6 +310,8 @@ async function tarefaProducao(t: Tarefa) {
   if (soAnimacoes && shortsAntigos.length) {
     // Os Shorts ficam como estão, menos o que falta animar: mesmo trecho, título e gancho, agora desenhado pelo Opus.
     shorts = shortsAntigos;
+    // Short animado com a narração antiga: volta a ser desenhado com o texto certo.
+    shorts = shorts.map((x) => (x.animado && !x.youtube_id && regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]) ? { ...x, animado: undefined } : x));
     const faltam = tp.shorts.animados - shorts.filter((s) => s.animado).length;
     if (faltam > 0 && !v.youtube_video_id) {
       try {
@@ -320,8 +328,10 @@ async function tarefaProducao(t: Tarefa) {
       }
     }
     // Imagens trocadas no vídeo longo entram também nos Shorts que usam imagens (mesmo trecho, título e gancho).
-    const comImagens = shorts.filter((x) => !x.animado && !x.youtube_id);
-    if (curadoria && comImagens.length && !v.youtube_video_id) {
+    // O mesmo vale para o Short que contém uma cena com a narração corrigida.
+    const mudou = (x: InfoShort) => regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]);
+    const comImagens = shorts.filter((x) => !x.animado && !x.youtube_id && (curadoria || mudou(x)));
+    if (comImagens.length && !v.youtube_video_id) {
       try {
         const s = await produzirShorts({ ...tp, shorts: { ...tp.shorts, animados: 0 } }, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 98), comImagens);
         for (const [k, novo] of s.shorts.entries()) {
@@ -351,7 +361,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, refazer_imagens: undefined, manter_htmls: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
