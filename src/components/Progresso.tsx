@@ -7,18 +7,22 @@ export type DadosProgresso = { etapa: string; pct: number | null; inicio: string
 
 const fmt = (s: number) => (s < 60 ? `${Math.max(1, Math.round(s))} s` : `${Math.round(s / 60)} min`);
 
-/** Barra de progresso da produção; recarrega os dados do servidor a cada 5 s enquanto o vídeo está em andamento. */
-export function Progresso({ dados, compacto = false }: { dados: DadosProgresso; compacto?: boolean }) {
+/**
+ * Barra de progresso da produção; recarrega os dados do servidor a cada 5 s enquanto o vídeo está em andamento.
+ * Com `espera` (a tarefa ainda não começou), mostra só o aviso parado e confere a cada 1 min se começou.
+ */
+export function Progresso({ dados, compacto = false, espera }: { dados: DadosProgresso; compacto?: boolean; espera?: string }) {
   const router = useRouter();
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => {
       setAgora(Date.now());
       router.refresh();
-    }, 5000);
+    }, espera ? 60_000 : 5000);
     return () => clearInterval(id);
-  }, [router]);
+  }, [router, espera]);
 
+  if (espera) return <p className={`text-xs text-suave ${compacto ? "w-40" : ""}`}>{espera}</p>;
   if (!dados) return <p className="text-xs text-suave">Na fila do worker…</p>;
   const decorrido = (agora - new Date(dados.inicio).getTime()) / 1000;
   const pct = dados.pct;

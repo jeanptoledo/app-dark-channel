@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
 import { TagVoz } from "@/components/TagVoz";
+import { esperas } from "@/lib/espera";
 import { supabaseServico } from "@/lib/core/banco";
 import { nomeDaVoz, validarTemplate } from "@/lib/core/template";
 import { resumir, total, type LinhaCusto } from "@/lib/consumo";
@@ -20,7 +21,7 @@ function vozDe(v: Linha) {
   }
 }
 
-function Lista({ titulo, videos, vazio }: { titulo: string; videos: Linha[]; vazio: string }) {
+function Lista({ titulo, videos, vazio, espera = {} }: { titulo: string; videos: Linha[]; vazio: string; espera?: Record<string, string> }) {
   return (
     <section className="mb-8">
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-suave">{titulo}</h2>
@@ -41,7 +42,7 @@ function Lista({ titulo, videos, vazio }: { titulo: string; videos: Linha[]; vaz
                     </div>
                     {v.erro && <p className="mt-1 truncate text-xs text-destaque">{v.erro}</p>}
                   </div>
-                  {["pesquisando", "produzindo", "publicando"].includes(v.status) && <Progresso dados={v.progresso} compacto />}
+                  {["pesquisando", "produzindo", "publicando"].includes(v.status) && <Progresso dados={v.progresso} espera={espera[v.id]} compacto />}
                   <Status status={v.status} />
                 </Link>
               </li>
@@ -65,6 +66,7 @@ export default async function Aprovacoes() {
   ]);
   const todos = (videos ?? []) as unknown as Linha[];
   const por = (...s: string[]) => todos.filter((v) => s.includes(v.status));
+  const espera = await esperas(db, por("pesquisando", "produzindo", "publicando").map((v) => v.id));
   const gastoMes = total(resumir((custos ?? []) as LinhaCusto[]));
 
   return (
@@ -76,7 +78,7 @@ export default async function Aprovacoes() {
         <Link href="/painel/consumo" className="cartao hover:border-suave"><p className="text-xs text-suave">Gasto de API no mês</p><p className="text-2xl font-semibold">{usd(gastoMes)}</p></Link>
       </div>
       <Lista titulo="Esperando sua aprovação" videos={por("aguardando_roteiro", "aguardando_ok", "erro")} vazio="Nada pendente. Escolha uma pauta para começar um vídeo." />
-      <Lista titulo="Em produção" videos={por("pesquisando", "produzindo", "publicando")} vazio="Nenhum vídeo em produção." />
+      <Lista titulo="Em produção" espera={espera} videos={por("pesquisando", "produzindo", "publicando")} vazio="Nenhum vídeo em produção." />
       <Lista titulo="Rejeitados (para refazer)" videos={por("rejeitado").slice(0, 20)} vazio="Nenhum vídeo rejeitado." />
       <Lista titulo="Publicados e agendados" videos={por("agendado", "publicado").slice(0, 20)} vazio="Nenhum vídeo publicado ainda." />
     </>

@@ -3,6 +3,7 @@ import { Botao } from "@/components/Botao";
 import { notFound, redirect } from "next/navigation";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
+import { esperas } from "@/lib/espera";
 import { supabaseServico } from "@/lib/core/banco";
 import { TagVoz } from "@/components/TagVoz";
 import { nomeDaVoz, validarTemplate } from "@/lib/core/template";
@@ -33,8 +34,10 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const checagem = v.checagem as Checagem | null;
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
+  const espera = ["pesquisando", "produzindo", "publicando"].includes(v.status) ? (await esperas(db, [v.id]))[v.id] : undefined;
   const previa =
-    v.status === "aguardando_ok" && !v.youtube_video_id
+    // Aprovado ou voltando para a produção também mostra: a prévia fica guardada até o envio ao YouTube.
+    ["aguardando_ok", "publicando", "produzindo"].includes(v.status) && !v.youtube_video_id
       ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}.mp4`, 4 * 3600)).data?.signedUrl ?? null
       : null;
   // Versão anterior guardada quando o vídeo é refeito (para comparar com a nova).
@@ -87,7 +90,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
           <span>Custo: {usd(total)}</span>
         </div>
         {["pesquisando", "produzindo", "publicando"].includes(v.status) && (
-          <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} /></div>
+          <div className="cartao mt-3"><Progresso dados={v.progresso as DadosProgresso} espera={espera} /></div>
         )}
         {vinculo && (
           <p className={`cartao mt-3 text-sm ${vinculo === "ok" || vinculo.startsWith("capa-ok") ? "border-ok text-ok" : "border-destaque text-destaque"}`}>
@@ -191,6 +194,34 @@ export default async function Video({ params, searchParams }: { params: Promise<
             <span>Remonta o vídeo e os Shorts com a versão mais nova do app, reaproveitando imagens e narração (custa centavos).</span>
           </form>
         </div>
+      )}
+
+      {previa && v.status !== "aguardando_ok" && (
+        <section className="cartao">
+          <h2 className="mb-1 font-semibold">Vídeo principal</h2>
+          <p className="mb-3 text-sm text-suave">
+            {v.status === "publicando" ? "Versão que você aprovou (qualidade reduzida, só para conferir)." : "Versão anterior. A nova aparece aqui quando a produção terminar."}
+          </p>
+          <video controls preload="metadata" playsInline className="w-full rounded-lg bg-black" src={previa} poster={capas[0]?.ver} />
+        </section>
+      )}
+
+      {v.youtube_video_id && v.status === "publicado" && (
+        <section className="cartao">
+          <h2 className="mb-3 font-semibold">Vídeo principal</h2>
+          <iframe className="aspect-video w-full rounded-lg bg-black" src={`https://www.youtube-nocookie.com/embed/${v.youtube_video_id}`} title={meta?.titulo ?? v.titulo} allow="fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
+        </section>
+      )}
+
+      {v.youtube_video_id && ["agendado", "publicando"].includes(v.status) && (
+        <section className="cartao">
+          <h2 className="mb-1 font-semibold">Vídeo principal</h2>
+          <p className="mb-3 text-sm text-suave">Já está no YouTube, privado até a estreia. Toque para assistir lá, com a conta do canal.</p>
+          <a href={linkVideo(v.youtube_video_id)} target="_blank" rel="noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {capa ? <img src={capa} alt="Assistir no YouTube" className="w-full rounded-lg border border-linha" /> : <span className="underline">Assistir no YouTube</span>}
+          </a>
+        </section>
       )}
 
       {trocaShort && previaTroca && (
