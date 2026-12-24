@@ -518,15 +518,21 @@ async function tarefaPublicar(t: Tarefa) {
 async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: string) {
   try {
     const { data } = await db.from("videos").select("metadados").eq("id", videoId).single();
-    const m = (data?.metadados ?? {}) as { versao_anterior_youtube?: string; excluido_do_youtube?: string };
-    const antigo = m.versao_anterior_youtube;
-    if (!antigo || antigo === novoYt || m.excluido_do_youtube) return;
+    const m = (data?.metadados ?? {}) as { versao_anterior_youtube?: string; excluido_do_youtube?: string; versoes_antigas_youtube?: string[]; shorts?: InfoShort[] };
+    const atuais = new Set([novoYt, ...(m.shorts ?? []).map((x) => x.youtube_id)]);
+    // versoes_antigas_youtube: vídeo e Shorts de um envio desfeito (scripts/refazer-enviado.ts).
+    const antigos = [m.excluido_do_youtube ? undefined : m.versao_anterior_youtube, ...(m.versoes_antigas_youtube ?? [])].filter((x): x is string => !!x && !atuais.has(x));
+    if (!antigos.length) return;
     const acesso = await yt.accessToken(refresh);
-    const [it] = await yt.situacao(acesso, [antigo]);
-    if (it && it.status.privacyStatus !== "private") return void console.log(`  versão anterior ${antigo} está ${it.status.privacyStatus}: não excluo`);
-    if (it) await yt.excluir(acesso, antigo);
-    await db.from("videos").update({ metadados: { ...m, excluido_do_youtube: new Date().toISOString() } }).eq("id", videoId);
-    console.log(`  versão anterior ${antigo} excluída do YouTube`);
+    for (const it of await yt.situacao(acesso, antigos)) {
+      if (it.status.privacyStatus !== "private") {
+        console.log(`  versão anterior ${it.id} está ${it.status.privacyStatus}: não excluo`);
+        continue;
+      }
+      await yt.excluir(acesso, it.id);
+      console.log(`  versão anterior ${it.id} excluída do YouTube`);
+    }
+    await db.from("videos").update({ metadados: { ...m, versoes_antigas_youtube: undefined, excluido_do_youtube: new Date().toISOString() } }).eq("id", videoId);
   } catch (e) {
     console.warn("excluir versão anterior:", e instanceof Error ? e.message.slice(0, 160) : e);
   }
