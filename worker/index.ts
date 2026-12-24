@@ -434,6 +434,8 @@ async function tarefaPublicar(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const { data: v } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
   if (!v) throw new Error("Vídeo não encontrado");
+  // Tarefa de envio esquecida na fila: sem o OK da versão atual (status "publicando") nada sobe ao YouTube.
+  if (!v.youtube_video_id && v.status !== "publicando") return `envio ignorado: o vídeo está "${v.status}", sem aprovação para publicar`;
   // Agenda do app: o vídeo só sobe ao YouTube na véspera da estreia (o limite de envios do canal é por dia).
   if (!v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
     const envio = momentoDoEnvio(new Date(v.publicar_em));

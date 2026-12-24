@@ -11,3 +11,6 @@ for (const v of data ?? []) {
 const { data: tarefas } = await db.from("tarefas").select("id, tipo, status, tentativas, video_id, erro, criado_em, executar_apos").order("criado_em", { ascending: false }).limit(30);
 console.log("--- tarefas recentes");
 for (const t of tarefas ?? []) console.log("tarefa", t.id, t.tipo.padEnd(12), t.status.padEnd(10), "tent", t.tentativas, (t.video_id ?? "").slice(0, 8), t.criado_em?.slice(0, 16), "exec", t.executar_apos?.slice(0, 16), "|", String(t.erro ?? "").slice(0, 500));
+const { data: abertas } = await db.from("tarefas").select("id, tipo, status, video_id, criado_em, executar_apos").in("status", ["pendente", "rodando"]).order("executar_apos").limit(100);
+console.log("--- fila (todas as abertas)");
+for (const t of abertas ?? []) console.log("aberta", t.id, t.tipo, t.status, (t.video_id ?? "").slice(0, 8), "criada", t.criado_em?.slice(0, 16), "exec", t.executar_apos?.slice(0, 16));
