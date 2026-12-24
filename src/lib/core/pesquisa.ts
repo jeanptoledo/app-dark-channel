@@ -1,6 +1,7 @@
 import type { Fonte } from "./tipos";
 
-export type Material = { fontes: Fonte[]; texto: string };
+/** `blocos` (opcional): o mesmo `texto` em partes, na ordem em que chegaram, para o cache reaproveitar as antigas. */
+export type Material = { fontes: Fonte[]; texto: string; blocos?: string[] };
 
 // A Wikimedia exige user-agent com contato (sem isso pode responder 403); o link do repositório serve de contato.
 const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch", "api-user-agent": "DarkStudioBot/1.0" };

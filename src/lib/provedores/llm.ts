@@ -10,6 +10,11 @@ export type PedidoLlm<T> = {
   tarefa: "roteiro" | "rapido" | "animador";
   sistema: string;
   prompt: string;
+  /**
+   * Blocos fixos que vêm antes de `prompt` e se repetem em chamadas seguidas (ex.: material de pesquisa nos ciclos do
+   * comitê). Ficam no cache da API por 1 h: gravar custa 2x a entrada e reler custa 0,05x. O texto precisa ser idêntico.
+   */
+  prefixo?: string[];
   schema: z.ZodType<T>;
   maxTokens?: number;
 };
@@ -28,14 +33,22 @@ const MODELOS = { roteiro: "claude-sonnet-5-5", rapido: "claude-haiku-5-5", anim
 export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
   const client = new Anthropic({ apiKey });
   return {
-    async gerar<T>({ tarefa, sistema, prompt, schema, maxTokens = 16000 }: PedidoLlm<T>) {
+    async gerar<T>({ tarefa, sistema, prompt, prefixo, schema, maxTokens = 16000 }: PedidoLlm<T>) {
       const model = MODELOS[tarefa];
+      const blocos = (prefixo ?? []).filter(Boolean);
+      const conteudo = blocos.length
+        ? [
+            // Um ponto de cache no último bloco fixo; a API acha sozinha os blocos anteriores já gravados.
+            ...blocos.map((text, k) => ({ type: "text" as const, text, ...(k === blocos.length - 1 ? { cache_control: { type: "ephemeral" as const, ttl: "1h" as const } } : {}) })),
+            { type: "text" as const, text: prompt },
+          ]
+        : prompt;
       // Resposta cortada no meio (o raciocínio gastou o limite) chega como JSON incompleto: tenta de novo com o dobro do limite.
       const pedir = async (limite: number) => client.beta.messages.parse({
         model,
         max_tokens: limite,
         system: sistema,
-        messages: [{ role: "user", content: prompt }],
+        messages: [{ role: "user", content: conteudo }],
         output_config: { effort: tarefa === "rapido" ? "low" : "high", format: betaZodOutputFormat(schema) },
         ...(tarefa !== "rapido" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       }, { timeout: 20 * 60 * 1000 });
@@ -59,10 +72,11 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
       if (resposta.stop_reason === "max_tokens") throw new Error("Resposta cortada por limite de tokens; aumente maxTokens.");
       if (!resposta.parsed_output) throw new Error("O modelo não devolveu o formato esperado.");
       const u = resposta.usage;
-      const entrada = u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
+      const cache = { gravado: u.cache_creation_input_tokens ?? 0, lido: u.cache_read_input_tokens ?? 0 };
+      const entrada = u.input_tokens + cache.gravado + cache.lido;
       return {
         dados: resposta.parsed_output as T,
-        custo: { provedor: "anthropic", item: `${resposta.model} (${tarefa})`, usd: custoClaude(model, entrada, u.output_tokens), tokensEntrada: entrada, tokensSaida: u.output_tokens, quantidade: entrada + u.output_tokens, unidade: "tokens" },
+        custo: { provedor: "anthropic", item: `${resposta.model} (${tarefa})`, usd: custoClaude(model, entrada, u.output_tokens, cache), cache, tokensEntrada: entrada, tokensSaida: u.output_tokens, quantidade: entrada + u.output_tokens, unidade: "tokens" },
       };
     },
   };

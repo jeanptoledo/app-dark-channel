@@ -235,7 +235,11 @@ export async function escreverRoteiro(
       aviso?.(`Pesquisando mais: ${p.pesquisar_mais.slice(0, 4).join(", ")}`);
       const extra = await pesquisarAmpla(p.pesquisar_mais.slice(0, 4), t.idioma.split("-")[0]).catch(() => null);
       const novas = extra?.fontes.filter((f) => !material.fontes.some((x) => x.url === f.url)) ?? [];
-      if (extra && novas.length) material = { fontes: [...material.fontes, ...novas], texto: `${material.texto}\n\n${extra.texto}`.slice(0, 120000) };
+      if (extra && novas.length) {
+        // Só acrescenta no fim: o começo continua idêntico e segue valendo no cache.
+        const novo = `\n\n${extra.texto}`.slice(0, Math.max(0, 120000 - material.texto.length));
+        material = { fontes: [...material.fontes, ...novas], texto: material.texto + novo, blocos: [...(material.blocos ?? [material.texto]), novo] };
+      }
     }
     try {
       roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" });
@@ -278,7 +282,8 @@ async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Materi
 ${revisao.nota}
 Versão anterior (JSON):\n${JSON.stringify({ ...revisao.roteiroAnterior, direcao_arte: undefined, cenas: revisao.roteiroAnterior.cenas.map(({ busca: _b, animacao: _a, ...c }) => c) })}`
       : `\n\nEsta é uma NOVA VERSÃO. O dono do canal pediu: "${revisao.nota}"\nVersão anterior (JSON):\n${JSON.stringify(revisao.roteiroAnterior)}`;
-  const prompt = `Escreva o roteiro completo de um vídeo sobre:
+  // Instruções e material não mudam entre as reescritas: vão no cache. Só o pedido de revisão é novo a cada ciclo.
+  const instrucoes = `Escreva o roteiro completo de um vídeo sobre:
 Título provisório: ${ideia.titulo}
 Pergunta central: ${ideia.pergunta_central}
 Resumo: ${ideia.resumo}
@@ -326,12 +331,14 @@ sobretudo antes das viradas e no final, sem exagerar (no máximo uma pergunta a 
 Em "fontes", liste apenas URLs que aparecem no material.
 
 <material_de_pesquisa>
-${material.texto || "(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"}
+`;
+  const prefixo = [instrucoes, ...(material.texto ? (material.blocos ?? [material.texto]) : ["(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"])];
+  const prompt = `
 </material_de_pesquisa>${pedidoRevisao}`;
 
   // O redator escreve só texto e descrição; busca, animação e direção de arte são do diretor de arte.
   const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
-  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: RedacaoSchema, maxTokens: 48000 });
+  const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo, prompt, schema: RedacaoSchema, maxTokens: 48000 });
   custos.push(r.custo);
 
   // Só valem fontes que estavam no material de pesquisa.
@@ -369,7 +376,8 @@ function roteiroNumerado(roteiro: Roteiro) {
 
 /** Comitê editorial: quatro especialistas dão nota e pedidos concretos de melhoria. */
 export async function avaliarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null, meta = 8) {
-  const prompt = `Você conduz o COMITÊ EDITORIAL do canal. Avalie o roteiro abaixo com o olhar de cada membro, de forma exigente:
+  // Regras e material primeiro (iguais em todos os ciclos, vão no cache); checagem e roteiro, que mudam, no fim.
+  const instrucoes = `Você conduz o COMITÊ EDITORIAL do canal. Avalie o roteiro abaixo com o olhar de cada membro, de forma exigente:
 nota 10 = pronto para publicar num grande canal de história; 8 = bom, com ajustes; abaixo de 7 = precisa de reescrita.
 Ajude o roteiro a chegar lá: cada melhoria deve dizer exatamente o que escrever ou cortar. Se faltar fato para melhorar
 (contexto raso, lacunas), sugira em "pesquisar_mais" termos para buscar mais material.
@@ -398,15 +406,17 @@ Observações importantes:
 Para cada membro: nota, pontos fortes e melhorias. Cada melhoria é um pedido concreto e aplicável que cita a cena ("[12] ..."),
 no máximo 6 por membro, só o que realmente aumenta a qualidade. Não peça para aumentar a duração, para remover a estrutura obrigatória
 nem para inventar fatos fora do material. A nota geral não é a média: reflete o vídeo como um todo.
-${checagem?.problemas.length ? `\nO checador de fatos apontou:\n${lista(checagem.problemas.map((p) => `(${p.gravidade}) "${p.trecho}": ${p.problema}`))}\n` : ""}
-<material_de_pesquisa>
-${material.texto || "(sem material)"}
-</material_de_pesquisa>
 
+<material_de_pesquisa>
+`;
+  const prefixo = [instrucoes, ...(material.texto ? (material.blocos ?? [material.texto]) : ["(sem material)"])];
+  const prompt = `
+</material_de_pesquisa>
+${checagem?.problemas.length ? `\nO checador de fatos apontou:\n${lista(checagem.problemas.map((p) => `(${p.gravidade}) "${p.trecho}": ${p.problema}`))}\n` : ""}
 <roteiro titulo="${roteiro.titulo}">
 ${roteiroNumerado(roteiro)}
 </roteiro>`;
-  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ParecerComiteSchema, maxTokens: 16000 });
+  const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo, prompt, schema: ParecerComiteSchema, maxTokens: 16000 });
   return { parecer: dados, custo };
 }
 

@@ -25,9 +25,10 @@ export const PRECOS = {
   },
 };
 
-export function custoClaude(modelo: string, entrada: number, saida: number) {
+/** `entrada` é o total de tokens de entrada; a parte gravada no cache de 1 h custa 2x e a lida do cache custa 0,05x. */
+export function custoClaude(modelo: string, entrada: number, saida: number, cache = { gravado: 0, lido: 0 }) {
   const p = PRECOS.claude[modelo];
-  return p ? entrada * p.entrada + saida * p.saida : 0;
+  return p ? (entrada + cache.gravado - 0.95 * cache.lido) * p.entrada + saida * p.saida : 0;
 }
 
 export function custoElevenLabs(modelo: string, caracteres: number) {
