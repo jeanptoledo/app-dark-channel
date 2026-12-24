@@ -1,293 +1,303 @@
 {
- "imagens": [
-  {
-   "nome": "calazans",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig2.png",
-   "credito": "Foto de D. Gurgel (sítio Severino Calazans), Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
-   "usos": [
+  "imagens": [
     {
-     "cena": 3
+      "nome": "calazans",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig2.png",
+      "credito": "Foto de D. Gurgel (sítio Severino Calazans), Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 20,
+          "recorte": [
+            0,
+            0.48,
+            0.62,
+            0.5
+          ]
+        },
+        {
+          "cena": 60,
+          "recorte": [
+            0.1,
+            0.14,
+            0.62,
+            0.5
+          ]
+        },
+        {
+          "cena": 67,
+          "recorte": [
+            0,
+            0.1,
+            1,
+            0.83
+          ]
+        },
+        {
+          "cena": 80,
+          "recorte": [
+            0.05,
+            0.2,
+            0.45,
+            0.38
+          ]
+        }
+      ]
     },
     {
-     "cena": 20,
-     "recorte": [
-      0,
-      0.48,
-      0.62,
-      0.5
-     ]
+      "nome": "batista",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig4.png",
+      "credito": "Foto de D. Gurgel (sítio Severino Batista), Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 8,
+          "recorte": [
+            0.1,
+            0.33,
+            0.42,
+            0.38
+          ]
+        },
+        {
+          "cena": 58,
+          "recorte": [
+            0.38,
+            0.14,
+            0.6,
+            0.54
+          ]
+        },
+        {
+          "cena": 63,
+          "recorte": [
+            0.15,
+            0,
+            0.65,
+            0.58
+          ]
+        },
+        {
+          "cena": 83,
+          "recorte": [
+            0,
+            0.05,
+            1,
+            0.9
+          ]
+        }
+      ]
     },
     {
-     "cena": 60,
-     "recorte": [
-      0.1,
-      0.14,
-      0.62,
-      0.5
-     ]
+      "nome": "mapa-geoglifos",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig1.png",
+      "credito": "Mapa de S. Saunaluoma, M. Pärssinen e W. Perttola, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+      "usos": [
+        {
+          "cena": 15,
+          "recorte": [
+            0.33,
+            0,
+            0.67,
+            1
+          ]
+        }
+      ]
     },
     {
-     "cena": 67,
-     "recorte": [
-      0,
-      0.1,
-      1,
-      0.83
-     ]
+      "nome": "planta-calazans",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig3.png",
+      "credito": "Planta de M. Pärssinen, S. Saunaluoma e W. Perttola, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+      "usos": [
+        {
+          "cena": 49,
+          "recorte": [
+            0,
+            0.25,
+            1,
+            0.62
+          ]
+        }
+      ]
     },
     {
-     "cena": 80,
-     "recorte": [
-      0.05,
-      0.2,
-      0.45,
-      0.38
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "batista",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig4.png",
-   "credito": "Foto de D. Gurgel (sítio Severino Batista), Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
-   "usos": [
-    {
-     "cena": 1
+      "nome": "perfil-calazans",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig5.png",
+      "credito": "Perfil de escavação de M. Pärssinen, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+      "usos": [
+        {
+          "cena": 33,
+          "recorte": [
+            0,
+            0.2,
+            1,
+            0.52
+          ]
+        }
+      ]
     },
     {
-     "cena": 8,
-     "recorte": [
-      0.1,
-      0.33,
-      0.42,
-      0.38
-     ]
+      "nome": "tequinho",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20261109184016132-0699:S1045663525101685:S1045663525101685_fig2.png",
+      "credito": "Foto de Martti Pärssinen (sítio Tequinho), Kalliola, Pärssinen, Ranzi e Barbosa, Latin American Antiquity 2026, CC BY 4.0, https://www.cambridge.org/core/product/FB035591D0469B106ED0E19FA6A8ED15",
+      "usos": [
+        {
+          "cena": 11,
+          "recorte": [
+            0.556,
+            0.01,
+            0.44,
+            0.69
+          ]
+        },
+        {
+          "cena": 69,
+          "recorte": [
+            0.556,
+            0.01,
+            0.44,
+            0.69
+          ]
+        }
+      ]
     },
     {
-     "cena": 58,
-     "recorte": [
-      0.38,
-      0.14,
-      0.6,
-      0.54
-     ]
+      "nome": "mapa-estradas",
+      "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20261109184016132-0699:S1045663525101685:S1045663525101685_fig1.png",
+      "credito": "Mapa das estradas antigas, Kalliola, Pärssinen, Ranzi e Barbosa, Latin American Antiquity 2026, CC BY 4.0, https://www.cambridge.org/core/product/FB035591D0469B106ED0E19FA6A8ED15",
+      "usos": [
+        {
+          "cena": 47,
+          "recorte": [
+            0.05,
+            0.06,
+            0.93,
+            0.92
+          ]
+        }
+      ]
     },
     {
-     "cena": 63,
-     "recorte": [
-      0.15,
-      0,
-      0.65,
-      0.58
-     ]
+      "nome": "lidar",
+      "url": "commons:Diverse Aquiry earthwork types with their topographical contexts (Fig. 2 in Pärssinen et al. (2026). Over 20,000 precolonial earthworks in the Southwest Amazonia), Nature.png",
+      "credito": "Pärssinen, Kalliola, Ranzi et al., Nature 2026, CC BY 4.0, https://doi.org/10.1038/s41586-026-10835-7",
+      "usos": [
+        {
+          "cena": 29
+        },
+        {
+          "cena": 78
+        }
+      ]
     },
     {
-     "cena": 83,
-     "recorte": [
-      0,
-      0.05,
-      1,
-      0.9
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "mapa-geoglifos",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig1.png",
-   "credito": "Mapa de S. Saunaluoma, M. Pärssinen e W. Perttola, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
-   "usos": [
-    {
-     "cena": 15,
-     "recorte": [
-      0.33,
-      0,
-      0.67,
-      1
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "planta-calazans",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig3.png",
-   "credito": "Planta de M. Pärssinen, S. Saunaluoma e W. Perttola, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
-   "usos": [
-    {
-     "cena": 49,
-     "recorte": [
-      0,
-      0.25,
-      1,
-      0.62
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "perfil-calazans",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig5.png",
-   "credito": "Perfil de escavação de M. Pärssinen, Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
-   "usos": [
-    {
-     "cena": 33,
-     "recorte": [
-      0,
-      0.2,
-      1,
-      0.52
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "tequinho",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20261109184016132-0699:S1045663525101685:S1045663525101685_fig2.png",
-   "credito": "Foto de Martti Pärssinen (sítio Tequinho), Kalliola, Pärssinen, Ranzi e Barbosa, Latin American Antiquity 2026, CC BY 4.0, https://www.cambridge.org/core/product/FB035591D0469B106ED0E19FA6A8ED15",
-   "usos": [
-    {
-     "cena": 11,
-     "recorte": [
-      0.556,
-      0.01,
-      0.44,
-      0.69
-     ]
+      "nome": "atlantica",
+      "url": "arquivo:templates/acervos/img/acre-atlantica.jpg",
+      "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
+      "usos": [
+        {
+          "cena": 9
+        },
+        {
+          "cena": 73
+        }
+      ]
     },
     {
-     "cena": 69,
-     "recorte": [
-      0.556,
-      0.01,
-      0.44,
-      0.69
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "mapa-estradas",
-   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20261109184016132-0699:S1045663525101685:S1045663525101685_fig1.png",
-   "credito": "Mapa das estradas antigas, Kalliola, Pärssinen, Ranzi e Barbosa, Latin American Antiquity 2026, CC BY 4.0, https://www.cambridge.org/core/product/FB035591D0469B106ED0E19FA6A8ED15",
-   "usos": [
-    {
-     "cena": 47,
-     "recorte": [
-      0.05,
-      0.06,
-      0.93,
-      0.92
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "lidar",
-   "url": "commons:Diverse Aquiry earthwork types with their topographical contexts (Fig. 2 in Pärssinen et al. (2026). Over 20,000 precolonial earthworks in the Southwest Amazonia), Nature.png",
-   "credito": "Pärssinen, Kalliola, Ranzi et al., Nature 2026, CC BY 4.0, https://doi.org/10.1038/s41586-026-10835-7",
-   "usos": [
-    {
-     "cena": 29
+      "nome": "mata",
+      "url": "arquivo:templates/acervos/img/acre-mata.jpg",
+      "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
+      "usos": [
+        {
+          "cena": 54
+        }
+      ]
     },
     {
-     "cena": 78
-    }
-   ]
-  },
-  {
-   "nome": "atlantica",
-   "url": "arquivo:templates/acervos/img/acre-atlantica.jpg",
-   "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
-   "usos": [
-    {
-     "cena": 9
+      "nome": "tracos",
+      "url": "arquivo:templates/acervos/img/acre-tracos.jpg",
+      "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
+      "usos": [
+        {
+          "cena": 48
+        }
+      ]
     },
     {
-     "cena": 73
-    }
-   ]
-  },
-  {
-   "nome": "mata",
-   "url": "arquivo:templates/acervos/img/acre-mata.jpg",
-   "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
-   "usos": [
-    {
-     "cena": 54
-    }
-   ]
-  },
-  {
-   "nome": "tracos",
-   "url": "arquivo:templates/acervos/img/acre-tracos.jpg",
-   "credito": "Foto aérea de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
-   "usos": [
-    {
-     "cena": 48
-    }
-   ]
-  },
-  {
-   "nome": "vala",
-   "url": "arquivo:templates/acervos/img/acre-vala-do-chao.jpg",
-   "credito": "Foto de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
-   "usos": [
-    {
-     "cena": 2
+      "nome": "vala",
+      "url": "arquivo:templates/acervos/img/acre-vala-do-chao.jpg",
+      "credito": "Foto de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0, https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
+      "usos": [
+        {
+          "cena": 2
+        },
+        {
+          "cena": 59
+        }
+      ]
     },
     {
-     "cena": 59
-    }
-   ]
-  },
-  {
-   "nome": "colorada",
-   "url": "arquivo:templates/acervos/img/acre-colorada.jpg",
-   "credito": "Sanna Saunaluoma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Fazenda_Colorada.jpg",
-   "usos": [
-    {
-     "cena": 16
+      "nome": "colorada",
+      "url": "arquivo:templates/acervos/img/acre-colorada.jpg",
+      "credito": "Sanna Saunaluoma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Fazenda_Colorada.jpg",
+      "usos": [
+        {
+          "cena": 16
+        },
+        {
+          "cena": 84
+        }
+      ]
     },
     {
-     "cena": 84
-    }
-   ]
-  },
-  {
-   "nome": "cbers",
-   "url": "commons:Rio Branco, Brazilian State Acre capital, in a CBERS4 MUX image.jpg",
-   "credito": "Coordenação-Geral de Observação da Terra/INPE, CC BY-SA 2.0, via Wikimedia Commons",
-   "usos": [
+      "nome": "cbers",
+      "url": "commons:Rio Branco, Brazilian State Acre capital, in a CBERS4 MUX image.jpg",
+      "credito": "Coordenação-Geral de Observação da Terra/INPE, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
     {
-     "cena": 28
-    }
-   ]
-  },
-  {
-   "nome": "castanheira-mata",
-   "url": "commons:Brazil nut tree in the rainforest.jpg",
-   "credito": "My Favorite Pet Sitter, CC BY 2.0, via Wikimedia Commons",
-   "usos": [
+      "nome": "castanheira-mata",
+      "url": "commons:Brazil nut tree in the rainforest.jpg",
+      "credito": "My Favorite Pet Sitter, CC BY 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 55,
+          "recorte": [
+            0,
+            0.2,
+            1,
+            0.75
+          ]
+        }
+      ]
+    },
     {
-     "cena": 55,
-     "recorte": [
-      0,
-      0.2,
-      1,
-      0.75
-     ]
-    }
-   ]
-  },
-  {
-   "nome": "castanheira",
-   "url": "commons:Castanheira.jpg",
-   "credito": "Amit Kenny, CC BY-SA 4.0, via Wikimedia Commons",
-   "usos": [
+      "nome": "castanheira",
+      "url": "commons:Castanheira.jpg",
+      "credito": "Amit Kenny, CC BY-SA 4.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 53
+        }
+      ]
+    },
     {
-     "cena": 53
+      "nome": "esteio",
+      "url": "arquivo:templates/acervos/img/acre-esteio.jpg",
+      "credito": "Desenho em escala do canal, com as medidas citadas na narração (cena do esteio)",
+      "usos": [
+        {
+          "cena": 75
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

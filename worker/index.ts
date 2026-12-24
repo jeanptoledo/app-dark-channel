@@ -723,7 +723,10 @@ async function principal() {
   if (process.argv.includes("--agora")) {
     // Rodada manual: tarefas pendentes que estavam esperando (nova tentativa ou cota) rodam já.
     // Envios ao YouTube marcados para a véspera da estreia (agenda do app) continuam esperando.
-    const { data } = await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("status", "pendente").neq("tipo", "publicar").gt("executar_apos", new Date().toISOString()).select("id");
+    // Mantém a ordem em que elas estavam marcadas.
+    const agora = Date.now();
+    const { data } = await db.from("tarefas").select("id").eq("status", "pendente").neq("tipo", "publicar").gt("executar_apos", new Date(agora).toISOString()).order("executar_apos").order("id");
+    for (const [k, t] of (data ?? []).entries()) await db.from("tarefas").update({ executar_apos: new Date(agora - (data!.length - k) * 1000).toISOString() }).eq("id", t.id).eq("status", "pendente");
     if (data?.length) console.log(`  ${data.length} tarefa(s) adiantada(s) para agora.`);
   }
   // No GitHub Actions só roda um worker por vez (concurrency "worker"): o que estiver "rodando" ficou órfão
