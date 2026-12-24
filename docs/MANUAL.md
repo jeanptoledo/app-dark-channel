@@ -298,10 +298,10 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 Quando o Commons tem pouca coisa de um tema, dá para escolher fotos de artigos com licença livre (CC BY), da NASA etc.:
 `templates/acervos/<8 primeiros do id do vídeo>.json` lista cada imagem, o crédito e as cenas em que entra (com recorte).
 Elas valem mais que as do acervo e entram também nos Shorts com imagens. Ajudam a achar: `pagina-imagens:URL`,
-`pdf-imagens URL` e `quadros-short:ID:0` (folha de contato do vídeo inteiro) no workflow relatorio. Depois, `reproduzir:ID:short`.
+`pdf-imagens URL` e `quadros-short:ID:0` (folha de contato do vídeo inteiro) no workflow relatorio. Depois, `reproduzir:ID:cenas` (monta só as cenas que mudaram, cerca de 2 minutos; `reproduzir:ID:short` mexe só no Short e não abre o vídeo longo).
 
 ### Trocar um Short que já está no YouTube
 O workflow `trocar-short` refaz um Short como animação completa, sem mexer no vídeo longo: `gerar:ID:N` cria a versão nova, que aparece na página do vídeo para assistir. Depois do seu OK, `enviar:ID:N` envia e agenda a nova no mesmo dia e horário e só então exclui a antiga, que precisa estar privada.
 
 ### Corrigir poucas cenas sem reescrever o roteiro
-Escreva as trocas em `templates/correcoes/<8 primeiros do id>.json` (cena, trecho atual, trecho novo e fonte). O relatório `corrigir-cenas:ID` mostra como fica; `corrigir-cenas:ID:aplicar` grava. Na próxima montagem (`reproduzir:ID:animacoes` ou `reproduzir:ID:short`), só o áudio dessas cenas é gravado de novo, e os Shorts que passam por elas são refeitos. O vídeo volta para "aguardando OK".
+Escreva as trocas em `templates/correcoes/<8 primeiros do id>.json` (cena, trecho atual, trecho novo e fonte). O relatório `corrigir-cenas:ID` mostra como fica; `corrigir-cenas:ID:aplicar` grava. Na próxima montagem (`reproduzir:ID:cenas` ou `reproduzir:ID:short`), só o áudio dessas cenas é gravado de novo, e os Shorts que passam por elas são refeitos. O vídeo volta para "aguardando OK".
