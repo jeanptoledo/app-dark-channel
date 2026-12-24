@@ -17,7 +17,7 @@ import { criarProvedores } from "../src/lib/provedores";
 
 type Meta = Metadados & { shorts?: InfoShort[]; troca_short?: InfoShort };
 
-const [modo = "", prefixo = "", num = ""] = (process.argv[2] ?? "").trim().split(":");
+const [modo = "", prefixo = "", num = "", idNovo = ""] = (process.argv[2] ?? "").trim().split(":");
 const n = Number(num);
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, canal_id, titulo, status, youtube_video_id, roteiro, metadados, canais(template)").gte("id", `${prefixo}-0000-0000-0000-000000000000`).lte("id", `${prefixo}-ffff-ffff-ffff-ffffffffffff`).limit(1);
@@ -54,6 +54,27 @@ if (modo === "baixar") {
   console.log(`BAIXAR título: ${meta.troca_short.titulo.slice(0, 95)}`);
   for (const l of `${meta.troca_short.descricao}\n\nA história completa: ${yt.linkVideo(v.youtube_video_id!)}\n\n#shorts #historiadobrasil #misterios`.split("\n")) console.log(`BAIXAR | ${l}`);
   console.log(`BAIXAR tags: ${meta.tags.join(", ")} | categoria ${tp.seo.categoria_youtube} | sintético ${tp.qualidade.conteudo_sintetico}`);
+}
+// "registrar:ID:N:IDYOUTUBE": o dono subiu o Short novo à mão. Põe no app no lugar do antigo e tira o antigo do canal.
+if (modo === "registrar") {
+  if (!/^[\w-]{11}$/.test(idNovo) || idNovo === atual.youtube_id) throw new Error("informe o id do YouTube do Short novo");
+  const meta = await lerMeta();
+  if (meta.troca_short?.n !== n) throw new Error("não há Short novo esperando troca");
+  const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", v.canal_id).maybeSingle();
+  if (!segredo?.youtube_refresh_token) throw new Error("canal sem YouTube conectado");
+  const acesso = await yt.accessToken(segredo.youtube_refresh_token);
+  if ((await yt.canalDoVideo(acesso, idNovo)) !== tp.identidade.youtube_canal_id) throw new Error("o Short informado não é deste canal");
+  const [novoNoAr] = await yt.situacao(acesso, [idNovo]);
+  if (!novoNoAr) throw new Error("o YouTube não achou o Short informado");
+  if (novoNoAr.status.privacyStatus !== "public" && !novoNoAr.status.publishAt) throw new Error(`o Short novo está ${novoNoAr.status.privacyStatus} e sem data; o antigo não foi tocado`);
+  const [antes] = await yt.situacao(acesso, [atual.youtube_id]);
+  await db.from("videos").update({ metadados: { ...meta, troca_short: undefined, shorts: meta.shorts!.map((s) => (s.n === n ? { ...meta.troca_short!, youtube_id: idNovo, publicar_em: novoNoAr.status.publishAt ?? new Date().toISOString() } : s)) } }).eq("id", v.id);
+  if (antes && antes.status.privacyStatus === "private") {
+    await yt.excluir(acesso, atual.youtube_id);
+    console.log("TROCA o antigo, que ainda não tinha saído, foi tirado do canal");
+  } else console.log("TROCA o antigo já está público: ficou no canal");
+  await db.storage.from("previas").remove([previa]);
+  console.log(`TROCA registrada: ${idNovo} (${novoNoAr.status.publishAt ?? "no ar"})`);
 }
 if (modo === "enviar") {
   const meta = await lerMeta();
