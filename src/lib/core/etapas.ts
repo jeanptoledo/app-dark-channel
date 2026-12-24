@@ -723,6 +723,8 @@ Regras técnicas (obrigatórias):
 - Pode usar SVG, canvas 2D ou DOM. Fontes disponíveis: "DejaVu Serif", "DejaVu Sans".
 - Paleta do vídeo (use só estas cores e variações de transparência): ${JSON.stringify(cores)}.
 ${temMapa ? "- Há um mapa-múndi carregado em window.MUNDO = { terra: [[ [lon,lat], ... ], ...], lagos: [...], rios: [{ p: [[lon,lat],...] }] } (polígonos em graus). Use para desenhar o mapa real da região, com projeção simples (x = lon*cos(latMédia), y = -lat).\n" : ""}- Texto em português do Brasil, grande e legível (título 56-72 px, rótulos 30-40 px), dentro de margens de 90 px.
+- A faixa de baixo é da legenda do vídeo: nada de texto, rótulo, número ou elemento importante nos 280 px inferiores
+  (y acima de 800). O fundo e o mapa podem continuar ali, sem informação.
 - Ritmo: entra em 0,5 s, a informação principal se revela até ~70% do tempo, e os últimos ~20% ficam estáveis para leitura.
 - Movimento elegante e com intenção (revelar percurso, contar números, aproximar o detalhe), sem efeitos gratuitos.
 Faça melhor do que um modelo genérico: escolha a forma visual que mais ajuda o espectador a entender ESTE trecho.`;

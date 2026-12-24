@@ -241,7 +241,9 @@ async function tarefaProducao(t: Tarefa) {
 
   const pasta = path.join(PASTA, v.id);
   const progresso = medidorDeProgresso(v.id);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz, v.clipes), pasta, progresso);
+  // Animações sob medida: um vídeo produzido de novo do zero pede novas; refazer só a montagem reaproveita as guardadas.
+  const htmlsGuardados = (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida;
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz, v.clipes), pasta, progresso, { htmls: htmlsGuardados });
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
   await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
@@ -289,7 +291,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...r.metadados, shorts, fontes: r.fontes, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...r.metadados, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
@@ -409,7 +411,7 @@ async function tarefaPublicar(t: Tarefa) {
     if (!(await fs.stat(arquivo).then(() => true, () => false))) {
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
       // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
-      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso);
+      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false });
       arquivo = r.video;
       custos.push(...r.custos);
     }

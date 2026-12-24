@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
-import { distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
+import { animacaoSobMedida, distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
-import { renderizarAnimacao } from "./animacoes";
+import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
@@ -14,6 +14,8 @@ export type ResultadoProducao = {
   capa: string;
   /** Variações da miniatura para o teste A/B (a primeira é a capa principal). */
   capas: string[];
+  /** Animações desenhadas sob medida pelo Opus (índice da cena → HTML), para guardar no vídeo. */
+  animacoesSobMedida?: Record<number, { html: string; ideia: string; chave: string }>;
   /** Origem das imagens: cenas reais por acervo e cenas desenhadas pela IA. */
   fontes?: { reais: number; ia: number; commons: number; openverse: number; creditos: number; lista: string[] };
   metadados: Metadados;
@@ -45,6 +47,8 @@ export async function produzirVideo(
   p: Provedores,
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
+  /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -290,16 +294,51 @@ export async function produzirVideo(
     });
   }
   const animacoes = new Map<number, { arquivo: string; segundos: number }>();
+  // As principais (mais longas) o Opus desenha sob medida. O HTML fica guardado no vídeo (metadados), para que uma
+  // remontagem use exatamente a mesma animação aprovada, sem pedir outra.
+  // Só vale a guardada se a animação planejada na cena for a mesma (roteiro reescrito = animações novas).
+  const chaveDe = (i: number) => JSON.stringify(roteiro.cenas[i]?.animacao ?? null);
+  const sobMedida = new Map<number, { html: string; ideia: string; chave: string }>(
+    Object.entries(opcoes.htmls ?? {}).map(([k, x]) => [Number(k), { ...x, chave: x.chave ?? "" }] as const).filter(([i, x]) => x.chave === chaveDe(i)),
+  );
+  if (opcoes.pedirNovas !== false && t.visual.animacoes_sob_medida > 0) {
+    const escolhidas = [...longas].sort((a, b) => b.segundos - a.segundos).slice(0, t.visual.animacoes_sob_medida).filter(({ i }) => !sobMedida.has(i));
+    let feitas = 0;
+    for (const { i, k, segundos } of escolhidas) {
+      progresso(`Animações sob medida (${++feitas} de ${escolhidas.length})`, 55);
+      try {
+        const narracao = roteiro.cenas.slice(i, i + k).map((c) => c.narracao).join(" ");
+        const { dados, custo } = await animacaoSobMedida(t, p.llm, roteiro.cenas[i].animacao!, narracao, segundos, coresDaAnimacao(direcao), roteiro.cenas[i].animacao!.tipo === "mapa");
+        custos.push(custo);
+        sobMedida.set(i, { html: dados.html, ideia: dados.ideia, chave: chaveDe(i) });
+      } catch (e) {
+        console.warn(`animação sob medida da cena ${i + 1} falhou (fica o modelo pronto):`, e instanceof Error ? e.message.slice(0, 200) : e);
+      }
+    }
+  }
   if (longas.length) {
     let feitas = 0;
     progresso(`Animações (0 de ${longas.length})`, 55);
     for (const { i, k, segundos } of longas) {
       const f = path.join(pasta, `animacao-${String(i).padStart(3, "0")}.mp4`);
       // Refaz quando a animação ou a duração mudou (o arquivo .json guarda o que foi renderizado).
-      const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao });
+      const propria = sobMedida.get(i);
+      const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: propria?.html.length ?? 0 });
       try {
         if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
-          await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
+          let html: string | undefined;
+          if (propria) {
+            html = propria.html;
+            if (roteiro.cenas[i].animacao!.tipo === "mapa") { const mundo = await dadosDoMapa(); html = html.replace(/<head[^>]*>/i, (m) => `${m}<script>window.MUNDO=${mundo};</script>`); }
+          }
+          try {
+            await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao, html);
+          } catch (e) {
+            if (!html) throw e;
+            console.warn(`animação sob medida da cena ${i + 1} não renderizou; usando o modelo pronto`);
+            sobMedida.delete(i);
+            await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
+          }
           await fs.writeFile(`${f}.json`, assinatura);
         }
         animacoes.set(i, { arquivo: f, segundos });
@@ -421,7 +460,8 @@ export async function produzirVideo(
     creditos: creditos.length,
     lista: [...new Set(origens.filter(Boolean))].slice(0, 120),
   };
-  return { video, capa, capas, fontes, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
+  const animacoesSobMedida = Object.fromEntries(sobMedida);
+  return { video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos };
 }
 
 /**

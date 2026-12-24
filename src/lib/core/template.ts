@@ -76,6 +76,7 @@ export const TemplateSchema = z.object({
     vinheta_capitulo: z.string().optional().describe("Som curto tocado em cada título de capítulo (arquivo); sem ele, usa uma vinheta sintética"),
     acabamento: z.boolean().default(true).describe("Tratamento de cor igual em todas as imagens (saturação, temperatura, vinheta, grão)"),
     animacoes: z.boolean().default(true).describe("Mapas, linhas do tempo e documentos animados por código nas cenas escolhidas pelo diretor de arte"),
+    animacoes_sob_medida: z.number().int().min(0).max(20).default(3).describe("Quantas das animações principais (as mais longas) o Opus 5.6 desenha sob medida em cada vídeo novo; 0 desliga"),
     musica_sintetica: z.boolean().default(true).describe("Sem arquivo de música, gera um fundo ambiente grave com FFmpeg (grátis, sem direitos)"),
   }),
 
