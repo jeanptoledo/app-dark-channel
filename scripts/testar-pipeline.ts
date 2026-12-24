@@ -27,7 +27,7 @@ const material = {
 
 let avaliacoes = 0;
 const llm = llmTeste((pedido) => {
-  const s = pedido.sistema + pedido.prompt;
+  const s = pedido.sistema + (pedido.prefixo ?? []).join("") + pedido.prompt;
   if (s.includes("Você conduz o COMITÊ EDITORIAL")) {
     avaliacoes++;
     const nota = avaliacoes === 1 ? 7 : 9;
