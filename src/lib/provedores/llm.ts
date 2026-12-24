@@ -98,14 +98,15 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
           ]
         : prompt;
       // Resposta cortada no meio (o raciocínio gastou o limite) chega como JSON incompleto: tenta de novo com o dobro do limite.
-      const pedir = async (limite: number) => client.beta.messages.parse({
+      // Em fluxo (stream): sem ele, uma resposta de mais de 5 min (animação do Opus) cai por tempo esgotado na conexão.
+      const pedir = async (limite: number) => client.beta.messages.stream({
         model,
         max_tokens: limite,
         system: sistema,
         messages: [{ role: "user", content: conteudo }],
         output_config: { effort: ESFORCO[tarefa], format: betaZodOutputFormat(schema) },
         ...(tarefa !== "rapido" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
-      }, { timeout: 20 * 60 * 1000 });
+      }, { timeout: 20 * 60 * 1000 }).finalMessage();
       let limite = maxTokens;
       let repetiu = false;
       let resposta: Awaited<ReturnType<typeof pedir>> | undefined;
