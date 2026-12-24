@@ -1,4 +1,4 @@
-/** Mostra quadros de um Short da prévia (ou do vídeo inteiro, com o número 0) (folha de contato em base64 no log), para conferir margens. Uso: npx tsx scripts/quadros-short.ts 6d9e88a6:1 */
+/** Mostra quadros de um Short da prévia (ou do vídeo inteiro, com o número 0) (folha de contato em base64 no log), para conferir margens. "2-novo" mostra a troca à espera do OK. Uso: npx tsx scripts/quadros-short.ts 6d9e88a6:1 */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import { supabaseServico } from "../src/lib/core/banco";
@@ -8,7 +8,7 @@ const [p = "", n = "1"] = (process.argv[2] ?? "").trim().split(":");
 const { data: vs } = await db.from("videos").select("id, canal_id").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
-const { data: blob, error } = await db.storage.from("previas").download(n === "0" ? `${v.canal_id}/${v.id}.mp4` : `${v.canal_id}/${v.id}-short-${Number(n)}.mp4`);
+const { data: blob, error } = await db.storage.from("previas").download(n === "0" ? `${v.canal_id}/${v.id}.mp4` : `${v.canal_id}/${v.id}-short-${n.replace(/[^\w-]/g, "")}.mp4`);
 if (!blob) throw new Error(error?.message ?? "Short não encontrado");
 await fs.writeFile("/tmp/short.mp4", Buffer.from(await blob.arrayBuffer()));
 const seg = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "/tmp/short.mp4"]).toString());
