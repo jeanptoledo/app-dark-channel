@@ -22,7 +22,7 @@ for (const t of termos) {
   else {
     const j = (await r2.json()) as { query?: { searchinfo?: { totalhits?: number }; search?: { title: string }[] } };
     console.log(`Commons "${t}": ${j.query?.searchinfo?.totalhits ?? 0} no total`);
-    for (const x of (j.query?.search ?? []).slice(0, 5)) console.log(`  - ${x.title.slice(0, 90)}`);
+    for (const x of (j.query?.search ?? []).slice(0, 20)) console.log(`  - ${x.title.slice(0, 130)}`);
   }
   await new Promise((ok) => setTimeout(ok, 3500));
 }
