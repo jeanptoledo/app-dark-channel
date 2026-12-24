@@ -237,13 +237,18 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 | Vídeo sobe sem a capa | Canal sem verificação por telefone | [youtube.com/verify](https://www.youtube.com/verify) |
 | "Canal sem YouTube conectado" | Conexão não feita ou removida | Painel → Canais → Conectar YouTube |
 
-## Revisão final com o Opus e modelos do roteiro (desde 24/12)
+## Pesquisa, esqueleto e conferência de fatos (desde 24/12)
 
 - **Escrita, comitê e diretor de arte**: Claude Sonnet 5.6 (esforço médio). Instruções e material de pesquisa ficam 1 h no
   cache da API, então cada ciclo do comitê não paga de novo por eles.
-- **Revisão final**: depois do comitê, o Opus 5.6 confere datas, nomes, números e causas com a pesquisa e troca só o trecho
-  errado (cerca de US$ 0,20 por roteiro). O que a pesquisa não resolve vira dúvida, sem mudar o texto.
-- Onde ver: página do vídeo, cartão "Revisão final (Opus)". Onde ligar ou desligar: Canais, "Revisão final com o Opus".
+- **Antes de escrever** (cerca de US$ 0,80 por roteiro no teste): 1) pesquisa funda, com mais artigos da Wikipedia e um dossiê
+  de fontes da web (artigos acadêmicos, arquivos, jornais) com datas conferidas e versões que se contradizem; 2) esqueleto, em
+  que o comitê avalia gancho, ordem dos capítulos e final em uma página. Com pouco material, o vídeo sai mais curto (até 60%).
+- **Conferência de fatos**: o Opus 5.6 confere datas, nomes, números e causas antes do comitê e troca só o trecho errado. Se
+  houver reescrita, confere de novo só as cenas que mudaram. O que a pesquisa não resolve vira dúvida, sem mudar o texto.
+- Onde ver: página do vídeo, "Conferência de fatos (Opus)" e "Esqueleto aprovado". Onde ligar ou desligar: Canais.
+- Comparar o jeito novo com o anterior na mesma pauta: relatorio com `comparar-roteiros:ID` (US$ 4 a 5). Só a pesquisa:
+  `pesquisa-teste:ID` (US$ 0,50).
 - Testar em um roteiro pronto, sem mudar o vídeo: workflow relatorio com `revisao-teste:ID`.
 - **Short animado**: 1 dos Shorts de cada vídeo é animado do começo ao fim pelo Opus (template `shorts.animados`). "Refazer só as
   animações" também anima o Short 1, com o mesmo trecho, título e gancho.
