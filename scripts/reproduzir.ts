@@ -5,16 +5,17 @@
 import { supabaseServico } from "../src/lib/core/banco";
 import { enfileirar, refazerAnimacoes } from "../src/lib/fluxo";
 
-const [prefixo = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
+const [prefixo = "", modo = "", numero = ""] = (process.argv[2] ?? "").trim().split(":");
 // modo "animacoes": refaz só as animações (o Opus desenha as principais); imagens, título, capas e Shorts ficam.
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, canal_id, titulo, status, youtube_video_id, metadados").gte("id", `${prefixo}-0000-0000-0000-000000000000`).lte("id", `${prefixo}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
+// "short:1" redesenha o Short 1, já animado, que não ficou bom.
 // modo "short": o vídeo já tem animações do Opus; falta só o Short animado. Vale também para vídeo aprovado que ainda não
 // subiu: o envio espera um novo OK e a data da estreia fica.
 if (modo === "short") {
-  if (!(await refazerAnimacoes(v.id, db, true))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
+  if (!(await refazerAnimacoes(v.id, db, true, Number(numero) || 0))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
   console.log("na frente da fila (só o Short animado):", v.titulo);
   process.exit(0);
 }

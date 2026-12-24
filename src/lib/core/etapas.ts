@@ -918,6 +918,8 @@ Regras técnicas (obrigatórias):
   Fundo e cenário continuam na tela inteira, sem informação nas áreas ocupadas. Vale também durante aproximações de câmera:
   número ou título que passar pela frase do topo fica ilegível, então apague-o antes.
 - Textos curtos em português do Brasil, grandes (títulos 64-90 px, rótulos 40 px ou mais). Não repita a narração por escrito.
+- Só objetos, roupas, construções e transportes que existiam na época e no lugar do trecho. Cada desenho precisa ser entendido
+  em meio segundo e não pode parecer outra coisa (uma bolsa de moedas virada para baixo, por exemplo, parece um balão).
 
 Ritmo de Short: movimento forte já no primeiro segundo; algo novo acontece na tela a cada 2 ou 3 segundos; cada trecho tem a sua
 cena, com passagens contínuas entre elas (o elemento de uma vira o da outra), e a imagem mais marcante fica para a revelação final.
