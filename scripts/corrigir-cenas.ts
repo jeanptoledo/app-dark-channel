@@ -42,6 +42,10 @@ for (const c of correcoes) {
   const mudouTexto = narracao !== cena.narracao;
   const mudouAnimacao = JSON.stringify(animacao) !== JSON.stringify(cena.animacao);
   if (!mudouTexto && !mudouAnimacao) {
+    if (c.para && JSON.stringify(cena).includes(JSON.stringify(c.para).slice(1, -1))) {
+      console.log(`COR cena ${c.cena}: já aplicada`);
+      continue;
+    }
     faltam++;
     console.log(`COR cena ${c.cena}: NÃO ACHEI "${c.de}" em: ${cena.narracao} | ano na tela: ${cena.ano || "-"}`);
     continue;
