@@ -1,0 +1,13 @@
+{
+  "imagens": [
+    {
+      "nome": "ziraldo-estudio",
+      "url": "commons:Ziraldo (2013).jpg",
+      "credito": "Ziraldo em seu estúdio, 2013. Foto: Tomaz Silva/ABr, CC BY 3.0 BR, via Wikimedia Commons",
+      "usos": [
+        { "cena": 67, "recorte": [0, 0.04, 1, 0.8327] },
+        { "cena": 68, "recorte": [0, 0.55, 0.54, 0.4496] }
+      ]
+    }
+  ]
+}
