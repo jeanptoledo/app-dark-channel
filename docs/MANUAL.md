@@ -237,6 +237,17 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 | Vídeo sobe sem a capa | Canal sem verificação por telefone | [youtube.com/verify](https://www.youtube.com/verify) |
 | "Canal sem YouTube conectado" | Conexão não feita ou removida | Painel → Canais → Conectar YouTube |
 
+## Revisão final com o Opus e modelos do roteiro (desde 24/12)
+
+- **Escrita, comitê e diretor de arte**: Claude Sonnet 5.6 (esforço médio). Instruções e material de pesquisa ficam 1 h no
+  cache da API, então cada ciclo do comitê não paga de novo por eles.
+- **Revisão final**: depois do comitê, o Opus 5.6 confere datas, nomes, números e causas com a pesquisa e troca só o trecho
+  errado (cerca de US$ 0,20 por roteiro). O que a pesquisa não resolve vira dúvida, sem mudar o texto.
+- Onde ver: página do vídeo, cartão "Revisão final (Opus)". Onde ligar ou desligar: Canais, "Revisão final com o Opus".
+- Testar em um roteiro pronto, sem mudar o vídeo: workflow relatorio com `revisao-teste:ID`.
+- Imagens: refazer as animações ou enviar um vídeo cujas imagens saíram do cache não troca mais fotos reais por desenhos. O
+  app pesquisa as fotos de novo, e um vídeo já aprovado volta a esperar o seu OK.
+
 ## Direção de arte e animações (desde 23/12)
 
 - **Direção de arte única por vídeo:** o diretor de arte escolhe paleta (4 a 5 cores), tom (quente/frio/neutro), luz e
