@@ -1,9 +1,6 @@
-busca:Acre geoglifo
-busca:geoglyph Amazon Brazil earthwork
-busca:Rio Acre Rio Branco aerial
-busca:Universidade Federal do Acre
-busca:Xapuri Acre
-busca:Amazon rainforest canopy aerial Brazil
-busca:Amazonia archaeology excavation ceramics Brazil
-busca:Seringal Acre floresta
-busca:igarapé Acre
+busca:Rio Acre Rio Branco
+busca:Parque Estadual Chandless
+busca:Xapuri seringal
+busca:Amazon rainforest canopy Brazil aerial
+busca:Acre floresta aérea
+busca:Arqueologia escavação Amazônia
