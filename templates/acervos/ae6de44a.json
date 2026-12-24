@@ -4,7 +4,33 @@
       "nome": "forte-cinco-pontas-muralha",
       "url": "commons:Apr2024. Recife City Museum aka Museu da Cidade do Recife - Forte das Cinco Pontas 02.jpg",
       "credito": "Forte das Cinco Pontas, Recife, 2024. Foto: Ridiculopathy, CC0, via Wikimedia Commons",
-      "usos": [{ "cena": 49, "recorte": [0, 0, 0.88, 1] }]
+      "usos": [
+        {
+          "cena": 49,
+          "recorte": [
+            0,
+            0,
+            0.88,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "forte-cinco-pontas-baluarte",
+      "url": "commons:Apr2024. Recife City Museum aka Museu da Cidade do Recife - Forte das Cinco Pontas 04.jpg",
+      "credito": "Forte das Cinco Pontas, Recife, 2024. Foto: Ridiculopathy, CC0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 54,
+          "recorte": [
+            0.36,
+            0.1,
+            0.64,
+            0.9
+          ]
+        }
+      ]
     }
   ]
 }

@@ -756,13 +756,17 @@ async function tamanho(p: string): Promise<number> {
 async function caberNoCache() {
   const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
   if (!ids.length) return;
-  const { data } = await db.from("videos").select("id, publicar_em, youtube_video_id").in("id", ids);
+  const { data } = await db.from("videos").select("id, status, publicar_em, youtube_video_id").in("id", ids);
   const quando = new Map((data ?? []).map((v) => [v.id as string, v.youtube_video_id ? Infinity : v.publicar_em ? new Date(v.publicar_em).getTime() : Infinity]));
   let total = await tamanho(PASTA);
   const antes = total;
   // Da estreia mais distante (e dos já enviados) para a mais próxima. Primeiro sai o final.mp4 de quem tem as cenas montadas
   // (é a mesma coisa em dobro); só se ainda não couber saem as cenas.
-  ids.sort((a, b) => (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0);
+  // Os aprovados saem por último (vão ao YouTube como foram vistos), e antes deles os mexidos há pouco, que podem ter correção.
+  const aprovado = new Set((data ?? []).filter((v) => v.status === "publicando").map((v) => v.id as string));
+  const mexido = new Map(await Promise.all(ids.map(async (id) => [id, (await fs.stat(path.join(PASTA, id))).mtimeMs] as const)));
+  const guardar = (id: string) => (aprovado.has(id) ? 2 : quando.get(id) !== Infinity && Date.now() - (mexido.get(id) ?? 0) < 3 * 3600_000 ? 1 : 0);
+  ids.sort((a, b) => guardar(a) - guardar(b) || (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0);
   for (const nivel of ["final", "tudo"] as const) {
     for (const id of ids) {
       if (total <= LIMITE_PASTA) break;
