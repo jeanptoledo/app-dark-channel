@@ -2,6 +2,7 @@
  * Corrige trechos de poucas cenas de um vídeo pronto e ainda não enviado, sem reescrever o roteiro. A próxima montagem
  * (reproduzir:ID:animacoes ou :short) grava de novo só o áudio das cenas em que a narração mudou.
  * Aceita também { "cena": 67, "ano": "1959", "fonte": ... } para o ano que aparece no alto da tela.
+ * "mesmo_som": true corrige só a escrita (legenda e telas) e guarda o áudio; "desenho": [["de","para"]] troca textos que só existem no desenho.
  * Correções em templates/correcoes/<8 primeiros do id>.json: [{ "cena": 32, "de": "trecho atual", "para": "trecho novo", "fonte": "https://..." }]
  * "de" vale para a narração e para os textos da animação da cena, e precisa existir exatamente como está no roteiro.
  * Uso: npx tsx scripts/corrigir-cenas.ts 0841a83d[:aplicar]   (sem "aplicar", só mostra o que mudaria)
@@ -13,7 +14,7 @@ import type { Roteiro } from "../src/lib/core/tipos";
 
 const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
 if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
-const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.json`, "utf8")));
+const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), mesmo_som: z.boolean().optional().describe("só muda a escrita (ágil no lugar de ajil): o áudio gravado continua valendo"), desenho: z.array(z.tuple([z.string().min(1), z.string()])).optional().describe("trocas só no desenho do Opus da cena"), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.json`, "utf8")));
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
@@ -50,15 +51,21 @@ for (const c of correcoes) {
     console.log(`COR cena ${c.cena}: NÃO ACHEI "${c.de}" em: ${cena.narracao} | ano na tela: ${cena.ano || "-"}`);
     continue;
   }
-  if (mudouTexto) regravar.add(c.cena - 1);
+  if (mudouTexto && !c.mesmo_som) regravar.add(c.cena - 1);
   if (cena.ano && c.ano === undefined && c.de.includes(cena.ano) && !narracao.includes(cena.ano)) cena.ano = c.para.match(/\b1[0-9]{3}\b|\b20[0-9]{2}\b/)?.[0] ?? "";
   const desenho = desenhos[c.cena - 1];
   if (mudouAnimacao && desenho && desenho.chave === JSON.stringify(cena.animacao)) {
     desenhos[c.cena - 1] = { ...desenho, html: desenho.html.replaceAll(c.de, c.para), chave: JSON.stringify(animacao) };
     console.log(`COR cena ${c.cena}: ${desenho.html.split(c.de).length - 1} troca(s) no desenho do Opus`);
   }
-  console.log(`COR cena ${c.cena}${mudouTexto ? " (regrava)" : ""}${mudouAnimacao ? " (animação)" : ""}: ${narracao}${mudouAnimacao ? ` | ${JSON.stringify(animacao)}` : ""}`);
+  console.log(`COR cena ${c.cena}${mudouTexto ? " ${c.mesmo_som ? " (mesmo áudio)" : " (regrava)"}` : ""}${mudouAnimacao ? " (animação)" : ""}: ${narracao}${mudouAnimacao ? ` | ${JSON.stringify(animacao)}` : ""}`);
   roteiro.cenas[c.cena - 1] = { ...cena, narracao, animacao };
+  for (const [de, para] of c.desenho ?? []) {
+    const d = desenhos[c.cena - 1];
+    if (!d?.html.includes(de)) { faltam++; console.log(`COR cena ${c.cena}: NÃO ACHEI no desenho "${de}"`); continue; }
+    desenhos[c.cena - 1] = { ...d, html: d.html.replaceAll(de, para) };
+    console.log(`COR cena ${c.cena}: desenho "${de}" vira "${para}"`);
+  }
 }
 if (modo !== "aplicar") console.log("COR só conferência; nada foi gravado");
 else if (faltam) throw new Error(`${faltam} trecho(s) não encontrados; nada foi gravado`);

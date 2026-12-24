@@ -3,5 +3,39 @@
     "cena": 67,
     "ano": "",
     "fonte": "CPDOC/FGV, verbete Ziraldo: https://www.ebiografia.com/ziraldo/ (cartuns em O Cruzeiro em 1959, revista própria em outubro de 1960) (a ficha da cena já mostra 1959)"
+  },
+  {
+    "cena": 16,
+    "de": "ajil",
+    "para": "ágil",
+    "mesmo_som": true,
+    "desenho": [
+      [
+        "\\u201cajil\\u201d: grafia do trecho citado",
+        "ortografia atualizada"
+      ]
+    ],
+    "fonte": "Ortografia: aviso do Jean em 24/12 (ajil é a grafia de 1913 na citação; na tela parece erro)"
+  },
+  {
+    "cena": 8,
+    "de": "sa-SI",
+    "para": "sa-si",
+    "mesmo_som": true,
+    "fonte": "Ortografia: a legenda mostrava a indicação de pronúncia"
+  },
+  {
+    "cena": 41,
+    "de": "Tapera NÊ-via",
+    "para": "Tapera naevia",
+    "mesmo_som": true,
+    "fonte": "Nome científico: https://pt.wikipedia.org/wiki/Saci_(ave)"
+  },
+  {
+    "cena": 77,
+    "de": "Adenômera sa-SI",
+    "para": "Adenomera saci",
+    "mesmo_som": true,
+    "fonte": "Nome científico: Adenomera saci (Carvalho e Giaretta, 2013)"
   }
 ]
