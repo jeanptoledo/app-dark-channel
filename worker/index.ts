@@ -246,10 +246,14 @@ async function tarefaProducao(t: Tarefa) {
   // "Só animações" (refazer apenas as animações de um vídeo aprovado): imagens, título, descrição e capas ficam como estão.
   const antigos = (v.metadados ?? {}) as Record<string, unknown>;
   const soAnimacoes = antigos.so_animacoes === true;
+  // Se as imagens se perderam do cache, a pesquisa de imagens reais roda de novo (sem ela, tudo viraria desenho de IA).
+  const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
+  if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes ? undefined : htmlsGuardados });
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes && antigos.manter_htmls !== true ? undefined : htmlsGuardados });
   if (soAnimacoes) {
-    for (const k of ["titulo", "descricao", "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
+    for (const k of ["titulo", ...(refazerImagens ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
@@ -300,7 +304,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, refazer_imagens: undefined, manter_htmls: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
@@ -343,6 +347,13 @@ async function tarefaProducao(t: Tarefa) {
 async function garantirBucketPrevias() {
   const { data } = await db.storage.getBucket("previas");
   if (!data) await db.storage.createBucket("previas", { public: false, fileSizeLimit: "50MB" });
+}
+
+/** A pasta de trabalho ainda tem a imagem de todas as cenas? */
+async function temImagens(pasta: string, cenas: number) {
+  const nomes = new Set(await fs.readdir(pasta).catch(() => [] as string[]));
+  for (let i = 0; i < cenas; i++) if (!nomes.has(`cena-${String(i).padStart(3, "0")}.jpg`)) return false;
+  return true;
 }
 
 /** Apaga o que é pesado e se refaz rápido (montagem); fica o que custa dinheiro (imagens, narração, clipes). */
@@ -418,6 +429,12 @@ async function tarefaPublicar(t: Tarefa) {
     let arquivo = path.join(pasta, "final.mp4");
     const custos: Custo[] = [];
     if (!(await fs.stat(arquivo).then(() => true, () => false))) {
+      if (!(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length))) {
+        // As imagens aprovadas se perderam: não envia uma versão que ninguém viu. Refaz e volta a esperar o OK (a data fica).
+        await db.from("videos").update({ status: "produzindo", metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, refazer_imagens: true, manter_htmls: true } }).eq("id", v.id);
+        await db.from("tarefas").insert({ tipo: "producao", canal_id: t.canal_id, video_id: v.id, executar_apos: "2000-01-01T00:00:00Z" });
+        return "as imagens aprovadas se perderam do cache: vídeo refeito, à espera de novo OK";
+      }
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
       // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
       const r = await produzirVideo(canal.template, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false });
@@ -619,7 +636,9 @@ async function limparTrabalhosAntigos() {
   for (const n of nomes) {
     const p = path.join(PASTA, n);
     const info = await fs.stat(p).catch(() => null);
-    if (info?.isDirectory() && Date.now() - info.mtimeMs > 3 * 24 * 3600 * 1000) await fs.rm(p, { recursive: true, force: true });
+    if (info?.isDirectory() && Date.now() - info.mtimeMs > 21 * 24 * 3600 * 1000) await fs.rm(p, { recursive: true, force: true });
+    // Depois de 3 dias sai só a montagem: imagens e narração ficam, para o vídeo aprovado poder ser remontado igual na véspera da estreia.
+    else if (info?.isDirectory() && Date.now() - info.mtimeMs > 3 * 24 * 3600 * 1000) await limparPesados(p, false);
   }
 }
 

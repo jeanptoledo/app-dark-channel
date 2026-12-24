@@ -12,7 +12,11 @@ const { data: vs } = await db.from("videos").select("id, canal_id, titulo, statu
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 if (v.status !== "aguardando_ok" || v.youtube_video_id) throw new Error(`status ${v.status}${v.youtube_video_id ? " (já no YouTube)" : ""}: só produzo de novo vídeo pronto e não enviado`);
+// modo "imagens": refaz a pesquisa de imagens reais e guarda animações do Opus, título, capas e Shorts. Só entra na fila
+// em 3 h (ou na próxima rodada manual, que adianta), para não cair numa rodada antiga do worker que esteja em andamento.
+if (modo === "imagens") await db.from("videos").update({ metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, refazer_imagens: true, manter_htmls: true } }).eq("id", v.id);
 if (modo === "animacoes") await db.from("videos").update({ metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true } }).eq("id", v.id);
 await db.from("videos").update({ status: "produzindo", progresso: { etapa: "Na fila para produzir de novo", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
-await enfileirar(db, "producao", { canal_id: v.canal_id, video_id: v.id });
+if (modo === "imagens") await db.from("tarefas").insert({ tipo: "producao", canal_id: v.canal_id, video_id: v.id, executar_apos: new Date(Date.now() + 3 * 3600_000).toISOString() });
+else await enfileirar(db, "producao", { canal_id: v.canal_id, video_id: v.id });
 console.log("na fila:", v.titulo);
