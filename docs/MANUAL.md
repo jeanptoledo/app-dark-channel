@@ -217,7 +217,7 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
    o andamento: na fila, a etapa atual com barra (ideias, material de pesquisa, comitê, salvando) e, no fim, quantas pautas
    entraram e quantas o comitê descartou. A tela se atualiza sozinha a cada 5 s.
    Para uma série escolhida a dedo, crie `templates/pautas/<nome>.yaml` e rode o workflow **relatorio** com
-   `pautas-arquivo:<nome>`: ele inclui o tema no canal e manda escrever os roteiros. Rodar de novo não duplica.
+   `pautas-arquivo:<nome>`: ele inclui o tema no canal e manda escrever os roteiros. Rodar de novo não duplica. Com `dia: "AAAA-MM-DD"` na pauta, o vídeo já entra na agenda.
 2. Leia o roteiro, as fontes e a checagem de fatos. **Aprovar e produzir** ou **Pedir nova versão**, com uma nota do que mudar.
 3. Assista à prévia na página do vídeo e decida: **Publicar na agenda** (só então ele sobe ao YouTube) ou **Rejeitar**.
 4. O app publica no próximo horário livre da agenda do template (padrão: 3 vídeos por semana, às 18h).
