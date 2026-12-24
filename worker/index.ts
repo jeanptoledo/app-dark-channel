@@ -769,7 +769,9 @@ async function caberNoCache() {
       const p = path.join(PASTA, id);
       const cheio = await tamanho(p);
       await limparPesados(p, nivel);
-      total -= cheio - (await tamanho(p));
+      const saiu = cheio - (await tamanho(p));
+      total -= saiu;
+      if (saiu) console.log(`  ${id.slice(0, 8)}: saiu ${(saiu / 1024 ** 3).toFixed(2)} GB (${nivel === "final" ? "vídeo final, cenas guardadas" : "montagem inteira"})`);
     }
   }
   const gb = (x: number) => (x / 1024 ** 3).toFixed(1);

@@ -172,7 +172,7 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
 }
 
 /** Clipe com legenda já é a versão final da cena (entra no vídeo sem codificar de novo); sem legenda, é só um passo do meio. */
-const codificacao = (pronto: boolean) => (pronto ? ["-preset", "veryfast", "-crf", "20"] : ["-preset", "ultrafast", "-crf", "18"]);
+const codificacao = (pronto: boolean) => (pronto ? ["-preset", "veryfast", "-crf", "21"] : ["-preset", "ultrafast", "-crf", "18"]);
 
 export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
