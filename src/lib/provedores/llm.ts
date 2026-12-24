@@ -23,6 +23,12 @@ export interface Llm {
   gerar<T>(pedido: PedidoLlm<T>): Promise<{ dados: T; custo: Custo }>;
 }
 
+/**
+ * Quanto cada modelo raciocina antes de responder (o raciocínio é cobrado como saída). O Sonnet 5.6 usa "medium", o padrão
+ * dele: em "high" a avaliação do comitê escreveu 4x mais que no Sonnet 5.5 e custou quase o triplo (medido em 24/12/2026).
+ */
+const ESFORCO = { roteiro: "medium", rapido: "low", animador: "high", revisor: "high" } as const;
+
 export const MODELOS = { roteiro: "claude-sonnet-5-6", rapido: "claude-haiku-5-5", animador: "claude-opus-5-6", revisor: "claude-opus-5-6" } as const;
 
 /**
@@ -49,7 +55,7 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
         max_tokens: limite,
         system: sistema,
         messages: [{ role: "user", content: conteudo }],
-        output_config: { effort: tarefa === "rapido" ? "low" : "high", format: betaZodOutputFormat(schema) },
+        output_config: { effort: ESFORCO[tarefa], format: betaZodOutputFormat(schema) },
         ...(tarefa !== "rapido" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       }, { timeout: 20 * 60 * 1000 });
       let limite = maxTokens;

@@ -30,7 +30,7 @@ const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { termos_de_
 const material = await pesquisarAmpla(ideia?.termos_de_busca?.length ? ideia.termos_de_busca : [roteiro.titulo], t.idioma.split("-")[0]);
 console.log(`material: ${material.texto.length} caracteres`);
 for (const n of [1, 2]) {
-  const { custo } = await avaliarRoteiro(t, llmAnthropic(), roteiro, material, null, t.qualidade.comite.nota_minima);
+  const { custo, parecer } = await avaliarRoteiro(t, llmAnthropic(), roteiro, material, null, t.qualidade.comite.nota_minima);
   await db.from("custos").insert({ canal_id: v.canal_id, video_id: v.id, provedor: "anthropic", item: "teste do cache de prompt", usd: custo.usd, quantidade: custo.quantidade, unidade: "tokens" });
-  console.log(`ciclo ${n}: entrada ${custo.tokensEntrada} (gravado ${custo.cache?.gravado}, lido ${custo.cache?.lido}), saída ${custo.tokensSaida}, US$ ${custo.usd.toFixed(4)}`);
+  console.log(`ciclo ${n}: entrada ${custo.tokensEntrada} (gravado ${custo.cache?.gravado}, lido ${custo.cache?.lido}), saída ${custo.tokensSaida}, US$ ${custo.usd.toFixed(4)}; nota ${parecer.nota_geral}, ${parecer.membros.reduce((a, m) => a + m.melhorias.length, 0)} pedidos (${custo.item})`);
 }
