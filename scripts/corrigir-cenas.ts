@@ -40,6 +40,13 @@ for (const c of correcoes) {
   if (c.de === undefined || c.para === undefined) continue;
   const narracao = cena.narracao.replaceAll(c.de, c.para);
   const animacao = trocar(cena.animacao, c.de, c.para) as typeof cena.animacao;
+  // nome do capítulo (aparece na tela e na descrição): muda em todas as cenas do mesmo capítulo
+  const capitulo = cena.capitulo, novoCapitulo = capitulo?.replaceAll(c.de, c.para);
+  if (capitulo && novoCapitulo && novoCapitulo !== capitulo) {
+    for (const x of roteiro.cenas) if (x.capitulo === capitulo) x.capitulo = novoCapitulo;
+    console.log(`COR capítulo "${capitulo}" vira "${novoCapitulo}"`);
+    if (narracao === cena.narracao && JSON.stringify(animacao) === JSON.stringify(cena.animacao)) continue;
+  }
   const mudouTexto = narracao !== cena.narracao;
   const mudouAnimacao = JSON.stringify(animacao) !== JSON.stringify(cena.animacao);
   if (!mudouTexto && !mudouAnimacao) {
