@@ -243,16 +243,23 @@ async function tarefaProducao(t: Tarefa) {
   const progresso = medidorDeProgresso(v.id);
   // Animações sob medida: um vídeo produzido de novo do zero pede novas; refazer só a montagem reaproveita as guardadas.
   const htmlsGuardados = (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida;
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, criarProvedores(tp, v.voz, v.clipes), pasta, progresso, { htmls: htmlsGuardados });
+  // "Só animações" (refazer apenas as animações de um vídeo aprovado): imagens, título, descrição e capas ficam como estão.
+  const antigos = (v.metadados ?? {}) as Record<string, unknown>;
+  const soAnimacoes = antigos.so_animacoes === true;
+  const provs = criarProvedores(tp, v.voz, v.clipes);
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes ? undefined : htmlsGuardados });
+  if (soAnimacoes) {
+    for (const k of ["titulo", "descricao", "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+  }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
-  await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
+  if (!soAnimacoes) await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
   // Variações para o teste A/B (Studio > Testar e comparar): ficam no painel para baixar.
-  for (const [k, extra] of r.capas.slice(1).entries()) {
+  for (const [k, extra] of (soAnimacoes ? [] : r.capas.slice(1)).entries()) {
     await db.storage.from("capas").upload(`${canal.id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
   }
   // Opções que não existem mais nesta versão saem do armazenamento (senão a página mostra miniatura antiga repetida).
-  const sobras = [2, 3, 4].filter((k) => k > r.capas.length).map((k) => `${canal.id}/${v.id}-${k}.jpg`);
+  const sobras = soAnimacoes ? [] : [2, 3, 4].filter((k) => k > r.capas.length).map((k) => `${canal.id}/${v.id}-${k}.jpg`);
   if (sobras.length) await db.storage.from("capas").remove(sobras);
 
   // Prévia leve no painel: o vídeo só vai ao YouTube depois do seu OK (economiza envios do limite diário do canal).
@@ -273,7 +280,9 @@ async function tarefaProducao(t: Tarefa) {
 
   // Shorts verticais cortados do vídeo (sobem ao YouTube 1 por dia depois do OK do vídeo longo).
   let shorts: InfoShort[] = [];
-  if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
+  const shortsAntigos = (antigos.shorts as InfoShort[] | undefined) ?? [];
+  if (soAnimacoes && shortsAntigos.length) shorts = shortsAntigos; // Shorts já aprovados não mudam
+  else if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
     try {
       progresso("Cortando os Shorts", 97);
       const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97));
@@ -291,7 +300,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...r.metadados, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, r.custos);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
