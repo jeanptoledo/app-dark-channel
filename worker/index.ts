@@ -14,6 +14,7 @@ import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
+import { lerCuradoria } from "../src/lib/core/curadoria";
 import { produzirShorts, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
@@ -264,10 +265,11 @@ async function tarefaProducao(t: Tarefa) {
   const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes && antigos.manter_htmls !== true ? undefined : htmlsGuardados });
+  const curadoria = await lerCuradoria(v.id);
+  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: soAnimacoes && antigos.manter_htmls !== true ? undefined : htmlsGuardados, curadoria });
   if (soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
-    for (const k of ["titulo", ...(refazerImagens ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    for (const k of ["titulo", ...(refazerImagens || curadoria ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
@@ -315,6 +317,19 @@ async function tarefaProducao(t: Tarefa) {
         }
       } catch (e) {
         console.warn("short animado:", e instanceof Error ? e.message.slice(0, 300) : e);
+      }
+    }
+    // Imagens trocadas no vídeo longo entram também nos Shorts que usam imagens (mesmo trecho, título e gancho).
+    const comImagens = shorts.filter((x) => !x.animado && !x.youtube_id);
+    if (curadoria && comImagens.length && !v.youtube_video_id) {
+      try {
+        const s = await produzirShorts({ ...tp, shorts: { ...tp.shorts, animados: 0 } }, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 98), comImagens);
+        for (const [k, novo] of s.shorts.entries()) {
+          const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${novo.n}.mp4`, await fs.readFile(s.arquivos[k]), { contentType: "video/mp4", upsert: true });
+          if (error) throw new Error(`upload do Short ${novo.n}: ${error.message}`);
+        }
+      } catch (e) {
+        console.warn("shorts com as imagens novas:", e instanceof Error ? e.message.slice(0, 300) : e);
       }
     }
   }

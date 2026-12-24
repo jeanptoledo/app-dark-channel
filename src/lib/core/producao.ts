@@ -1,3 +1,4 @@
+import { aplicarCuradoria, type Curadoria } from "./curadoria";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
@@ -48,7 +49,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean; curadoria?: Curadoria } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -138,6 +139,11 @@ export async function produzirVideo(
       }
     return null;
   };
+  // Imagens reais escolhidas a dedo para este vídeo valem mais que qualquer outra.
+  if (opcoes.curadoria) {
+    progresso("Imagens reais escolhidas para o vídeo", 0);
+    console.log(`  imagens curadas: ${await aplicarCuradoria(opcoes.curadoria, pasta, n)} cenas`);
+  }
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
     // Imagem real escolhida pela pesquisa do tema: entra no lugar da imagem de IA (ou de uma cena ainda vazia).

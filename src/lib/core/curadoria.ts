@@ -1,0 +1,74 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { z } from "zod";
+import { executar } from "./processo";
+
+/**
+ * Imagens reais escolhidas a dedo para um vídeo (templates/acervos/<8 primeiros do id>.json): figuras de artigos com licença
+ * livre, NASA, Commons. Entram no lugar do que a cena tinha. Uma foto pode servir a várias cenas, cada uma com um recorte.
+ */
+const CuradoriaSchema = z.object({
+  imagens: z.array(
+    z.object({
+      nome: z.string().describe("Nome curto e único"),
+      url: z.string().describe('Endereço https, ou "commons:Arquivo.jpg"'),
+      credito: z.string().describe("Autor, licença e página, como sai na descrição"),
+      usos: z.array(z.object({ cena: z.number().int().min(1), recorte: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional().describe("x, y, largura e altura, de 0 a 1") })),
+    }),
+  ),
+});
+export type Curadoria = z.infer<typeof CuradoriaSchema>;
+
+export async function lerCuradoria(videoId: string): Promise<Curadoria | undefined> {
+  const texto = await fs.readFile(path.join("templates", "acervos", `${videoId.slice(0, 8)}.json`), "utf8").catch(() => null);
+  return texto ? CuradoriaSchema.parse(JSON.parse(texto)) : undefined;
+}
+
+const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch" };
+
+async function baixar(url: string, destino: string) {
+  if (await fs.stat(destino).then((s) => s.size > 0, () => false)) return;
+  const u = url.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(url.slice(8))}?width=2560` : url;
+  for (let n = 0; n < 4; n++) {
+    const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch(() => null);
+    if (r?.ok) return void (await fs.writeFile(destino, Buffer.from(await r.arrayBuffer())));
+    if (r && r.status !== 429 && r.status < 500) throw new Error(`download ${r.status}`);
+    await new Promise((ok) => setTimeout(ok, 4000 * (n + 1)));
+  }
+  throw new Error("download recusado");
+}
+
+/** Põe as imagens curadas nas cenas (com as marcas de acervo, juiz e crédito). Devolve quantas cenas têm imagem curada. */
+export async function aplicarCuradoria(c: Curadoria, pasta: string, cenas: number) {
+  const dir = path.join(pasta, "curadas");
+  await fs.mkdir(dir, { recursive: true });
+  let feitas = 0;
+  for (const im of c.imagens) {
+    const original = path.join(dir, `${im.nome.replace(/[^a-z0-9-]/gi, "_")}.orig`);
+    try {
+      await baixar(im.url, original);
+    } catch (e) {
+      console.warn(`imagem curada "${im.nome}": ${e instanceof Error ? e.message : e} (as cenas ficam como estavam)`);
+      continue;
+    }
+    for (const { cena, recorte } of im.usos) {
+      if (cena > cenas) continue;
+      const num = String(cena - 1).padStart(3, "0");
+      const f = path.join(pasta, `cena-${num}.jpg`);
+      const chave = `curada:${im.nome}${recorte ? ` ${recorte.join(",")}` : ""}`;
+      if ((await fs.readFile(`${f}.acervo`, "utf8").catch(() => "")) !== chave) {
+        const novo = `${f}.curada.jpg`;
+        const [x, y, w, h] = recorte ?? [0, 0, 1, 1];
+        await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", original, "-frames:v", "1", "-vf", `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y},format=yuvj420p`, "-q:v", "2", novo]);
+        await fs.rename(novo, f);
+        await fs.writeFile(`${f}.acervo`, chave);
+        await fs.writeFile(`${f}.juiz`, "aprovada");
+        await fs.writeFile(`${f}.credito`, im.credito);
+        // O clipe animado da imagem anterior não vale mais.
+        await fs.rm(path.join(pasta, `animado-${num}.mp4`), { force: true });
+      }
+      feitas++;
+    }
+  }
+  return feitas;
+}
