@@ -367,7 +367,7 @@ export async function produzirVideo(
     if (!(await existe(f))) {
       if (animacao) await clipeDeVideo(animacao.arquivo, animacao.segundos, f, largura, altura, letreiros.get(i));
       else if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i));
-      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i));
+      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, (await fs.stat(`${img}.parada`).then(() => true, () => false)) ? "nenhum" : t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i));
     }
     passoClipe();
     return f;

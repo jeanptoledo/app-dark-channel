@@ -13,7 +13,7 @@ const CuradoriaSchema = z.object({
       nome: z.string().describe("Nome curto e único"),
       url: z.string().describe('Endereço https, "commons:Arquivo.jpg" ou "arquivo:caminho/no/repositorio.jpg"'),
       credito: z.string().describe("Autor, licença e página, como sai na descrição"),
-      usos: z.array(z.object({ cena: z.number().int().min(1), recorte: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional().describe("x, y, largura e altura, de 0 a 1") })),
+      usos: z.array(z.object({ cena: z.number().int().min(1), recorte: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional().describe("x, y, largura e altura, de 0 a 1"), parada: z.boolean().optional().describe("Sem movimento de câmera: desenho com textos, que o zoom cortaria") })),
     }),
   ),
 });
@@ -52,7 +52,7 @@ export async function aplicarCuradoria(c: Curadoria, pasta: string, cenas: numbe
       console.warn(`imagem curada "${im.nome}": ${e instanceof Error ? e.message : e} (as cenas ficam como estavam)`);
       continue;
     }
-    for (const { cena, recorte } of im.usos) {
+    for (const { cena, recorte, parada } of im.usos) {
       if (cena > cenas) continue;
       const num = String(cena - 1).padStart(3, "0");
       const f = path.join(pasta, `cena-${num}.jpg`);
@@ -68,6 +68,8 @@ export async function aplicarCuradoria(c: Curadoria, pasta: string, cenas: numbe
         // O clipe animado da imagem anterior não vale mais.
         await fs.rm(path.join(pasta, `animado-${num}.mp4`), { force: true });
       }
+      if (parada) await fs.writeFile(`${f}.parada`, "");
+      else await fs.rm(`${f}.parada`, { force: true });
       feitas++;
     }
   }

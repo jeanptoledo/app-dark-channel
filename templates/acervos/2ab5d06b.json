@@ -295,7 +295,8 @@
       "credito": "Desenho em escala do canal, com as medidas citadas na narração (cena do esteio)",
       "usos": [
         {
-          "cena": 75
+          "cena": 75,
+          "parada": true
         }
       ]
     }
