@@ -406,7 +406,7 @@ ${JSON.stringify(esqueleto)}` : ""}${pedidoRevisao}`;
 
 /**
  * Esqueleto: o redator planeja o vídeo em uma página e o comitê avalia gancho, ordem, final e fatos. Corrigir aqui custa
- * centavos; corrigir depois é reescrever o roteiro inteiro. Até 2 ajustes; fica a versão de maior nota.
+ * centavos; corrigir depois é reescrever o roteiro inteiro. Um ajuste no máximo (o segundo não subiu a nota no teste); fica a versão de maior nota.
  */
 export async function planejarEsqueleto(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], aviso?: (etapa: string) => void) {
   const alvo = t.formato.duracao_minutos;
@@ -429,20 +429,20 @@ ${pauta}
   const regrasComite = `Você é o COMITÊ EDITORIAL do canal (historiador, roteirista de retenção e editor). Avalie o PLANO de um vídeo, antes da escrita.
 ${pauta}
 
-Notas de 0 a 10, exigentes (8 = pronto para escrever):
+Notas de 0 a 10, exigentes (7 = pronto para escrever; 9 = excelente):
 - "gancho": prende em 20 segundos com uma promessa clara e honesta, que o material cumpre?
 - "ordem": os capítulos avançam sem repetir, a cronologia fica clara e cada um deixa uma pergunta no ar?
 - "final": entrega a recompensa e responde a promessa, com o fato mais forte?
 - "fatos": datas, nomes e causas batem com o material? A duração pedida cabe nos fatos que existem?
 Em "melhorias", diga exatamente o que trocar (qual fato abre, o que muda de lugar, como termina), citando fatos do material.
-"aprovado": true quando nenhuma nota fica abaixo de 8 e não há erro de fato.
+"aprovado": true quando nenhuma nota fica abaixo de 7 e não há erro de fato.
 
 <material_de_pesquisa>
 `;
   const media = (p: ParecerEsqueleto) => (p.notas.gancho + p.notas.ordem + p.notas.final + p.notas.fatos) / 4;
   const versoes: ParecerEsqueleto[] = [];
   let melhor: { plano: Esqueleto; parecer: ParecerEsqueleto } | null = null;
-  for (let n = 1; n <= 3; n++) {
+  for (let n = 1; n <= 2; n++) {
     aviso?.(n === 1 ? "Planejando gancho, capítulos e final" : `Ajustando o plano do vídeo (versão ${n})`);
     const p = await llm.gerar({
       tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasPlano, ...pesquisa], schema: EsqueletoSchema, maxTokens: 16000,

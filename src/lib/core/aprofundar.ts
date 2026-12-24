@@ -82,7 +82,7 @@ frases curtas de documentos históricos. Se não achar algo, diga que não achou
 <material_que_ja_temos>
 ${material.texto.slice(0, 60000)}
 </material_que_ja_temos>`,
-        buscas: 8,
+        buscas: 6,
       });
       custos.push(...r.custos);
       const citadas = r.fontes.filter((f) => r.texto.includes(f.url) && !/wikipedia\.org/.test(f.url));

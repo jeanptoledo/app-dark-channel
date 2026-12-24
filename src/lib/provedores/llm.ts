@@ -54,15 +54,18 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
           max_tokens: 24000,
           system: sistema,
           messages: mensagens,
-          output_config: { effort: "medium" },
+          output_config: { effort: "low" },
+          // Cada busca relê a conversa inteira: com o cache (5 min), a parte repetida custa 0,05x.
+          cache_control: { type: "ephemeral" },
           tools: [
             { type: "web_search_20260318", name: "web_search", max_uses: buscas },
-            { type: "web_fetch_20260318", name: "web_fetch", max_uses: 6, max_content_tokens: 8000 },
+            { type: "web_fetch_20260318", name: "web_fetch", max_uses: 4, max_content_tokens: 6000 },
           ],
         }, { timeout: 20 * 60 * 1000 }).finalMessage();
         paginasDe(r.content, achadas);
         entrada += r.usage.input_tokens + (r.usage.cache_creation_input_tokens ?? 0) + (r.usage.cache_read_input_tokens ?? 0);
         cache.lido += r.usage.cache_read_input_tokens ?? 0;
+        cache.gravado += (r.usage.cache_creation_input_tokens ?? 0) * 0.25; // gravar por 5 min custa 1,25x (a tabela conta 2x, de 1 h)
         saida += r.usage.output_tokens;
         feitas += r.usage.server_tool_use?.web_search_requests ?? 0;
         texto += r.content.map((b) => (b.type === "text" ? b.text : "")).join("");
