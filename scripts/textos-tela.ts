@@ -16,7 +16,11 @@ const desenhos = (v.metadados as { animacoes_sob_medida?: Record<string, { html:
 if (cena === "revisar") {
   const roteiro = v.roteiro as Roteiro;
   const textos = [...textosDoRoteiro(roteiro), ...Object.values(desenhos).flatMap((d) => textosDoDesenho(d.html))];
-  const { trocas, custo } = await revisarOrtografia(llmAnthropic(), textos);
+  // controle: erros plantados no meio; se o revisor não achar, a lista vazia não vale nada
+  const controle = ["um caboclinho, dum pé só, muito ajil, que saltava na garupa", "Agora, um detalhe: a ave é a Tapera NÊ-via."];
+  const r = await revisarOrtografia(llmAnthropic(), [...textos.slice(0, 40), ...controle, ...textos.slice(40)]);
+  const custo = r.custo, trocas = r.trocas.filter((x) => !controle.some((c) => c.includes(x.de.trim())));
+  console.log(`TELA ${p} controle: achou ${controle.filter((c) => r.trocas.some((x) => c.includes(x.de.trim()))).length} de ${controle.length}`);
   console.log(`TELA ${p} ${v.titulo}: ${trocas.length} troca(s) em ${textos.length} textos${custo ? ` | US$ ${custo.usd.toFixed(3)}` : ""}`);
   for (const x of trocas) {
     const onde = roteiro.cenas.flatMap((c, i) => (textosDoRoteiro({ ...roteiro, cenas: [c] }).some((t) => t.includes(x.de.trim())) ? [i + 1] : []));
