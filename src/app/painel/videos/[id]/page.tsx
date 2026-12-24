@@ -42,8 +42,9 @@ export default async function Video({ params, searchParams }: { params: Promise<
     : null;
   const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
   const previasShorts =
-    v.status === "aguardando_ok" && !v.youtube_video_id
-      ? await Promise.all(shorts.map(async (s) => (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${s.n}.mp4`, 4 * 3600)).data?.signedUrl ?? null))
+    // Aprovado ou voltando para a produção também mostra: a prévia fica guardada até o envio ao YouTube.
+    ["aguardando_ok", "publicando", "produzindo"].includes(v.status)
+      ? await Promise.all(shorts.map(async (s) => s.youtube_id ? null : (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${s.n}.mp4`, 4 * 3600)).data?.signedUrl ?? null))
       : [];
   // As 3 opções de capa: link para ver e link que baixa de verdade (Content-Disposition: attachment).
   const capas = v.capa_caminho
@@ -187,9 +188,9 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <section className="cartao">
           <h2 className="mb-1 font-semibold">Shorts ({shorts.length})</h2>
           <p className="mb-3 text-sm text-suave">
-            Cortes verticais deste vídeo. Depois do OK, sobem 1 por dia, às {String((v.canais as { template?: { shorts?: { horario?: string } } } | null)?.template?.shorts?.horario ?? "12:00")}, a partir do dia seguinte ao vídeo longo.
+            Cortes verticais deste vídeo. Depois do OK, sobem 1 por dia, em horários alternados, a partir do dia seguinte ao vídeo longo.
           </p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div id="shorts" className="grid scroll-mt-20 grid-cols-2 gap-3 sm:grid-cols-4">
             {shorts.map((s, k) => (
               <div key={s.n} className="flex flex-col gap-1 text-xs">
                 {previasShorts[k] ? (
