@@ -15,6 +15,14 @@ if (!v) throw new Error("vídeo não encontrado");
 // modo "short": o vídeo já tem animações do Opus; falta só o Short animado. Vale também para vídeo aprovado que ainda não
 // subiu: o envio espera um novo OK e a data da estreia fica.
 if (modo === "short") {
+  // Já está na fila só por causa do Short: marca para o vídeo principal não ser montado de novo.
+  if (v.status === "produzindo" && (v.metadados as { manter_htmls?: boolean } | null)?.manter_htmls) {
+    const { data: fila } = await db.from("tarefas").select("id").eq("video_id", v.id).eq("tipo", "producao").eq("status", "pendente");
+    if (!fila?.length) throw new Error("em produção agora: não mexo");
+    await db.from("videos").update({ metadados: { ...((v.metadados ?? {}) as object), so_short: true } }).eq("id", v.id);
+    console.log("na fila só pelo Short: o vídeo principal fica como está:", v.titulo);
+    process.exit(0);
+  }
   if (!(await refazerAnimacoes(v.id, db, true, Number(numero) || 0))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
   console.log("na frente da fila (só o Short animado):", v.titulo);
   process.exit(0);

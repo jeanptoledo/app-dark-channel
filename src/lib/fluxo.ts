@@ -230,7 +230,7 @@ export async function refazerAnimacoes(videoId: string, db = supabaseServico(), 
   const troca = redesenhar && shorts ? { shorts: shorts.map((s) => (s.n === redesenhar ? { ...s, animado: undefined } : s)) } : {};
   await db.from("videos").update({
     status: "produzindo",
-    metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, ...troca, ...(soShort ? { manter_htmls: true } : {}) },
+    metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, ...troca, ...(soShort ? { manter_htmls: true, so_short: true } : {}) },
     progresso: { etapa: soShort ? "Na fila para animar um Short" : "Na fila para refazer as animações", pct: null, inicio: new Date().toISOString() },
   }).eq("id", v.id).eq("status", v.status);
   // Na frente da fila: é um ajuste pedido na hora.

@@ -20,7 +20,7 @@ export async function arquivoFonte() {
   return (fonteCache = f);
 }
 
-const FPS = 30;
+export const FPS = 30;
 
 /**
  * Tratamento de cor comum a todas as imagens do vídeo (IA e acervo): mesma saturação, temperatura, vinheta e grão.
@@ -171,7 +171,10 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
   return partes.join(",");
 }
 
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha) {
+/** Clipe com legenda já é a versão final da cena (entra no vídeo sem codificar de novo); sem legenda, é só um passo do meio. */
+const codificacao = (pronto: boolean) => (pronto ? ["-preset", "veryfast", "-crf", "20"] : ["-preset", "ultrafast", "-crf", "18"]);
+
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
   // em vez de recortar o meio (que pode cair numa assinatura ou numa borda).
@@ -205,12 +208,13 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
+  if (legenda) filtro += `,subtitles='${path.resolve(legenda)}'`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", ...entrada,
     "-filter_complex", `[0:v]${filtro},format=yuv420p[v]`, "-map", "[v]",
     "-frames:v", String(quadros), "-r", String(FPS),
-    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
+    "-c:v", "libx264", ...codificacao(!!legenda), destino,
   ]);
 }
 
@@ -222,9 +226,11 @@ export async function concatenar(arquivos: string[], destino: string) {
 }
 
 /** Junta as narrações das cenas num WAV só (recodifica para não haver estalos entre os MP3). */
-export async function juntarAudios(arquivos: string[], destino: string) {
+export async function juntarAudios(arquivos: string[], destino: string, segundos?: number[]) {
   const entradas = arquivos.flatMap((a) => ["-i", a]);
-  const filtro = `${arquivos.map((_, i) => `[${i}:a]`).join("")}concat=n=${arquivos.length}:v=0:a=1[a]`;
+  // Com `segundos`, cada áudio ocupa exatamente o tempo do clipe da cena (múltiplo de 1/30 s): som e imagem não se afastam.
+  const ajuste = segundos ? segundos.map((s, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur=${s.toFixed(4)},atrim=0:${s.toFixed(4)},asetpts=PTS-STARTPTS[s${i}];`).join("") : "";
+  const filtro = `${ajuste}${arquivos.map((_, i) => (segundos ? `[s${i}]` : `[${i}:a]`)).join("")}concat=n=${arquivos.length}:v=0:a=1[a]`;
   await executar("ffmpeg", ["-y", "-loglevel", "error", ...entradas, "-filter_complex", filtro, "-map", "[a]", "-ar", "44100", "-ac", "2", destino]);
 }
 
@@ -304,7 +310,7 @@ ${linhas.join("\n")}
 }
 
 /** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
-export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string }) {
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string; copiarVideo?: boolean }) {
   const pasta = path.dirname(op.video);
   const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
   if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
@@ -328,9 +334,9 @@ export async function montarFinal(op: { video: string; narracao: string; destino
     ? `;[${idxFx}:a]aresample=44100,volume=0.6[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]`
     : `;[a0]alimiter=limit=0.95[a]`;
   args.push(
-    "-filter_complex", `${v};${a}${fx}`,
-    "-map", "[v]", "-map", "[a]",
-    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+    "-filter_complex", op.copiarVideo ? `${a}${fx}` : `${v};${a}${fx}`,
+    "-map", op.copiarVideo ? "0:v" : "[v]", "-map", "[a]",
+    ...(op.copiarVideo ? ["-c:v", "copy"] : ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"]),
     // Sem -shortest: o loudnorm segura ~3 s de áudio (look-ahead) e o -shortest cortava o fim da narração.
     "-c:a", "aac", "-b:a", "192k", "-t", op.duracao.toFixed(3), "-movflags", "+faststart",
     path.resolve(op.destino),
@@ -474,7 +480,7 @@ export async function comAbertura(titulo: string, cena: string, espera: number, 
  * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
  * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.
  */
-export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha) {
+export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string) {
   const original = await duracao(video);
   const fator = Math.min(1.6, Math.max(1, segundos / original));
   const sobra = Math.max(0, segundos - original * fator);
@@ -485,12 +491,13 @@ export async function clipeDeVideo(video: string, segundos: number, destino: str
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
+  if (legenda) filtro += `,subtitles='${path.resolve(legenda)}'`;
   const quadros = Math.max(1, Math.round(segundos * FPS));
   await executar("ffmpeg", [
     "-y", "-loglevel", "error", "-i", video, "-an",
     "-filter_complex", `[0:v]${filtro},format=yuv420p[v]`, "-map", "[v]",
     "-frames:v", String(quadros), "-r", String(FPS),
-    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", destino,
+    "-c:v", "libx264", ...codificacao(!!legenda), destino,
   ]);
 }
 

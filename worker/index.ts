@@ -15,7 +15,7 @@ import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
 import { lerCuradoria } from "../src/lib/core/curadoria";
-import { produzirShorts, type InfoShort } from "../src/lib/core/shorts";
+import { assinaturaDoShort, produzirShorts, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
@@ -246,7 +246,7 @@ async function conferirCanalYoutube(tp: Template, refreshToken: string) {
 async function tarefaProducao(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const tp = canal.template;
-  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes, metadados").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes, metadados, duracao_seg").eq("id", t.video_id!).single();
   if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
   const versaoAnterior = (v.metadados as { versao_anterior_youtube?: string } | null)?.versao_anterior_youtube;
 
@@ -272,32 +272,41 @@ async function tarefaProducao(t: Tarefa) {
   for (const i of regravar) for (const f of [".mp3", ".mp3.tempos.json", "-pausa.wav"]) await fs.rm(path.join(pasta, `cena-${String(i).padStart(3, "0")}${f}`), { force: true });
   if (regravar.length) console.log(`  narração regravada nas cenas ${regravar.map((i) => i + 1).join(", ")}`);
   const tocaAnimacao = Object.keys(htmlsGuardados ?? {}).some((k) => regravar.some((i) => i >= Number(k) && i < Number(k) + (cenas[Number(k)]?.animacao?.cenas_seguidas ?? 1)));
-  const r = await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, curadoria });
-  if (soAnimacoes) {
+  // Só um Short vai mudar: o vídeo longo (já montado e com prévia no painel) nem é aberto.
+  const longoFica = soAnimacoes && antigos.so_short === true && !refazerImagens && !regravar.length && (await temNarracao(pasta, cenas.length));
+  if (longoFica) console.log("  só o Short muda: o vídeo principal fica como está");
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, curadoria });
+  const custos: Custo[] = r?.custos ?? [];
+  if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
     for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
-  if (!soAnimacoes) await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
+  if (r && !soAnimacoes) await db.storage.from("capas").upload(capaCaminho, await fs.readFile(r.capa), { contentType: "image/jpeg", upsert: true });
   // Variações para o teste A/B (Studio > Testar e comparar): ficam no painel para baixar.
-  for (const [k, extra] of (soAnimacoes ? [] : r.capas.slice(1)).entries()) {
+  for (const [k, extra] of (soAnimacoes || !r ? [] : r.capas.slice(1)).entries()) {
     await db.storage.from("capas").upload(`${canal.id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
   }
   // Opções que não existem mais nesta versão saem do armazenamento (senão a página mostra miniatura antiga repetida).
-  const sobras = soAnimacoes ? [] : [2, 3, 4].filter((k) => k > r.capas.length).map((k) => `${canal.id}/${v.id}-${k}.jpg`);
+  const sobras = soAnimacoes || !r ? [] : [2, 3, 4].filter((k) => k > r.capas.length).map((k) => `${canal.id}/${v.id}-${k}.jpg`);
   if (sobras.length) await db.storage.from("capas").remove(sobras);
 
   // Prévia leve no painel: o vídeo só vai ao YouTube depois do seu OK (economiza envios do limite diário do canal).
-  progresso("Gerando a prévia para o painel", 96);
-  let temPrevia = false;
-  if (!v.youtube_video_id) {
+  // A marca (assinatura do final.mp4) diz qual versão está no painel: se é a mesma, não gera nem envia de novo.
+  const marcaPrevia = path.join(pasta, "previa.chave");
+  const chaveFinal = await fs.readFile(path.join(pasta, "final.mp4.chave"), "utf8").catch(() => "");
+  const previaIgual = !!r?.finalIgual && !!chaveFinal && (await fs.readFile(marcaPrevia, "utf8").catch(() => "")) === chaveFinal;
+  let temPrevia = !r || previaIgual;
+  if (r && !previaIgual && !v.youtube_video_id) {
+    progresso("Gerando a prévia para o painel", 96);
     try {
       const previa = await gerarPrevia(r.video, path.join(pasta, "previa.mp4"), r.duracaoTotal);
       await garantirBucketPrevias();
       const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}.mp4`, await fs.readFile(previa), { contentType: "video/mp4", upsert: true });
       if (error) throw new Error(error.message);
       temPrevia = true;
+      await fs.writeFile(marcaPrevia, chaveFinal);
       await fs.rm(previa, { force: true });
     } catch (e) {
       console.warn("prévia:", e instanceof Error ? e.message.slice(0, 200) : e);
@@ -316,7 +325,7 @@ async function tarefaProducao(t: Tarefa) {
     if (faltam > 0 && !v.youtube_video_id) {
       try {
         const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), shorts.filter((x) => !x.animado && !x.youtube_id).slice(0, faltam));
-        r.custos.push(...s.custos);
+        custos.push(...s.custos);
         for (const [k, novo] of s.shorts.entries()) {
           if (!novo.animado) continue;
           const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${novo.n}.mp4`, await fs.readFile(s.arquivos[k]), { contentType: "video/mp4", upsert: true });
@@ -330,13 +339,18 @@ async function tarefaProducao(t: Tarefa) {
     // Imagens trocadas no vídeo longo entram também nos Shorts que usam imagens (mesmo trecho, título e gancho).
     // O mesmo vale para o Short que contém uma cena com a narração corrigida.
     const mudou = (x: InfoShort) => regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]);
-    const comImagens = shorts.filter((x) => !x.animado && !x.youtube_id && (curadoria || mudou(x)));
+    const chaveDoShort = (x: InfoShort) => path.join(pasta, "shorts", `short-${x.n}.chave`);
+    const comImagens: InfoShort[] = [];
+    for (const x of shorts.filter((x) => r && !x.animado && !x.youtube_id && (curadoria || mudou(x)))) {
+      if ((await fs.readFile(chaveDoShort(x), "utf8").catch(() => "")) !== (await assinaturaDoShort(v.roteiro as Roteiro, pasta, x))) comImagens.push(x);
+    }
     if (comImagens.length && !v.youtube_video_id) {
       try {
         const s = await produzirShorts({ ...tp, shorts: { ...tp.shorts, animados: 0 } }, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 98), comImagens);
         for (const [k, novo] of s.shorts.entries()) {
           const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${novo.n}.mp4`, await fs.readFile(s.arquivos[k]), { contentType: "video/mp4", upsert: true });
           if (error) throw new Error(`upload do Short ${novo.n}: ${error.message}`);
+          await fs.writeFile(chaveDoShort(novo), await assinaturaDoShort(v.roteiro as Roteiro, pasta, novo));
         }
       } catch (e) {
         console.warn("shorts com as imagens novas:", e instanceof Error ? e.message.slice(0, 300) : e);
@@ -347,7 +361,7 @@ async function tarefaProducao(t: Tarefa) {
     try {
       progresso("Cortando os Shorts", 97);
       const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97));
-      r.custos.push(...s.custos);
+      custos.push(...s.custos);
       await garantirBucketPrevias();
       for (const [k, arq] of s.arquivos.entries()) {
         const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${s.shorts[k].n}.mp4`, await fs.readFile(arq), { contentType: "video/mp4", upsert: true });
@@ -361,13 +375,15 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r.metadados, so_animacoes: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, duracao_seg: Math.round(r.duracaoTotal), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
-  await registrarCustos(canal.id, v.id, r.custos);
+  await registrarCustos(canal.id, v.id, custos);
+  const meta = (r?.metadados ?? antigos) as Metadados;
+  const minutos = Math.round((r?.duracaoTotal ?? Number(v.duracao_seg ?? 0)) / 60);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
-  try {
+  if (r) try {
     const lista = await yt.listarPlaylists(await yt.accessToken(segredo.youtube_refresh_token));
-    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, r.metadados.titulo, r.metadados.descricao.slice(0, 600), lista.map((p) => p.titulo));
+    const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
     if (esc.custo) await registrarCustos(canal.id, v.id, [esc.custo]);
     if (esc.indice >= 0) {
       const { data: atual } = await db.from("videos").select("metadados").eq("id", v.id).single();
@@ -376,14 +392,14 @@ async function tarefaProducao(t: Tarefa) {
   } catch (e) {
     console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
   }
-  // Guarda imagens, narração, clipes e o final.mp4 (que sobe ao YouTube depois do OK).
-  await limparPesados(pasta, true);
+  // Guarda imagens, narração, cenas montadas (uma correção refaz só as que mudarem) e o final.mp4, que sobe ao YouTube depois do OK.
+  await limparPesados(pasta, "sobras");
 
   const { data: soma } = await db.from("custos").select("usd").eq("video_id", v.id);
   const total = (soma ?? []).reduce((a, x) => a + Number(x.usd), 0);
   if (v.youtube_video_id) {
     await avisar(
-      `<b>Vídeo pronto:</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.\nAssista e dê o OK para publicar.`,
+      `<b>Vídeo pronto:</b> ${h(meta.titulo)}\n${minutos} min, custo total ${usd(total)}.\nAssista e dê o OK para publicar.`,
       [
         [{ texto: "Assistir", url: yt.linkVideo(v.youtube_video_id) }],
         [{ texto: "Publicar na agenda", dados: `fa:${v.id}` }, { texto: "Rejeitar", dados: `fr:${v.id}` }],
@@ -392,7 +408,7 @@ async function tarefaProducao(t: Tarefa) {
     return;
   }
   await avisar(
-    `<b>Vídeo pronto para assistir:</b> ${h(r.metadados.titulo)}\n${Math.round(r.duracaoTotal / 60)} min, custo total ${usd(total)}.\n` +
+    `<b>Vídeo pronto para assistir:</b> ${h(meta.titulo)}\n${minutos} min, custo total ${usd(total)}.\n` +
       `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."}${shorts.length ? ` ${shorts.length} Shorts prontos também.` : ""} Ele só vai ao YouTube quando você aprovar.`,
     [
       [{ texto: "Assistir no painel", url: linkPainel(`/painel/videos/${v.id}`) }],
@@ -413,11 +429,26 @@ async function temImagens(pasta: string, cenas: number) {
   return true;
 }
 
-/** Apaga o que é pesado e se refaz rápido (montagem); fica o que custa dinheiro (imagens, narração, clipes). */
-async function limparPesados(pasta: string, manterFinal: boolean) {
-  for (const n of await fs.readdir(pasta).catch(() => [] as string[])) {
-    if (manterFinal && n === "final.mp4") continue;
-    if (/^(clipe-\d+\.mp4|video-mudo\.mp4|final\.mp4|previa\.mp4|narracao\.wav|vinhetas\.wav|cena-\d+-pausa.*)$/.test(n)) await fs.rm(path.join(pasta, n), { force: true });
+async function temNarracao(pasta: string, cenas: number) {
+  const nomes = new Set(await fs.readdir(pasta).catch(() => [] as string[]));
+  for (let i = 0; i < cenas; i++) if (!nomes.has(`cena-${String(i).padStart(3, "0")}.mp3`)) return false;
+  return true;
+}
+
+/**
+ * Apaga o que é pesado e se refaz (montagem); fica o que custa dinheiro (imagens, narração, clipes de IA).
+ * "sobras": só os arquivos de passagem. "final": também o final.mp4, se as cenas montadas estão guardadas (juntá-las leva
+ * menos de 1 minuto). "tudo": também as cenas montadas.
+ */
+async function limparPesados(pasta: string, nivel: "sobras" | "final" | "tudo") {
+  const nomes = await fs.readdir(pasta).catch(() => [] as string[]);
+  const temCenas = nomes.some((n) => /^clipe-\d+\.mp4\.chave$/.test(n));
+  for (const n of nomes) {
+    const sai =
+      /^(video-mudo\.mp4|previa\.mp4|narracao\.wav|vinhetas\.wav|cena-\d+-pausa.*)$/.test(n) ||
+      (/^final\.mp4/.test(n) && (nivel === "tudo" || (nivel === "final" && temCenas))) ||
+      (/^clipe-\d+\./.test(n) && nivel === "tudo");
+    if (sai) await fs.rm(path.join(pasta, n), { force: true });
   }
 }
 
@@ -512,7 +543,7 @@ async function tarefaPublicar(t: Tarefa) {
     const acesso = await yt.accessToken(segredo.youtube_refresh_token);
     v.youtube_video_id = await enviarAoYoutube(canal.id, canal.template, v.id, arquivo, v.metadados as Metadados, capa, custos, acesso);
     await registrarCustos(canal.id, v.id, custos);
-    await limparPesados(pasta, false);
+    await limparPesados(pasta, "tudo");
     await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`]);
     await db.from("videos").update({ progresso: null }).eq("id", v.id);
   }
@@ -707,7 +738,7 @@ async function limparTrabalhosAntigos() {
     const info = await fs.stat(p).catch(() => null);
     if (info?.isDirectory() && Date.now() - info.mtimeMs > 21 * 24 * 3600 * 1000) await fs.rm(p, { recursive: true, force: true });
     // Depois de 3 dias sai só a montagem: imagens e narração ficam, para o vídeo aprovado poder ser remontado igual na véspera da estreia.
-    else if (info?.isDirectory() && Date.now() - info.mtimeMs > 3 * 24 * 3600 * 1000) await limparPesados(p, false);
+    else if (info?.isDirectory() && Date.now() - info.mtimeMs > 3 * 24 * 3600 * 1000) await limparPesados(p, "tudo");
   }
 }
 
@@ -729,13 +760,17 @@ async function caberNoCache() {
   const quando = new Map((data ?? []).map((v) => [v.id as string, v.youtube_video_id ? Infinity : v.publicar_em ? new Date(v.publicar_em).getTime() : Infinity]));
   let total = await tamanho(PASTA);
   const antes = total;
-  // Da estreia mais distante (e dos já enviados) para a mais próxima.
-  for (const id of ids.sort((a, b) => (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0)) {
-    if (total <= LIMITE_PASTA) break;
-    const p = path.join(PASTA, id);
-    const cheio = await tamanho(p);
-    await limparPesados(p, false);
-    total -= cheio - (await tamanho(p));
+  // Da estreia mais distante (e dos já enviados) para a mais próxima. Primeiro sai o final.mp4 de quem tem as cenas montadas
+  // (é a mesma coisa em dobro); só se ainda não couber saem as cenas.
+  ids.sort((a, b) => (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0);
+  for (const nivel of ["final", "tudo"] as const) {
+    for (const id of ids) {
+      if (total <= LIMITE_PASTA) break;
+      const p = path.join(PASTA, id);
+      const cheio = await tamanho(p);
+      await limparPesados(p, nivel);
+      total -= cheio - (await tamanho(p));
+    }
   }
   const gb = (x: number) => (x / 1024 ** 3).toFixed(1);
   console.log(`Pasta de trabalho: ${gb(antes)} GB${total < antes ? `, reduzida para ${gb(total)} GB` : ""} (${ids.length} vídeos)`);

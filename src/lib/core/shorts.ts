@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -163,6 +164,13 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
     arquivos.push(destino);
   }
   return { shorts, arquivos, custos };
+}
+
+/** Tudo o que entra num Short com imagens (trecho, textos, imagens e narração): igual ao guardado, não precisa montar de novo. */
+export async function assinaturaDoShort(roteiro: Roteiro, pasta: string, s: InfoShort) {
+  const h = createHash("sha1").update(JSON.stringify({ v: 1, cenas: s.cenas, gancho: s.gancho, textos: roteiro.cenas.slice(s.cenas[0], s.cenas[1] + 1).map((c) => c.narracao) }));
+  for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of ["jpg", "mp3"]) h.update(await fs.readFile(path.join(pasta, `cena-${nome(i)}.${x}`)).catch(() => Buffer.alloc(0)));
+  return h.digest("hex");
 }
 
 function tempo(s: number) {
