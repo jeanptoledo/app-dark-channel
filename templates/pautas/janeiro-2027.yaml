@@ -1,0 +1,53 @@
+# Plano de janeiro de 2027: só para avaliação no comitê de pautas (relatorio comite-pautas:janeiro-2027). Nada aprovado ainda.
+# As 7 primeiras são a proposta; as de "reserva: true" são candidatas a substituir as mais fracas.
+canal: brasil-enigmatico
+tema: Enigmas do Brasil Império e da Primeira República
+pautas:
+  - titulo: "A Cidade Perdida do Manuscrito 512"
+    pergunta_central: A cidade em ruínas descrita em um documento de 1753 existiu ou foi inventada?
+    resumo: O Manuscrito 512, guardado na Biblioteca Nacional, relata bandeirantes que acham uma cidade de pedra abandonada no sertão da Bahia. Quem escreveu, quem procurou e o que os historiadores acham do texto.
+    termos_de_busca: [Manuscrito 512, Cidade perdida da Bahia, Percy Fawcett]
+  - titulo: "Santo do pau oco: de onde vem a expressão"
+    pergunta_central: Havia mesmo ouro escondido dentro de santos de madeira para fugir do imposto?
+    resumo: A explicação popular liga a expressão ao contrabando de ouro em imagens ocas em Minas. Comparar com o que registros, museus e estudiosos da língua dizem, e mostrar o quinto e as casas de fundição.
+    termos_de_busca: [Santo do pau oco, Quinto do ouro, Casa de fundição, Derrama]
+  - titulo: "ET de Varginha: o que aconteceu em janeiro de 1996"
+    pergunta_central: O que está documentado sobre o caso Varginha e o que foi acrescentado depois?
+    resumo: O relato de três jovens em 20 de janeiro de 1996, a movimentação de militares, a investigação oficial do Exército e a versão dos ufólogos, lado a lado, sem afirmar que houve extraterrestre.
+    termos_de_busca: [Incidente de Varginha, Varginha, Ufologia no Brasil]
+  - titulo: "Aleijadinho: o que é fato e o que é lenda"
+    pergunta_central: Quanto do Aleijadinho que conhecemos foi criado por uma biografia escrita 44 anos depois da morte?
+    resumo: A vida de Antônio Francisco Lisboa entre documentos e a biografia de Rodrigo Bretas de 1858, a doença nunca confirmada e as obras de autoria discutida.
+    termos_de_busca: [Aleijadinho, Santuário do Bom Jesus de Matosinhos, Rodrigo José Ferreira Bretas]
+  - titulo: "Revolta dos Malês: a noite em que Salvador quase caiu"
+    pergunta_central: Como africanos muçulmanos escravizados organizaram a maior revolta urbana de escravizados do Brasil?
+    resumo: O levante de janeiro de 1835 em Salvador, os escritos em árabe, a denúncia na véspera, os processos e o destino dos envolvidos.
+    termos_de_busca: [Revolta dos Malês, Malês, Luísa Mahin]
+  - titulo: "Loira do Banheiro: a mulher por trás da lenda"
+    pergunta_central: A lenda das escolas nasceu mesmo de Maria Augusta de Oliveira Borges, de Guaratinguetá?
+    resumo: A lenda urbana contada nas escolas e a ligação com uma jovem do século XIX que morreu em Paris. O que tem registro e o que foi somado pela tradição.
+    termos_de_busca: [Loira do banheiro, Maria Augusta de Oliveira Borges, Guaratinguetá]
+  - titulo: "São João Marcos: a cidade demolida por uma represa"
+    pergunta_central: Por que uma cidade tombada como patrimônio foi destombada e demolida nos anos 1940?
+    resumo: Cidade rica do café no Rio, primeira a ser tombada e a perder o tombamento, desocupada para a ampliação da represa de Ribeirão das Lajes. O que a água cobriu e o parque arqueológico de hoje.
+    termos_de_busca: [São João Marcos, Represa de Ribeirão das Lajes, Rio Claro (Rio de Janeiro)]
+  - titulo: "Coronel Fawcett: o explorador que sumiu no Xingu"
+    reserva: true
+    pergunta_central: O que aconteceu com Percy Fawcett, desaparecido no Mato Grosso em 1925?
+    resumo: A última expedição atrás da cidade "Z", as cartas, as buscas, as versões dos povos Kalapalo e o que a arqueologia achou depois no Alto Xingu.
+    termos_de_busca: [Percy Fawcett, Cidade perdida de Z, Kuhikugu, Kalapalos]
+  - titulo: "Pedra da Gávea: fenícios no Rio de Janeiro?"
+    reserva: true
+    pergunta_central: As marcas no alto da Pedra da Gávea são uma inscrição fenícia ou erosão?
+    resumo: Da comissão do Instituto Histórico em 1839 à tradução fenícia do século XX, o que geólogos e arqueólogos responderam sobre as marcas na rocha.
+    termos_de_busca: [Pedra da Gávea, Inscrição da Pedra da Gávea, Ladislau Neto, Inscrição da Paraíba]
+  - titulo: "Canudos: a cidade que a água cobriu"
+    reserva: true
+    pergunta_central: O que aconteceu com Canudos depois da guerra, e por que as ruínas aparecem na seca?
+    resumo: O arraial de Antônio Conselheiro, a guerra de 1896 e 1897, a segunda Canudos construída sobre as ruínas e o açude Cocorobó, que cobriu tudo em 1969.
+    termos_de_busca: [Guerra de Canudos, Antônio Conselheiro, Açude Cocorobó, Canudos]
+  - titulo: "Bartolomeu de Gusmão: o padre do balão de 1709"
+    reserva: true
+    pergunta_central: O padre nascido em Santos voou, ou só fez subir um pequeno balão diante do rei?
+    resumo: As experiências de 1709 em Lisboa, a Passarola que nunca voou, a fuga e a morte em Toledo. Comparar a lenda com os relatos da época.
+    termos_de_busca: [Bartolomeu de Gusmão, Passarola, História do balonismo]

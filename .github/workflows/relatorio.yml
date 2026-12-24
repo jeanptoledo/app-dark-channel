@@ -323,6 +323,13 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APP_URL: ${{ secrets.APP_URL || vars.APP_URL }}
         run: npx tsx scripts/aplicar-canal.ts playlists
+      - if: startsWith(github.event.inputs.video, 'comite-pautas:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ARGS: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/comite-pautas.ts "${ARGS#comite-pautas:}"
       - if: startsWith(github.event.inputs.video, 'comite:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
