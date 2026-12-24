@@ -10,6 +10,10 @@ import {
   RoteiroSchema,
   ParecerComiteSchema,
   RevisaoFinalSchema,
+  EsqueletoSchema,
+  ParecerEsqueletoSchema,
+  type Esqueleto,
+  type ParecerEsqueleto,
   type RevisaoFinal,
   type Checagem,
   CenaSchema,
@@ -150,8 +154,42 @@ export async function escreverRoteiro(
   const custos: Custo[] = [];
   const cfg = t.qualidade.comite;
   aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
-  let roteiro = await redigir(t, llm, ideia, material, custos, revisao);
   const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false, meta: cfg.nota_minima } : undefined;
+  let esqueleto: Esqueleto | undefined;
+  // Um pedido do dono parte do roteiro que ele leu: não muda a estrutura por conta própria.
+  if (comite && cfg.esqueleto && material.texto && !revisao) {
+    try {
+      comite.esqueleto = await planejarEsqueleto(t, llm, ideia, material, custos, aviso);
+      esqueleto = comite.esqueleto.plano;
+    } catch (e) {
+      console.warn(`  esqueleto falhou (escreve sem ele): ${(e as Error).message}`);
+    }
+    aviso?.("Escrevendo o roteiro");
+  }
+  let roteiro = await redigir(t, llm, ideia, material, custos, revisao, esqueleto);
+  // O Opus confere os fatos ANTES do comitê, para um erro de data não derrubar a nota nem gastar um ciclo de reescrita.
+  let revisaoFinal: RevisaoFinal | undefined;
+  const conferir = async (etapa: string, alteradas?: number[]) => {
+    if (!t.qualidade.revisao_final || !material.texto) return;
+    aviso?.(etapa);
+    try {
+      const r = await revisarFinal(t, llm, roteiro, material, null, alteradas);
+      custos.push(r.custo);
+      roteiro = r.roteiro;
+      revisaoFinal = {
+        correcoes: [...(revisaoFinal?.correcoes ?? []), ...r.revisao.correcoes],
+        // As dúvidas de antes continuam valendo se o trecho ainda está no roteiro.
+        duvidas: [...(revisaoFinal?.duvidas ?? []).flatMap((d) => { const i = roteiro.cenas.findIndex((c) => c.narracao.includes(d.trecho)); return i < 0 || r.revisao.duvidas.some((x) => x.trecho === d.trecho) ? [] : [{ ...d, cena: i + 1 }]; }), ...r.revisao.duvidas],
+        resumo: r.revisao.resumo,
+        custo_usd: (revisaoFinal?.custo_usd ?? 0) + r.revisao.custo_usd,
+        conferencias: (revisaoFinal?.conferencias ?? 0) + 1,
+      };
+    } catch (e) {
+      console.warn(`  conferência de fatos falhou (segue o roteiro): ${(e as Error).message}`);
+    }
+  };
+  await conferir("Conferindo datas e fatos com a pesquisa (antes do comitê)");
+  const conferido = new Set(custos.some((c) => /revisor/.test(c.item)) ? roteiro.cenas.map((c) => c.narracao) : []);
   type Melhor = { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number; versao: number; parecer?: ParecerComite };
   let melhor: Melhor | null = null;
   let recusa = ""; // por que a última versão não virou a melhor (vai para a próxima reescrita)
@@ -228,6 +266,7 @@ export async function escreverRoteiro(
     const pedidos = [
       ...gravesBase.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
       ...pb.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
+      ...(ciclo === 0 ? (revisaoFinal?.duvidas ?? []).map((d) => `Conferência de fatos: "${d.trecho}": ${d.duvida} Se o material não resolve, conte como dúvida ou corte.`) : []),
     ];
     const nota = `Nota da versão de partida: ${pb.nota_geral}/10. ${pb.resumo}\nPedidos do comitê:\n${lista(pedidos)}\n` +
       `Pontos fortes que NÃO podem piorar (cada membro precisa manter ou subir a nota):\n${lista(pb.membros.map((m) => `${m.membro} (${m.nota}/10): ${m.pontos_fortes}`))}` +
@@ -244,7 +283,7 @@ export async function escreverRoteiro(
       }
     }
     try {
-      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" });
+      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" }, esqueleto);
     } catch (e) {
       console.warn(`  reescrita do comitê falhou, fica a melhor versão: ${(e as Error).message}`);
       break;
@@ -253,19 +292,10 @@ export async function escreverRoteiro(
 
   roteiro = melhor!.roteiro;
   let checagem = melhor!.checagem;
-  // Antes do diretor de arte: mapas, linhas do tempo e fichas já nascem com as datas corrigidas.
-  let revisaoFinal: RevisaoFinal | undefined;
-  if (t.qualidade.revisao_final && material.texto) {
-    aviso?.("Revisão final: conferindo datas e fatos com a pesquisa");
-    try {
-      const r = await revisarFinal(t, llm, roteiro, material, checagem);
-      custos.push(r.custo);
-      roteiro = r.roteiro;
-      revisaoFinal = r.revisao;
-    } catch (e) {
-      console.warn(`  revisão final falhou (fica o roteiro do comitê): ${(e as Error).message}`);
-    }
-  }
+  // Reescrita pode criar erro novo: confere no fim só as cenas que mudaram, antes do diretor de arte (mapas e linhas do
+  // tempo já nascem com as datas certas). O material sai do cache, então custa pouco.
+  const alteradas = roteiro.cenas.flatMap((c, i) => (conferido.has(c.narracao) ? [] : [i + 1]));
+  if (alteradas.length) await conferir(`Conferindo os fatos das ${alteradas.length} cenas reescritas`, alteradas);
   if (comite) {
     if (cfg.imagens) {
       aviso?.("Diretor de arte escolhendo as imagens das cenas");
@@ -284,9 +314,11 @@ export async function escreverRoteiro(
   return { roteiro, checagem, custos };
 }
 
-async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], revisao?: Revisao): Promise<Roteiro> {
-  const palavras = palavrasAlvo(t);
-  const cenas = cenasAlvo(t);
+async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], revisao?: Revisao, esqueleto?: Esqueleto): Promise<Roteiro> {
+  // A duração segue o material: com pouco fato, o plano aprovado pede um vídeo mais curto.
+  const minutos = esqueleto?.duracao_minutos ?? t.formato.duracao_minutos;
+  const palavras = Math.round((palavrasAlvo(t) * minutos) / t.formato.duracao_minutos);
+  const cenas = Math.max(3, Math.round((cenasAlvo(t) * minutos) / t.formato.duracao_minutos));
   const pedidoRevisao = !revisao
     ? ""
     : revisao.origem === "comite"
@@ -304,7 +336,7 @@ Título provisório: ${ideia.titulo}
 Pergunta central: ${ideia.pergunta_central}
 Resumo: ${ideia.resumo}
 
-Duração: ${t.formato.duracao_minutos} minutos, cerca de ${palavras} palavras de narração no total.
+Duração: ${minutos} minutos, cerca de ${palavras} palavras de narração no total.
 Se o material não sustenta essa duração com fatos novos a cada cena, faça um vídeo mais curto (até 60% do tamanho):
 é melhor um vídeo mais curto e denso do que encher com contexto genérico, biografia longa ou repetição.
 Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (cada cena = 1 imagem na tela).
@@ -350,7 +382,11 @@ Em "fontes", liste apenas URLs que aparecem no material.
 `;
   const prefixo = [instrucoes, ...(material.texto ? (material.blocos ?? [material.texto]) : ["(sem material: escreva só o que for amplamente documentado e deixe as fontes vazias)"])];
   const prompt = `
-</material_de_pesquisa>${pedidoRevisao}`;
+</material_de_pesquisa>${esqueleto ? `
+
+ESQUELETO APROVADO pelo comitê: siga o gancho, a ordem dos capítulos (use estes títulos), as viradas e o final. Pode deixar de fora
+um fato fraco, mas não mude a ordem nem adiante a revelação do final.
+${JSON.stringify(esqueleto)}` : ""}${pedidoRevisao}`;
 
   // O redator escreve só texto e descrição; busca, animação e direção de arte são do diretor de arte.
   const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
@@ -366,6 +402,62 @@ Em "fontes", liste apenas URLs que aparecem no material.
   }
 
   return roteiro;
+}
+
+/**
+ * Esqueleto: o redator planeja o vídeo em uma página e o comitê avalia gancho, ordem, final e fatos. Corrigir aqui custa
+ * centavos; corrigir depois é reescrever o roteiro inteiro. Até 2 ajustes; fica a versão de maior nota.
+ */
+export async function planejarEsqueleto(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], aviso?: (etapa: string) => void) {
+  const alvo = t.formato.duracao_minutos;
+  const pesquisa = [...(material.blocos ?? [material.texto])];
+  const pauta = `Título provisório: ${ideia.titulo}\nPergunta central: ${ideia.pergunta_central}\nResumo: ${ideia.resumo}`;
+  const regrasPlano = `Planeje o ESQUELETO de um vídeo do canal, antes de escrever o roteiro.
+${pauta}
+
+- "gancho": o momento mais intrigante do material. Abre a promessa e não entrega o final.
+- "personagem": uma pessoa (ou grupo) com objetivo e obstáculo, para a história não virar lista de fatos.
+- "capitulos": de 4 a 6, em ordem que faça a curiosidade crescer. A ordem dos fatos tem de ser clara para quem só ouve; um salto no
+  tempo só vale se ajudar o suspense. Cada capítulo abre uma pergunta, usa fatos concretos do material e termina numa virada.
+- "final": guarde a revelação mais forte para cá e responda a promessa com clareza.
+- "duracao_minutos": entre ${Math.ceil(alvo * 0.6)} e ${alvo}. Conte os fatos bons que o material tem: cada cena de ${t.formato.segundos_por_cena} segundos precisa de um fato novo.
+  Pouco material = vídeo mais curto, sem enrolação.
+- Use só fatos do material. Quando as fontes discordam, mostre a contradição: ela é parte da história.
+
+<material_de_pesquisa>
+`;
+  const regrasComite = `Você é o COMITÊ EDITORIAL do canal (historiador, roteirista de retenção e editor). Avalie o PLANO de um vídeo, antes da escrita.
+${pauta}
+
+Notas de 0 a 10, exigentes (8 = pronto para escrever):
+- "gancho": prende em 20 segundos com uma promessa clara e honesta, que o material cumpre?
+- "ordem": os capítulos avançam sem repetir, a cronologia fica clara e cada um deixa uma pergunta no ar?
+- "final": entrega a recompensa e responde a promessa, com o fato mais forte?
+- "fatos": datas, nomes e causas batem com o material? A duração pedida cabe nos fatos que existem?
+Em "melhorias", diga exatamente o que trocar (qual fato abre, o que muda de lugar, como termina), citando fatos do material.
+"aprovado": true quando nenhuma nota fica abaixo de 8 e não há erro de fato.
+
+<material_de_pesquisa>
+`;
+  const media = (p: ParecerEsqueleto) => (p.notas.gancho + p.notas.ordem + p.notas.final + p.notas.fatos) / 4;
+  const versoes: ParecerEsqueleto[] = [];
+  let melhor: { plano: Esqueleto; parecer: ParecerEsqueleto } | null = null;
+  for (let n = 1; n <= 3; n++) {
+    aviso?.(n === 1 ? "Planejando gancho, capítulos e final" : `Ajustando o plano do vídeo (versão ${n})`);
+    const p = await llm.gerar({
+      tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasPlano, ...pesquisa], schema: EsqueletoSchema, maxTokens: 16000,
+      prompt: `\n</material_de_pesquisa>${melhor ? `\n\nMelhore este plano aplicando os pedidos do comitê e mantendo o que funciona.\nPlano: ${JSON.stringify(melhor.plano)}\nNotas: ${JSON.stringify(melhor.parecer.notas)}\nPedidos:\n${lista(melhor.parecer.melhorias)}` : ""}`,
+    });
+    custos.push(p.custo);
+    const plano: Esqueleto = { ...p.dados, duracao_minutos: Math.min(alvo, Math.max(Math.ceil(alvo * 0.6), Math.round(p.dados.duracao_minutos))) };
+    aviso?.(`Comitê avaliando o plano (versão ${n})`);
+    const c = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasComite, ...pesquisa], schema: ParecerEsqueletoSchema, maxTokens: 12000, prompt: `\n</material_de_pesquisa>\n\n<plano>\n${JSON.stringify(plano, null, 1)}\n</plano>` });
+    custos.push(c.custo);
+    versoes.push(c.dados);
+    if (!melhor || media(c.dados) > media(melhor.parecer)) melhor = { plano, parecer: c.dados };
+    if (c.dados.aprovado || !melhor.parecer.melhorias.length) break;
+  }
+  return { plano: melhor!.plano, versoes };
 }
 
 export async function checarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material) {
@@ -388,8 +480,9 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
  * Revisão final do roteiro pelo Opus: confere datas, nomes, números e causas com o material de pesquisa e troca só o
  * trecho errado, sem reescrever o texto. O que o material não resolve vira dúvida para o dono do canal decidir.
  */
-export async function revisarFinal(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null): Promise<{ roteiro: Roteiro; revisao: RevisaoFinal; custo: Custo }> {
-  const prompt = `Você faz a REVISÃO FINAL deste roteiro antes da narração. Confira cada fato: datas, ordem dos acontecimentos, contas de tempo
+export async function revisarFinal(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null, alteradas?: number[]): Promise<{ roteiro: Roteiro; revisao: RevisaoFinal; custo: Custo }> {
+  // Regras e material no cache: a conferência do fim (depois das reescritas) relê os dois por uma fração do preço.
+  const instrucoes = `Você faz a REVISÃO FINAL deste roteiro antes da narração. Confira cada fato: datas, ordem dos acontecimentos, contas de tempo
 ("três anos depois"), nomes, cargos, lugares, números e relações de causa.
 
 - "correcoes": só erros que o material de pesquisa abaixo desmente, ou contradições entre duas cenas que o material resolve.
@@ -399,13 +492,14 @@ export async function revisarFinal(t: Template, llm: Llm, roteiro: Roteiro, mate
 - Lacunas apresentadas como pergunta, teoria ou lenda estão certas. Se não houver erro, devolva as listas vazias.
 
 <material_de_pesquisa>
-${material.texto}
+`;
+  const prompt = `
 </material_de_pesquisa>
-${checagem?.problemas.length ? `\n<suspeitas_do_checador>\n${checagem.problemas.map((p) => `- "${p.trecho}": ${p.problema}`).join("\n")}\n</suspeitas_do_checador>\n` : ""}
+${alteradas ? `\nSó as cenas ${alteradas.join(", ")} mudaram depois da última conferência: corrija apenas nelas e use as outras como contexto.\n` : ""}${checagem?.problemas.length ? `\n<suspeitas_do_checador>\n${checagem.problemas.map((p) => `- "${p.trecho}": ${p.problema}`).join("\n")}\n</suspeitas_do_checador>\n` : ""}
 <roteiro titulo="${roteiro.titulo}">
 ${roteiro.cenas.map((c, i) => `[${i + 1}]${c.ano ? ` (ano: ${c.ano})` : ""} ${c.narracao}`).join("\n")}
 </roteiro>`;
-  const { dados, custo } = await llm.gerar({ tarefa: "revisor", sistema: sistemaCanal(t), prompt, schema: RevisaoFinalSchema, maxTokens: 32000 });
+  const { dados, custo } = await llm.gerar({ tarefa: "revisor", sistema: sistemaCanal(t), prefixo: [instrucoes, ...(material.blocos ?? [material.texto])], prompt, schema: RevisaoFinalSchema, maxTokens: 32000 });
   const cenas = roteiro.cenas.map((c) => ({ ...c }));
   const correcoes = dados.correcoes.map((c) => {
     const cena = cenas[c.cena - 1];

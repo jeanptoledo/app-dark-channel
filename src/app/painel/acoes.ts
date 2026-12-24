@@ -143,8 +143,8 @@ export async function salvarConfiguracoes(canalId: string, _: string | null, for
   t.shorts = { ...(t.shorts ?? {}), ativo: liga("shorts"), quantidade: num("qtdShorts"), horario: String(form.get("horaShorts") || "12:00") };
   t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
   t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
-  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), imagens: liga("arte") } };
-  t.pauta = { ...t.pauta, ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };
+  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), esqueleto: liga("esqueleto"), imagens: liga("arte") } };
+  t.pauta = { ...t.pauta, pesquisa_funda: liga("pesquisaFunda"), ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };
   try {
     const valido = validarTemplate(t);
     const { error } = await db.from("canais").update({ template: valido }).eq("id", canalId);

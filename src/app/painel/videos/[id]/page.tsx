@@ -286,6 +286,20 @@ export default async function Video({ params, searchParams }: { params: Promise<
             {checagem.comite.parada ? <span className="block text-alerta">{checagem.comite.parada}</span> : null}
             {checagem.comite.ciclos.length} versão(ões) avaliada(s). {checagem.comite.imagens} cena(s) com imagem real recomendada pelo diretor de arte.
           </p>
+          {checagem.comite.esqueleto && (
+            <details className="mb-2 text-sm">
+              <summary className="cursor-pointer font-medium">
+                Esqueleto aprovado antes da escrita ({checagem.comite.esqueleto.plano.duracao_minutos} min, {checagem.comite.esqueleto.versoes.length} versão(ões))
+              </summary>
+              <p className="my-2 text-suave">{checagem.comite.esqueleto.versoes.at(-1)?.resumo}</p>
+              <p><span className="font-medium">Gancho:</span> {checagem.comite.esqueleto.plano.gancho}</p>
+              <ol className="my-2 list-decimal pl-5">
+                {checagem.comite.esqueleto.plano.capitulos.map((c, i) => <li key={i}><span className="font-medium">{c.titulo}</span>: {c.pergunta}</li>)}
+              </ol>
+              <p><span className="font-medium">Final:</span> {checagem.comite.esqueleto.plano.final}</p>
+              <p className="mt-1 text-suave">Duração: {checagem.comite.esqueleto.plano.motivo_duracao}</p>
+            </details>
+          )}
           {checagem.comite.ciclos.map((c) => (
             <details key={c.versao} className="mb-2 text-sm" open={c.versao === checagem.comite!.ciclos.length}>
               <summary className="cursor-pointer font-medium">
@@ -315,7 +329,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
       {checagem?.revisao_final && (
         <section className="cartao">
           <h2 className="mb-2 font-semibold">
-            Revisão final (Opus){" "}
+            Conferência de fatos (Opus){" "}
             <span className="text-sm text-suave">
               {checagem.revisao_final.correcoes.filter((c) => c.aplicada).length} correção(ões), {checagem.revisao_final.duvidas.length} dúvida(s)
             </span>

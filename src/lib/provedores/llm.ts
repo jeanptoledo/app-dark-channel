@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
-import { custoClaude } from "../core/precos";
-import type { Custo } from "../core/tipos";
+import { custoClaude, PRECOS } from "../core/precos";
+import type { Custo, Fonte } from "../core/tipos";
 
 export type PedidoLlm<T> = {
   /** "roteiro" = Sonnet 5.6 (escrita e comitê); "rapido" = Haiku 5.5 (classificar, checar, SEO); "animador" = Opus 5.6 (animações sob medida); "revisor" = Opus 5.6 (revisão final do roteiro). */
@@ -21,6 +21,8 @@ export type PedidoLlm<T> = {
 
 export interface Llm {
   gerar<T>(pedido: PedidoLlm<T>): Promise<{ dados: T; custo: Custo }>;
+  /** Texto livre com pesquisa na web. `fontes`: páginas que apareceram de verdade nas buscas. */
+  pesquisar?(pedido: { sistema: string; prompt: string; buscas: number }): Promise<{ texto: string; fontes: Fonte[]; custos: Custo[] }>;
 }
 
 /**
@@ -39,6 +41,49 @@ export const MODELOS = { roteiro: "claude-sonnet-5-6", rapido: "claude-haiku-5-5
 export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
   const client = new Anthropic({ apiKey });
   return {
+    async pesquisar({ sistema, prompt, buscas }) {
+      const model = MODELOS.roteiro;
+      const mensagens: Anthropic.Beta.Messages.BetaMessageParam[] = [{ role: "user", content: prompt }];
+      const achadas = new Map<string, string>();
+      let texto = "", entrada = 0, saida = 0, feitas = 0;
+      const cache = { gravado: 0, lido: 0 };
+      // A API pausa pesquisas longas (pause_turn): devolvemos a resposta como veio e ela continua.
+      for (let volta = 0; volta < 6; volta++) {
+        const r = await client.beta.messages.stream({
+          model,
+          max_tokens: 24000,
+          system: sistema,
+          messages: mensagens,
+          output_config: { effort: "medium" },
+          tools: [
+            { type: "web_search_20260318", name: "web_search", max_uses: buscas },
+            { type: "web_fetch_20260318", name: "web_fetch", max_uses: 6, max_content_tokens: 8000 },
+          ],
+        }, { timeout: 20 * 60 * 1000 }).finalMessage();
+        paginasDe(r.content, achadas);
+        entrada += r.usage.input_tokens + (r.usage.cache_creation_input_tokens ?? 0) + (r.usage.cache_read_input_tokens ?? 0);
+        cache.lido += r.usage.cache_read_input_tokens ?? 0;
+        saida += r.usage.output_tokens;
+        feitas += r.usage.server_tool_use?.web_search_requests ?? 0;
+        texto += r.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+        if (r.stop_reason !== "pause_turn") {
+          if (r.stop_reason === "refusal") throw new Error("o modelo recusou a pesquisa");
+          break;
+        }
+        mensagens.push({ role: "assistant", content: r.content as Anthropic.Beta.Messages.BetaContentBlockParam[] });
+      }
+      // O modelo comenta entre as buscas; o dossiê começa na primeira seção.
+      const inicio = texto.indexOf("## ");
+      if (inicio < 0) throw new Error("a pesquisa não devolveu o dossiê");
+      return {
+        texto: texto.slice(inicio).trim(),
+        fontes: [...achadas].map(([url, titulo]) => ({ url, titulo })),
+        custos: [
+          { provedor: "anthropic", item: `${model} (pesquisa na web)`, usd: custoClaude(model, entrada, saida, cache), tokensEntrada: entrada, tokensSaida: saida, quantidade: entrada + saida, unidade: "tokens" },
+          { provedor: "anthropic", item: "buscas na web", usd: feitas * PRECOS.buscaWeb, quantidade: feitas, unidade: "buscas" },
+        ],
+      };
+    },
     async gerar<T>({ tarefa, sistema, prompt, prefixo, schema, maxTokens = 16000 }: PedidoLlm<T>) {
       const model = MODELOS[tarefa];
       const blocos = (prefixo ?? []).filter(Boolean);
@@ -92,6 +137,16 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
       };
     },
   };
+}
+
+/** Junta as páginas ({url, title}) dos resultados de busca e de leitura, em qualquer nível da resposta. */
+function paginasDe(x: unknown, achadas: Map<string, string>) {
+  if (Array.isArray(x)) for (const y of x) paginasDe(y, achadas);
+  else if (x && typeof x === "object") {
+    const o = x as Record<string, unknown>;
+    if (/^web_(search|fetch)_result$/.test(String(o.type)) && typeof o.url === "string") achadas.set(o.url, String(o.title ?? achadas.get(o.url) ?? new URL(o.url).hostname));
+    for (const y of Object.values(o)) paginasDe(y, achadas);
+  }
 }
 
 /** LLM de teste: devolve o que a função `resposta` mandar, sem chamar API nenhuma. */

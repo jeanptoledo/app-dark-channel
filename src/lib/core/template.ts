@@ -38,6 +38,7 @@ export const TemplateSchema = z.object({
     vetados: z.array(z.string()).default([]),
     ideias_por_rodada: z.number().int().min(1).max(30).default(10),
     pesquisar_wikipedia: z.boolean().default(true),
+    pesquisa_funda: z.boolean().default(true).describe("Antes do roteiro, busca mais artigos e monta um dossiê com fontes da web (datas, personagens, versões que se contradizem)"),
     foco: z.array(z.string()).default([]).describe("Temas só da próxima rodada de pautas (escolhidos no painel; o worker limpa depois)"),
   }),
 
@@ -114,9 +115,10 @@ export const TemplateSchema = z.object({
         ativo: z.boolean().default(true).describe("Comitê editorial avalia o roteiro e pede melhorias antes de você ler"),
         ciclos: z.number().int().min(0).max(8).default(5).describe("Trava de segurança: máximo de reescritas mesmo sem atingir a meta"),
         nota_minima: z.number().min(0).max(10).default(7.5).describe("Meta: reescreve até o comitê dar esta nota"),
+        esqueleto: z.boolean().default(true).describe("O comitê aprova gancho, ordem dos capítulos e final em uma página, antes do roteiro completo"),
         imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
       })
-      .default({ ativo: true, ciclos: 5, nota_minima: 7.5, imagens: true }),
+      .default({ ativo: true, ciclos: 5, nota_minima: 7.5, esqueleto: true, imagens: true }),
     revisao_final: z.boolean().default(true).describe("O Opus 5.6 confere datas e fatos do roteiro final com a pesquisa e corrige os trechos errados"),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),

@@ -12,7 +12,7 @@ export type ConfigBasica = {
   shorts: boolean; qtdShorts: number; horaShorts: string;
   porSemana: number; horario: string;
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
-  revisaoFinal: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
+  revisaoFinal: boolean; pesquisaFunda: boolean; esqueleto: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
   ideias: number; temas: string; vetados: string;
 };
 
@@ -124,7 +124,8 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
         <Liga nome="aprovaPauta" rotulo="Aprovar pautas antes do roteiro" ligado={c.aprovaPauta} />
         <Liga nome="aprovaRoteiro" rotulo="Aprovar roteiro antes da produção" ligado={c.aprovaRoteiro} />
         <Liga nome="checagem" rotulo="Checagem de fatos do roteiro" ligado={c.checagem} />
-        <Liga nome="revisaoFinal" rotulo="Revisão final com o Opus: corrige datas e fatos pela pesquisa" ligado={c.revisaoFinal} />
+        <Liga nome="revisaoFinal" rotulo="Conferência de fatos com o Opus, antes do comitê e depois das reescritas" ligado={c.revisaoFinal} />
+        <Liga nome="pesquisaFunda" rotulo="Pesquisa funda: mais artigos e fontes da web antes do roteiro" ligado={c.pesquisaFunda} />
         <p className="text-xs text-suave">O OK final antes de publicar é sempre obrigatório.</p>
       </Secao>
 
@@ -134,6 +135,7 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
           <Campo rotulo="Máximo de ciclos" dica="Trava de segurança. Cada ciclo custa uns US$ 0,15."><input name="ciclos" type="number" min={0} max={8} defaultValue={c.ciclos} className="campo" /></Campo>
           <Campo rotulo="Meta de nota" dica="De 0 a 10. Reescreve até chegar; se o comitê vir que não chega, para e avisa."><input name="notaMinima" type="number" min={0} max={10} step={0.5} defaultValue={c.notaMinima} className="campo" /></Campo>
         </div>
+        <Liga nome="esqueleto" rotulo="Comitê aprova gancho, capítulos e final antes da escrita" ligado={c.esqueleto} />
         <Liga nome="arte" rotulo="Diretor de arte recomenda a imagem de cada cena" ligado={c.arte} />
         <p className="text-xs text-suave">Historiador, roteirista de retenção, editor de narração e diretor de arte dão nota e pedem melhorias.</p>
       </Secao>

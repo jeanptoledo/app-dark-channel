@@ -9,6 +9,7 @@ import path from "node:path";
 import { horarioDoShort, momentoDoEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
+import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
 import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
@@ -154,7 +155,7 @@ async function tarefaRoteiro(t: Tarefa) {
   const tp = canal.template;
   await db.from("videos").update({ progresso: { etapa: "Pesquisando e escrevendo o roteiro (5 a 15 min com o comitê)", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
 
-  const material = tp.pauta.pesquisar_wikipedia
+  let material = tp.pauta.pesquisar_wikipedia
     ? await pesquisarAmpla(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
     : { fontes: [], texto: "" };
   const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
@@ -163,7 +164,14 @@ async function tarefaRoteiro(t: Tarefa) {
     console.log(`  [${v.id.slice(0, 8)}] ${etapa}`);
     void db.from("videos").update({ progresso: { etapa, pct: null, inicio: inicioRoteiro } }).eq("id", v.id).then(() => {});
   };
+  const custosPesquisa: Custo[] = [];
+  if (tp.pauta.pesquisa_funda && tp.pauta.pesquisar_wikipedia) {
+    const f = await aprofundarPesquisa(tp, llmAnthropic(), base, material, aviso);
+    material = f.material;
+    custosPesquisa.push(...f.custos);
+  }
   const { roteiro, checagem, custos } = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao, aviso);
+  custos.push(...custosPesquisa);
 
   await db
     .from("videos")
@@ -190,7 +198,7 @@ async function tarefaRoteiro(t: Tarefa) {
       ((checagem as Checagem | null)?.revisao_final
         ? (() => {
             const r = (checagem as Checagem).revisao_final!;
-            return `\nRevisão final (Opus): ${r.correcoes.filter((c) => c.aplicada).length} correção(ões), ${r.duvidas.length} dúvida(s) para conferir no painel.`;
+            return `\nConferência de fatos (Opus): ${r.correcoes.filter((c) => c.aplicada).length} correção(ões), ${r.duvidas.length} dúvida(s) para conferir no painel.`;
           })()
         : "") +
       `\n\n<i>${h(roteiro.cenas[0]?.narracao ?? "")}</i>`,

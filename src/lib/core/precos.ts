@@ -13,6 +13,8 @@ export const PRECOS = {
     "claude-opus-5-5": { entrada: 4 / 1e6, saida: 20 / 1e6 },
     "claude-opus-5-6": { entrada: 4 / 1e6, saida: 20 / 1e6 },
   } as Record<string, { entrada: number; saida: number }>,
+  /** Pesquisa na web da API da Anthropic: US$ 10 por mil buscas. */
+  buscaWeb: 10 / 1000,
   elevenlabs: {
     eleven_multilingual_v2: 0.08 / 1000,
     eleven_v3: 0.08 / 1000,

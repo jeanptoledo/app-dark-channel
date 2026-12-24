@@ -88,7 +88,36 @@ export const ParecerComiteSchema = z.object({
 });
 export type ParecerComite = z.infer<typeof ParecerComiteSchema>;
 
+/** Esqueleto do vídeo: o plano de uma página que o comitê aprova antes do roteiro completo. */
+export const EsqueletoSchema = z.object({
+  promessa: z.string().describe("A pergunta central que o gancho abre e o final responde"),
+  gancho: z.string().describe("O que acontece nas 2 ou 3 primeiras cenas: o fato mais intrigante, sem entregar o final"),
+  personagem: z.string().describe("Quem o ouvinte acompanha, o que quer e o que atrapalha"),
+  capitulos: z.array(
+    z.object({
+      titulo: z.string().describe("Até 5 palavras"),
+      pergunta: z.string().describe("A pergunta que o capítulo abre"),
+      fatos: z.array(z.string()).describe("Fatos do material, na ordem em que serão contados, com a data quando houver"),
+      virada: z.string().describe("O que muda no fim do capítulo e deixa a próxima pergunta no ar"),
+    }),
+  ),
+  final: z.string().describe("A recompensa: a revelação guardada e a resposta (ou o que se sabe de concreto) para a promessa"),
+  duracao_minutos: z.number().describe("Duração que o material sustenta com um fato novo por cena"),
+  motivo_duracao: z.string().describe("Por que essa duração, em uma frase"),
+});
+export type Esqueleto = z.infer<typeof EsqueletoSchema>;
+
+export const ParecerEsqueletoSchema = z.object({
+  notas: z.object({ gancho: z.number(), ordem: z.number(), final: z.number(), fatos: z.number() }).describe("De 0 a 10"),
+  melhorias: z.array(z.string()).describe("Até 6 mudanças concretas no plano; vazio se nada a mudar"),
+  aprovado: z.boolean().describe("true se dá para escrever o roteiro com este plano"),
+  resumo: z.string(),
+});
+export type ParecerEsqueleto = z.infer<typeof ParecerEsqueletoSchema>;
+
 export type Comite = {
+  /** Plano aprovado antes da escrita e as notas de cada versão dele. */
+  esqueleto?: { plano: Esqueleto; versoes: ParecerEsqueleto[] };
   /** base: versão de onde a reescrita partiu; recusada: motivo quando a versão não virou a melhor. */
   ciclos: { versao: number; nota: number; resumo: string; membros: ParecerComite["membros"]; base?: number; recusada?: string }[];
   imagens: number;
@@ -118,6 +147,8 @@ export type RevisaoFinal = {
   duvidas: z.infer<typeof RevisaoFinalSchema>["duvidas"];
   resumo: string;
   custo_usd: number;
+  /** Quantas conferências: 1 antes do comitê e, se houve reescrita, 1 no fim. */
+  conferencias?: number;
 };
 
 export type Checagem = z.infer<typeof ChecagemSchema> & { comite?: Comite; revisao_final?: RevisaoFinal };

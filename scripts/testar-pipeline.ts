@@ -26,8 +26,16 @@ const material = {
 };
 
 let avaliacoes = 0;
+let planos = 0;
 const llm = llmTeste((pedido) => {
   const s = pedido.sistema + (pedido.prefixo ?? []).join("") + pedido.prompt;
+  if (s.includes("Planeje o ESQUELETO")) {
+    return { promessa: "Para onde foram?", gancho: "Ilha vazia", personagem: "John White", capitulos: [{ titulo: "A chegada", pergunta: "Quem ficou?", fatos: ["1587"], virada: "Ninguém" }], final: "Croatoan", duracao_minutos: 1, motivo_duracao: "pouco material" };
+  }
+  if (s.includes("Avalie o PLANO de um vídeo")) {
+    planos++;
+    return { notas: { gancho: planos === 1 ? 6 : 9, ordem: 8, final: 8, fatos: 9 }, melhorias: planos === 1 ? ["Abrir com o poste"] : [], aprovado: planos > 1, resumo: "ok" };
+  }
   if (s.includes("Você conduz o COMITÊ EDITORIAL")) {
     avaliacoes++;
     const nota = avaliacoes === 1 ? 7 : 9;
@@ -88,7 +96,7 @@ if (!comite || comite.ciclos.map((c) => c.nota).join(",") !== "7,9" || !comite.a
   throw new Error(`Comitê não funcionou como esperado: ${JSON.stringify(comite)}`);
 }
 const rf = checagem?.revisao_final;
-if (!rf || rf.correcoes.map((c) => c.aplicada).join(",") !== "true,false" || !roteiro.cenas[2].narracao.startsWith("Só três anos antes")) throw new Error(`Revisão final não funcionou: ${JSON.stringify(rf)}`);
+if (!rf || rf.conferencias !== 2 || rf.correcoes.map((c) => c.aplicada).join(",") !== "true,false,true,false" || comite?.esqueleto?.versoes.length !== 2 || !roteiro.cenas[2].narracao.startsWith("Só três anos antes")) throw new Error(`Revisão final não funcionou: ${JSON.stringify(rf)}`);
 console.log(`Comitê: notas ${comite.ciclos.map((c) => c.nota).join(" → ")}, ${comite.imagens} imagem real recomendada`);
 const r = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, (m) => console.log(`- ${m}`));
 console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
