@@ -242,14 +242,16 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <section className="cartao">
           <h2 className="mb-1 font-semibold">Shorts ({shorts.length})</h2>
           <p className="mb-3 text-sm text-suave">
-            Cortes verticais deste vídeo. Depois do OK, sobem 1 por dia, em horários alternados, a partir do dia seguinte ao vídeo longo.
+            Cortes verticais deste vídeo. Depois do OK, o todo animado estreia junto com o vídeo longo e os outros saem 1 por dia, a partir do dia seguinte.
           </p>
           <div id="shorts" className="grid scroll-mt-20 grid-cols-2 gap-3 sm:grid-cols-4">
             {shorts.map((s, k) => (
               <div key={s.n} className="flex flex-col gap-1 text-xs">
                 {previasShorts[k] ? (
                   <video controls preload="metadata" playsInline className="aspect-[9/16] w-full rounded-lg bg-black object-contain" src={previasShorts[k]!} />
-                ) : null}
+                ) : s.youtube_id ? null : (
+                  <p className="flex aspect-[9/16] items-center justify-center rounded-lg border border-alerta p-3 text-center">Falta o arquivo deste Short. Ele precisa ser refeito antes do OK.</p>
+                )}
                 <p className="font-medium text-texto">{s.titulo}</p>
                 <p className="text-suave">{s.segundos} s · cenas {s.cenas[0] + 1} a {s.cenas[1] + 1}{s.animado ? " · todo animado (Opus)" : ""}</p>
                 {s.youtube_id && (

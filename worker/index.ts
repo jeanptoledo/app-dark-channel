@@ -334,6 +334,12 @@ async function tarefaProducao(t: Tarefa) {
     shorts = shortsAntigos;
     // Short animado com a narração antiga: volta a ser desenhado com o texto certo.
     shorts = shorts.map((x) => (x.animado && !x.youtube_id && regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]) ? { ...x, animado: undefined } : x));
+    // O envio ao YouTube apaga as prévias dos Shorts. Num vídeo que voltou de lá, elas precisam ser refeitas, mesmo sem nada ter mudado.
+    const { data: guardadas, error: erroLista } = await db.storage.from("previas").list(canal.id, { search: v.id, limit: 100 });
+    if (erroLista) console.warn("lista de prévias:", erroLista.message);
+    const semPrevia = new Set(guardadas ? shorts.filter((x) => !x.youtube_id && !guardadas.some((g) => g.name === `${v.id}-short-${x.n}.mp4`)).map((x) => x.n) : []);
+    if (semPrevia.size) console.log(`  Shorts sem prévia: ${[...semPrevia].join(", ")}; vão ser refeitos`);
+    shorts = shorts.map((x) => (x.animado && semPrevia.has(x.n) ? { ...x, animado: undefined } : x));
     const faltam = tp.shorts.animados - shorts.filter((s) => s.animado).length;
     if (faltam > 0 && !v.youtube_video_id) {
       try {
@@ -354,8 +360,8 @@ async function tarefaProducao(t: Tarefa) {
     const mudou = (x: InfoShort) => regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]);
     const chaveDoShort = (x: InfoShort) => path.join(pasta, "shorts", `short-${x.n}.chave`);
     const comImagens: InfoShort[] = [];
-    for (const x of shorts.filter((x) => r && !x.animado && !x.youtube_id && (curadoria || mudou(x)))) {
-      if ((await fs.readFile(chaveDoShort(x), "utf8").catch(() => "")) !== (await assinaturaDoShort(v.roteiro as Roteiro, pasta, x))) comImagens.push(x);
+    for (const x of shorts.filter((x) => r && !x.animado && !x.youtube_id && (curadoria || mudou(x) || semPrevia.has(x.n)))) {
+      if (semPrevia.has(x.n) || (await fs.readFile(chaveDoShort(x), "utf8").catch(() => "")) !== (await assinaturaDoShort(v.roteiro as Roteiro, pasta, x))) comImagens.push(x);
     }
     if (comImagens.length && !v.youtube_video_id) {
       try {
@@ -626,6 +632,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   await fs.mkdir(pasta, { recursive: true });
   const acesso = await yt.accessToken(refresh);
   const feitos: string[] = [];
+  const perdidos: number[] = [];
   // Shorts que o canal já tem no YouTube: dois não saem no mesmo horário.
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
@@ -637,6 +644,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
       const { data: blob } = await db.storage.from("previas").download(caminho);
       if (!blob) {
         console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
+        perdidos.push(s.n);
         continue;
       }
       arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
@@ -662,6 +670,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
     feitos.push(`${fmt(quando ?? new Date())}: ${h(s.titulo)}`);
   }
   await fs.rm(pasta, { recursive: true, force: true });
+  if (perdidos.length) await avisar(`<b>Atenção:</b> ${perdidos.length === 1 ? "o Short" : "os Shorts"} ${perdidos.join(", ")} de ${h(meta.titulo)} não foram enviados: o arquivo não existe mais e precisa ser refeito.`);
   if (feitos.length) await avisar(`<b>Shorts agendados</b> (${feitos.length}):\n${feitos.join("\n")}`);
 }
 
