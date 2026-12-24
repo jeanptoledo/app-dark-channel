@@ -28,6 +28,14 @@ for (const [k, u] of urls.entries()) {
   const url = u.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(u.slice(8))}?width=1920` : u;
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch((e) => e as Error);
   if (r instanceof Error || !r.ok) { console.log(`FI ${k + 1} falhou (${r instanceof Error ? r.message : r.status}): ${u.slice(-170)}`); continue; }
+  if (u.startsWith("commons:")) {
+    const m = new URL("https://commons.wikimedia.org/w/api.php");
+    m.search = new URLSearchParams({ action: "query", format: "json", prop: "imageinfo", iiprop: "extmetadata", titles: `File:${u.slice(8)}` }).toString();
+    const j = (await (await fetch(m, { headers: UA })).json().catch(() => ({}))) as { query?: { pages?: Record<string, { imageinfo?: { extmetadata?: Record<string, { value: string }> }[] }> } };
+    const e = Object.values(j.query?.pages ?? {})[0]?.imageinfo?.[0]?.extmetadata ?? {};
+    const x = (c: string) => String(e[c]?.value ?? "-").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 140);
+    console.log(`LI ${k + 1} ${x("LicenseShortName")} | ${x("Artist")} | ${x("ImageDescription")}`);
+  }
   const f = path.join(dir, `${k}.orig`);
   await fs.writeFile(f, Buffer.from(await r.arrayBuffer()));
   const dim = await executar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f]).catch(() => "?");
