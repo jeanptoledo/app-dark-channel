@@ -74,3 +74,16 @@ export function momentoDoEnvio(estreia: Date, agora = new Date()) {
   const t = estreia.getTime() - ANTECEDENCIA_ENVIO_H * 3600e3;
   return new Date(Math.max(t, agora.getTime()));
 }
+
+const DIA = 24 * 3600_000;
+const FOLGA = 5 * 60_000;
+/**
+ * Quando tentar de novo depois da recusa por limite de envios: o YouTube conta os envios das últimas 24 horas, então a vaga
+ * abre 24 h depois de cada leva (envios seguidos, com menos de 15 min entre eles). Sem leva conhecida, tenta em 6 h.
+ */
+export function proximaVagaDeEnvio(envios: Date[], agora = new Date()): Date {
+  const t = envios.map((d) => d.getTime()).filter((x) => x > agora.getTime() - DIA && x <= agora.getTime()).sort((a, b) => a - b);
+  const fimDasLevas = t.filter((x, i) => i === t.length - 1 || t[i + 1] - x > 15 * 60_000);
+  const vaga = fimDasLevas.map((x) => x + DIA + FOLGA).find((x) => x > agora.getTime() + 60_000);
+  return new Date(vaga ?? agora.getTime() + 6 * 3600_000);
+}

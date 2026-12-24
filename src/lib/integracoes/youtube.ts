@@ -181,6 +181,21 @@ export async function situacao(acesso: string, ids: string[]) {
   return j.items ?? [];
 }
 
+/**
+ * Horários dos últimos envios do canal. Só os privados e agendados: nos públicos o YouTube mostra a hora da publicação, não
+ * a do envio.
+ */
+export async function enviosRecentes(acesso: string) {
+  const c = await api<{ items?: { contentDetails: { relatedPlaylists: { uploads: string } } }[] }>(acesso, "/youtube/v3/channels?part=contentDetails&mine=true");
+  const lista = c.items?.[0]?.contentDetails.relatedPlaylists.uploads;
+  if (!lista) return [];
+  const p = await api<{ items?: { contentDetails: { videoId: string } }[] }>(acesso, `/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(lista)}`);
+  const ids = (p.items ?? []).map((i) => i.contentDetails.videoId);
+  if (!ids.length) return [];
+  const v = await api<{ items?: { snippet: { publishedAt: string }; status: { privacyStatus: string } }[] }>(acesso, `/youtube/v3/videos?part=snippet,status&id=${ids.join(",")}`);
+  return (v.items ?? []).filter((x) => x.status.privacyStatus === "private").map((x) => new Date(x.snippet.publishedAt));
+}
+
 /** Exclui um vídeo do canal (não tem volta). */
 export async function excluir(acesso: string, videoId: string) {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${encodeURIComponent(videoId)}`, { method: "DELETE", headers: { authorization: `Bearer ${acesso}` } });

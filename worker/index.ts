@@ -6,7 +6,7 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { horarioDoShort, momentoDoEnvio, proximoHorario } from "../src/lib/core/agenda";
+import { horarioDoShort, momentoDoEnvio, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
@@ -694,8 +694,16 @@ async function executar(t: Tarefa) {
       return;
     }
     if (/uploadLimitExceeded|exceeded the number of videos/i.test(msg)) {
-      // Limite diário de envios do canal no YouTube: o vídeo está pronto; tenta de novo em 6 h sem gastar tentativa.
-      const depois = new Date(Date.now() + 6 * 3600_000);
+      // Limite diário de envios do canal no YouTube: o vídeo está pronto; tenta de novo quando a leva de envios mais antiga
+      // completar 24 h (ideia do Jean, confere com as recusas de 22 a 24/12), sem gastar tentativa.
+      let envios: Date[] = [];
+      try {
+        const { data: s } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", t.canal_id).maybeSingle();
+        if (s?.youtube_refresh_token) envios = await yt.enviosRecentes(await yt.accessToken(s.youtube_refresh_token));
+      } catch (e) {
+        console.warn("horários dos envios:", e instanceof Error ? e.message.slice(0, 150) : e);
+      }
+      const depois = proximaVagaDeEnvio(envios);
       await db
         .from("tarefas")
         .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: depois.toISOString(), atualizado_em: new Date().toISOString() })
