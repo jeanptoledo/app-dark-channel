@@ -18,6 +18,6 @@ if (/^[\d.]+-[\d.]+$/.test(trecho)) {
   await fs.rename("/tmp/trecho.mp4", "/tmp/short.mp4");
 }
 const seg = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "/tmp/short.mp4"]).toString());
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "/tmp/short.mp4", "-vf", n === "0" ? `fps=${(120 / seg).toFixed(4)},scale=240:-1,tile=10x12` : `fps=${(12 / seg).toFixed(4)},scale=300:-1,tile=6x2`, "-frames:v", "1", "-q:v", "5", "/tmp/folha.jpg"]);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", "/tmp/short.mp4", "-vf", n === "0" && trecho ? `fps=${(12 / seg).toFixed(4)},scale=480:-1,tile=3x4` : n === "0" ? `fps=${(120 / seg).toFixed(4)},scale=240:-1,tile=10x12` : `fps=${(12 / seg).toFixed(4)},scale=300:-1,tile=6x2`, "-frames:v", "1", "-q:v", "5", "/tmp/folha.jpg"]);
 console.log(`QUADROS ${seg.toFixed(1)} s`);
 for (const parte of (await fs.readFile("/tmp/folha.jpg")).toString("base64").match(/.{1,2000}/g) ?? []) console.log(`B64 ${parte}`);
