@@ -24,6 +24,8 @@ const meta = (v.metadados ?? {}) as Record<string, unknown>;
 const regravar = new Set<number>((meta.regravar as number[] | undefined) ?? []);
 const trocar = (x: unknown, de: string, para: string): unknown =>
   typeof x === "string" ? x.replaceAll(de, para) : Array.isArray(x) ? x.map((y) => trocar(y, de, para)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, trocar(y, de, para)])) : x;
+// Animação sob medida guardada no vídeo: o mesmo trecho muda no desenho pronto, sem pedir outro ao Opus.
+const desenhos = { ...((meta.animacoes_sob_medida as Record<string, { html: string; ideia: string; chave?: string }> | undefined) ?? {}) };
 let faltam = 0;
 for (const c of correcoes) {
   const cena = roteiro.cenas[c.cena - 1];
@@ -38,13 +40,18 @@ for (const c of correcoes) {
     continue;
   }
   if (mudouTexto) regravar.add(c.cena - 1);
+  const desenho = desenhos[c.cena - 1];
+  if (mudouAnimacao && desenho && desenho.chave === JSON.stringify(cena.animacao)) {
+    desenhos[c.cena - 1] = { ...desenho, html: desenho.html.replaceAll(c.de, c.para), chave: JSON.stringify(animacao) };
+    console.log(`COR cena ${c.cena}: ${desenho.html.split(c.de).length - 1} troca(s) no desenho do Opus`);
+  }
   console.log(`COR cena ${c.cena}${mudouTexto ? " (regrava)" : ""}${mudouAnimacao ? " (animação)" : ""}: ${narracao}${mudouAnimacao ? ` | ${JSON.stringify(animacao)}` : ""}`);
   roteiro.cenas[c.cena - 1] = { ...cena, narracao, animacao };
 }
 if (modo !== "aplicar") console.log("COR só conferência; nada foi gravado");
 else if (faltam) throw new Error(`${faltam} trecho(s) não encontrados; nada foi gravado`);
 else {
-  const { error } = await db.from("videos").update({ roteiro, metadados: { ...meta, regravar: [...regravar].sort((a, b) => a - b) } }).eq("id", v.id).eq("status", v.status);
+  const { error } = await db.from("videos").update({ roteiro, metadados: { ...meta, ...(meta.animacoes_sob_medida ? { animacoes_sob_medida: desenhos } : {}), regravar: [...regravar].sort((a, b) => a - b) } }).eq("id", v.id).eq("status", v.status);
   if (error) throw new Error(error.message);
   console.log(`COR gravado: ${v.titulo} | regravar na próxima montagem: ${[...regravar].map((i) => i + 1).join(", ") || "nenhuma"}`);
 }
