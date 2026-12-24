@@ -295,7 +295,7 @@ async function tarefaProducao(t: Tarefa) {
     // Os Shorts ficam como estão, menos o que falta animar: mesmo trecho, título e gancho, agora desenhado pelo Opus.
     shorts = shortsAntigos;
     const faltam = tp.shorts.animados - shorts.filter((s) => s.animado).length;
-    if (faltam > 0 && antigos.manter_htmls !== true && !v.youtube_video_id) {
+    if (faltam > 0 && !v.youtube_video_id) {
       try {
         const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), shorts.filter((x) => !x.animado && !x.youtube_id).slice(0, faltam));
         r.custos.push(...s.custos);
