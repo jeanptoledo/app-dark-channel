@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Botao } from "@/components/Botao";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Progresso, type DadosProgresso } from "@/components/Progresso";
 import { Status, usd } from "@/components/Status";
 import { supabaseServico } from "@/lib/core/banco";
@@ -18,6 +18,12 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const { id } = await params;
   const { vinculo } = await searchParams;
   const db = supabaseServico();
+  // Link curto: só o começo do id (ex.: /painel/videos/6d9e88a6) leva à página do vídeo.
+  if (/^[0-9a-f]{8}$/.test(id)) {
+    const { data: curto } = await db.from("videos").select("id").gte("id", `${id}-0000-0000-0000-000000000000`).lte("id", `${id}-ffff-ffff-ffff-ffffffffffff`).limit(1).maybeSingle();
+    if (!curto) notFound();
+    redirect(`/painel/videos/${curto.id}`);
+  }
   const [{ data: v }, { data: custos }] = await Promise.all([
     db.from("videos").select("*, canais(nome, template)").eq("id", id).maybeSingle(),
     db.from("custos").select("provedor, usd").eq("video_id", id),

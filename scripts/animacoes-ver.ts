@@ -11,7 +11,7 @@ const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 const m = (v.metadados ?? {}) as { titulo?: string; texto_capa?: string; so_animacoes?: boolean; animacoes_sob_medida?: Record<string, { html: string; ideia: string }>; fontes?: { reais: number; ia: number; commons: number; openverse: number; lista?: string[] }; shorts?: { n: number; titulo?: string }[] };
 console.log(`VER ${v.status} | publica ${v.publicar_em} | YouTube ${v.youtube_video_id ?? "-"} | atualizado ${v.atualizado_em}`);
-console.log(`VER título: ${m.titulo} | capa: ${m.texto_capa} | Shorts: ${m.shorts?.length ?? 0}`);
+console.log(`VER título: ${m.titulo} | capa: ${m.texto_capa} | Shorts: ${m.shorts?.length ?? 0}${((v.metadados as { shorts?: { n: number; animado?: boolean }[] } | null)?.shorts ?? []).map((s) => ` [${s.n}${s.animado ? " ANIMADO" : ""}]`).join("")}`);
 console.log(`VER imagens: ${m.fontes ? `${m.fontes.reais} reais, ${m.fontes.ia} IA (${m.fontes.commons} Commons, ${m.fontes.openverse} Openverse)` : "sem contagem"}`);
 for (const x of m.fontes?.lista ?? []) console.log(`VER   real: ${x.slice(0, 140)}`);
 const opus = Object.entries(m.animacoes_sob_medida ?? {});
