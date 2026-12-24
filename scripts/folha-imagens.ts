@@ -12,17 +12,27 @@ const [arquivo = "", larg = "640", cols = "3"] = process.argv.slice(2);
 const L = Number(larg), C = Number(cols);
 const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch" };
 const urls = (await fs.readFile(arquivo, "utf8")).split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("#"));
+// "busca:termos" vira os arquivos que a busca do Commons acha (até 8 por busca).
+for (let k = 0; k < urls.length; k++) {
+  if (!urls[k].startsWith("busca:")) continue;
+  const u = new URL("https://commons.wikimedia.org/w/api.php");
+  u.search = new URLSearchParams({ action: "query", format: "json", list: "search", srnamespace: "6", srlimit: "8", srsearch: `${urls[k].slice(6)} filetype:bitmap` }).toString();
+  const j = (await (await fetch(u, { headers: UA })).json()) as { query?: { search?: { title: string }[] } };
+  const achados = (j.query?.search ?? []).map((x) => `commons:${x.title.slice(5)}`).filter((x) => !urls.includes(x));
+  urls.splice(k, 1, ...achados);
+  k += achados.length - 1;
+}
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), "folha-"));
 let n = 0;
 for (const [k, u] of urls.entries()) {
   const url = u.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(u.slice(8))}?width=1920` : u;
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch((e) => e as Error);
-  if (r instanceof Error || !r.ok) { console.log(`FI ${k + 1} falhou (${r instanceof Error ? r.message : r.status}): ${u.slice(-90)}`); continue; }
+  if (r instanceof Error || !r.ok) { console.log(`FI ${k + 1} falhou (${r instanceof Error ? r.message : r.status}): ${u.slice(-170)}`); continue; }
   const f = path.join(dir, `${k}.orig`);
   await fs.writeFile(f, Buffer.from(await r.arrayBuffer()));
   const dim = await executar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f]).catch(() => "?");
-  console.log(`FI ${k + 1} ${String(dim).trim()} ${u.slice(-90)}`);
-  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", f, "-frames:v", "1", "-vf", `scale=${L}:${Math.round(L * 0.75)}:force_original_aspect_ratio=decrease,pad=${L}:${Math.round(L * 0.75)}:(ow-iw)/2:(oh-ih)/2:gray,drawtext=text='${k + 1}':x=6:y=6:fontsize=30:fontcolor=yellow:box=1:boxcolor=black`, path.join(dir, `q-${String(n++).padStart(3, "0")}.png`)]);
+  console.log(`FI ${k + 1} ${String(dim).trim()} ${u.slice(-170)}`);
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", f, "-frames:v", "1", "-vf", `scale=${L}:${Math.round(L * 0.75)}:force_original_aspect_ratio=decrease,pad=${L}:${Math.round(L * 0.75)}:(ow-iw)/2:(oh-ih)/2:gray,drawtext=text='${k + 1}':x=6:y=6:fontsize=30:fontcolor=yellow:box=1:boxcolor=black,format=rgb24`, path.join(dir, `q-${String(n++).padStart(3, "0")}.png`)]);
   await new Promise((ok) => setTimeout(ok, 700));
 }
 if (n) {
