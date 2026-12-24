@@ -915,7 +915,8 @@ Regras técnicas (obrigatórias):
   em graus). Se o trecho pedir mapa, use-o com projeção simples (x = lon*cos(latMédia), y = -lat).
 - Áreas ocupadas pelo app: y de 200 a 430 (frase do topo), y de 1190 a 1500 (legenda) e y acima de 1500 (botões do YouTube).
   Texto, rótulos, números e o desenho principal ficam entre y = 450 e y = 1170, com 80 px de margem dos lados.
-  Fundo e cenário continuam na tela inteira, sem informação nas áreas ocupadas.
+  Fundo e cenário continuam na tela inteira, sem informação nas áreas ocupadas. Vale também durante aproximações de câmera:
+  número ou título que passar pela frase do topo fica ilegível, então apague-o antes.
 - Textos curtos em português do Brasil, grandes (títulos 64-90 px, rótulos 40 px ou mais). Não repita a narração por escrito.
 
 Ritmo de Short: movimento forte já no primeiro segundo; algo novo acontece na tela a cada 2 ou 3 segundos; cada trecho tem a sua

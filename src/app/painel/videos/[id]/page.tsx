@@ -47,6 +47,9 @@ export default async function Video({ params, searchParams }: { params: Promise<
     ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-comparacao.mp4`, 4 * 3600)).data?.signedUrl ?? null
     : null;
   const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
+  // Troca de um Short já enviado: a versão nova espera o OK aqui.
+  const trocaShort = (meta as { troca_short?: InfoShort } | null)?.troca_short;
+  const previaTroca = trocaShort ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${trocaShort.n}-novo.mp4`, 4 * 3600)).data?.signedUrl ?? null : null;
   const previasShorts =
     // Aprovado ou voltando para a produção também mostra: a prévia fica guardada até o envio ao YouTube.
     ["aguardando_ok", "publicando", "produzindo"].includes(v.status)
@@ -188,6 +191,15 @@ export default async function Video({ params, searchParams }: { params: Promise<
             <span>Remonta o vídeo e os Shorts com a versão mais nova do app, reaproveitando imagens e narração (custa centavos).</span>
           </form>
         </div>
+      )}
+
+      {trocaShort && previaTroca && (
+        <section className="cartao border-alerta">
+          <h2 className="mb-1 font-semibold">Short {trocaShort.n} novo, todo animado</h2>
+          <p className="mb-3 text-sm text-suave">Esperando o seu OK para entrar no lugar do atual, no mesmo dia e horário. Nada mudou no canal ainda.</p>
+          <video controls preload="metadata" playsInline className="aspect-[9/16] w-full max-w-xs rounded-lg bg-black object-contain" src={previaTroca} />
+          <p className="mt-2 text-sm">{trocaShort.titulo} · {trocaShort.segundos} s</p>
+        </section>
       )}
 
       {shorts.length > 0 && (

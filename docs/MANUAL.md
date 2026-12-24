@@ -299,3 +299,6 @@ Quando o Commons tem pouca coisa de um tema, dá para escolher fotos de artigos 
 `templates/acervos/<8 primeiros do id do vídeo>.json` lista cada imagem, o crédito e as cenas em que entra (com recorte).
 Elas valem mais que as do acervo e entram também nos Shorts com imagens. Ajudam a achar: `pagina-imagens:URL`,
 `pdf-imagens URL` e `quadros-short:ID:0` (folha de contato do vídeo inteiro) no workflow relatorio. Depois, `reproduzir:ID:short`.
+
+### Trocar um Short que já está no YouTube
+O workflow `trocar-short` refaz um Short como animação completa, sem mexer no vídeo longo: `gerar:ID:N` cria a versão nova, que aparece na página do vídeo para assistir. Depois do seu OK, `enviar:ID:N` envia e agenda a nova no mesmo dia e horário e só então exclui a antiga, que precisa estar privada.
