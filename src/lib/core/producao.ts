@@ -5,6 +5,7 @@ import path from "node:path";
 import type { Provedores } from "../provedores";
 import { animacaoSobMedida, distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
+import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
@@ -323,8 +324,9 @@ export async function produzirVideo(
       try {
         const narracao = roteiro.cenas.slice(i, i + k).map((c) => c.narracao).join(" ");
         const { dados, custo } = await animacaoSobMedida(t, p.llm, roteiro.cenas[i].animacao!, narracao, segundos, coresDaAnimacao(direcao), roteiro.cenas[i].animacao!.tipo === "mapa");
-        custos.push(custo);
-        sobMedida.set(i, { html: dados.html, ideia: dados.ideia, chave: chaveDe(i) });
+        const revisado = await revisarDesenho(p.llm, dados.html);
+        custos.push(custo, ...revisado.custos);
+        sobMedida.set(i, { html: revisado.html, ideia: dados.ideia, chave: chaveDe(i) });
       } catch (e) {
         console.warn(`animação sob medida da cena ${i + 1} falhou (fica o modelo pronto):`, e instanceof Error ? e.message.slice(0, 200) : e);
       }

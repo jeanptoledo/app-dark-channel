@@ -356,7 +356,8 @@ Capítulos (obrigatório):
 - A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
 Para cada cena:
-- "narracao": o texto falado, pronto para a voz (números e datas por extenso quando ajudar a leitura).
+- "narracao": o texto falado, pronto para a voz (números e datas por extenso quando ajudar a leitura). O mesmo texto vira
+  legenda: escreva na ortografia atual, inclusive em citação de época ("ágil", não "ajil"), e nunca como se pronuncia ("Tapera naevia", não "Tapera NÊ-via").
 - "ano": se a cena cita uma data, o ano em algarismos (vira a linha do tempo na tela); senão, vazio.
 - "imagem": descrição visual concreta em inglês (lugar, época, objetos, luz), sem pessoas famosas reconhecíveis e sem texto na imagem.
 
@@ -879,7 +880,7 @@ Regras técnicas (obrigatórias):
   transições CSS ou animações CSS; nada de Math.random sem semente fixa. Tudo depende só de t.
 - Pode usar SVG, canvas 2D ou DOM. Fontes disponíveis: "DejaVu Serif", "DejaVu Sans".
 - Paleta do vídeo (use só estas cores e variações de transparência): ${JSON.stringify(cores)}.
-${temMapa ? "- Há um mapa-múndi carregado em window.MUNDO = { terra: [[ [lon,lat], ... ], ...], lagos: [...], rios: [{ p: [[lon,lat],...] }] } (polígonos em graus). Use para desenhar o mapa real da região, com projeção simples (x = lon*cos(latMédia), y = -lat).\n" : ""}- Texto em português do Brasil, grande e legível (título 56-72 px, rótulos 30-40 px), dentro de margens de 90 px.
+${temMapa ? "- Há um mapa-múndi carregado em window.MUNDO = { terra: [[ [lon,lat], ... ], ...], lagos: [...], rios: [{ p: [[lon,lat],...] }] } (polígonos em graus). Use para desenhar o mapa real da região, com projeção simples (x = lon*cos(latMédia), y = -lat).\n" : ""}- Texto em português do Brasil, na ortografia atual mesmo quando cita texto antigo, grande e legível (título 56-72 px, rótulos 30-40 px), dentro de margens de 90 px.
 - A faixa de baixo é da legenda do vídeo: nada de texto, rótulo, número ou elemento importante nos 280 px inferiores
   (y acima de 800). O fundo e o mapa podem continuar ali, sem informação.
 - Ritmo: entra em 0,5 s, a informação principal se revela até ~70% do tempo, e os últimos ~20% ficam estáveis para leitura.
@@ -917,7 +918,7 @@ Regras técnicas (obrigatórias):
   Texto, rótulos, números e o desenho principal ficam entre y = 450 e y = 1170, com 80 px de margem dos lados.
   Fundo e cenário continuam na tela inteira, sem informação nas áreas ocupadas. Vale também durante aproximações de câmera:
   número ou título que passar pela frase do topo fica ilegível, então apague-o antes.
-- Textos curtos em português do Brasil, grandes (títulos 64-90 px, rótulos 40 px ou mais). Não repita a narração por escrito.
+- Textos curtos em português do Brasil, na ortografia atual mesmo quando citam texto antigo, grandes (títulos 64-90 px, rótulos 40 px ou mais). Não repita a narração por escrito.
 - Só objetos, roupas, construções e transportes que existiam na época e no lugar do trecho. Cada desenho precisa ser entendido
   em meio segundo e não pode parecer outra coisa (uma bolsa de moedas virada para baixo, por exemplo, parece um balão).
 

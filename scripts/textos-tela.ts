@@ -1,15 +1,29 @@
 /**
  * Textos que aparecem nos desenhos do Opus guardados no vídeo (para revisar a ortografia). Só leitura.
  * Uso: npx tsx scripts/textos-tela.ts 6d9e88a6[:cena]   (com a cena, mostra o HTML inteiro do desenho)
+ *      ...textos-tela.ts 6d9e88a6:revisar   (o revisor de ortografia aponta erros no roteiro, nas telas e nos desenhos; nada é gravado)
  */
 import { supabaseServico } from "../src/lib/core/banco";
-import { textosDoDesenho } from "../src/lib/core/ortografia";
+import { revisarOrtografia, textosDoDesenho, textosDoRoteiro } from "../src/lib/core/ortografia";
+import type { Roteiro } from "../src/lib/core/tipos";
+import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const [p = "", cena = ""] = (process.argv[2] ?? "").trim().split(":");
-const { data: vs } = await supabaseServico().from("videos").select("titulo, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+const { data: vs } = await supabaseServico().from("videos").select("titulo, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 const desenhos = (v.metadados as { animacoes_sob_medida?: Record<string, { html: string }> } | null)?.animacoes_sob_medida ?? {};
+if (cena === "revisar") {
+  const roteiro = v.roteiro as Roteiro;
+  const textos = [...textosDoRoteiro(roteiro), ...Object.values(desenhos).flatMap((d) => textosDoDesenho(d.html))];
+  const { trocas, custo } = await revisarOrtografia(llmAnthropic(), textos);
+  console.log(`TELA ${p} ${v.titulo}: ${trocas.length} troca(s) em ${textos.length} textos${custo ? ` | US$ ${custo.usd.toFixed(3)}` : ""}`);
+  for (const x of trocas) {
+    const onde = roteiro.cenas.flatMap((c, i) => (textosDoRoteiro({ ...roteiro, cenas: [c] }).some((t) => t.includes(x.de.trim())) ? [i + 1] : []));
+    console.log(`TELA   "${x.de}" vira "${x.para}" | cenas ${onde.join(", ") || "só no desenho"} | ${x.motivo}`);
+  }
+  process.exit(0);
+}
 for (const [k, d] of Object.entries(desenhos)) {
   if (cena && Number(cena) !== Number(k) + 1) continue;
   console.log(`TELA cena ${Number(k) + 1}: ${JSON.stringify(textosDoDesenho(d.html))}`);

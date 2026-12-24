@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { Llm } from "../provedores/llm";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { animacaoDeShort } from "./etapas";
+import { revisarDesenho } from "./ortografia";
 import { emParalelo, escolherMusica } from "./producao";
 import { clipeDaCena, concatenar, duracao, escreverLegendas, juntarAudios, montarFinal } from "./render";
 import type { Template } from "./template";
@@ -119,9 +120,10 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
           return x;
         });
         const r = await animacaoDeShort(t, llm, plano.titulo, trechos, total, coresDaAnimacao(roteiro.direcao_arte) as unknown as Record<string, string>);
-        custos.push(r.custo);
+        const revisado = await revisarDesenho(llm, r.dados.html);
+        custos.push(r.custo, ...revisado.custos);
         const mundo = await dadosDoMapa();
-        const html = r.dados.html.replace(/<head[^>]*>/i, (m) => `${m}<script>window.MUNDO=${mundo};</script>`);
+        const html = revisado.html.replace(/<head[^>]*>/i, (m) => `${m}<script>window.MUNDO=${mundo};</script>`);
         await renderizarAnimacao({ tipo: "ficha", titulo: plano.titulo, pontos: [], eventos: [], trecho: "", destaque: "", fonte: "" }, total, mudo, LARG, ALT, roteiro.direcao_arte, html);
         animado = true;
       } catch (e) {

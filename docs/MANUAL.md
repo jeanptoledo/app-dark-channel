@@ -305,3 +305,7 @@ O workflow `trocar-short` refaz um Short como animação completa, sem mexer no 
 
 ### Corrigir poucas cenas sem reescrever o roteiro
 Escreva as trocas em `templates/correcoes/<8 primeiros do id>.json` (cena, trecho atual, trecho novo e fonte). O relatório `corrigir-cenas:ID` mostra como fica; `corrigir-cenas:ID:aplicar` grava. Na próxima montagem (`reproduzir:ID:cenas` ou `reproduzir:ID:short`), só o áudio dessas cenas é gravado de novo, e os Shorts que passam por elas são refeitos. O vídeo volta para "aguardando OK".
+
+Para corrigir só a escrita (o áudio é igual: "ajil" vira "ágil"), ponha `"mesmo_som": true`: a legenda e a tela mudam e nada é regravado. `"desenho": [["de", "para"]]` troca texto que só existe no desenho do Opus.
+
+**Ortografia:** o app revisa sozinho os textos do roteiro (narração, que vira legenda, e telas) e de cada desenho do Opus: ortografia atual até em citação de época e nada de indicação de pronúncia. Só aceita troca de grafia (mesmo número de palavras, mesmos números). Para vídeos já prontos, o relatório `textos-tela:ID[,ID2]:revisar` só aponta.

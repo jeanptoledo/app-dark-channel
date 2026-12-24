@@ -4,6 +4,7 @@
  *   npm run worker            → fica rodando e olha a fila a cada 20 s
  *   npm run worker:uma-vez    → esvazia a fila e sai (para rodar agendado)
  */
+import { corrigirRoteiro, revisarOrtografia, textosDoRoteiro } from "../src/lib/core/ortografia";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
@@ -171,8 +172,20 @@ async function tarefaRoteiro(t: Tarefa) {
     material = f.material;
     custosPesquisa.push(...f.custos);
   }
-  const { roteiro, checagem, custos } = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao, aviso);
+  const escrito = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao, aviso);
+  const { checagem, custos } = escrito;
+  let roteiro = escrito.roteiro;
   custos.push(...custosPesquisa);
+  // a narração vira legenda e os textos vão para a tela: revisa a escrita antes de guardar (falha aqui não perde o roteiro)
+  try {
+    aviso("Revisando a ortografia dos textos da tela");
+    const { trocas, custo } = await revisarOrtografia(llmAnthropic(), textosDoRoteiro(roteiro));
+    for (const x of trocas) console.log(`  ortografia: "${x.de}" vira "${x.para}" (${x.motivo.slice(0, 100)})`);
+    roteiro = corrigirRoteiro(roteiro, trocas);
+    if (custo) custos.push(custo);
+  } catch (e) {
+    console.warn("revisão de ortografia:", e instanceof Error ? e.message.slice(0, 150) : e);
+  }
 
   await db
     .from("videos")

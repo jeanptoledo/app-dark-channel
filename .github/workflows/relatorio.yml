@@ -102,8 +102,12 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ARGS: ${{ github.event.inputs.video }}
-        run: npx tsx scripts/textos-tela.ts "${ARGS#textos-tela:}"
+        run: |
+          # textos-tela:ID[,ID2...][:cena|:revisar]
+          A="${ARGS#textos-tela:}"; IDS="${A%%:*}"; RESTO="${A#"$IDS"}"
+          for i in ${IDS//,/ }; do npx tsx scripts/textos-tela.ts "$i$RESTO" & done; wait
       - if: startsWith(github.event.inputs.video, 'corrigir-textos:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
