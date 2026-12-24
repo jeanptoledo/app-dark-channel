@@ -1,6 +1,7 @@
 /**
  * Corrige trechos de poucas cenas de um vídeo pronto e ainda não enviado, sem reescrever o roteiro. A próxima montagem
  * (reproduzir:ID:animacoes ou :short) grava de novo só o áudio das cenas em que a narração mudou.
+ * Aceita também { "cena": 67, "ano": "1959", "fonte": ... } para o ano que aparece no alto da tela.
  * Correções em templates/correcoes/<8 primeiros do id>.json: [{ "cena": 32, "de": "trecho atual", "para": "trecho novo", "fonte": "https://..." }]
  * "de" vale para a narração e para os textos da animação da cena, e precisa existir exatamente como está no roteiro.
  * Uso: npx tsx scripts/corrigir-cenas.ts 0841a83d[:aplicar]   (sem "aplicar", só mostra o que mudaria)
@@ -12,7 +13,7 @@ import type { Roteiro } from "../src/lib/core/tipos";
 
 const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
 if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
-const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1), para: z.string(), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.json`, "utf8")));
+const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.json`, "utf8")));
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
@@ -30,16 +31,23 @@ let faltam = 0;
 for (const c of correcoes) {
   const cena = roteiro.cenas[c.cena - 1];
   if (!cena) throw new Error(`cena ${c.cena} não existe`);
+  // Só o ano da linha do tempo do alto da tela (campo "ano" da cena), sem mexer no texto.
+  if (c.ano !== undefined && c.ano !== (cena.ano ?? "")) {
+    console.log(`COR cena ${c.cena}: ano na tela "${cena.ano ?? ""}" vira "${c.ano}"`);
+    cena.ano = c.ano;
+  }
+  if (c.de === undefined || c.para === undefined) continue;
   const narracao = cena.narracao.replaceAll(c.de, c.para);
   const animacao = trocar(cena.animacao, c.de, c.para) as typeof cena.animacao;
   const mudouTexto = narracao !== cena.narracao;
   const mudouAnimacao = JSON.stringify(animacao) !== JSON.stringify(cena.animacao);
   if (!mudouTexto && !mudouAnimacao) {
     faltam++;
-    console.log(`COR cena ${c.cena}: NÃO ACHEI "${c.de}" em: ${cena.narracao}`);
+    console.log(`COR cena ${c.cena}: NÃO ACHEI "${c.de}" em: ${cena.narracao} | ano na tela: ${cena.ano || "-"}`);
     continue;
   }
   if (mudouTexto) regravar.add(c.cena - 1);
+  if (cena.ano && c.ano === undefined && c.de.includes(cena.ano) && !narracao.includes(cena.ano)) cena.ano = c.para.match(/\b1[0-9]{3}\b|\b20[0-9]{2}\b/)?.[0] ?? "";
   const desenho = desenhos[c.cena - 1];
   if (mudouAnimacao && desenho && desenho.chave === JSON.stringify(cena.animacao)) {
     desenhos[c.cena - 1] = { ...desenho, html: desenho.html.replaceAll(c.de, c.para), chave: JSON.stringify(animacao) };
