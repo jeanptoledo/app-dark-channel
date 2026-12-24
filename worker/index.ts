@@ -711,6 +711,37 @@ async function limparTrabalhosAntigos() {
   }
 }
 
+/**
+ * O cache do GitHub aceita 10 GB por repositório: acima disso ele apaga tudo, inclusive a cópia recém-salva (aconteceu em
+ * 24/12: narrações e imagens de todos os vídeos se perderam). O vídeo montado é o que pesa e se refaz igual com o que fica,
+ * então só guardam o final.mp4 os vídeos que estreiam primeiro, até o limite.
+ */
+const LIMITE_PASTA = 4 * 1024 ** 3;
+async function tamanho(p: string): Promise<number> {
+  const info = await fs.lstat(p).catch(() => null);
+  if (!info?.isDirectory()) return info?.size ?? 0;
+  return (await Promise.all((await fs.readdir(p)).map((n) => tamanho(path.join(p, n))))).reduce((a, b) => a + b, 0);
+}
+async function caberNoCache() {
+  const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
+  if (!ids.length) return;
+  const { data } = await db.from("videos").select("id, publicar_em, youtube_video_id").in("id", ids);
+  const quando = new Map((data ?? []).map((v) => [v.id as string, v.youtube_video_id ? Infinity : v.publicar_em ? new Date(v.publicar_em).getTime() : Infinity]));
+  let total = await tamanho(PASTA);
+  const antes = total;
+  // Da estreia mais distante (e dos já enviados) para a mais próxima.
+  for (const id of ids.sort((a, b) => (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0)) {
+    if (total <= LIMITE_PASTA) break;
+    const p = path.join(PASTA, id);
+    const cheio = await tamanho(p);
+    await limparPesados(p, false);
+    total -= cheio - (await tamanho(p));
+  }
+  const gb = (x: number) => (x / 1024 ** 3).toFixed(1);
+  console.log(`Pasta de trabalho: ${gb(antes)} GB${total < antes ? `, reduzida para ${gb(total)} GB` : ""} (${ids.length} vídeos)`);
+  if (total > 8 * 1024 ** 3) await avisar(`Atenção: a pasta de trabalho está com ${gb(total)} GB, perto do limite de 10 GB do cache.`);
+}
+
 /** Dispara outra execução do workflow (o GITHUB_TOKEN pode disparar workflow_dispatch). */
 async function chamarNovaRodada() {
   const repo = process.env.GITHUB_REPOSITORY;
@@ -726,6 +757,7 @@ async function chamarNovaRodada() {
 
 async function principal() {
   await limparTrabalhosAntigos();
+  await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
   // Status certo no app: vídeo agendado cuja estreia já passou está no ar.
   const { data: noAr } = await db.from("videos").update({ status: "publicado" }).eq("status", "agendado").lt("publicar_em", new Date().toISOString()).select("id");
@@ -768,6 +800,7 @@ async function principal() {
     if (UMA_VEZ) break;
     await dormir(20_000);
   }
+  await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
   console.log("Fila vazia, saindo.");
 }
 
