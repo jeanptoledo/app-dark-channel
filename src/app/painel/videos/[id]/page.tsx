@@ -9,7 +9,7 @@ import { nomeDaVoz, validarTemplate } from "@/lib/core/template";
 import type { Checagem, Metadados, Roteiro } from "@/lib/core/tipos";
 import type { InfoShort } from "@/lib/core/shorts";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
-import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, refazer, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
+import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, refazer, refazerAnimacoes, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
@@ -169,6 +169,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
             </details>
           )}
           <div className="flex flex-wrap gap-2">
+            <form action={refazerAnimacoes.bind(null, v.id)}><Botao className="botao-secundario" aguarde="Colocando na fila..." mensagem="Na frente da fila: o Opus refaz as animações principais. Imagens, título, capas e Shorts ficam iguais (uns 20 minutos).">Refazer só as animações (Opus)</Botao></form>
             <form action={aprovarFinal.bind(null, v.id)}><Botao aguarde="Mandando para o YouTube..." mensagem="Aprovado! O app vai enviar ao YouTube e agendar (uns 15 minutos).">Publicar na agenda</Botao></form>
           </div>
           <form action={rejeitarFinal.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">

@@ -99,6 +99,12 @@ export async function refazer(videoId: string, modo: "roteiro" | "producao", for
   atualizar(videoId);
 }
 
+export async function refazerAnimacoes(videoId: string) {
+  await exigirAdmin();
+  await fluxo.refazerAnimacoes(videoId);
+  atualizar(videoId);
+}
+
 export async function tentarDeNovo(videoId: string) {
   await exigirAdmin();
   await fluxo.tentarDeNovo(videoId);

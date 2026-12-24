@@ -216,3 +216,25 @@ export async function refazer(videoId: string, modo: "roteiro" | "producao", not
   if (v) await enfileirar(db, modo === "roteiro" ? "roteiro" : "producao", { canal_id: v.canal_id, video_id: v.id });
   return !!v;
 }
+
+/**
+ * Refaz só as animações de um vídeo pronto (o Opus desenha as principais), sem mexer em imagens, título, capas e Shorts.
+ * Vale para vídeo aguardando OK ou aprovado que ainda não subiu (o envio volta a esperar o OK da versão nova; a data fica).
+ */
+export async function refazerAnimacoes(videoId: string, db = supabaseServico()) {
+  const { data: v } = await db.from("videos").select("id, canal_id, status, youtube_video_id, metadados").eq("id", videoId).maybeSingle();
+  if (!v || v.youtube_video_id || !["aguardando_ok", "publicando"].includes(v.status)) return false;
+  await db.from("tarefas").delete().eq("video_id", v.id).eq("tipo", "publicar").eq("status", "pendente");
+  await db.from("videos").update({
+    status: "produzindo",
+    metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true },
+    progresso: { etapa: "Na fila para refazer as animações", pct: null, inicio: new Date().toISOString() },
+  }).eq("id", v.id).eq("status", v.status);
+  // Na frente da fila: é um ajuste pedido na hora.
+  await db.from("tarefas").insert({ tipo: "producao", canal_id: v.canal_id, video_id: v.id, executar_apos: "2000-01-01T00:00:00Z" });
+  if (process.env.VERCEL) {
+    const { acordarWorker } = await import("./integracoes/github");
+    await acordarWorker();
+  }
+  return true;
+}
