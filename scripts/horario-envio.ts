@@ -1,6 +1,6 @@
 /**
  * Acerta a próxima tentativa de envio de um vídeo aprovado que o YouTube recusou pelo limite: 24 h depois da leva de envios
- * mais antiga do canal. Uso: npx tsx scripts/horario-envio.ts bc3009db[:aplicar]
+ * mais antiga do canal. Uso: npx tsx scripts/horario-envio.ts bc3009db[:aplicar|:agora]
  */
 import { proximaVagaDeEnvio } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
@@ -17,10 +17,11 @@ const { data: s } = await db.from("canais_segredos").select("youtube_refresh_tok
 if (!s?.youtube_refresh_token) throw new Error("canal sem YouTube conectado");
 const envios = (await enviosRecentes(await accessToken(s.youtube_refresh_token))).filter((d) => d.getTime() > Date.now() - 24 * 3600_000).sort((a, b) => a.getTime() - b.getTime());
 console.log(`HE envios das últimas 24 h: ${envios.map((d) => d.toISOString().slice(5, 16)).join(", ") || "nenhum"}`);
-const vaga = proximaVagaDeEnvio(envios);
+// "agora": tenta já (se o YouTube recusar, o worker remarca sozinho para a próxima vaga).
+const vaga = modo === "agora" ? new Date() : proximaVagaDeEnvio(envios);
 console.log(`HE próxima vaga: ${vaga.toISOString()} (${quandoCurto(vaga)}, Brasília)`);
-if (modo === "aplicar") {
+if (modo === "aplicar" || modo === "agora") {
   const { data } = await db.from("tarefas").update({ executar_apos: vaga.toISOString() }).eq("video_id", v.id).eq("tipo", "publicar").eq("status", "pendente").select("id");
-  if (data?.length) await db.from("videos").update({ progresso: { etapa: `Vídeo pronto, aguardando o YouTube: o canal atingiu o limite de envios do dia. Tenta de novo ${quandoCurto(vaga)} (Brasília)`, pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
+  if (data?.length) await db.from("videos").update({ progresso: { etapa: modo === "agora" ? "Na fila para subir ao YouTube" : `Vídeo pronto, aguardando o YouTube: o canal atingiu o limite de envios do dia. Tenta de novo ${quandoCurto(vaga)} (Brasília)`, pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
   console.log(`HE ${data?.length ?? 0} envio(s) remarcado(s): ${v.titulo}`);
 }
