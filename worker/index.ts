@@ -343,7 +343,7 @@ async function tarefaProducao(t: Tarefa) {
     const faltam = tp.shorts.animados - shorts.filter((s) => s.animado).length;
     if (faltam > 0 && !v.youtube_video_id) {
       try {
-        const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), shorts.filter((x) => !x.animado && !x.youtube_id).slice(0, faltam));
+        const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), shorts.filter((x) => !x.animado && !x.youtube_id).slice(0, faltam), provs.voz);
         custos.push(...s.custos);
         for (const [k, novo] of s.shorts.entries()) {
           if (!novo.animado) continue;
@@ -365,7 +365,7 @@ async function tarefaProducao(t: Tarefa) {
     }
     if (comImagens.length && !v.youtube_video_id) {
       try {
-        const s = await produzirShorts({ ...tp, shorts: { ...tp.shorts, animados: 0 } }, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 98), comImagens);
+        const s = await produzirShorts({ ...tp, shorts: { ...tp.shorts, animados: 0 } }, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 98), comImagens, provs.voz);
         for (const [k, novo] of s.shorts.entries()) {
           const { error } = await db.storage.from("previas").upload(`${canal.id}/${v.id}-short-${novo.n}.mp4`, await fs.readFile(s.arquivos[k]), { contentType: "video/mp4", upsert: true });
           if (error) throw new Error(`upload do Short ${novo.n}: ${error.message}`);

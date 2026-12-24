@@ -105,4 +105,8 @@ console.log(`Título: ${r.metadados.titulo}`);
 const sh = await produzirShorts(t, llm, roteiro, pasta, (m) => console.log(`- ${m}`));
 if (!sh.shorts[0]?.animado) console.warn("AVISO: Short não saiu animado (sem navegador?)");
 if (sh.shorts.length !== 1) throw new Error("Short não foi gerado");
+// Mesmo Short com a abertura: a frase gravada só para ele entra antes do trecho e aumenta a duração.
+const comAbertura = await produzirShorts(t, llm, roteiro, pasta, () => {}, [{ ...sh.shorts[0], animado: undefined, abertura: { frase: "Ninguém sabe ao certo o que houve ali.", imagem: "uma vila vazia" } }], vozTeste());
+if (!(comAbertura.shorts[0]?.segundos > sh.shorts[0].segundos)) throw new Error("A abertura do Short não entrou");
+console.log(`Short com abertura: ${comAbertura.shorts[0].segundos} s (antes ${sh.shorts[0].segundos} s)`);
 console.log(`Short: ${sh.arquivos[0]} (${sh.shorts[0].segundos} s, cenas ${sh.shorts[0].cenas.join("-")})`);

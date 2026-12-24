@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import type { Llm } from "../provedores/llm";
+import type { Voz } from "../provedores/voz";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { animacaoDeShort } from "./etapas";
 import { revisarDesenho } from "./ortografia";
@@ -21,6 +22,8 @@ export type InfoShort = {
   segundos: number;
   /** Animado do começo ao fim (Opus), em vez de imagens com zoom. */
   animado?: boolean;
+  /** Abertura com o mistério (teste): frase gravada só para o Short, dita antes do trecho, e a imagem pronta do primeiro quadro. */
+  abertura?: { frase: string; imagem: string };
   youtube_id?: string;
   publicar_em?: string;
 };
@@ -80,7 +83,7 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] (${duracoes[i].toFixed(1)} s) ${c.narr
  * Os primeiros `shorts.animados` são animados do começo ao fim pelo Opus (se falhar, ficam com as imagens).
  * `prontos`: Shorts já escolhidos, para refazer com o mesmo trecho, título e gancho.
  */
-export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pasta: string, progresso: (m: string) => void, prontos?: InfoShort[]) {
+export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pasta: string, progresso: (m: string) => void, prontos?: InfoShort[], voz?: Voz) {
   const custos: Custo[] = [];
   const n = roteiro.cenas.length;
   const audios = roteiro.cenas.map((_, i) => path.join(pasta, `cena-${nome(i)}.mp3`));
@@ -104,7 +107,14 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
     const idx = Array.from({ length: b - a + 1 }, (_, j) => a + j);
     const n = plano.n ?? k + 1;
     const base = path.join(dir, `short-${n}`);
-    const total = idx.reduce((x, i) => x + duracoes[i], 0);
+    const falas = idx.map((i) => ({ texto: roteiro.cenas[i].narracao, audio: audios[i], imagem: imagens[i], duracao: duracoes[i], animacao: roteiro.cenas[i].animacao }));
+    if (plano.abertura && voz) {
+      // O nome leva o texto: mudou a frase, grava de novo; refazer só o desenho não gasta voz.
+      const audio = path.join(dir, `abertura-${createHash("sha1").update(plano.abertura.frase).digest("hex").slice(0, 10)}.mp3`);
+      if (!(await fs.stat(audio).then((x) => x.size > 0, () => false))) custos.push(await voz.sintetizar(plano.abertura.frase, audio));
+      falas.unshift({ texto: plano.abertura.frase, audio, imagem: imagens[a], duracao: await duracao(audio), animacao: undefined });
+    }
+    const total = falas.reduce((x, f) => x + f.duracao, 0);
     const mudo = `${base}-mudo.mp4`;
     const narracao = `${base}-narracao.wav`;
     let clipes: string[] = [];
@@ -113,13 +123,13 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       try {
         progresso(`Short ${n} animado do começo ao fim (Opus)`);
         let t0 = 0;
-        const trechos = idx.map((i) => {
-          const a = roteiro.cenas[i].animacao;
-          const x = { ini: t0, fim: t0 + duracoes[i], narracao: roteiro.cenas[i].narracao, dados: a ? { tipo: a.tipo, titulo: a.titulo, pontos: a.pontos, eventos: a.eventos, trecho: a.trecho, destaque: a.destaque } : undefined };
+        const trechos = falas.map((f) => {
+          const a = f.animacao;
+          const x = { ini: t0, fim: t0 + f.duracao, narracao: f.texto, dados: a ? { tipo: a.tipo, titulo: a.titulo, pontos: a.pontos, eventos: a.eventos, trecho: a.trecho, destaque: a.destaque } : undefined };
           t0 = x.fim;
           return x;
         });
-        const r = await animacaoDeShort(t, llm, plano.titulo, trechos, total, coresDaAnimacao(roteiro.direcao_arte) as unknown as Record<string, string>);
+        const r = await animacaoDeShort(t, llm, plano.titulo, trechos, total, coresDaAnimacao(roteiro.direcao_arte) as unknown as Record<string, string>, plano.abertura?.imagem);
         const revisado = await revisarDesenho(llm, r.dados.html);
         custos.push(r.custo, ...revisado.custos);
         const mundo = await dadosDoMapa();
@@ -131,21 +141,21 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       }
     }
     if (!animado) {
-      clipes = await emParalelo(idx, 2, async (i, j) => {
-        const f = `${base}-cena-${nome(i)}.mp4`;
-        await clipeDaCena(imagens[i], duracoes[i], f, LARG, ALT, j, "zoom-lento");
+      clipes = await emParalelo(falas, 2, async (fala, j) => {
+        const f = `${base}-cena-${nome(j)}.mp4`;
+        await clipeDaCena(fala.imagem, fala.duracao, f, LARG, ALT, j, "zoom-lento");
         return f;
       });
       await concatenar(clipes, mudo);
     }
-    await juntarAudios(idx.map((i) => audios[i]), narracao);
+    await juntarAudios(falas.map((f) => f.audio), narracao);
 
     // Legendas grandes (4 palavras), mais o gancho fixo no topo e a chamada no fim.
-    const tempos = await Promise.all(idx.map((i) => fs.readFile(`${audios[i]}.tempos.json`, "utf8").then((x) => JSON.parse(x) as { ini: number; fim: number }[], () => undefined)));
+    const tempos = await Promise.all(falas.map((f) => fs.readFile(`${f.audio}.tempos.json`, "utf8").then((x) => JSON.parse(x) as { ini: number; fim: number }[], () => undefined)));
     let ini = 0;
-    const blocos = idx.map((i, j) => {
-      const bl = { texto: roteiro.cenas[i].narracao, inicio: ini, duracao: duracoes[i], palavras: tempos[j] };
-      ini += duracoes[i];
+    const blocos = falas.map((f, j) => {
+      const bl = { texto: f.texto, inicio: ini, duracao: f.duracao, palavras: tempos[j] };
+      ini += f.duracao;
       return bl;
     });
     const legendas = `${base}.ass`;
@@ -170,7 +180,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
 
 /** Tudo o que entra num Short com imagens (trecho, textos, imagens e narração): igual ao guardado, não precisa montar de novo. */
 export async function assinaturaDoShort(roteiro: Roteiro, pasta: string, s: InfoShort) {
-  const h = createHash("sha1").update(JSON.stringify({ v: 1, cenas: s.cenas, gancho: s.gancho, textos: roteiro.cenas.slice(s.cenas[0], s.cenas[1] + 1).map((c) => c.narracao) }));
+  const h = createHash("sha1").update(JSON.stringify({ v: 1, cenas: s.cenas, gancho: s.gancho, ...(s.abertura ? { abertura: s.abertura.frase } : {}), textos: roteiro.cenas.slice(s.cenas[0], s.cenas[1] + 1).map((c) => c.narracao) }));
   for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of ["jpg", "mp3"]) h.update(await fs.readFile(path.join(pasta, `cena-${nome(i)}.${x}`)).catch(() => Buffer.alloc(0)));
   return h.digest("hex");
 }

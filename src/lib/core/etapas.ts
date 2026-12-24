@@ -897,6 +897,7 @@ export async function animacaoDeShort(
   trechos: { ini: number; fim: number; narracao: string; dados?: unknown }[],
   segundos: number,
   cores: Record<string, string>,
+  abertura?: string,
 ) {
   const prompt = `Você é animador de documentários históricos (estilo motion design de canal de história no YouTube).
 Escreva UM Short vertical animado do começo ao fim, de ${segundos.toFixed(1)} segundos, sobre: ${titulo}
@@ -923,7 +924,14 @@ Regras técnicas (obrigatórias):
   em meio segundo e não pode parecer outra coisa (uma bolsa de moedas virada para baixo, por exemplo, parece um balão).
 
 Ritmo de Short: movimento forte já no primeiro segundo; algo novo acontece na tela a cada 2 ou 3 segundos; cada trecho tem a sua
-cena, com passagens contínuas entre elas (o elemento de uma vira o da outra), e a imagem mais marcante fica para a revelação final.
+cena, com passagens contínuas entre elas (o elemento de uma vira o da outra)${abertura ? "" : ", e a imagem mais marcante fica para a revelação final"}.${abertura ? `
+
+ABERTURA (o mais importante deste Short: metade das pessoas passa o vídeo nos 2 primeiros segundos):
+- quadro(0) já mostra a imagem mais marcante e estranha da história, COMPLETA, grande e contrastada: ${abertura}
+- Nada de tela vazia, título, data, mapa ou desenho que se forma aos poucos no começo: quem para no instante 0 já vê a cena pronta.
+- Entre 0 e 1 s essa imagem já se move de um jeito que chama o olho. Até os 3 s ela muda de forma visível, conforme a frase falada.
+- Data, mapa e nomes de lugar ou de pessoa só aparecem depois dos 3 s, quando o segundo trecho começa.
+- A imagem da abertura volta, transformada, no último trecho, para o fim responder ao começo.` : ""}
 Conte a história com desenho e movimento (silhuetas, mapas, objetos, contadores), não com texto.`;
   return llm.gerar({ tarefa: "animador", sistema: sistemaCanal(t), prompt, schema: AnimacaoProntaSchema, maxTokens: 48000 });
 }
