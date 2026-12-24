@@ -58,7 +58,7 @@ for (const c of correcoes) {
     desenhos[c.cena - 1] = { ...desenho, html: desenho.html.replaceAll(c.de, c.para), chave: JSON.stringify(animacao) };
     console.log(`COR cena ${c.cena}: ${desenho.html.split(c.de).length - 1} troca(s) no desenho do Opus`);
   }
-  console.log(`COR cena ${c.cena}${mudouTexto ? " ${c.mesmo_som ? " (mesmo áudio)" : " (regrava)"}` : ""}${mudouAnimacao ? " (animação)" : ""}: ${narracao}${mudouAnimacao ? ` | ${JSON.stringify(animacao)}` : ""}`);
+  console.log(`COR cena ${c.cena}${mudouTexto ? (c.mesmo_som ? " (mesmo áudio)" : " (regrava)") : ""}${mudouAnimacao ? " (animação)" : ""}: ${narracao}${mudouAnimacao ? ` | ${JSON.stringify(animacao)}` : ""}`);
   roteiro.cenas[c.cena - 1] = { ...cena, narracao, animacao };
   for (const [de, para] of c.desenho ?? []) {
     const d = desenhos[c.cena - 1];
