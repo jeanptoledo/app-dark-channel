@@ -1,0 +1,50 @@
+[
+  {
+    "cena": 3,
+    "de": "E a história inclui um empresário que, segundo um registro, voou para Londres e nunca mais voltou.",
+    "para": "E a história inclui um empresário que comprou, em sequência, duas gigantes do varejo.",
+    "fonte": "Prisão em São Paulo em 30/1/2020: https://www.tribunadosertao.com.br/economia/2020/01/31/300778-preso-em-sao-paulo-ricardo-mansur-fica-em-domiciliar-apos-audiencia-de-custodia"
+  },
+  {
+    "cena": 36,
+    "de": "De acordo com as fontes, passou a divulgar informações falsas para concretizar o negócio.",
+    "para": "O dinheiro novo não chegava.",
+    "fonte": "Sem fonte independente que confirme o trecho atual; o texto novo não afirma. (acusação a pessoa viva). A condenação de 2003 é sobre boatos contra o Bradesco, não sobre a venda das lojas: https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/273758-tribunal-federal-3-regiao-condena-mansur"
+  },
+  {
+    "cena": 37,
+    "de": "Segundo a fonte, o banco dele também foi investigado e práticas fraudulentas foram apuradas, o que levou à liquidação. Mansur chegou a ser preso e teve os bens bloqueados.",
+    "para": "O banco dele, o Crefisul, também quebrou em 1999. Em 2011, Mansur foi condenado pela Justiça Federal, em São Paulo, por gestão fraudulenta nesse banco.",
+    "fonte": "ConJur, 30/5/2011: https://conjur.com.br/2011-mai-30/ricardo-mansur-condenado-11-anos-detencao-gestao-fraudulenta/ ; https://exame.com/negocios/mansur-ex-mappin-esta-na-mira-de-juiz-nos-eua/"
+  },
+  {
+    "cena": 39,
+    "de": "Diante dos problemas, a fonte diz que ele se desinteressou das duas redes. Segundo o registro, Mansur voou para Londres e nunca mais voltou ao Brasil.",
+    "para": "O Mappin e a Mesbla, que deveriam se salvar juntos, caíam juntos.",
+    "fonte": "Prisão em São Paulo em 30/1/2020: https://www.tribunadosertao.com.br/economia/2020/01/31/300778-preso-em-sao-paulo-ricardo-mansur-fica-em-domiciliar-apos-audiencia-de-custodia"
+  },
+  {
+    "cena": 45,
+    "de": "Em 2011, Mansur foi condenado por gestão fraudulenta no Mappin. A sentença é do Mappin e não explica sozinha a queda da Mesbla.",
+    "para": "No mesmo ano de 2011, Mansur foi condenado também por gestão fraudulenta na Mappin Previdência, uma entidade de previdência privada. O caso não era sobre a falência da Mesbla.",
+    "fonte": "ConJur, 30/5/2011: https://conjur.com.br/2011-mai-30/ricardo-mansur-condenado-11-anos-detencao-gestao-fraudulenta/"
+  },
+  {
+    "cena": 45,
+    "de": "Mansur condenado por gestão fraudulenta no Mappin",
+    "para": "condenação por gestão fraudulenta na Mappin Previdência",
+    "fonte": "ConJur, 30/5/2011: https://conjur.com.br/2011-mai-30/ricardo-mansur-condenado-11-anos-detencao-gestao-fraudulenta/"
+  },
+  {
+    "cena": 47,
+    "de": "Um registro diz que ele nunca mais voltou ao Brasil. Outras fontes o mostram negociando empresas brasileiras em 2009 e 2010.",
+    "para": "Há quem conte que ele foi para Londres e nunca mais voltou. Mas ele foi preso em São Paulo, em janeiro de 2020, e passou à prisão domiciliar.",
+    "fonte": "Prisão em São Paulo em 30/1/2020: https://www.tribunadosertao.com.br/economia/2020/01/31/300778-preso-em-sao-paulo-ricardo-mansur-fica-em-domiciliar-apos-audiencia-de-custodia"
+  },
+  {
+    "cena": 50,
+    "de": "que vamos contar no próximo vídeo",
+    "para": "que vamos contar em outro vídeo",
+    "fonte": "Agenda do canal: Mesbla 12/1, Mauá 19/1, Mappin 26/1"
+  }
+]
