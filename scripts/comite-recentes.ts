@@ -15,4 +15,10 @@ for (const v of data ?? []) {
   console.log(`  resumo: ${ult?.resumo}`);
   const fatos = (v.checagem as Checagem).problemas?.length ?? 0;
   console.log(`  checagem: ${fatos} problema(s)`);
+  const rf = (v.checagem as Checagem).revisao_final;
+  if (rf) {
+    const { data: gasto } = await db.from("custos").select("provedor, item, usd").eq("video_id", v.id);
+    console.log(`  revisão do Opus: ${rf.correcoes.length} correção(ões), ${rf.correcoes.filter((x) => x.aplicada).length} aplicada(s); custo do vídeo até agora US$ ${(gasto ?? []).reduce((a, x) => a + Number(x.usd), 0).toFixed(2)}`);
+    for (const x of rf.correcoes) console.log(`    [${x.cena}] ${x.aplicada ? "ok" : "não"}: ${x.trecho.slice(0, 120)} => ${x.correcao.slice(0, 120)} (${x.motivo.slice(0, 160)})`);
+  }
 }
