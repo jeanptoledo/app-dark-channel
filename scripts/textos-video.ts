@@ -12,4 +12,5 @@ if (termos) {
   const r = new RegExp(termos, "i");
   const cenas = ((v.roteiro as { cenas?: { narracao: string }[] } | null)?.cenas ?? []).flatMap((c, i) => (r.test(JSON.stringify(c)) ? [i + 1] : []));
   console.log(`TXT achei "${termos}" em: ${[...Object.entries(campos).filter(([, x]) => r.test(JSON.stringify(x) ?? "")).map(([k]) => k), ...cenas.map((c) => `cena ${c}`)].join(", ") || "nada"}`);
+  for (const [i, c] of ((v.roteiro as { cenas?: Record<string, unknown>[] } | null)?.cenas ?? []).entries()) if (r.test(String(c.narracao))) console.log(`TXT cena ${i + 1}: ${String(c.narracao)}`);
 }
