@@ -27,6 +27,13 @@ if (modo === "short") {
   console.log("na frente da fila (só o Short animado):", v.titulo);
   process.exit(0);
 }
+// modo "cenas": depois de corrigir-cenas ou de mudar templates/acervos/<id>.json. Animações, título e capas ficam; só as
+// cenas que mudaram são montadas de novo.
+if (modo === "cenas") {
+  if (!(await refazerAnimacoes(v.id, db, false, 0, true))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
+  console.log("na frente da fila (só as cenas que mudaram):", v.titulo);
+  process.exit(0);
+}
 if (v.status !== "aguardando_ok" || v.youtube_video_id) throw new Error(`status ${v.status}${v.youtube_video_id ? " (já no YouTube)" : ""}: só produzo de novo vídeo pronto e não enviado`);
 // modo "imagens": refaz a pesquisa de imagens reais e guarda animações do Opus, título, capas e Shorts. Só entra na fila
 // em 3 h (ou na próxima rodada manual, que adianta), para não cair numa rodada antiga do worker que esteja em andamento.

@@ -221,7 +221,7 @@ export async function refazer(videoId: string, modo: "roteiro" | "producao", not
  * Refaz só as animações de um vídeo pronto (o Opus desenha as principais), sem mexer em imagens, título, capas e Shorts.
  * Vale para vídeo aguardando OK ou aprovado que ainda não subiu (o envio volta a esperar o OK da versão nova; a data fica).
  */
-export async function refazerAnimacoes(videoId: string, db = supabaseServico(), soShort = false, redesenhar = 0) {
+export async function refazerAnimacoes(videoId: string, db = supabaseServico(), soShort = false, redesenhar = 0, soCenas = false) {
   const { data: v } = await db.from("videos").select("id, canal_id, status, youtube_video_id, metadados").eq("id", videoId).maybeSingle();
   if (!v || v.youtube_video_id || !["aguardando_ok", "publicando"].includes(v.status)) return false;
   await db.from("tarefas").delete().eq("video_id", v.id).eq("tipo", "publicar").eq("status", "pendente");
@@ -230,8 +230,8 @@ export async function refazerAnimacoes(videoId: string, db = supabaseServico(), 
   const troca = redesenhar && shorts ? { shorts: shorts.map((s) => (s.n === redesenhar ? { ...s, animado: undefined } : s)) } : {};
   await db.from("videos").update({
     status: "produzindo",
-    metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, ...troca, ...(soShort ? { manter_htmls: true, so_short: true } : {}) },
-    progresso: { etapa: soShort ? "Na fila para animar um Short" : "Na fila para refazer as animações", pct: null, inicio: new Date().toISOString() },
+    metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, ...troca, ...(soShort || soCenas ? { manter_htmls: true, so_short: soCenas ? undefined : true } : {}) },
+    progresso: { etapa: soCenas ? "Na fila para corrigir algumas cenas" : soShort ? "Na fila para animar um Short" : "Na fila para refazer as animações", pct: null, inicio: new Date().toISOString() },
   }).eq("id", v.id).eq("status", v.status);
   // Na frente da fila: é um ajuste pedido na hora.
   await db.from("tarefas").insert({ tipo: "producao", canal_id: v.canal_id, video_id: v.id, executar_apos: "2000-01-01T00:00:00Z" });
