@@ -53,6 +53,16 @@ export function horarioDoShort(fuso: string, base: Date, dias: number, horarios:
   return opcoes.sort((a, b) => a.usos - b.usos)[0]?.c ?? null;
 }
 
+/**
+ * Quando cada Short sai em relação ao vídeo longo (Jean, 24/12): o animado estreia junto com o vídeo (dias = 0); os outros,
+ * um por dia a partir do dia seguinte. O animado vem primeiro na lista: se o limite de envios cortar a leva, ele já subiu.
+ */
+export function ordemDosShorts<T extends { animado?: boolean }>(shorts: T[]): { short: T; dias: number }[] {
+  const estreia = shorts.find((s) => s.animado);
+  const outros = shorts.filter((s) => s !== estreia);
+  return [...(estreia ? [{ short: estreia, dias: 0 }] : []), ...outros.map((short, i) => ({ short, dias: i + 1 }))];
+}
+
 /** Data local "AAAA-MM-DD" de um instante no fuso. */
 export function diaLocal(fuso: string, instante: Date) {
   const d = new Date(instante.getTime() + deslocamento(fuso, instante));
