@@ -312,6 +312,31 @@ export default async function Video({ params, searchParams }: { params: Promise<
         </section>
       )}
 
+      {checagem?.revisao_final && (
+        <section className="cartao">
+          <h2 className="mb-2 font-semibold">
+            Revisão final (Opus){" "}
+            <span className="text-sm text-suave">
+              {checagem.revisao_final.correcoes.filter((c) => c.aplicada).length} correção(ões), {checagem.revisao_final.duvidas.length} dúvida(s)
+            </span>
+          </h2>
+          <p className="mb-2 text-sm text-suave">{checagem.revisao_final.resumo}</p>
+          <ul className="flex flex-col gap-2 text-sm">
+            {checagem.revisao_final.correcoes.map((c, i) => (
+              <li key={`c${i}`} className="border-l-2 border-linha pl-3">
+                <span className={c.aplicada ? "text-ok" : "text-alerta"}>[cena {c.cena}{c.aplicada ? "" : ", não aplicada"}]</span> “{c.trecho}” → “{c.correcao}”
+                <span className="block text-suave">{c.motivo}</span>
+              </li>
+            ))}
+            {checagem.revisao_final.duvidas.map((d, i) => (
+              <li key={`d${i}`} className="border-l-2 border-linha pl-3">
+                <span className="text-alerta">[cena {d.cena}, para conferir]</span> “{d.trecho}”: {d.duvida}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {checagem && (
         <section className="cartao">
           <h2 className="mb-2 font-semibold">Checagem de fatos {checagem.aprovado ? <span className="text-sm text-ok">sem erro grave</span> : <span className="text-sm text-destaque">com problemas</span>}</h2>

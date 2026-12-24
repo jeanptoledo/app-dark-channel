@@ -116,6 +116,7 @@ export const TemplateSchema = z.object({
         imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
       })
       .default({ ativo: true, ciclos: 5, nota_minima: 7.5, imagens: true }),
+    revisao_final: z.boolean().default(true).describe("O Opus 5.6 confere datas e fatos do roteiro final com a pesquisa e corrige os trechos errados"),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),
 

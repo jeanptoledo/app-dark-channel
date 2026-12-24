@@ -98,7 +98,29 @@ export type Comite = {
   parada?: string;
 };
 
-export type Checagem = z.infer<typeof ChecagemSchema> & { comite?: Comite };
+/** Revisão final do roteiro (Opus): troca só trechos errados e lista as dúvidas que a pesquisa não resolve. */
+export const RevisaoFinalSchema = z.object({
+  correcoes: z.array(
+    z.object({
+      cena: z.number().int().describe("Número da cena, como aparece entre colchetes"),
+      trecho: z.string().describe("Trecho errado, copiado EXATAMENTE da narração da cena (o menor trecho que resolve)"),
+      correcao: z.string().describe("Texto que entra no lugar do trecho, no mesmo tom e pronto para ser narrado"),
+      ano: z.string().describe("Ano correto da cena (só algarismos) se o ano marcado nela também estiver errado; senão vazio"),
+      motivo: z.string().describe("O que estava errado, em uma frase"),
+      prova: z.string().describe("Frase do material de pesquisa que confirma a correção"),
+    }),
+  ),
+  duvidas: z.array(z.object({ cena: z.number().int(), trecho: z.string(), duvida: z.string().describe("Por que parece errado e o que conferir") })).describe("Suspeitas que o material não confirma nem desmente: não são corrigidas, só avisadas"),
+  resumo: z.string(),
+});
+export type RevisaoFinal = {
+  correcoes: (z.infer<typeof RevisaoFinalSchema>["correcoes"][number] & { aplicada: boolean })[];
+  duvidas: z.infer<typeof RevisaoFinalSchema>["duvidas"];
+  resumo: string;
+  custo_usd: number;
+};
+
+export type Checagem = z.infer<typeof ChecagemSchema> & { comite?: Comite; revisao_final?: RevisaoFinal };
 
 export const MetadadosSchema = z.object({
   titulo: z.string().describe("Título final do YouTube, até 70 caracteres"),

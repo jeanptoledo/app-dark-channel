@@ -9,6 +9,8 @@ import {
   MetadadosSchema,
   RoteiroSchema,
   ParecerComiteSchema,
+  RevisaoFinalSchema,
+  type RevisaoFinal,
   type Checagem,
   CenaSchema,
   type Comite,
@@ -251,6 +253,19 @@ export async function escreverRoteiro(
 
   roteiro = melhor!.roteiro;
   let checagem = melhor!.checagem;
+  // Antes do diretor de arte: mapas, linhas do tempo e fichas já nascem com as datas corrigidas.
+  let revisaoFinal: RevisaoFinal | undefined;
+  if (t.qualidade.revisao_final && material.texto) {
+    aviso?.("Revisão final: conferindo datas e fatos com a pesquisa");
+    try {
+      const r = await revisarFinal(t, llm, roteiro, material, checagem);
+      custos.push(r.custo);
+      roteiro = r.roteiro;
+      revisaoFinal = r.revisao;
+    } catch (e) {
+      console.warn(`  revisão final falhou (fica o roteiro do comitê): ${(e as Error).message}`);
+    }
+  }
   if (comite) {
     if (cfg.imagens) {
       aviso?.("Diretor de arte escolhendo as imagens das cenas");
@@ -265,6 +280,7 @@ export async function escreverRoteiro(
     }
     checagem = { ...(checagem ?? { aprovado: true, problemas: [], resumo: "Checagem de fatos desligada." }), comite };
   }
+  if (revisaoFinal) checagem = { ...(checagem ?? { aprovado: true, problemas: [], resumo: "Checagem de fatos desligada." }), revisao_final: revisaoFinal };
   return { roteiro, checagem, custos };
 }
 
@@ -366,6 +382,43 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}
 </roteiro>`;
   const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: ChecagemSchema, maxTokens: 16000 });
   return { checagem: dados, custo };
+}
+
+/**
+ * Revisão final do roteiro pelo Opus: confere datas, nomes, números e causas com o material de pesquisa e troca só o
+ * trecho errado, sem reescrever o texto. O que o material não resolve vira dúvida para o dono do canal decidir.
+ */
+export async function revisarFinal(t: Template, llm: Llm, roteiro: Roteiro, material: Material, checagem: Checagem | null): Promise<{ roteiro: Roteiro; revisao: RevisaoFinal; custo: Custo }> {
+  const prompt = `Você faz a REVISÃO FINAL deste roteiro antes da narração. Confira cada fato: datas, ordem dos acontecimentos, contas de tempo
+("três anos depois"), nomes, cargos, lugares, números e relações de causa.
+
+- "correcoes": só erros que o material de pesquisa abaixo desmente, ou contradições entre duas cenas que o material resolve.
+  Copie o trecho errado exatamente como está na narração e escreva o substituto. Mude o mínimo: não mexa em estilo, ritmo ou opinião.
+  Se o mesmo erro aparece em outra cena, faça uma correção para cada cena.
+- "duvidas": fatos que parecem errados pelo que você sabe, mas que o material não confirma nem desmente. Não invente a correção.
+- Lacunas apresentadas como pergunta, teoria ou lenda estão certas. Se não houver erro, devolva as listas vazias.
+
+<material_de_pesquisa>
+${material.texto}
+</material_de_pesquisa>
+${checagem?.problemas.length ? `\n<suspeitas_do_checador>\n${checagem.problemas.map((p) => `- "${p.trecho}": ${p.problema}`).join("\n")}\n</suspeitas_do_checador>\n` : ""}
+<roteiro titulo="${roteiro.titulo}">
+${roteiro.cenas.map((c, i) => `[${i + 1}]${c.ano ? ` (ano: ${c.ano})` : ""} ${c.narracao}`).join("\n")}
+</roteiro>`;
+  const { dados, custo } = await llm.gerar({ tarefa: "revisor", sistema: sistemaCanal(t), prompt, schema: RevisaoFinalSchema, maxTokens: 32000 });
+  const cenas = roteiro.cenas.map((c) => ({ ...c }));
+  const correcoes = dados.correcoes.map((c) => {
+    const cena = cenas[c.cena - 1];
+    const trecho = c.trecho.trim();
+    // Só troca quando o trecho está na cena uma única vez: na dúvida, fica o aviso no painel.
+    const aplicada = !!cena && !!trecho && !!c.correcao.trim() && cena.narracao.split(trecho).length === 2;
+    if (aplicada) {
+      cena.narracao = cena.narracao.split(trecho).join(c.correcao.trim());
+      if (/^\d{1,4}$/.test(c.ano.trim())) cena.ano = c.ano.trim();
+    }
+    return { ...c, aplicada };
+  });
+  return { roteiro: { ...roteiro, cenas }, revisao: { correcoes, duvidas: dados.duvidas, resumo: dados.resumo, custo_usd: custo.usd }, custo };
 }
 
 function roteiroNumerado(roteiro: Roteiro) {

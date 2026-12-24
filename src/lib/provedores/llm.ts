@@ -5,9 +5,9 @@ import { custoClaude } from "../core/precos";
 import type { Custo } from "../core/tipos";
 
 export type PedidoLlm<T> = {
-  /** "roteiro" = Sonnet 5.5 (escrita); "rapido" = Haiku 5.5 (classificar, checar, SEO); "animador" = Opus 5.6 (animações sob medida, em teste). */
+  /** "roteiro" = Sonnet 5.6 (escrita e comitê); "rapido" = Haiku 5.5 (classificar, checar, SEO); "animador" = Opus 5.6 (animações sob medida); "revisor" = Opus 5.6 (revisão final do roteiro). */
   // maxTokens inclui o raciocínio do modelo (thinking), por isso os limites são folgados.
-  tarefa: "roteiro" | "rapido" | "animador";
+  tarefa: "roteiro" | "rapido" | "animador" | "revisor";
   sistema: string;
   prompt: string;
   /**
@@ -23,11 +23,11 @@ export interface Llm {
   gerar<T>(pedido: PedidoLlm<T>): Promise<{ dados: T; custo: Custo }>;
 }
 
-const MODELOS = { roteiro: "claude-sonnet-5-5", rapido: "claude-haiku-5-5", animador: "claude-opus-5-6" } as const;
+export const MODELOS = { roteiro: "claude-sonnet-5-6", rapido: "claude-haiku-5-5", animador: "claude-opus-5-6", revisor: "claude-opus-5-6" } as const;
 
 /**
  * Claude com saída estruturada (JSON validado pelo schema Zod).
- * No Sonnet 5.5 liga o "fallback" do servidor: se um classificador de segurança recusar um roteiro
+ * No Sonnet e no Opus liga o "fallback" do servidor: se um classificador de segurança recusar um roteiro
  * (temas de crimes históricos podem disparar falso positivo), a própria API tenta de novo em outro modelo.
  */
 export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
@@ -53,10 +53,16 @@ export function llmAnthropic(apiKey = process.env.ANTHROPIC_API_KEY): Llm {
         ...(tarefa !== "rapido" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       }, { timeout: 20 * 60 * 1000 });
       let limite = maxTokens;
+      let repetiu = false;
       let resposta: Awaited<ReturnType<typeof pedir>> | undefined;
       for (;;) {
         try {
           resposta = await pedir(limite);
+          // Raro: a resposta saiu fora do formato pedido (motivo novo do Sonnet 5.6 e do Opus 5.6). Pede de novo uma vez.
+          if ((resposta.stop_reason as string) === "schema_enforcement_failed" && !repetiu) {
+            repetiu = true;
+            continue;
+          }
           if (resposta.stop_reason !== "max_tokens") break;
         } catch (e) {
           if (!/Failed to parse structured output/i.test(String(e))) throw e;

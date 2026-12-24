@@ -12,7 +12,7 @@ export type ConfigBasica = {
   shorts: boolean; qtdShorts: number; horaShorts: string;
   porSemana: number; horario: string;
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
-  comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
+  revisaoFinal: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
   ideias: number; temas: string; vetados: string;
 };
 
@@ -124,6 +124,7 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
         <Liga nome="aprovaPauta" rotulo="Aprovar pautas antes do roteiro" ligado={c.aprovaPauta} />
         <Liga nome="aprovaRoteiro" rotulo="Aprovar roteiro antes da produção" ligado={c.aprovaRoteiro} />
         <Liga nome="checagem" rotulo="Checagem de fatos do roteiro" ligado={c.checagem} />
+        <Liga nome="revisaoFinal" rotulo="Revisão final com o Opus: corrige datas e fatos pela pesquisa" ligado={c.revisaoFinal} />
         <p className="text-xs text-suave">O OK final antes de publicar é sempre obrigatório.</p>
       </Secao>
 

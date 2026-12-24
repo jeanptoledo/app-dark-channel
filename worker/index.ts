@@ -187,6 +187,12 @@ async function tarefaRoteiro(t: Tarefa) {
               (c.parada ? `\n<b>Atenção:</b> ${h(c.parada)}` : "");
           })()
         : "") +
+      ((checagem as Checagem | null)?.revisao_final
+        ? (() => {
+            const r = (checagem as Checagem).revisao_final!;
+            return `\nRevisão final (Opus): ${r.correcoes.filter((c) => c.aplicada).length} correção(ões), ${r.duvidas.length} dúvida(s) para conferir no painel.`;
+          })()
+        : "") +
       `\n\n<i>${h(roteiro.cenas[0]?.narracao ?? "")}</i>`,
     [
       [{ texto: "Ler no painel", url: linkPainel(`/painel/videos/${v.id}`) }],

@@ -61,7 +61,7 @@ Cada provedor fica atrás de um adaptador em `src/lib/provedores/`:
 
 - **Voz**: `elevenlabs`, `openai-compativel` (Kokoro-FastAPI local, grátis, ou OpenAI) ou `teste`.
 - **Imagens**: `cloudflare` (qualquer modelo do Workers AI no formato do FLUX schnell) ou `teste`.
-- **Texto**: Claude Sonnet 5.5 (roteiro) e Haiku 5.5 (checagem e SEO), com saída JSON validada.
+- **Texto**: Claude Sonnet 5.6 (roteiro), Opus 5.6 (revisão final do roteiro e animações principais) e Haiku 5.5 (checagem e SEO), com saída JSON validada.
 
 Para outro provedor, crie uma função com a mesma interface e registre em `src/lib/provedores/index.ts`.
 

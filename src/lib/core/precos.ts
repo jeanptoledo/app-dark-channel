@@ -7,6 +7,7 @@
  */
 export const PRECOS = {
   claude: {
+    "claude-sonnet-5-6": { entrada: 2 / 1e6, saida: 10 / 1e6 },
     "claude-sonnet-5-5": { entrada: 2 / 1e6, saida: 10 / 1e6 },
     "claude-haiku-5-5": { entrada: 0.1 / 1e6, saida: 0.5 / 1e6 },
     "claude-opus-5-5": { entrada: 4 / 1e6, saida: 20 / 1e6 },

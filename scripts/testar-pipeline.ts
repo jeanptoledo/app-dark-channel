@@ -43,6 +43,16 @@ const llm = llmTeste((pedido) => {
   if (s.includes("YouTube Shorts verticais")) {
     return { shorts: [{ cena_inicio: 1, cena_fim: 4, gancho: "Uma colônia inteira sumiu", titulo: "A colônia que desapareceu em 1590", descricao: "O mistério de Roanoke." }] };
   }
+  if (s.includes("Você faz a REVISÃO FINAL")) {
+    return {
+      correcoes: [
+        { cena: 3, trecho: "Três anos antes", correcao: "Só três anos antes", ano: "", motivo: "teste", prova: "Em 1587" },
+        { cena: 2, trecho: "trecho que não existe", correcao: "x", ano: "", motivo: "teste", prova: "" },
+      ],
+      duvidas: [],
+      resumo: "Uma correção.",
+    };
+  }
   if (s.includes("checador")) return { aprovado: true, problemas: [], resumo: "Sem problemas." };
   if (s.includes("metadados")) {
     return {
@@ -74,6 +84,8 @@ const comite = checagem?.comite;
 if (!comite || comite.ciclos.map((c) => c.nota).join(",") !== "7,9" || !comite.aprovado || comite.imagens !== 1 || roteiro.cenas[1].busca !== "Roanoke Island 1590") {
   throw new Error(`Comitê não funcionou como esperado: ${JSON.stringify(comite)}`);
 }
+const rf = checagem?.revisao_final;
+if (!rf || rf.correcoes.map((c) => c.aplicada).join(",") !== "true,false" || !roteiro.cenas[2].narracao.startsWith("Só três anos antes")) throw new Error(`Revisão final não funcionou: ${JSON.stringify(rf)}`);
 console.log(`Comitê: notas ${comite.ciclos.map((c) => c.nota).join(" → ")}, ${comite.imagens} imagem real recomendada`);
 const r = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, (m) => console.log(`- ${m}`));
 console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
