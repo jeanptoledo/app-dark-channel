@@ -11,7 +11,7 @@ const CuradoriaSchema = z.object({
   imagens: z.array(
     z.object({
       nome: z.string().describe("Nome curto e único"),
-      url: z.string().describe('Endereço https, ou "commons:Arquivo.jpg"'),
+      url: z.string().describe('Endereço https, "commons:Arquivo.jpg" ou "arquivo:caminho/no/repositorio.jpg"'),
       credito: z.string().describe("Autor, licença e página, como sai na descrição"),
       usos: z.array(z.object({ cena: z.number().int().min(1), recorte: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional().describe("x, y, largura e altura, de 0 a 1") })),
     }),
@@ -28,6 +28,7 @@ const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/ap
 
 async function baixar(url: string, destino: string) {
   if (await fs.stat(destino).then((s) => s.size > 0, () => false)) return;
+  if (url.startsWith("arquivo:")) return void (await fs.copyFile(url.slice(8), destino));
   const u = url.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(url.slice(8))}?width=2560` : url;
   for (let n = 0; n < 4; n++) {
     const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch(() => null);

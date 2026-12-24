@@ -292,3 +292,10 @@ link do vídeo completo na descrição. Se o YouTube der limite de envios, retom
 - Relatorio (Actions): `agenda-marcar:ID=AAAA-MM-DD;...`, `agenda-organizar`, `playlists-planejar`, `suspender:ID`,
   `segurar:IDs`, `reproduzir:ID`, `reavaliar:IDs`, `reescrever:IDs`, `nova-versao:ID`, `priorizar:ID[:substitui=ID]`,
   `excluir-antiga:ANTIGO=NOVO`.
+
+### Imagens reais escolhidas a dedo
+
+Quando o Commons tem pouca coisa de um tema, dá para escolher fotos de artigos com licença livre (CC BY), da NASA etc.:
+`templates/acervos/<8 primeiros do id do vídeo>.json` lista cada imagem, o crédito e as cenas em que entra (com recorte).
+Elas valem mais que as do acervo e entram também nos Shorts com imagens. Ajudam a achar: `pagina-imagens:URL`,
+`pdf-imagens URL` e `quadros-short:ID:0` (folha de contato do vídeo inteiro) no workflow relatorio. Depois, `reproduzir:ID:short`.

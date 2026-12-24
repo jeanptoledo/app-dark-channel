@@ -38,7 +38,7 @@ const llm = llmTeste((pedido) => {
   }
   if (s.includes("Você conduz o COMITÊ EDITORIAL")) {
     avaliacoes++;
-    const nota = avaliacoes === 1 ? 7 : 9;
+    const nota = avaliacoes === 1 ? 6 : 9;
     return { membros: [{ membro: "Roteirista de retenção", nota, pontos_fortes: "Bom gancho.", melhorias: nota < 8 ? ["[1] Abrir com a palavra no poste."] : [] }], nota_geral: nota, resumo: `Nota ${nota}.`, pode_atingir_meta: true, limite: "", pesquisar_mais: [] };
   }
   if (s.includes("Você é o diretor de arte")) {
@@ -92,7 +92,7 @@ const ideia = { titulo: "Roanoke", pergunta_central: "Para onde foram os colonos
 const { roteiro, checagem } = await escreverRoteiro(t, llm, ideia, material);
 console.log(`Roteiro: ${roteiro.cenas.length} cenas, checagem: ${checagem?.resumo}`);
 const comite = checagem?.comite;
-if (!comite || comite.ciclos.map((c) => c.nota).join(",") !== "7,9" || !comite.aprovado || comite.imagens !== 1 || roteiro.cenas[1].busca !== "Roanoke Island 1590") {
+if (!comite || comite.ciclos.map((c) => c.nota).join(",") !== "6,9" || !comite.aprovado || comite.imagens !== 1 || roteiro.cenas[1].busca !== "Roanoke Island 1590") {
   throw new Error(`Comitê não funcionou como esperado: ${JSON.stringify(comite)}`);
 }
 const rf = checagem?.revisao_final;
