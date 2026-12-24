@@ -1,0 +1,44 @@
+[
+  {
+    "cena": 3,
+    "de": "como um naufrágio sem condenados quase levou",
+    "para": "como um saque com um único condenado quase levou",
+    "fonte": "Richard Graham, Os fundamentos da ruptura de relações diplomáticas entre o Brasil e a Grã-Bretanha em 1863, Revista de História (USP), p. 130, nota 48: https://revistas.usp.br/revhistoria/article/download/121593/118496/226991"
+  },
+  {
+    "cena": 16,
+    "de": "Nenhum condenado. E Londres",
+    "para": "Segundo um historiador, houve um só condenado pelo saque. E Londres",
+    "fonte": "Richard Graham, Os fundamentos da ruptura de relações diplomáticas entre o Brasil e a Grã-Bretanha em 1863, Revista de História (USP), p. 130, nota 48: https://revistas.usp.br/revhistoria/article/download/121593/118496/226991"
+  },
+  {
+    "cena": 32,
+    "de": "Em 1863, Christie envia um ultimato.",
+    "para": "Em dezembro de 1862, Christie envia um ultimato.",
+    "fonte": "Hansard, Câmara dos Comuns, 16/7/1863 (nota de Christie de 5 de dezembro; represálias em 30-31 de dezembro): https://api.parliament.uk/historic-hansard/commons/1863/jul/16/brazil-paper-moved-for"
+  },
+  {
+    "cena": 34,
+    "de": "1863",
+    "para": "1862",
+    "fonte": "Hansard, Câmara dos Comuns, 16/7/1863 (nota de Christie de 5 de dezembro; represálias em 30-31 de dezembro): https://api.parliament.uk/historic-hansard/commons/1863/jul/16/brazil-paper-moved-for"
+  },
+  {
+    "cena": 41,
+    "de": "Dom Pedro Segundo exige então reparação",
+    "para": "Dom Pedro Segundo exige também reparação",
+    "fonte": "Laudo de 18/6/1863 (https://www.infoescola.com/historia-do-brasil/questao-christie/); ruptura \"algumas semanas\" antes de 16/7/1863 (Hansard): a ordem entre os dois não está clara, então o texto não afirma"
+  },
+  {
+    "cena": 42,
+    "de": "Em 1863, o Brasil rompe as relações. Uma fonte diz que elas voltaram em 1865. Outra, em inglês, fala em cinco anos depois, por razões econômicas.",
+    "para": "Ainda em 1863, o Brasil rompe as relações com a Grã-Bretanha. Elas só seriam retomadas em 1865.",
+    "fonte": "Relações rompidas entre 1863 e 1865: https://www.redalyc.org/journal/2850/285063007007/285063007007.pdf"
+  },
+  {
+    "cena": 49,
+    "de": "só um suspeito foi preso, outro fugiu e ninguém foi condenado",
+    "para": "as fontes falam em um só condenado, e outros suspeitos fugiram para o Uruguai",
+    "fonte": "Richard Graham, Os fundamentos da ruptura de relações diplomáticas entre o Brasil e a Grã-Bretanha em 1863, Revista de História (USP), p. 130, nota 48: https://revistas.usp.br/revhistoria/article/download/121593/118496/226991"
+  }
+]
