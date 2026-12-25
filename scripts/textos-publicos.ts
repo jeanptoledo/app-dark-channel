@@ -48,7 +48,7 @@ export async function textosPublicos(arg: string, db: ReturnType<typeof supabase
     const { data: blob, error } = await db.storage.from("capas").download(v.capa_caminho);
     if (!blob) throw new Error(error?.message ?? "capa não encontrada");
     console.log(`TXT capa ${v.capa_caminho} | ${(v.metadados as Meta).texto_capa} | ${v.status}`);
-    for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) console.log(`B64 ${l}`);
+    for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await new Promise((ok) => process.stdout.write(`B64 ${l}\n`, ok)); // espera sair: o process.exit cortaria a imagem
     return;
   }
   const [, nome = "", modo] = arg.split(":");
