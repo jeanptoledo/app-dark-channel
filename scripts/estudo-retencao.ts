@@ -1,0 +1,94 @@
+/**
+ * Estudo de gancho, recompensa e animação. Só leitura.
+ *   comite-estudo:roteiros[:ID,ID]  abertura, final e quantidade de animação dos próximos vídeos
+ *   comite-estudo:canais:@a,@b      mais vistos e menos vistos de cada canal (YouTube Data API) e 3 quadros de cada vídeo
+ *                                   (os quadros públicos que o próprio YouTube gera), em base64 no log
+ * Uso: npx tsx scripts/estudo-retencao.ts roteiros
+ */
+import { execFileSync } from "node:child_process";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { supabaseServico } from "../src/lib/core/banco";
+import type { Checagem, Roteiro } from "../src/lib/core/tipos";
+import { accessToken } from "../src/lib/integracoes/youtube";
+
+const [modo = "", lista = ""] = (process.argv[2] ?? "").trim().split(":");
+const db = supabaseServico();
+const itens = lista.split(",").map((x) => x.trim()).filter(Boolean);
+const imprimir = (x: string) => new Promise((ok) => process.stdout.write(`${x}\n`, ok));
+
+if (modo === "roteiros") {
+  const { data } = await db.from("videos").select("id, titulo, status, publicar_em, roteiro, checagem, metadados").not("roteiro", "is", null).order("publicar_em", { ascending: true });
+  const hoje = new Date().toISOString();
+  for (const v of data ?? []) {
+    if (itens.length ? !itens.some((p) => v.id.startsWith(p)) : !v.publicar_em || v.publicar_em < hoje) continue;
+    const r = v.roteiro as Roteiro;
+    const palavras = r.cenas.map((c) => c.narracao.split(/\s+/).length);
+    const total = palavras.reduce((a, b) => a + b, 0);
+    const animadas = r.cenas.flatMap((c, i) => (c.animacao && c.animacao.tipo !== "ficha" ? [{ i, tipo: c.animacao.tipo }] : []));
+    const opus = Object.keys((v.metadados as { animacoes_sob_medida?: Record<string, unknown> } | null)?.animacoes_sob_medida ?? {}).map((x) => Number(x) + 1);
+    const seg = (i: number) => Math.round((palavras.slice(0, i).reduce((a, b) => a + b, 0) / 155) * 60);
+    const comite = (v.checagem as Checagem | null)?.comite;
+    const ultimo = comite?.ciclos.filter((c) => !(c as { recusada?: boolean }).recusada).at(-1);
+    const ret = ultimo?.membros.find((m) => /reten/i.test(m.membro));
+    await imprimir(`\nEST === ${v.id.slice(0, 8)} ${String(v.publicar_em).slice(0, 10)} ${v.status} | ${v.titulo} | ${r.cenas.length} cenas, ${total} palavras`);
+    await imprimir(`EST animações: ${animadas.map((a) => `[${a.i + 1}@${seg(a.i)}s ${a.tipo}]`).join(" ")} | Opus: ${opus.join(",") || "-"}`);
+    await imprimir(`EST comitê: geral ${ultimo?.nota ?? "-"} | retenção ${ret?.nota ?? "-"} | ${(ret?.melhorias ?? []).slice(0, 4).join(" || ").slice(0, 900)}`);
+    for (const [i, c] of r.cenas.entries()) if (i < 6 || i >= r.cenas.length - 5) await imprimir(`EST [${i + 1}@${seg(i)}s${c.capitulo ? ` ${c.capitulo}` : ""}] ${c.narracao}`);
+  }
+} else if (modo === "canais") {
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const acesso = await accessToken(segredos?.[0]?.youtube_refresh_token as string);
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  const get = async (u: string): Promise<any> => {
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/${u}`, { headers: { authorization: `Bearer ${acesso}` } });
+    const j = await r.json();
+    if (!r.ok) throw new Error(`${r.status} ${j.error?.message ?? ""}`.slice(0, 200));
+    return j;
+  };
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "estudo-"));
+  for (const [k, canal] of itens.entries()) {
+    try {
+      const ch = (await get(`channels?part=statistics,contentDetails,snippet&${canal.startsWith("UC") ? `id=${canal}` : `forHandle=${encodeURIComponent(canal)}`}`)).items?.[0];
+      if (!ch) { await imprimir(`EST ${canal}: não encontrado`); continue; }
+      const ids: string[] = [];
+      let pagina = "";
+      do {
+        const p = await get(`playlistItems?part=contentDetails&playlistId=${ch.contentDetails.relatedPlaylists.uploads}&maxResults=50${pagina ? `&pageToken=${pagina}` : ""}`);
+        ids.push(...p.items.map((x: { contentDetails: { videoId: string } }) => x.contentDetails.videoId));
+        pagina = p.nextPageToken ?? "";
+      } while (pagina && ids.length < 300);
+      const vs: { id: string; titulo: string; data: string; seg: number; views: number; likes: number; com: number }[] = [];
+      for (let i = 0; i < ids.length; i += 50) {
+        for (const x of (await get(`videos?part=statistics,contentDetails,snippet&id=${ids.slice(i, i + 50).join(",")}`)).items) {
+          const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(x.contentDetails.duration) ?? [];
+          vs.push({ id: x.id, titulo: x.snippet.title, data: x.snippet.publishedAt.slice(0, 10), seg: Number(m[2] ?? 0) * 3600 + Number(m[3] ?? 0) * 60 + Number(m[4] ?? 0), views: Number(x.statistics.viewCount ?? 0), likes: Number(x.statistics.likeCount ?? 0), com: Number(x.statistics.commentCount ?? 0) });
+        }
+      }
+      // Vídeos longos com 14 dias ou mais no ar, para comparar views de igual para igual.
+      const limite = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+      const longos = vs.filter((v) => v.seg > 180 && v.data <= limite).sort((a, b) => b.views - a.views);
+      const med = longos[Math.floor(longos.length / 2)]?.views ?? 0;
+      await imprimir(`\nEST === ${k + 1} ${ch.snippet.title} | ${ch.statistics.subscriberCount} inscritos | ${vs.length} vídeos lidos, ${longos.length} longos | mediana ${med}`);
+      const escolhidos = longos.length > 12 ? [...longos.slice(0, 6), ...longos.slice(-6)] : longos;
+      const quadros: string[] = [];
+      for (const [n, v] of escolhidos.entries()) {
+        await imprimir(`EST ${k + 1}.${n + 1} ${v.id} ${v.data} ${Math.floor(v.seg / 60)}min${v.seg % 60} views ${v.views} likes ${v.likes} com ${v.com} | ${v.titulo}`);
+        for (const q of [1, 2, 3]) {
+          const f = path.join(dir, `${k}-${String(quadros.length).padStart(3, "0")}.jpg`);
+          const r = await fetch(`https://i.ytimg.com/vi/${v.id}/hq${q}.jpg`);
+          if (r.ok) await fs.writeFile(f, Buffer.from(await r.arrayBuffer()));
+          else execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=gray:s=480x360", "-frames:v", "1", f]);
+          quadros.push(f);
+        }
+      }
+      if (!quadros.length) continue;
+      const folha = path.join(dir, `folha-${k}.jpg`);
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, `${k}-%03d.jpg`), "-vf", `crop=iw:ih*0.75,scale=320:180,tile=6x${Math.ceil(quadros.length / 6)}`, "-frames:v", "1", "-q:v", "5", folha]);
+      for (const l of (await fs.readFile(folha)).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`B64-${k + 1} ${l}`);
+    } catch (e) {
+      await imprimir(`EST ${canal}: erro ${e instanceof Error ? e.message : e}`);
+    }
+  }
+} else throw new Error("use roteiros[:ID,ID] ou canais:@a,@b");
