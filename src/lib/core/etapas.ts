@@ -673,12 +673,15 @@ ${NOMES_EMOCOES.map((e) => `- "${e}": ${EMOCOES[e]}`).join("\n")}
 - Use pelo menos 4 emoções diferentes no vídeo, se a história permitir. "revelacao" é rara: só nas viradas de verdade (1 a 3 no vídeo).
 - O gancho costuma ser suspense. A última cena, que conversa com o público, é calma.
 
-Devolva exatamente ${roteiro.cenas.length} itens, na ordem das cenas.
+Devolva os trechos em ordem: a cena onde cada um começa (o primeiro começa na 1; o vídeo tem ${roteiro.cenas.length} cenas) e a emoção.
 
 ${roteiro.cenas.map((c, i) => `[${i + 1}]${c.capitulo ? ` (${c.capitulo})` : ""} ${c.narracao}`).join("\n")}`;
-  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: z.object({ emocoes: z.array(z.enum(NOMES_EMOCOES)) }), maxTokens: 8000 });
-  if (dados.emocoes.length !== roteiro.cenas.length) throw new Error(`vieram ${dados.emocoes.length} emoções para ${roteiro.cenas.length} cenas`);
-  return { emocoes: dados.emocoes, custo };
+  const schema = z.object({ trechos: z.array(z.object({ cena_inicio: z.number().int(), emocao: z.enum(NOMES_EMOCOES) })) });
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema, maxTokens: 8000 });
+  const trechos = dados.trechos.filter((x) => x.cena_inicio >= 1 && x.cena_inicio <= roteiro.cenas.length).sort((x, y) => x.cena_inicio - y.cena_inicio);
+  if (!trechos.length) throw new Error("nenhum trecho válido");
+  const emocoes = roteiro.cenas.map((_, i) => trechos.findLast((x) => x.cena_inicio <= i + 1)?.emocao ?? trechos[0].emocao);
+  return { emocoes, custo };
 }
 
 const LONGA = (a?: Animacao) => !!a && a.tipo !== "ficha";
