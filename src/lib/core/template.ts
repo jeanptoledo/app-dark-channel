@@ -123,6 +123,14 @@ export const TemplateSchema = z.object({
         imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
       })
       .default({ ativo: true, ciclos: 5, nota_minima: 7, esqueleto: true, imagens: true }),
+    licoes: z
+      .object({
+        pauta: z.array(z.string()).default([]).describe("Pesam nas ideias novas e na nota de views do comitê de pautas"),
+        plano: z.array(z.string()).default([]).describe("Pesam no esqueleto do vídeo: abertura, capítulos e final"),
+        titulo: z.array(z.string()).default([]).describe("Pesam no título e no texto da capa"),
+      })
+      .default({ pauta: [], plano: [], titulo: [] })
+      .describe("O que os números do canal e dos concorrentes ensinaram. São sinais, não regras: mude quando os números mudarem"),
     revisao_final: z.boolean().default(true).describe("O Opus 5.6 confere datas e fatos do roteiro final com a pesquisa e corrige os trechos errados"),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),

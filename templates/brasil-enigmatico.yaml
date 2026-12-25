@@ -131,6 +131,20 @@ qualidade:
   exigir_fontes: true
   checagem_de_fatos: true
   conteudo_sintetico: true
+  # Lições dos números (estudo dos concorrentes, 25/12/2026). Pistas com peso, não regras: o painel (Canais) edita a cópia do canal.
+  licoes:
+    pauta:
+      - Contar por uma pessoa de destino marcante (exílio, traição, desaparecimento, queda), ligada a uma cidade ou estado que existe hoje. Só o lugar, sem pessoa nem conflito, não basta.
+      - Partir de um "por que" que muito brasileiro já se fez, sobre a língua, a comida, os costumes ou os nomes dos lugares.
+      - Assunto de escola (Independência, Tiradentes, abolição) só entra com uma pergunta que a escola não responde.
+    plano:
+      - Abrir pelo mistério ou pelo conflito, nunca pela biografia ou pelo contexto da época.
+      - Mostrar o que o espectador ainda pode ver hoje, como a cidade, a ruína, o objeto no museu ou o nome da rua.
+      - Fazer sentir a situação das pessoas (frio, fome, medo, cansaço) quando o material registra isso.
+    titulo:
+      - Dizer quem ou qual conflito, junto do lugar quando ele ajuda. Lugar sozinho rende pouco.
+      - Evitar palavras vagas que servem para qualquer vídeo, como "segredo", "verdade oculta" e "mistério", sem dizer qual é.
+      - Se a pauta nasce de um "por que" que todo mundo já se fez, o título é essa pergunta.
 
 agenda:
   videos_por_semana: 3

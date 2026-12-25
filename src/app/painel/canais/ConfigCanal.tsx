@@ -14,6 +14,7 @@ export type ConfigBasica = {
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
   revisaoFinal: boolean; pesquisaFunda: boolean; esqueleto: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
   ideias: number; temas: string; vetados: string;
+  licoesPauta: string; licoesPlano: string; licoesTitulo: string;
 };
 
 function Secao({ titulo, children }: { titulo: string; children: React.ReactNode }) {
@@ -144,6 +145,13 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
         <Campo rotulo="Pautas por rodada"><input name="ideias" type="number" min={1} max={30} defaultValue={c.ideias} className="campo w-28" /></Campo>
         <Campo rotulo="Temas do canal" dica="Um por linha."><textarea name="temas" defaultValue={c.temas} rows={5} className="campo text-sm" /></Campo>
         <Campo rotulo="Assuntos proibidos" dica="Um por linha."><textarea name="vetados" defaultValue={c.vetados} rows={3} className="campo text-sm" /></Campo>
+      </Secao>
+
+      <Secao titulo="O que aprendemos com os números">
+        <p className="text-xs text-suave">Uma lição por linha. São pistas que pesam na avaliação, não regras. Apague ou troque quando os números mostrarem outra coisa; vale a partir do próximo vídeo.</p>
+        <Campo rotulo="Na escolha da pauta" dica="Somam ou tiram no máximo 1,5 ponto da nota de views."><textarea name="licoesPauta" defaultValue={c.licoesPauta} rows={6} className="campo text-sm" /></Campo>
+        <Campo rotulo="Na abertura e no plano do vídeo"><textarea name="licoesPlano" defaultValue={c.licoesPlano} rows={5} className="campo text-sm" /></Campo>
+        <Campo rotulo="No título e na capa"><textarea name="licoesTitulo" defaultValue={c.licoesTitulo} rows={5} className="campo text-sm" /></Campo>
       </Secao>
 
       <div className="sticky bottom-2 flex items-center gap-3">

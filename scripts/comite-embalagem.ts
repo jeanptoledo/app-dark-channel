@@ -77,7 +77,7 @@ const prompt = `Você conduz o COMITÊ DE EMBALAGEM (título + texto da miniatur
   Ex.: um vídeo sobre a origem de "para inglês ver" precisa ter "para inglês ver" no título.
 - Historiador: o título promete só o que o vídeo entrega? Nada de sensacionalismo falso.
 Regra de título do canal: ${tp.seo.modelo_titulo}
-Para cada vídeo dê notas, aponte o principal problema e sugira título e capa melhores (mantenha o atual quando já for ótimo).
+${tp.qualidade.licoes.titulo.length ? `Sinais de audiência (pistas, não regras):\n${tp.qualidade.licoes.titulo.map((l) => `- ${l}`).join("\n")}\n` : ""}Para cada vídeo dê notas, aponte o principal problema e sugira título e capa melhores (mantenha o atual quando já for ótimo).
 Views só existem para vídeos públicos e o canal é novo (poucos dias): use como sinal fraco.
 
 ${lista.map((v, n) => {

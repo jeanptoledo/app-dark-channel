@@ -46,6 +46,17 @@ O conteúdo precisa ser original, pesquisado e honesto: nada de inventar fatos, 
 Quando algo for teoria ou lenda, diga isso explicitamente.`;
 }
 
+/** Lições de audiência editáveis em Canais. Entram como sinal com peso, abaixo dos fatos e das regras do canal; vazio = nada muda. */
+function blocoLicoes(t: Template, etapa: keyof Template["qualidade"]["licoes"], comoPesar: string) {
+  const itens = t.qualidade.licoes[etapa];
+  if (!itens.length) return "";
+  return `
+Sinais de audiência (aprendidos com o canal e com canais parecidos; são pistas, não regras):
+${lista(itens)}
+${comoPesar} Um caso forte que foge deles continua forte. Nunca force um sinal que os fatos não sustentam.
+`;
+}
+
 // ---------------------------------------------------------------- 1. Pauta
 
 export async function gerarIdeias(t: Template, llm: Llm, jaFeitos: string[]): Promise<{ ideias: Ideia[]; custos: Custo[] }> {
@@ -56,7 +67,7 @@ ${lista(t.pauta.temas)}
 
 Critérios de uma boa pauta:
 ${lista(t.pauta.criterios)}
-
+${blocoLicoes(t, "pauta", "Prefira pautas que atendam a pelo menos um sinal, variando o assunto dentro da rodada.")}
 Proibido:
 ${lista(t.pauta.vetados)}
 
@@ -103,7 +114,7 @@ export async function avaliarPautas(
   com fatos novos a cada cena? Considere só artigos que são de fato sobre o assunto (ignore homônimos e temas vizinhos).
   Um vídeo deste tamanho precisa de uns ${minimo} caracteres de material relevante; com menos, o roteiro enche linguiça,
   repete contexto e não passa de nota 7 no comitê de roteiro. Nota "profundidade" de 0 a 10.
-Se der para melhorar o título sem prometer o que não é fato, melhore. Avalie todas as pautas.
+${blocoLicoes(t, "pauta", 'Use-os só na nota "views", somando ou tirando no máximo 1,5 ponto, e cite no parecer o sinal que pesou.')}${blocoLicoes(t, "titulo", "Use-os ao melhorar o título.")}Se der para melhorar o título sem prometer o que não é fato, melhore. Avalie todas as pautas.
 
 ${ideias
   .map((i, n) => {
@@ -424,7 +435,7 @@ ${pauta}
 - "duracao_minutos": entre ${Math.ceil(alvo * 0.6)} e ${alvo}. Conte os fatos bons que o material tem: cada cena de ${t.formato.segundos_por_cena} segundos precisa de um fato novo.
   Pouco material = vídeo mais curto, sem enrolação.
 - Use só fatos do material. Quando as fontes discordam, mostre a contradição: ela é parte da história.
-
+${blocoLicoes(t, "plano", "Aproveite os que o material permitir.")}
 <material_de_pesquisa>
 `;
   const regrasComite = `Você é o COMITÊ EDITORIAL do canal (historiador, roteirista de retenção e editor). Avalie o PLANO de um vídeo, antes da escrita.
@@ -437,7 +448,7 @@ Notas de 0 a 10, exigentes (7 = pronto para escrever; 9 = excelente):
 - "fatos": datas, nomes e causas batem com o material? A duração pedida cabe nos fatos que existem?
 Em "melhorias", diga exatamente o que trocar (qual fato abre, o que muda de lugar, como termina), citando fatos do material.
 "aprovado": true quando nenhuma nota fica abaixo de 7 e não há erro de fato.
-
+${blocoLicoes(t, "plano", 'Quando o material permite e o plano ignorou um sinal, peça em "melhorias"; isso sozinho não reprova o plano.')}
 <material_de_pesquisa>
 `;
   const media = (p: ParecerEsqueleto) => (p.notas.gancho + p.notas.ordem + p.notas.final + p.notas.fatos) / 4;
@@ -718,7 +729,7 @@ Regras do comitê de embalagem (aprendidas com o canal):
 - Evite "O que aconteceu com...?" genérico: use o gancho mais estranho da história.
 - Até 60 caracteres. Não prometa mais que o vídeo prova ("inventou", "não existe", "ninguém respondeu" só se for fato).
 - Quando houver duelo de versões ou nomes (Florence x Daguerre, Amazonas ou Orinoco), use o duelo na capa.
-Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
+${blocoLicoes(t, "titulo", "O nome que o público busca vem primeiro.")}Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
 (título "O que aconteceu com Percy Fawcett?" → capa "A expedição que sumiu"); a última palavra é a da curiosidade. Estilo visual da capa: ${t.capa.estilo.trim()}
 
 ${blocoCapitulos ? "Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir. NÃO escreva capítulos (eles são acrescentados depois)." : `Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.

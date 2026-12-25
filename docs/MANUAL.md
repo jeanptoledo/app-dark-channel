@@ -173,6 +173,17 @@ sem erro grave de fatos, depois a de maior nota. No fim, o diretor de arte escol
 - Onde configurar: Canais, seção "Comitê editorial do roteiro" (ligar/desligar, ciclos, nota para aprovar, diretor de arte).
 - Custo: cerca de US$ 0,15 por ciclo (Sonnet) e uns US$ 0,05 do diretor de arte. O roteiro leva de 5 a 15 minutos.
 
+## O que aprendemos com os números (lições de audiência)
+
+Canais → **O que aprendemos com os números** guarda três listas, uma lição por linha: pauta, plano do vídeo e título/capa. Elas
+entram nos pedidos ao comitê como pistas com peso, nunca como regra, e abaixo dos fatos. Na pauta, somam ou tiram no máximo
+1,5 ponto da nota de views. Não mudam a nota do roteiro, para não causar reescritas a mais. Lista vazia = nada muda.
+
+- As primeiras vieram do estudo dos concorrentes (25/12/2026). Para corrigir a rota, edite a linha e salve: vale para as próximas
+  pautas e roteiros. Vídeos prontos e remontagens mantêm título, descrição e tags.
+- `relatorio` → `licoes:ver`, `licoes:aplicar` (copia as do YAML, trocando as do canal) e `licoes:comparar:NOME` (comitê de
+  pautas sem e com as lições, com um plano de exemplo; não grava pauta nem roteiro).
+
 ## Prévia antes do YouTube
 
 O vídeo pronto não sobe mais direto ao YouTube. O worker gera uma prévia leve (360p ou 480p, até 45 MB) e guarda no

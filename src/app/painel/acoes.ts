@@ -144,7 +144,7 @@ export async function salvarConfiguracoes(canalId: string, _: string | null, for
   t.shorts = { ...(t.shorts ?? {}), ativo: liga("shorts"), quantidade: num("qtdShorts"), horarios: horarios.length ? horarios : undefined };
   t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
   t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
-  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), esqueleto: liga("esqueleto"), imagens: liga("arte") } };
+  t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), licoes: { pauta: linhas("licoesPauta"), plano: linhas("licoesPlano"), titulo: linhas("licoesTitulo") }, comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), esqueleto: liga("esqueleto"), imagens: liga("arte") } };
   t.pauta = { ...t.pauta, pesquisa_funda: liga("pesquisaFunda"), ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };
   try {
     const valido = validarTemplate(t);
