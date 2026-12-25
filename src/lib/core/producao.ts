@@ -9,7 +9,7 @@ import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
 import type { Emocao } from "./climas";
-import { comporTrilha, escolherClima } from "./trilha";
+import { juntarCurtos, comporTrilha, escolherClima } from "./trilha";
 import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
@@ -478,7 +478,7 @@ export async function produzirVideo(
     }
   }
   const inicioDeCapitulo = new Set(comCapitulos ? inicioCap.map((c) => c.i) : []);
-  const trechos = roteiro.cenas.flatMap((_, i) => (i === 0 || inicioDeCapitulo.has(i) || emocoes?.lista[i] !== emocoes?.lista[i - 1] ? [{ ini: Number(comecos[i].toFixed(2)), emocao: emocoes?.lista[i] ?? ("calmo" as Emocao) }] : []));
+  const trechos = juntarCurtos(roteiro.cenas.flatMap((_, i) => (i === 0 || inicioDeCapitulo.has(i) || emocoes?.lista[i] !== emocoes?.lista[i - 1] ? [{ ini: Number(comecos[i].toFixed(2)), emocao: emocoes?.lista[i] ?? ("calmo" as Emocao) }] : [])), fala);
   const musica = await escolherMusica(t, roteiro.titulo, pasta, fala, finalSeg, trechos);
   if (emocoes) console.log(`  música por cena: ${trechos.map((x) => `${Math.floor(x.ini / 60)}:${String(Math.floor(x.ini % 60)).padStart(2, "0")} ${x.emocao}`).join(", ")}`);
   if (musica) progresso(`Vídeo final (trilha: ${path.basename(musica)})`, 81);

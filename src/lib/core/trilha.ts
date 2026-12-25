@@ -301,12 +301,8 @@ export async function comporTrilha(p: PedidoTrilha, destino: string) {
   const total = p.fala + p.final + 1;
   const z = new Mesa(Math.ceil(total * TAXA), sorte);
   // Trecho de menos de 6 s se junta ao anterior: música que troca a cada frase cansa.
-  const trechos: PedidoTrilha["trechos"] = [];
-  for (const x of p.trechos.length ? p.trechos : [{ ini: 0, emocao: "calmo" as Emocao }]) {
-    const ini = trechos.length ? x.ini : 0;
-    if (ini > p.fala - 6 || (trechos.length && ini - trechos[trechos.length - 1].ini < 6)) continue;
-    trechos.push({ ini, emocao: x.emocao });
-  }
+  // Trecho de menos de 6 s se junta ao anterior: música que troca a cada frase cansa.
+  const trechos = juntarCurtos(p.trechos, p.fala);
   const giro = Math.floor(sorte() * ciclos.length);
   trechos.forEach(({ ini, emocao }, n) => {
     const fim = trechos[n + 1]?.ini ?? p.fala;
@@ -366,4 +362,11 @@ export function escolherClima(titulo: string, vizinhos: string[], usados: string
   const vezes = (c: string) => usados.filter((u) => u === c).length;
   const s = sorteador(titulo);
   return (livres.length ? livres : NOMES_CLIMAS).map((c) => ({ c, n: vezes(c), d: s() })).sort((a, b) => a.n - b.n || a.d - b.d)[0].c;
+}
+
+/** Trecho com menos de 6 s não muda a música: continua a do anterior (no começo, vale a do seguinte). */
+export function juntarCurtos(trechos: PedidoTrilha["trechos"], fala: number): PedidoTrilha["trechos"] {
+  const longos = trechos.filter((x, i) => (trechos[i + 1]?.ini ?? fala) - x.ini >= 6);
+  if (!longos.length) return [{ ini: 0, emocao: trechos[0]?.emocao ?? "calmo" }];
+  return longos.map((x, i) => (i ? x : { ...x, ini: 0 }));
 }
