@@ -3,12 +3,14 @@
  * Também troca o título de um vídeo no YouTube sem mexer em status/agenda.
  * Uso: npx tsx scripts/comite-embalagem.ts analisar
  *      npx tsx scripts/comite-embalagem.ts "titulo:193129f4=Novo título"
+ *      npx tsx scripts/comite-embalagem.ts textos-ver | "textos:<arquivo>[:aplicar]" (ver scripts/textos-publicos.ts)
  */
 import { z } from "zod";
 import { supabaseServico } from "../src/lib/core/banco";
 import { validarTemplate } from "../src/lib/core/template";
 import { accessToken } from "../src/lib/integracoes/youtube";
 import { llmAnthropic } from "../src/lib/provedores/llm";
+import { textosPublicos } from "./textos-publicos";
 
 const arg = process.argv[2] ?? "analisar";
 const db = supabaseServico();
@@ -42,6 +44,11 @@ if (arg.startsWith("titulo:")) {
     await db.from("videos").update({ metadados: { ...(v.metadados as object), titulo: novo } }).eq("id", v.id);
     console.log("app atualizado", p);
   }
+  process.exit(0);
+}
+
+if (arg.startsWith("textos")) {
+  await textosPublicos(arg, db, canal.id, yt);
   process.exit(0);
 }
 

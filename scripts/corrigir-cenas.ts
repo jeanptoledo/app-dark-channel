@@ -6,15 +6,18 @@
  * Correções em templates/correcoes/<8 primeiros do id>.json: [{ "cena": 32, "de": "trecho atual", "para": "trecho novo", "fonte": "https://..." }]
  * "de" vale para a narração e para os textos da animação da cena, e precisa existir exatamente como está no roteiro.
  * Uso: npx tsx scripts/corrigir-cenas.ts 0841a83d[:aplicar]   (sem "aplicar", só mostra o que mudaria)
+ *   0841a83d:retencao[:aplicar] usa templates/correcoes/0841a83d.retencao.json; no workflow, "ID,ID:retencao" faz vários vídeos
  */
 import fs from "node:fs/promises";
 import { z } from "zod";
 import { supabaseServico } from "../src/lib/core/banco";
 import type { Roteiro } from "../src/lib/core/tipos";
 
-const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
+const [p = "", ...resto] = (process.argv[2] ?? "").trim().split(":");
+const modo = resto.at(-1) ?? "";
+const lote = resto[0] && resto[0] !== "aplicar" ? `.${resto[0].replace(/[^\w-]/g, "")}` : "";
 if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
-const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), mesmo_som: z.boolean().optional().describe("só muda a escrita (ágil no lugar de ajil): o áudio gravado continua valendo"), desenho: z.array(z.tuple([z.string().min(1), z.string()])).optional().describe("trocas só no desenho do Opus da cena"), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.json`, "utf8")));
+const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), mesmo_som: z.boolean().optional().describe("só muda a escrita (ágil no lugar de ajil): o áudio gravado continua valendo"), desenho: z.array(z.tuple([z.string().min(1), z.string()])).optional().describe("trocas só no desenho do Opus da cena"), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}${lote}.json`, "utf8")));
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];

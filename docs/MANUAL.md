@@ -342,3 +342,14 @@ Para corrigir só a escrita (o áudio é igual: "ajil" vira "ágil"), ponha `"me
 **Abertura com o mistério (teste, só no Raposo Tavares):** `templates/aberturas/<id8>.json` diz o trecho, a frase gravada só para o Short e a imagem do primeiro quadro; `abertura-short:ID:aplicar` grava, e o Short é desenhado na próxima montagem. Os outros vídeos seguem no formato atual.
 
 **Ortografia:** o app revisa sozinho os textos do roteiro (narração, que vira legenda, e telas) e de cada desenho do Opus: ortografia atual até em citação de época e nada de indicação de pronúncia. Só aceita troca de grafia (mesmo número de palavras, mesmos números). Para vídeos já prontos, o relatório `textos-tela:ID[,ID2]:revisar` só aponta.
+
+## Trocar título, descrição e tags de vídeos que ainda vão estrear
+
+Os textos ficam em `templates/textos/<arquivo>.yaml`. No GitHub, workflow **relatorio**:
+
+- `embalagem:textos-ver`: lista os textos atuais.
+- `embalagem:textos:<arquivo>`: mostra o antes e o depois, sem mudar nada.
+- `embalagem:textos:<arquivo>:aplicar`: troca no app e, se o vídeo já subiu, também no YouTube. Não refaz vídeo nem mexe em capa, data ou aprovação.
+
+Se um vídeo for refeito com imagens novas ou cenas corrigidas, a descrição é escrita de novo: aplique o arquivo outra vez.
+Para mudar só a data de uma pauta que ainda não virou vídeo: `pautas-arquivo:data:Aleijadinho=2027-01-20`.
