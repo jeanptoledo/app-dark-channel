@@ -22,7 +22,7 @@ const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
-if (v.youtube_video_id || !["aguardando_ok", "publicando"].includes(v.status)) throw new Error(`status ${v.status}: só corrijo vídeo pronto e ainda não enviado`);
+if (v.youtube_video_id || !["aguardando_roteiro", "aguardando_ok", "publicando"].includes(v.status)) throw new Error(`status ${v.status}: só corrijo roteiro pronto ou vídeo ainda não enviado`);
 
 const roteiro = v.roteiro as Roteiro;
 const meta = (v.metadados ?? {}) as Record<string, unknown>;
@@ -80,7 +80,7 @@ for (const c of correcoes) {
 if (modo !== "aplicar") console.log("COR só conferência; nada foi gravado");
 else if (faltam) throw new Error(`${faltam} trecho(s) não encontrados; nada foi gravado`);
 else {
-  const { error } = await db.from("videos").update({ roteiro, metadados: { ...meta, ...(meta.animacoes_sob_medida ? { animacoes_sob_medida: desenhos } : {}), regravar: [...regravar].sort((a, b) => a - b) } }).eq("id", v.id).eq("status", v.status);
+  const { error } = await db.from("videos").update(v.status === "aguardando_roteiro" ? { roteiro } : { roteiro, metadados: { ...meta, ...(meta.animacoes_sob_medida ? { animacoes_sob_medida: desenhos } : {}), regravar: [...regravar].sort((a, b) => a - b) } }).eq("id", v.id).eq("status", v.status);
   if (error) throw new Error(error.message);
   console.log(`COR gravado: ${v.titulo} | regravar na próxima montagem: ${[...regravar].map((i) => i + 1).join(", ") || "nenhuma"}`);
 }
