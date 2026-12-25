@@ -8,6 +8,7 @@ import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAc
 import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
+import { comporTrilha, escolherClima } from "./trilha";
 import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
@@ -391,6 +392,7 @@ export async function produzirVideo(
 
   // Cada clipe já sai pronto (imagem, textos e legenda) e fica guardado com a assinatura de tudo o que entrou nele.
   // Numa correção, só as cenas com assinatura diferente são montadas de novo; as outras entram como estão.
+  const finalSeg = Math.round(t.visual.final_segundos * FPS) / FPS;
   const passoClipe = faixa(56, 80, "Montagem das cenas");
   const refeitas: number[] = [];
   const chaves: string[] = [];
@@ -400,7 +402,8 @@ export async function produzirVideo(
     const f = path.join(pasta, `${nome}.mp4`);
     const animado = animados.get(i);
     const animacao = animacoes.get(i);
-    const segundos = animacao ? animacao.segundos : duracoes[i];
+    const final = i + (animacao ? longas.find((x) => x.i === i)!.k : 1) >= n ? finalSeg : 0;
+    const segundos = (animacao ? animacao.segundos : duracoes[i]) + final;
     let legenda: string | undefined;
     let textoLegenda = "";
     if (blocos.length) {
@@ -422,14 +425,15 @@ export async function produzirVideo(
       JSON.stringify({
         v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), segundos: segundos.toFixed(4),
         largura, altura, i: i % 4, movimento: parada ? "nenhum" : t.visual.movimento, letreiro: letreiros.get(i), linha: linhas.get(i), ficha: fichas.get(i), acabamento, legenda: textoLegenda,
+        ...(final ? { final } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
       }),
     );
     chaves[i] = chave;
     if (!(await existe(f)) || (await fs.readFile(`${f}.chave`, "utf8").catch(() => "")) !== chave) {
       await fs.rm(`${f}.chave`, { force: true });
-      if (animacao) await clipeDeVideo(animacao.arquivo, animacao.segundos, f, largura, altura, letreiros.get(i), undefined, undefined, undefined, legenda);
-      else if (animado) await clipeDeVideo(animado, duracoes[i], f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda);
-      else await clipeDaCena(img, duracoes[i], f, largura, altura, i, parada ? "nenhum" : t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda);
+      if (animacao) await clipeDeVideo(animacao.arquivo, segundos, f, largura, altura, letreiros.get(i), undefined, undefined, undefined, legenda, final);
+      else if (animado) await clipeDeVideo(animado, segundos, f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);
+      else await clipeDaCena(img, segundos, f, largura, altura, i, parada ? "nenhum" : t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);
       // A assinatura só é gravada depois do clipe inteiro: rodada interrompida no meio não deixa clipe quebrado valendo.
       await fs.writeFile(`${f}.chave`, chave);
       refeitas.push(i);
@@ -444,8 +448,11 @@ export async function produzirVideo(
   const narracao = path.join(pasta, "narracao.wav");
   progresso("Vídeo final (música e legendas)", 80);
   const video = path.join(pasta, "final.mp4");
-  const total = duracoes.reduce((a, b) => a + b, 0);
-  const musica = await escolherMusica(t, roteiro.titulo, pasta, total);
+  const fala = duracoes.reduce((a, b) => a + b, 0);
+  const total = fala + finalSeg;
+  const comecos: number[] = [];
+  duracoes.reduce((acc, d) => (comecos.push(acc), acc + d), 0);
+  const musica = await escolherMusica(t, roteiro.titulo, pasta, fala, finalSeg, comCapitulos ? inicioCap.map((c) => comecos[c.i]) : []);
   if (musica) progresso(`Vídeo final (trilha: ${path.basename(musica)})`, 81);
   let efeitos: string | undefined;
   if (comCapitulos) {
@@ -466,8 +473,8 @@ export async function produzirVideo(
   if (!finalIgual) {
     await fs.rm(`${video}.chave`, { force: true });
     await concatenar(clipes, videoMudo);
-    await juntarAudios(audios, narracao, duracoes);
-    await montarFinal({ video: videoMudo, narracao, destino: video, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos, copiarVideo: true });
+    await juntarAudios(audios, narracao, duracoes.map((d, i) => (i === n - 1 ? d + finalSeg : d)));
+    await montarFinal({ video: videoMudo, narracao, destino: video, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos, copiarVideo: true, final: finalSeg });
     await fs.writeFile(`${video}.chave`, chaveFinal);
     for (const x of [videoMudo, narracao]) await fs.rm(x, { force: true });
   }
@@ -513,7 +520,7 @@ export async function produzirVideo(
     lista: [...new Set(origens.filter(Boolean))].slice(0, 120),
   };
   const animacoesSobMedida = Object.fromEntries(sobMedida);
-  return { video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: duracoes.reduce((a, b) => a + b, 0), custos, refeitas, finalIgual };
+  return { video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: total, custos, refeitas, finalIgual };
 }
 
 /**
@@ -532,7 +539,7 @@ export async function fundosDasCapas(pasta: string, n: number, fundoCapa: string
 }
 
 /** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */
-export async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number): Promise<string | undefined> {
+export async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number, final = 0, capitulos: number[] = []): Promise<string | undefined> {
   if (t.visual.musica) {
     const alvo = path.resolve(t.visual.musica);
     const info = await fs.stat(alvo).catch(() => null);
@@ -547,6 +554,14 @@ export async function escolherMusica(t: Template, titulo: string, pasta: string,
     }
   }
   if (!t.visual.musica_sintetica) return undefined;
+  if (t.visual.trilha !== "antiga") {
+    const clima = t.visual.trilha === "auto" ? escolherClima(titulo, [], []) : t.visual.trilha;
+    const pedido = { clima, semente: titulo, fala: duracao, final, capitulos };
+    // O nome muda com o clima, a duração e os capítulos: trilha diferente nunca reaproveita o arquivo (nem o final.mp4) antigo.
+    const nova = path.join(pasta, `trilha-v3-${clima}-${resumo(JSON.stringify(pedido)).slice(0, 10)}.mp3`);
+    if (!(await fs.stat(nova).then((s) => s.size > 0, () => false))) await comporTrilha(pedido, nova);
+    return nova;
+  }
   const destino = path.join(pasta, "trilha-v2.mp3"); // v2: trilha audível (a v1, só graves, ficava inaudível)
   if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao, destino);
   return destino;

@@ -12,6 +12,8 @@ import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
 import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
+import { NOMES_CLIMAS } from "../src/lib/core/climas";
+import { escolherClima } from "../src/lib/core/trilha";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
@@ -39,6 +41,18 @@ const PASTA = path.resolve(process.env.PASTA_TRABALHO || "saida");
 
 type Tarefa = { id: number; tipo: string; canal_id: string; video_id: string | null; tentativas: number; max_tentativas: number };
 type Canal = { id: string; nome: string; template: Template; ativo: boolean };
+
+/** Clima da trilha: o que o vídeo já tem ou um diferente dos vídeos que estreiam até 3 dias antes ou depois. */
+async function climaDoVideo(canalId: string, videoId: string) {
+  const { data } = await db.from("videos").select("id, titulo, publicar_em, metadados").eq("canal_id", canalId);
+  const clima = (x: { metadados: unknown }) => (x.metadados as { trilha?: string } | null)?.trilha ?? "";
+  const eu = (data ?? []).find((x) => x.id === videoId);
+  const atual = NOMES_CLIMAS.find((c) => eu && c === clima(eu));
+  if (atual) return atual;
+  const outros = (data ?? []).filter((x) => x.id !== videoId && clima(x));
+  const perto = outros.filter((x) => eu?.publicar_em && x.publicar_em && Math.abs(Date.parse(x.publicar_em) - Date.parse(eu.publicar_em)) < 3.5 * 86400e3);
+  return escolherClima(eu?.titulo ?? videoId, perto.map(clima), outros.map(clima));
+}
 
 async function carregarCanal(id: string): Promise<Canal> {
   const { data, error } = await db.from("canais").select("id, nome, template, ativo").eq("id", id).single();
@@ -262,6 +276,7 @@ async function tarefaProducao(t: Tarefa) {
   const { data: v } = await db.from("videos").select("id, roteiro, youtube_video_id, voz, clipes, metadados, duracao_seg").eq("id", t.video_id!).single();
   if (!v?.roteiro) throw new Error("Vídeo sem roteiro aprovado");
   const versaoAnterior = (v.metadados as { versao_anterior_youtube?: string } | null)?.versao_anterior_youtube;
+  if (tp.visual.trilha === "auto") tp.visual.trilha = await climaDoVideo(canal.id, v.id);
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
@@ -398,7 +413,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
@@ -550,7 +565,10 @@ async function tarefaPublicar(t: Tarefa) {
       }
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
       // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
-      const r = await produzirVideo(canal.template, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false });
+      // Trilha e final também são os da versão aprovada (os vídeos de antes de 25/12/2026 não têm essa marca).
+      const { trilha = "antiga", final_segundos = 0 } = (v.metadados ?? {}) as { trilha?: Template["visual"]["trilha"]; final_segundos?: number };
+      const aprovado = { ...canal.template, visual: { ...canal.template.visual, trilha, final_segundos } };
+      const r = await produzirVideo(aprovado, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false });
       arquivo = r.video;
       custos.push(...r.custos);
     }

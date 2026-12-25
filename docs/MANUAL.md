@@ -184,6 +184,15 @@ entram nos pedidos ao comitê como pistas com peso, nunca como regra, e abaixo d
 - `relatorio` → `licoes:ver`, `licoes:aplicar` (copia as do YAML, trocando as do canal) e `licoes:comparar:NOME` (comitê de
   pautas sem e com as lições, com um plano de exemplo; não grava pauta nem roteiro).
 
+## Trilha e final do vídeo
+
+- Seis trilhas próprias (`src/lib/core/climas.ts`: piano, caixinha, flauta e tambor, cordas, viola, harpa e mar), tocadas por
+  instrumentos simulados em código, sem direitos autorais. A música muda de acordes, tom e intensidade a cada capítulo.
+- O worker escolhe um clima diferente dos vídeos que estreiam até 3 dias antes ou depois, e o guarda em `metadados.trilha`.
+  Para fixar um clima no canal: `visual.trilha` no template (`auto` por padrão). Ouvir: `npx tsx scripts/testar-climas.ts pasta`.
+- Depois da última fala, 5 s de música com a imagem escurecendo (`visual.final_segundos`; 0 desliga). Shorts não têm esse final.
+- Vídeo já aprovado que precise ser remontado no envio usa a trilha e o final com que foi aprovado.
+
 ## Prévia antes do YouTube
 
 O vídeo pronto não sobe mais direto ao YouTube. O worker gera uma prévia leve (360p ou 480p, até 45 MB) e guarda no

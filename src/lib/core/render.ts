@@ -108,7 +108,7 @@ async function filtroFicha(f: Ficha, destino: string, largura: number, altura: n
   const x0 = Math.round(largura * 0.07);
   const tamNome = Math.round(altura * 0.068);
   const tamLinha = Math.round(altura * 0.034);
-  const yNome = Math.round(altura * 0.74);
+  const yNome = Math.round(altura * 0.7);
   const yLinha = yNome + Math.round(tamNome * 1.25);
   const on = `enable='between(t,${ini + 0.15},${fim - 0.1})'`;
   const nome = `${destino}.ficha.txt`;
@@ -174,7 +174,13 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
 /** Clipe com legenda já é a versão final da cena (entra no vídeo sem codificar de novo); sem legenda, é só um passo do meio. */
 const codificacao = (pronto: boolean) => (pronto ? ["-preset", "veryfast", "-crf", "21"] : ["-preset", "ultrafast", "-crf", "18"]);
 
-export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string) {
+/** Últimos segundos do vídeo, depois da fala: a imagem escurece devagar e apaga no fim. */
+function filtroFinal(segundos: number, final: number) {
+  const k = `min(1,max(0,(t-${(segundos - final).toFixed(2)})/2.5))`;
+  return `eq=brightness='-0.18*${k}':saturation='1-0.4*${k}':eval=frame,fade=t=out:st=${(segundos - 1.2).toFixed(2)}:d=1.1`;
+}
+
+export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string, final = 0) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
   // em vez de recortar o meio (que pode cair numa assinatura ou numa borda).
@@ -207,7 +213,8 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
   if (acabamento) filtro += `,${acabamento}`;
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
-  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
+  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos - final)}`;
+  if (final > 0) filtro += `,${filtroFinal(segundos, final)}`;
   if (legenda) filtro += `,subtitles='${path.resolve(legenda)}'`;
   const entrada = movimento === "nenhum" ? ["-loop", "1", "-t", segundos.toFixed(3), "-i", imagem] : ["-i", imagem];
   await executar("ffmpeg", [
@@ -310,7 +317,7 @@ ${linhas.join("\n")}
 }
 
 /** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
-export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string; copiarVideo?: boolean }) {
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string; copiarVideo?: boolean; /** Segundos só de música no fim, depois da fala. */ final?: number }) {
   const pasta = path.dirname(op.video);
   const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
   if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
@@ -321,11 +328,15 @@ export async function montarFinal(op: { video: string; narracao: string; destino
   // Níveis medidos (teste:trilha): voz em -16 LUFS; música ~-28 LUFS nas pausas e ~-32 LUFS sob a fala.
   // Antes a música ficava ~-50 LUFS sob a fala (ducking forte + trilha só de graves): ninguém ouvia.
   const ganho = Math.min(1, (0.5 * op.volumeMusica) / 0.18).toFixed(3);
+  // Com final só de música, ela cresce quando a fala termina e some no último instante.
+  const final = op.final ?? 0;
+  const saida = final > 0 ? 3 : 4;
+  const volume = final > 0 ? `'${ganho}*(1+0.9*min(1,max(0,(t-${(op.duracao - final).toFixed(2)})/1.5)))':eval=frame` : ganho;
   const a = op.musica
     ? // Ducking suave: a música abaixa uns 5 dB enquanto a voz fala e volta nas pausas; entra e sai com fade.
       // apad: o loudnorm segura ~3 s (look-ahead) e o sidechain perdia esse fim; o -t corta o silêncio extra.
       `[1:a]aresample=44100,apad=pad_dur=4,loudnorm=I=-16:TP=-2,asplit=2[voz][chave];` +
-      `[2:a]aresample=44100,loudnorm=I=-16,volume=${ganho},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - 4).toFixed(2)}:d=4[mus];` +
+      `[2:a]aresample=44100,loudnorm=I=-16,volume=${volume},afade=t=in:d=3,afade=t=out:st=${Math.max(0, op.duracao - saida).toFixed(2)}:d=${saida}[mus];` +
       `[mus][chave]sidechaincompress=threshold=0.05:ratio=3:attack=80:release=1200[m];` +
       `[voz][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a0]`
     : `[1:a]aresample=44100,apad=pad_dur=4,loudnorm=I=-16:TP=-2[a0]`;
@@ -480,9 +491,9 @@ export async function comAbertura(titulo: string, cena: string, espera: number, 
  * Cena com clipe animado: estica o clipe até a duração da narração (câmera lenta de até 1,6x)
  * e congela o último quadro se ainda faltar tempo. Mantém letreiro/linha do tempo como nas cenas paradas.
  */
-export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string) {
+export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string, final = 0) {
   const original = await duracao(video);
-  const fator = Math.min(1.6, Math.max(1, segundos / original));
+  const fator = Math.min(1.6, Math.max(1, (segundos - final) / original));
   const sobra = Math.max(0, segundos - original * fator);
   let filtro =
     `setpts=${fator.toFixed(4)}*PTS,fps=${FPS},scale=${largura}:${altura}:force_original_aspect_ratio=increase,crop=${largura}:${altura},setsar=1` +
@@ -490,7 +501,8 @@ export async function clipeDeVideo(video: string, segundos: number, destino: str
     (acabamento ? `,${acabamento}` : "");
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
-  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos)}`;
+  if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos - final)}`;
+  if (final > 0) filtro += `,${filtroFinal(segundos, final)}`;
   if (legenda) filtro += `,subtitles='${path.resolve(legenda)}'`;
   const quadros = Math.max(1, Math.round(segundos * FPS));
   await executar("ffmpeg", [
