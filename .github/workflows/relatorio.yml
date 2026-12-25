@@ -130,7 +130,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ github.event.inputs.video }}
-        run: npx tsx scripts/corrigir-cenas.ts "${ARGS#corrigir-cenas:}"
+        run: |
+          A="${ARGS#corrigir-cenas:}"; IDS="${A%%:*}"; RESTO="${A#"$IDS"}"; FALHOU=0
+          for ID in ${IDS//,/ }; do echo "COR == $ID"; npx tsx scripts/corrigir-cenas.ts "$ID$RESTO" || FALHOU=1; done
+          exit $FALHOU
       - if: startsWith(github.event.inputs.video, 'conferir-canal')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
