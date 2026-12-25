@@ -293,6 +293,10 @@ async function tarefaProducao(t: Tarefa) {
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
     for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
+    const marca = "\n\nCapítulos:\n";
+    const [velha, nova] = [String(antigos.descricao ?? ""), r.metadados.descricao];
+    if (velha.includes(marca) && nova.includes(marca)) r.metadados.descricao = (velha.slice(0, velha.indexOf(marca)) + nova.slice(nova.indexOf(marca))).slice(0, 4990);
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
