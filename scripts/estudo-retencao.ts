@@ -8,6 +8,8 @@
  *   comite-estudo:descricoes:ID,ID  descrição pública de vídeos do YouTube (capítulos e ferramentas citadas)
  *   comite-estudo:embalagem:ID,ID   título, descrição, tags, fontes e todas as opções de capa guardadas (base64 no log)
  *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
+ *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
+ *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
 import { execFileSync } from "node:child_process";
@@ -65,6 +67,25 @@ if (modo === "roteiros" || modo === "completos") {
     if (!ids) { await imprimir(`EST busca sem resultado: ${b.error?.message ?? "-"}`.slice(0, 200)); continue; }
     const d = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}`, { headers: { authorization } }).then((r) => r.json());
     for (const x of d.items ?? []) await imprimir(`EST   ${x.statistics.viewCount} views | ${x.snippet.title} | ${x.snippet.channelTitle} | ${x.snippet.publishedAt.slice(0, 10)}`);
+  }
+} else if (modo === "noar" || modo === "commons") {
+  const mostrar = async (nome: string, url: string) => {
+    const r = await fetch(url, { headers: { "user-agent": "estudo-capas/1.0" } });
+    if (!r.ok) { await imprimir(`EST ${nome}: ${r.status}`); return; }
+    for (const l of Buffer.from(await r.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${nome} ${l}`);
+  };
+  for (const [k, item] of itens.entries()) {
+    if (modo === "noar") { await mostrar(`noar-${item}.jpg`, `https://i.ytimg.com/vi/${item}/maxresdefault.jpg`); continue; }
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(item)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
+    const j = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } }).then((r) => r.json());
+    type Pagina = { index: number; title: string; imageinfo: { thumburl: string; width: number; height: number; extmetadata: Record<string, { value: string }> }[] };
+    const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).sort((a, b) => a.index - b.index);
+    for (const [i, x] of paginas.entries()) {
+      const f = x.imageinfo[0];
+      const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
+      await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")}`);
+      if (i < 3 && /\.(jpe?g|png)/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
+    }
   }
 } else if (modo === "canais") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
