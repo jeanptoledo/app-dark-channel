@@ -2,6 +2,7 @@
  * Corrige trechos de poucas cenas de um vídeo pronto e ainda não enviado, sem reescrever o roteiro. A próxima montagem
  * (reproduzir:ID:animacoes ou :short) grava de novo só o áudio das cenas em que a narração mudou.
  * Aceita também { "cena": 67, "ano": "1959", "fonte": ... } para o ano que aparece no alto da tela.
+ * { "cena": 16, "sem_ficha": true, "fonte": ... } tira o nome que aparece sobre a imagem.
  * "mesmo_som": true corrige só a escrita (legenda e telas) e guarda o áudio; "desenho": [["de","para"]] troca textos que só existem no desenho.
  * Correções em templates/correcoes/<8 primeiros do id>.json: [{ "cena": 32, "de": "trecho atual", "para": "trecho novo", "fonte": "https://..." }]
  * "de" vale para a narração e para os textos da animação da cena, e precisa existir exatamente como está no roteiro.
@@ -17,7 +18,7 @@ const [p = "", ...resto] = (process.argv[2] ?? "").trim().split(":");
 const modo = resto.at(-1) ?? "";
 const lote = resto[0] && resto[0] !== "aplicar" ? `.${resto[0].replace(/[^\w-]/g, "")}` : "";
 if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
-const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), mesmo_som: z.boolean().optional().describe("só muda a escrita (ágil no lugar de ajil): o áudio gravado continua valendo"), desenho: z.array(z.tuple([z.string().min(1), z.string()])).optional().describe("trocas só no desenho do Opus da cena"), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}${lote}.json`, "utf8")));
+const correcoes = z.array(z.object({ cena: z.number().int().min(1), de: z.string().min(1).optional(), para: z.string().optional(), mesmo_som: z.boolean().optional().describe("só muda a escrita (ágil no lugar de ajil): o áudio gravado continua valendo"), desenho: z.array(z.tuple([z.string().min(1), z.string()])).optional().describe("trocas só no desenho do Opus da cena"), sem_ficha: z.boolean().optional().describe("tira o nome (ficha) que aparece sobre a imagem da cena"), ano: z.string().optional().describe("ano na linha do tempo do alto da tela; vazio tira"), fonte: z.string().min(1) })).parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}${lote}.json`, "utf8")));
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
@@ -39,6 +40,10 @@ for (const c of correcoes) {
   if (c.ano !== undefined && c.ano !== (cena.ano ?? "")) {
     console.log(`COR cena ${c.cena}: ano na tela "${cena.ano ?? ""}" vira "${c.ano}"`);
     cena.ano = c.ano;
+  }
+  if (c.sem_ficha && cena.animacao?.tipo === "ficha") {
+    console.log(`COR cena ${c.cena}: sai o nome "${cena.animacao.titulo}" da tela`);
+    delete cena.animacao;
   }
   if (c.de === undefined || c.para === undefined) continue;
   const narracao = cena.narracao.replaceAll(c.de, c.para);
