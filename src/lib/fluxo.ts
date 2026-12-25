@@ -1,3 +1,4 @@
+import { diaLocal, diaPlanejado } from "./core/agenda";
 import { supabaseServico, type Banco } from "./core/banco";
 
 /**
@@ -30,10 +31,18 @@ export async function pedirPautas(canalId: string, db = supabaseServico(), foco:
 }
 
 export async function aprovarIdeia(ideiaId: string, db = supabaseServico()) {
-  const { data: ideia } = await db.from("ideias").update({ status: "aprovada" }).eq("id", ideiaId).eq("status", "nova").select("id, canal_id, titulo").maybeSingle();
+  const { data: ideia } = await db.from("ideias").update({ status: "aprovada" }).eq("id", ideiaId).eq("status", "nova").select("id, canal_id, titulo, motivo").maybeSingle();
   if (!ideia) return null;
   const { data: video, error } = await db.from("videos").insert({ canal_id: ideia.canal_id, ideia_id: ideia.id, titulo: ideia.titulo, status: "pesquisando" }).select("id").single();
   if (error) throw new Error(error.message);
+  // Pauta com data combinada: o vídeo já entra na agenda nesse dia, se ele continuar livre.
+  const { dia } = diaPlanejado(ideia.motivo ?? "");
+  if (dia) {
+    const { itensDaAgenda, marcarNaAgenda } = await import("./agenda");
+    const ocupado = (await itensDaAgenda(ideia.canal_id, db)).some((i) => i.id !== video.id && i.publicar_em && diaLocal("America/Sao_Paulo", new Date(i.publicar_em)) === dia);
+    const erro = ocupado ? "dia já ocupado" : await marcarNaAgenda(video.id, dia, db);
+    if (erro) console.warn(`pauta sem data na agenda (${dia}): ${erro}`);
+  }
   await enfileirar(db, "roteiro", { canal_id: ideia.canal_id, video_id: video.id });
   return video.id as string;
 }

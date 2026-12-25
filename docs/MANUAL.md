@@ -308,6 +308,8 @@ Escreva as trocas em `templates/correcoes/<8 primeiros do id>.json` (cena, trech
 
 Para corrigir só a escrita (o áudio é igual: "ajil" vira "ágil"), ponha `"mesmo_som": true`: a legenda e a tela mudam e nada é regravado. `"desenho": [["de", "para"]]` troca texto que só existe no desenho do Opus.
 
+**Pautas com data combinada:** um arquivo em `templates/pautas/` com `so_cadastrar: true` põe as pautas só na tela Pautas, com a estreia planejada. Nada é escrito nem produzido até o dono tocar em Produzir; aí o vídeo já entra na agenda naquele dia, se estiver livre.
+
 **Abertura com o mistério (teste, só no Raposo Tavares):** `templates/aberturas/<id8>.json` diz o trecho, a frase gravada só para o Short e a imagem do primeiro quadro; `abertura-short:ID:aplicar` grava, e o Short é desenhado na próxima montagem. Os outros vídeos seguem no formato atual.
 
 **Ortografia:** o app revisa sozinho os textos do roteiro (narração, que vira legenda, e telas) e de cada desenho do Opus: ortografia atual até em citação de época e nada de indicação de pronúncia. Só aceita troca de grafia (mesmo número de palavras, mesmos números). Para vídeos já prontos, o relatório `textos-tela:ID[,ID2]:revisar` só aponta.

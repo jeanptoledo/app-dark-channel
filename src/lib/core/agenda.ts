@@ -97,3 +97,12 @@ export function proximaVagaDeEnvio(envios: Date[], agora = new Date()): Date {
   const vaga = fimDasLevas.map((x) => x + DIA + FOLGA).find((x) => x > agora.getTime() + 60_000);
   return new Date(vaga ?? agora.getTime() + 6 * 3600_000);
 }
+
+/** Data combinada para uma pauta que ainda não virou vídeo. Fica no começo do motivo (a tabela de pautas não tem coluna de data). */
+export function motivoDaPauta(dia: string | null, motivo: string) {
+  return dia ? `[estreia ${dia}] ${motivo}` : motivo;
+}
+export function diaPlanejado(motivo: string) {
+  const m = motivo.match(/^\[estreia (\d{4}-\d{2}-\d{2})\]\s*/);
+  return { dia: m?.[1] ?? null, motivo: m ? motivo.slice(m[0].length) : motivo };
+}

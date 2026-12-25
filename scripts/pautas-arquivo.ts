@@ -3,6 +3,7 @@
  * Use só com pautas que o dono do canal aprovou. Roteiro e vídeo final continuam esperando o OK dele.
  * Rodar de novo não duplica: pauta com título já existente, ou com o primeiro termo de busca no título de outra, é pulada.
  * Com "dia" (AAAA-MM-DD) o vídeo já entra na agenda; se o dia estiver ocupado, nada é criado.
+ * "so_cadastrar: true": a pauta só entra na tela Pautas, com a data planejada. Nenhum roteiro ou vídeo começa até o dono tocar em Produzir.
  * Uso: npx tsx scripts/pautas-arquivo.ts imperios-que-ruiram
  */
 import fs from "node:fs";
@@ -11,9 +12,10 @@ import { supabaseServico } from "../src/lib/core/banco";
 import { medirMaterial } from "../src/lib/core/pesquisa";
 import { validarTemplate } from "../src/lib/core/template";
 import { itensDaAgenda, marcarNaAgenda } from "../src/lib/agenda";
+import { motivoDaPauta } from "../src/lib/core/agenda";
 import { aprovarIdeia } from "../src/lib/fluxo";
 
-type Arquivo = { canal: string; tema: string; pautas: { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[]; dia?: string }[] };
+type Arquivo = { canal: string; tema: string; so_cadastrar?: boolean; pautas: { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[]; dia?: string; pontuacao?: number; motivo?: string }[] };
 
 const nome = process.argv[2] ?? "";
 if (!/^[a-z0-9-]+$/.test(nome)) throw new Error("Informe o nome do arquivo em templates/pautas, sem .yaml");
@@ -32,7 +34,7 @@ if (!t.pauta.temas.includes(a.tema)) {
 } else console.log("tema já estava no canal");
 
 for (const p of a.pautas) {
-  const { data: ja, error: e1 } = await db.from("ideias").select("id, status, titulo").eq("canal_id", canal.id).ilike("titulo", `%${p.termos_de_busca[0]}%`).limit(1);
+  const { data: ja, error: e1 } = await db.from("ideias").select("id, status, titulo").eq("canal_id", canal.id).or(`titulo.eq."${p.titulo.replaceAll('"', "")}",titulo.ilike."%${p.termos_de_busca[0]}%"`).limit(1);
   if (e1) throw new Error(e1.message);
   if (ja?.length) {
     console.log(`pulada (já existe, ${ja[0].status}: ${ja[0].titulo}): ${p.titulo}`);
@@ -49,10 +51,14 @@ for (const p of a.pautas) {
   const material = await medirMaterial(p.termos_de_busca, t.idioma.split("-")[0]).catch(() => null);
   const { data: ideia, error: e2 } = await db
     .from("ideias")
-    .insert({ canal_id: canal.id, titulo: p.titulo, pergunta_central: p.pergunta_central, resumo: p.resumo.trim(), termos_de_busca: p.termos_de_busca, motivo: `Escolhida pelo dono do canal (${nome})` })
+    .insert({ canal_id: canal.id, titulo: p.titulo, pergunta_central: p.pergunta_central, resumo: p.resumo.trim(), termos_de_busca: p.termos_de_busca, motivo: motivoDaPauta(p.dia && a.so_cadastrar ? p.dia : null, p.motivo ?? `Escolhida pelo dono do canal (${nome})`), ...(p.pontuacao ? { pontuacao: p.pontuacao } : {}) })
     .select("id")
     .single();
   if (e2) throw new Error(e2.message);
+  if (a.so_cadastrar) {
+    console.log(`cadastrada, sem produzir (${p.dia ?? "sem data"}): ${p.titulo} | material ${JSON.stringify(material)}`);
+    continue;
+  }
   const video = await aprovarIdeia(ideia.id, db);
   if (p.dia && video) {
     const erro = await marcarNaAgenda(video, p.dia, db);
