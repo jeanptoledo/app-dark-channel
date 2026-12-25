@@ -168,7 +168,8 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5${animado ? "\\pos(540,1450)" : ""}\\fs58}Vídeo completo no canal\n`;
     await fs.writeFile(legendas, ass);
 
-    const musica = await escolherMusica(t, roteiro.titulo, pasta, Math.max(total, 60));
+    // Arco curto: suspense, drama no meio e revelação no fim.
+    const musica = await escolherMusica(t, roteiro.titulo, pasta, total, 0, [{ ini: 0, emocao: "suspense" }, { ini: total * 0.38, emocao: "drama" }, { ini: total * 0.7, emocao: "revelacao" }]);
     const destino = `${base}.mp4`;
     await montarFinal({ video: mudo, narracao, destino, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total });
     if (!process.env.MANTER_SHORTS) for (const f of [...clipes, mudo, narracao]) await fs.rm(f, { force: true });

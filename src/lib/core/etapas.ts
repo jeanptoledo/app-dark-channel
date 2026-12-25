@@ -1,3 +1,4 @@
+import { EMOCOES, NOMES_EMOCOES, type Emocao } from "./climas";
 import { z } from "zod";
 import type { Llm } from "../provedores/llm";
 import type { Juiz } from "../provedores/imagem";
@@ -659,6 +660,25 @@ ${roteiroNumerado(roteiro)}
   const anims = validarAnimacoes(roteiro, dados.animacoes, material);
   const cenas = roteiro.cenas.map((c, i) => ({ ...c, busca: dados.cenas[i].busca.trim(), imagem: dados.cenas[i].imagem.trim() || c.imagem, animacao: anims.get(i) }));
   return { roteiro: { ...roteiro, cenas, direcao_arte: dados.direcao }, custo };
+}
+
+/** Emoção de cada cena, para a trilha acompanhar a história. */
+export async function emocoesDasCenas(t: Template, llm: Llm, roteiro: Roteiro): Promise<{ emocoes: Emocao[]; custo: Custo }> {
+  const prompt = `Você é o diretor musical do vídeo. Diga a emoção de cada cena, para a trilha acompanhar a história.
+
+Emoções:
+${NOMES_EMOCOES.map((e) => `- "${e}": ${EMOCOES[e]}`).join("\n")}
+
+- Pense em trechos de 2 a 6 cenas seguidas com a mesma emoção; a música não troca a cada frase.
+- Use pelo menos 4 emoções diferentes no vídeo, se a história permitir. "revelacao" é rara: só nas viradas de verdade (1 a 3 no vídeo).
+- O gancho costuma ser suspense. A última cena, que conversa com o público, é calma.
+
+Devolva exatamente ${roteiro.cenas.length} itens, na ordem das cenas.
+
+${roteiro.cenas.map((c, i) => `[${i + 1}]${c.capitulo ? ` (${c.capitulo})` : ""} ${c.narracao}`).join("\n")}`;
+  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: z.object({ emocoes: z.array(z.enum(NOMES_EMOCOES)) }), maxTokens: 8000 });
+  if (dados.emocoes.length !== roteiro.cenas.length) throw new Error(`vieram ${dados.emocoes.length} emoções para ${roteiro.cenas.length} cenas`);
+  return { emocoes: dados.emocoes, custo };
 }
 
 const LONGA = (a?: Animacao) => !!a && a.tipo !== "ficha";

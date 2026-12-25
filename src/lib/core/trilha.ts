@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { executar } from "./processo";
-import { NOMES_CLIMAS, type Clima } from "./climas";
+import { NOMES_CLIMAS, type Clima, type Emocao } from "./climas";
 
 const TAXA = 44100;
 /** Acorde: semitons a partir da tônica do clima. */
@@ -36,13 +36,16 @@ class Mesa {
   esq: Float32Array;
   dir: Float32Array;
   sala: Float32Array;
+  /** Volume do trecho que está sendo tocado. */
+  forca = 1;
   private guardadas = new Map<string, Float32Array>();
   constructor(readonly n: number, readonly sorte: () => number) {
     this.esq = new Float32Array(n);
     this.dir = new Float32Array(n);
     this.sala = new Float32Array(n);
   }
-  somar(som: Float32Array, quando: number, forca: number, lado = 0, sala = 0.35) {
+  somar(som: Float32Array, quando: number, volume: number, lado = 0, sala = 0.35) {
+    const forca = volume * this.forca;
     const ini = Math.max(0, Math.round(quando * TAXA));
     const e = forca * Math.cos(((lado + 1) * Math.PI) / 4);
     const d = forca * Math.sin(((lado + 1) * Math.PI) / 4);
@@ -231,29 +234,101 @@ function compasso(z: Mesa, clima: Clima, ac: Acorde, t: number, dur: number, bas
   }
 }
 
-export type PedidoTrilha = { clima: Clima; semente: string; /** Fim da última fala, em segundos. */ fala: number; /** Segundos só de música depois da fala. */ final: number; /** Início de cada capítulo, em segundos. */ capitulos: number[] };
+/** Como cada emoção toca: andamento, acordes próprios (senão os do clima) e quanto dos instrumentos entra, compasso a compasso. */
+const JEITOS: Record<Emocao, { ritmo: number; ciclo?: Acorde[]; cheio: number[]; forca: number }> = {
+  calmo: { ritmo: 1, cheio: [1, 1, 2, 1, 2, 2, 1, 0], forca: 0.9 },
+  suspense: { ritmo: 1.15, ciclo: [m(0), M(1), m(0), [-1, 2, 5]], cheio: [0, 1, 0, 1], forca: 0.8 },
+  acao: { ritmo: 0.55, ciclo: [m(0), m(0), M(-4), M(-2)], cheio: [2, 3, 3, 3], forca: 1.1 },
+  drama: { ritmo: 1.1, ciclo: [m(0), M(-4), m(5), M(-5)], cheio: [1, 2, 2, 1], forca: 1 },
+  revelacao: { ritmo: 0.9, ciclo: [M(-4), M(-2), M(3), M(3)], cheio: [2, 3, 3, 3], forca: 1.1 },
+};
+
+/** O que a emoção soma aos instrumentos do clima. */
+function camada(z: Mesa, emocao: Emocao, ac: Acorde, t: number, dur: number, base: number, k: number) {
+  const [r, tq, q] = ac.map((x) => base + x);
+  const agudo = (nota: number) => { while (nota < 69) nota += 12; while (nota > 81) nota -= 12; return nota; };
+  if (emocao === "suspense") {
+    // Coração batendo ao longe, grave parado e uma nota aguda que incomoda.
+    for (let x = 0; x < dur - 0.8; x += 2.2) { z.somar(z.tambor(), t + x, 0.3, 0, 0.4); z.somar(z.tambor(), t + x + 0.34, 0.17, 0, 0.4); }
+    z.somar(z.naipe(base - 12, dur, 1.2, 2, 0.8), t, 0.14, 0, 0.4);
+    if (k % 2) z.somar(z.naipe(agudo(base + 1), dur * 0.8, 2.5, 2.5, 1.6), t, 0.035, 0.5, 0.9);
+  } else if (emocao === "acao") {
+    const passo = dur / 8;
+    for (let x = 0; x < 8; x++) z.somar(z.naipe([r, r, q, r, r, tq, r, q][x] - (r > 57 ? 12 : 0), 0.09, 0.012, 0.22, 0.35), t + x * passo, x % 4 ? 0.24 : 0.36, x % 2 ? 0.3 : -0.3, 0.3);
+    [0, 3, 4, 6].forEach((x, i) => z.somar(z.tambor(), t + x * passo, [0.55, 0.25, 0.42, 0.3][i], i % 2 ? 0.2 : -0.1, 0.3));
+  } else if (emocao === "drama") {
+    [r, tq, q].forEach((x, i) => z.somar(z.naipe(x + 12, dur, 1.8, 2.4, 0.8), t, 0.07, [-0.5, 0, 0.5][i], 0.7));
+    const [x, y] = [[agudo(q), agudo(tq)], [agudo(tq), agudo(r)]][k % 2];
+    z.somar(z.naipe(x, dur * 0.45, 0.7, 1, 0.7), t + 0.2, 0.09, 0.25, 0.8);
+    z.somar(z.naipe(y, dur * 0.4, 0.7, 1.2, 0.7), t + dur * 0.52, 0.09, 0.25, 0.8);
+  } else if (emocao === "revelacao") {
+    [r - 12, r, tq, q].forEach((x, i) => z.somar(z.naipe(x + 12, dur, 0.8, 2, 0.5), t, 0.08, [0, -0.5, 0.5, 0.2][i], 0.7));
+    [r, tq, q, r + 12].forEach((x, i) => z.somar(z.piano(x + 12), t + i * dur * 0.125, 0.16, -0.3 + i * 0.2, 0.6));
+    if (k % 2 === 0) z.somar(z.tambor(), t, 0.4, 0, 0.6);
+  }
+}
+
+/** Sopro que cresce antes de um trecho forte e avisa a virada. */
+function subida(z: Mesa, ate: number) {
+  const n = Math.round(1.8 * TAXA);
+  const s = new Float32Array(n);
+  let [a, b] = [0, 0];
+  for (let i = 0; i < n; i++) {
+    const x = i / n;
+    const v = z.sorte() * 2 - 1;
+    a += (0.02 + 0.16 * x) * (v - a);
+    b += 0.02 * (a - b);
+    s[i] = (a - b) * x * x;
+  }
+  suavizar(s, 0.05, 0.06);
+  z.somar(s, ate - 1.8, 0.5, 0, 0.5);
+}
+
+export type PedidoTrilha = {
+  clima: Clima;
+  semente: string;
+  /** Fim da última fala, em segundos. */
+  fala: number;
+  /** Segundos só de música depois da fala. */
+  final: number;
+  /** Onde a música muda, em segundos, e a emoção dali em diante. */
+  trechos: { ini: number; emocao: Emocao }[];
+};
 
 export async function comporTrilha(p: PedidoTrilha, destino: string) {
   const { tonica, compasso: T, ciclos } = RECEITAS[p.clima];
   const sorte = sorteador(p.semente + p.clima);
   const total = p.fala + p.final + 1;
   const z = new Mesa(Math.ceil(total * TAXA), sorte);
-  const inicios = [0, ...p.capitulos.filter((x) => x > 4 && x < p.fala - 8)];
+  // Trecho de menos de 6 s se junta ao anterior: música que troca a cada frase cansa.
+  const trechos: PedidoTrilha["trechos"] = [];
+  for (const x of p.trechos.length ? p.trechos : [{ ini: 0, emocao: "calmo" as Emocao }]) {
+    const ini = trechos.length ? x.ini : 0;
+    if (ini > p.fala - 6 || (trechos.length && ini - trechos[trechos.length - 1].ini < 6)) continue;
+    trechos.push({ ini, emocao: x.emocao });
+  }
   const giro = Math.floor(sorte() * ciclos.length);
-  inicios.forEach((ini, n) => {
-    const fim = inicios[n + 1] ?? p.fala;
-    // Cada capítulo tem outro ciclo de acordes e, de dois em dois, outro tom. O último volta ao tom do início.
-    const ultimo = n === inicios.length - 1;
-    const base = tonica + (ultimo || n === 0 ? 0 : [0, 0, -2, -2, 3, 3][n % 6]);
-    const ciclo = ciclos[(giro + n) % ciclos.length];
-    const vezes = Math.max(1, Math.round((fim - ini) / T));
+  trechos.forEach(({ ini, emocao }, n) => {
+    const fim = trechos[n + 1]?.ini ?? p.fala;
+    const jeito = JEITOS[emocao];
+    const ultimo = n === trechos.length - 1;
+    const base = tonica + (ultimo || n === 0 ? 0 : [0, 0, -2, 3][n % 4]);
+    const ciclo = jeito.ciclo ?? ciclos[(giro + n) % ciclos.length];
+    const vezes = Math.max(1, Math.round((fim - ini) / (T * jeito.ritmo)));
     const dur = (fim - ini) / vezes;
+    if (n > 0 && (emocao === "acao" || emocao === "revelacao")) {
+      subida(z, ini);
+      z.somar(z.tambor(), ini, 0.6, 0, 0.7);
+    }
     for (let k = 0; k < vezes; k++) {
-      // Respiro a cada 8 acordes e crescimento dentro do capítulo, para a música não ficar igual por minutos.
-      const cheio = k % 8 === 7 ? 0 : Math.min(3, (n === 0 ? 0 : 1) + Math.floor(k / 2) % 3 + (ultimo && n > 0 ? 1 : 0));
+      // Trecho longo respira e cresce: a mesma intensidade por minutos vira papel de parede.
+      const cheio = n === 0 && k === 0 ? 0 : jeito.cheio[k % jeito.cheio.length];
+      z.forca = jeito.forca * (0.85 + 0.15 * Math.min(1, k / 3));
       compasso(z, p.clima, ciclo[k % ciclo.length], ini + k * dur, dur, base, cheio, n + Math.floor(k / 4));
+      camada(z, emocao, ciclo[k % ciclo.length], ini + k * dur, dur, base, k);
     }
   });
+  z.forca = 1;
   if (p.final > 0) {
     // Final: resolve na tônica e deixa soar.
     compasso(z, p.clima, m(0), p.fala, p.final, tonica, 3, 0);

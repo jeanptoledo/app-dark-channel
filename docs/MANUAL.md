@@ -196,7 +196,9 @@ entram nos pedidos ao comitê como pistas com peso, nunca como regra, e abaixo d
 ## Trilha e final do vídeo
 
 - Seis trilhas próprias (`src/lib/core/climas.ts`: piano, caixinha, flauta e tambor, cordas, viola, harpa e mar), tocadas por
-  instrumentos simulados em código, sem direitos autorais. A música muda de acordes, tom e intensidade a cada capítulo.
+  instrumentos simulados em código, sem direitos autorais. O Haiku marca a emoção de cada cena (calmo, suspense, ação, drama,
+  revelação) e a música muda de andamento, acordes e intensidade junto, com um sopro crescente antes de ação e revelação. As
+  emoções ficam em `metadados.emocoes` e valem enquanto a narração for a mesma. Trecho de menos de 6 s se junta ao anterior.
 - O worker escolhe um clima diferente dos vídeos que estreiam até 3 dias antes ou depois, e o guarda em `metadados.trilha`.
   Para fixar um clima no canal: `visual.trilha` no template (`auto` por padrão). Ouvir: `npx tsx scripts/testar-climas.ts pasta`.
 - Depois da última fala, 5 s de música com a imagem escurecendo (`visual.final_segundos`; 0 desliga). Shorts não têm esse final.

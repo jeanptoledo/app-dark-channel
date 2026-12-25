@@ -3,11 +3,12 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Provedores } from "../provedores";
-import { animacaoSobMedida, distribuirAcervo, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
+import { animacaoSobMedida, distribuirAcervo, emocoesDasCenas, gerarMetadados, juizDeImagens, sugerirBuscas } from "./etapas";
 import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAcervo } from "../provedores/acervo-tema";
 import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
+import type { Emocao } from "./climas";
 import { comporTrilha, escolherClima } from "./trilha";
 import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
@@ -23,6 +24,8 @@ export type ResultadoProducao = {
   /** Origem das imagens: cenas reais por acervo e cenas desenhadas pela IA. */
   fontes?: { reais: number; ia: number; commons: number; openverse: number; creditos: number; lista: string[] };
   metadados: Metadados;
+  /** Emoção de cada cena usada na trilha; `texto` identifica a narração a que pertence. */
+  emocoes?: { texto: string; lista: Emocao[] };
   duracaoTotal: number;
   custos: Custo[];
   /** Cenas cujo clipe foi montado agora (as outras foram reaproveitadas). */
@@ -60,7 +63,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean; curadoria?: Curadoria } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -461,7 +464,22 @@ export async function produzirVideo(
   const total = fala + finalSeg;
   const comecos: number[] = [];
   duracoes.reduce((acc, d) => (comecos.push(acc), acc + d), 0);
-  const musica = await escolherMusica(t, roteiro.titulo, pasta, fala, finalSeg, comCapitulos ? inicioCap.map((c) => comecos[c.i]) : []);
+  // Emoção de cada cena: a guardada no vídeo vale enquanto a narração for a mesma, para uma remontagem ter a mesma música.
+  const textoDasCenas = resumo(JSON.stringify(roteiro.cenas.map((c) => c.narracao))).slice(0, 12);
+  let emocoes = opcoes.emocoes?.texto === textoDasCenas ? opcoes.emocoes : undefined;
+  if (!emocoes && t.visual.trilha !== "antiga") {
+    try {
+      const e = await emocoesDasCenas(t, p.llm, roteiro);
+      custos.push(e.custo);
+      emocoes = { texto: textoDasCenas, lista: e.emocoes };
+    } catch (e) {
+      console.warn("emoções das cenas falharam (trilha calma):", e instanceof Error ? e.message.slice(0, 160) : e);
+    }
+  }
+  const inicioDeCapitulo = new Set(comCapitulos ? inicioCap.map((c) => c.i) : []);
+  const trechos = roteiro.cenas.flatMap((_, i) => (i === 0 || inicioDeCapitulo.has(i) || emocoes?.lista[i] !== emocoes?.lista[i - 1] ? [{ ini: Number(comecos[i].toFixed(2)), emocao: emocoes?.lista[i] ?? ("calmo" as Emocao) }] : []));
+  const musica = await escolherMusica(t, roteiro.titulo, pasta, fala, finalSeg, trechos);
+  if (emocoes) console.log(`  música por cena: ${trechos.map((x) => `${Math.floor(x.ini / 60)}:${String(Math.floor(x.ini % 60)).padStart(2, "0")} ${x.emocao}`).join(", ")}`);
   if (musica) progresso(`Vídeo final (trilha: ${path.basename(musica)})`, 81);
   let efeitos: string | undefined;
   if (comCapitulos) {
@@ -529,7 +547,7 @@ export async function produzirVideo(
     lista: [...new Set(origens.filter(Boolean))].slice(0, 120),
   };
   const animacoesSobMedida = Object.fromEntries(sobMedida);
-  return { video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: total, custos, refeitas, finalIgual };
+  return { emocoes, video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: total, custos, refeitas, finalIgual };
 }
 
 /**
@@ -548,7 +566,7 @@ export async function fundosDasCapas(pasta: string, n: number, fundoCapa: string
 }
 
 /** Música do vídeo: o arquivo do template, uma faixa sorteada da pasta (fixa por título) ou a trilha sintética. */
-export async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number, final = 0, capitulos: number[] = []): Promise<string | undefined> {
+export async function escolherMusica(t: Template, titulo: string, pasta: string, duracao: number, final = 0, trechos: { ini: number; emocao: Emocao }[] = []): Promise<string | undefined> {
   if (t.visual.musica) {
     const alvo = path.resolve(t.visual.musica);
     const info = await fs.stat(alvo).catch(() => null);
@@ -565,9 +583,9 @@ export async function escolherMusica(t: Template, titulo: string, pasta: string,
   if (!t.visual.musica_sintetica) return undefined;
   if (t.visual.trilha !== "antiga") {
     const clima = t.visual.trilha === "auto" ? escolherClima(titulo, [], []) : t.visual.trilha;
-    const pedido = { clima, semente: titulo, fala: duracao, final, capitulos };
+    const pedido = { clima, semente: titulo, fala: duracao, final, trechos };
     // O nome muda com o clima, a duração e os capítulos: trilha diferente nunca reaproveita o arquivo (nem o final.mp4) antigo.
-    const nova = path.join(pasta, `trilha-v3-${clima}-${resumo(JSON.stringify(pedido)).slice(0, 10)}.mp3`);
+    const nova = path.join(pasta, `trilha-v4-${clima}-${resumo(JSON.stringify(pedido)).slice(0, 10)}.mp3`);
     if (!(await fs.stat(nova).then((s) => s.size > 0, () => false))) await comporTrilha(pedido, nova);
     return nova;
   }
