@@ -323,7 +323,7 @@ async function tarefaProducao(t: Tarefa) {
       console.warn("  plano de abertura e revelação falhou (segue o roteiro):", e instanceof Error ? e.message.slice(0, 200) : e);
     }
   }
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, curadoria, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.

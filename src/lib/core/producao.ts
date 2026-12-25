@@ -63,7 +63,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; pedirNovas?: boolean; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -329,7 +329,8 @@ export async function produzirVideo(
     // Gancho e último capítulo primeiro (a ilustração só existe se o Opus desenhar), depois as mais longas.
     const fimCap = comCapitulos ? inicioCap[inicioCap.length - 1].i : n;
     const reservada = (i: number) => Number(roteiro.cenas[i].animacao?.tipo === "ilustracao" || i >= fimCap || (comCapitulos && i < inicioCap[0].i));
-    const escolhidas = [...longas].sort((a, b) => reservada(b.i) - reservada(a.i) || b.segundos - a.segundos).slice(0, t.visual.animacoes_sob_medida).filter(({ i }) => !sobMedida.has(i));
+    const escolhidas = [...longas].sort((a, b) => reservada(b.i) - reservada(a.i) || b.segundos - a.segundos).slice(0, opcoes.pedirNovas === "repor" ? longas.length : t.visual.animacoes_sob_medida)
+      .filter(({ i }) => !sobMedida.has(i) && (opcoes.pedirNovas !== "repor" || !!opcoes.htmls?.[i]));
     let feitas = 0;
     for (const { i, k, segundos } of escolhidas) {
       progresso(`Animações sob medida (${++feitas} de ${escolhidas.length})`, 55);
