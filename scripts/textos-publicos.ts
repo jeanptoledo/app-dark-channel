@@ -1,7 +1,7 @@
 /**
  * Textos públicos (título, abertura da descrição, tags e textos dos Shorts) de vídeos que ainda vão estrear. Não refaz vídeo,
  * não mexe em capa, status, agenda nem aprovação. O que já está no YouTube muda lá também (só o snippet).
- * Roda dentro do comitê de embalagem: relatorio embalagem:textos-ver | embalagem:textos:<arquivo>[:aplicar]
+ * Roda dentro do comitê de embalagem: relatorio embalagem:textos-ver | embalagem:textos:<arquivo>[:aplicar] | embalagem:textos-capa:<id8> (mostra a capa)
  * Arquivo: templates/textos/<arquivo>.yaml. Sem ":aplicar" só mostra o antes e o depois. Aplicar de novo não muda nada.
  */
 import fs from "node:fs/promises";
@@ -32,13 +32,23 @@ export function trocarAbertura(descricao: string, abertura: string) {
 const STATUS = ["aguardando_ok", "publicando", "agendado"];
 
 export async function textosPublicos(arg: string, db: ReturnType<typeof supabaseServico>, canalId: string, yt: Yt) {
-  const { data } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, metadados, atualizado_em").eq("canal_id", canalId).in("status", [...STATUS, "produzindo", "publicado"]).order("publicar_em", { ascending: true });
+  const { data } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, metadados, capa_caminho, atualizado_em").eq("canal_id", canalId).in("status", [...STATUS, "produzindo", "publicado"]).order("publicar_em", { ascending: true });
   const vs = data ?? [];
   if (arg === "textos-ver") {
     for (const v of vs.filter((x) => x.status !== "publicado")) {
       const m = v.metadados as Meta | null;
       console.log(`TXT ${JSON.stringify({ id: v.id.slice(0, 8), status: v.status, estreia: v.publicar_em?.slice(0, 10), yt: v.youtube_video_id, titulo: m?.titulo, capa: m?.texto_capa, descricao: m?.descricao, tags: m?.tags, shorts: m?.shorts?.map(({ n, titulo, descricao, gancho, youtube_id }) => ({ n, titulo, descricao, gancho, youtube_id })) })}`);
     }
+    return;
+  }
+  if (arg.startsWith("textos-capa:")) {
+    // Mostra a capa atual (base64 no log), para conferir o texto. Só leitura.
+    const v = vs.find((x) => x.id.startsWith(arg.slice(12)) && /^[0-9a-f]{8}$/.test(arg.slice(12)));
+    if (!v?.capa_caminho) throw new Error("vídeo sem capa");
+    const { data: blob, error } = await db.storage.from("capas").download(v.capa_caminho);
+    if (!blob) throw new Error(error?.message ?? "capa não encontrada");
+    console.log(`TXT capa ${v.capa_caminho} | ${(v.metadados as Meta).texto_capa} | ${v.status}`);
+    for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) console.log(`B64 ${l}`);
     return;
   }
   const [, nome = "", modo] = arg.split(":");
