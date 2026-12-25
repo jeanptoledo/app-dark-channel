@@ -152,7 +152,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ github.event.inputs.video }}
-        run: npx tsx scripts/pautas-arquivo.ts "${ARGS#pautas-arquivo:}"
+        run: |
+          # pautas-arquivo:data:Aleijadinho=2027-01-20 muda só a data planejada de uma pauta
+          A="${ARGS#pautas-arquivo:}"
+          if [[ "$A" == data:* ]]; then npx tsx scripts/pauta-data.ts "${A#data:}"; else npx tsx scripts/pautas-arquivo.ts "$A"; fi
       - if: github.event.inputs.video == 'diag-pautas'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
