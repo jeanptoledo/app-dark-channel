@@ -3,6 +3,8 @@
  *   comite-estudo:roteiros[:ID,ID]  abertura, final e quantidade de animação dos próximos vídeos
  *   comite-estudo:canais:@a,@b      mais vistos e menos vistos de cada canal (YouTube Data API) e 3 quadros de cada vídeo
  *                                   (os quadros públicos que o próprio YouTube gera), em base64 no log
+ *   comite-estudo:retencao:ID,ID    curva de retenção dos nossos vídeos (YouTube Analytics)
+ *   comite-estudo:descricoes:ID,ID  descrição pública de vídeos do YouTube (capítulos e ferramentas citadas)
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
 import { execFileSync } from "node:child_process";
@@ -91,4 +93,18 @@ if (modo === "roteiros") {
       await imprimir(`EST ${canal}: erro ${e instanceof Error ? e.message : e}`);
     }
   }
-} else throw new Error("use roteiros[:ID,ID] ou canais:@a,@b");
+} else if (modo === "retencao" || modo === "descricoes") {
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const headers = { authorization: `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}` };
+  const fim = new Date().toISOString().slice(0, 10);
+  if (modo === "descricoes") {
+    const j = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=${itens.join(",")}`, { headers })).json();
+    for (const x of j.items ?? []) await imprimir(`EST ${x.id} ${x.snippet.title} | sintético: ${x.status?.containsSyntheticMedia ?? "-"}\nEST   ${x.snippet.description.replace(/\n+/g, " / ").slice(0, 1500)}`);
+  } else {
+    for (const id of itens) {
+      const u = `https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE&startDate=2026-12-01&endDate=${fim}&dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRatio&filters=video==${id}`;
+      const j = await (await fetch(u, { headers })).json();
+      await imprimir(`EST ${id} ${j.error?.message ?? (j.rows ?? []).map((r: number[]) => `${Math.round(r[0] * 100)}:${r[1].toFixed(2)}`).join(" ")}`);
+    }
+  }
+} else throw new Error("use roteiros, canais, retencao ou descricoes");
