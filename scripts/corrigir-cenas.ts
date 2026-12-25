@@ -11,6 +11,7 @@
  */
 import fs from "node:fs/promises";
 import { z } from "zod";
+import { mesmoDesenho } from "../src/lib/core/producao";
 import { supabaseServico } from "../src/lib/core/banco";
 import type { Roteiro } from "../src/lib/core/tipos";
 
@@ -69,7 +70,7 @@ for (const c of correcoes) {
   if (mudouTexto && !c.mesmo_som) regravar.add(c.cena - 1);
   if (cena.ano && c.ano === undefined && c.de.includes(cena.ano) && !narracao.includes(cena.ano)) cena.ano = c.para.match(/\b1[0-9]{3}\b|\b20[0-9]{2}\b/)?.[0] ?? "";
   const desenho = desenhos[c.cena - 1];
-  if (mudouAnimacao && desenho && desenho.chave === JSON.stringify(cena.animacao)) {
+  if (mudouAnimacao && desenho && mesmoDesenho(desenho.chave ?? "", JSON.stringify(cena.animacao))) {
     desenhos[c.cena - 1] = { ...desenho, html: desenho.html.replaceAll(c.de, c.para), chave: JSON.stringify(animacao) };
     console.log(`COR cena ${c.cena}: ${desenho.html.split(c.de).length - 1} troca(s) no desenho do Opus`);
   }

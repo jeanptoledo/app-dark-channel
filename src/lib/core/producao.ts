@@ -323,7 +323,7 @@ export async function produzirVideo(
   // Só vale a guardada se a animação planejada na cena for a mesma (roteiro reescrito = animações novas).
   const chaveDe = (i: number) => JSON.stringify(roteiro.cenas[i]?.animacao ?? null);
   const sobMedida = new Map<number, { html: string; ideia: string; chave: string }>(
-    Object.entries(opcoes.htmls ?? {}).map(([k, x]) => [Number(k), { ...x, chave: x.chave ?? "" }] as const).filter(([i, x]) => x.chave === chaveDe(i)),
+    Object.entries(opcoes.htmls ?? {}).map(([k, x]) => [Number(k), { ...x, chave: x.chave ?? "" }] as const).filter(([i, x]) => mesmoDesenho(x.chave, chaveDe(i))),
   );
   if (opcoes.pedirNovas !== false && t.visual.animacoes_sob_medida > 0) {
     // Gancho e último capítulo primeiro (a ilustração só existe se o Opus desenhar), depois as mais longas.
@@ -593,4 +593,14 @@ export async function escolherMusica(t: Template, titulo: string, pasta: string,
   const destino = path.join(pasta, "trilha-v2.mp3"); // v2: trilha audível (a v1, só graves, ficava inaudível)
   if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao, destino);
   return destino;
+}
+
+/** O banco devolve o JSON com os campos em outra ordem: compara o conteúdo, senão o desenho pronto seria pago de novo. */
+export function mesmoDesenho(a: string, b: string) {
+  const ordenar = (x: unknown): unknown => (Array.isArray(x) ? x.map(ordenar) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).sort(([p], [q]) => (p < q ? -1 : 1)).map(([k, v]) => [k, ordenar(v)])) : x);
+  try {
+    return a === b || JSON.stringify(ordenar(JSON.parse(a))) === JSON.stringify(ordenar(JSON.parse(b)));
+  } catch {
+    return false;
+  }
 }
