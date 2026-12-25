@@ -1,0 +1,39 @@
+# Testes do estilo novo, um por semana (Jean, 25/12/2026: "pode utilizar um por semana, ou mais se der certo"). Entram só na
+# tela Pautas (so_cadastrar): nada é escrito ou produzido até ele tocar em Produzir. Uso: relatorio pautas-arquivo:janeiro-2027-estilo-novo
+canal: brasil-enigmatico
+tema: Enigmas do Brasil Império e da Primeira República
+so_cadastrar: true
+pautas:
+- titulo: O que Dom Pedro II realmente comia?
+  pergunta_central: O que os cardápios e relatos da época mostram sobre a mesa de Dom Pedro II, e a fama da canja é fato ou lenda?
+  resumo: A mesa do imperador contada pelos cardápios guardados na Biblioteca Nacional e por relatos de quem conviveu com ele. O que se servia no dia a dia e nos banquetes, e o que é lenda na fama da canja de galinha. Separar sempre o documento da anedota.
+  termos_de_busca:
+  - Dom Pedro II canja
+  - Pedro II do Brasil
+  - Culinária do Brasil Império
+  - Baile da Ilha Fiscal
+  dia: '2027-01-14'
+  pontuacao: 8
+  motivo: 'Teste do estilo novo (vida cotidiana). O vídeo sobre a comida da Princesa Isabel fez 24 mil views no Reconstrução Histórica.'
+- titulo: 'A realidade sombria da viagem da corte para o Brasil'
+  pergunta_central: Como foi, de verdade, a viagem da corte portuguesa em 1807 e 1808, e o que é lenda na história dos piolhos a bordo?
+  resumo: A partida às pressas de Lisboa em novembro de 1807, a travessia do Atlântico e a chegada a Salvador em 22 de janeiro de 1808. Como se vivia a bordo, quantas pessoas vieram segundo os historiadores e quais episódios famosos têm ou não fonte da época.
+  termos_de_busca:
+  - Transferência da corte portuguesa para o Brasil
+  - Dom João VI
+  - Carlota Joaquina
+  - Abertura dos portos
+  dia: '2027-01-22'
+  pontuacao: 8
+  motivo: 'Teste do estilo novo (vida cotidiana e sobrevivência). Estreia no aniversário da chegada a Salvador. Conferir a história dos piolhos antes de usar.'
+- titulo: Por que São Paulo falava tupi antes do português?
+  pergunta_central: Até que ponto a língua geral paulista, de base tupi, era a língua do dia a dia em São Paulo, e por que ela desapareceu?
+  resumo: A língua geral paulista nas casas, nas roças e nas bandeiras, o que os documentos dizem sobre quem a falava, a política de Pombal contra ela e as marcas que ficaram nos nomes de lugares. Mostrar onde os historiadores discordam sobre o quanto se falava; o título muda se a pesquisa não sustentar.
+  termos_de_busca:
+  - Língua geral paulista
+  - Língua geral
+  - Diretório dos Índios
+  - História da cidade de São Paulo
+  dia: '2027-01-25'
+  pontuacao: 9
+  motivo: 'Teste do estilo novo (um por que que todo mundo já se fez). Estreia no aniversário de São Paulo. Temas de língua fizeram 808 mil, 101 mil e 36 mil views em canais brasileiros.'
