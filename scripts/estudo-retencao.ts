@@ -1,6 +1,7 @@
 /**
  * Estudo de gancho, recompensa e animação. Só leitura.
  *   comite-estudo:roteiros[:ID,ID]  abertura, final e quantidade de animação dos próximos vídeos
+ *   comite-estudo:completos:ID,ID   o mesmo, com o roteiro inteiro
  *   comite-estudo:canais:@a,@b      mais vistos e menos vistos de cada canal (YouTube Data API) e 3 quadros de cada vídeo
  *                                   (os quadros públicos que o próprio YouTube gera), em base64 no log
  *   comite-estudo:retencao:ID,ID    curva de retenção dos nossos vídeos (YouTube Analytics)
@@ -20,7 +21,8 @@ const db = supabaseServico();
 const itens = lista.split(",").map((x) => x.trim()).filter(Boolean);
 const imprimir = (x: string) => new Promise((ok) => process.stdout.write(`${x}\n`, ok));
 
-if (modo === "roteiros") {
+if (modo === "roteiros" || modo === "completos") {
+  const completo = modo === "completos";
   const { data } = await db.from("videos").select("id, titulo, status, publicar_em, roteiro, checagem, metadados").not("roteiro", "is", null).order("publicar_em", { ascending: true });
   const hoje = new Date().toISOString();
   for (const v of data ?? []) {
@@ -37,7 +39,7 @@ if (modo === "roteiros") {
     await imprimir(`\nEST === ${v.id.slice(0, 8)} ${String(v.publicar_em).slice(0, 10)} ${v.status} | ${v.titulo} | ${r.cenas.length} cenas, ${total} palavras`);
     await imprimir(`EST animações: ${animadas.map((a) => `[${a.i + 1}@${seg(a.i)}s ${a.tipo}]`).join(" ")} | Opus: ${opus.join(",") || "-"}`);
     await imprimir(`EST comitê: geral ${ultimo?.nota ?? "-"} | retenção ${ret?.nota ?? "-"} | ${(ret?.melhorias ?? []).slice(0, 4).join(" || ").slice(0, 900)}`);
-    for (const [i, c] of r.cenas.entries()) if (i < 6 || i >= r.cenas.length - 5) await imprimir(`EST [${i + 1}@${seg(i)}s${c.capitulo ? ` ${c.capitulo}` : ""}] ${c.narracao}`);
+    for (const [i, c] of r.cenas.entries()) if (completo || i < 6 || i >= r.cenas.length - 5) await imprimir(`EST [${i + 1}@${seg(i)}s${c.capitulo ? ` ${c.capitulo}` : ""}${completo && c.animacao ? ` | ${c.animacao.tipo} x${c.animacao.cenas_seguidas ?? 1}: ${c.animacao.titulo}` : ""}] ${c.narracao}`);
   }
 } else if (modo === "canais") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
