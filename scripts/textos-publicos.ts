@@ -64,11 +64,11 @@ export async function textosPublicos(arg: string, db: ReturnType<typeof supabase
       const s = (await yt(`videos?part=snippet&id=${id}`)).items?.[0]?.snippet;
       console.log(`TXT   YouTube ${id}: "${title}" -> "${s?.title}" | ${s?.description.slice(0, 90).replace(/\n/g, " / ")}`);
     };
-    if (v.youtube_video_id) await mudar(v.youtube_video_id, () => ({ title: depois.titulo, description: depois.descricao, tags: depois.tags }));
+    if (v.youtube_video_id) await mudar(v.youtube_video_id, (x) => ({ ...(novo.titulo ? { title: novo.titulo } : {}), ...(novo.abertura ? { description: trocarAbertura(x.description, novo.abertura) } : {}), ...(novo.tags ? { tags: novo.tags } : {}) }));
     for (const s of shorts ?? []) {
       const antes = m.shorts?.find((x) => x.n === s.n);
       if (!s.youtube_id || !novo.shorts?.[String(s.n)] || !antes) continue;
-      await mudar(s.youtube_id, (x) => ({ title: s.titulo, description: x.description.replace(antes.descricao, s.descricao), tags: depois.tags }));
+      await mudar(s.youtube_id, (x) => ({ title: s.titulo, description: x.description.replace(antes.descricao, s.descricao) }));
     }
     const { data: ok, error } = await db.from("videos").update({ metadados: depois }).eq("id", v.id).eq("status", v.status).eq("atualizado_em", v.atualizado_em).select("id, status, publicar_em");
     if (error || !ok?.length) throw new Error(`${novo.id}: ${error?.message ?? "o vídeo mudou no meio; rode de novo"}`);
