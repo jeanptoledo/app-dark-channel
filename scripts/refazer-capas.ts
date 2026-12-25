@@ -2,6 +2,8 @@
  * Troca o texto das capas (miniaturas) e, se o vídeo já está no YouTube, envia a capa nova.
  * Fundo: o da produção (cache do worker) ou, se sumiu, uma imagem nova da IA com o prompt da capa.
  * Uso: npx tsx scripts/refazer-capas.ts "542195b0=Cinco toneladas de ferro;bb5049ed=Diários que sumiram"
+ * Texto começando com "cache:" (18aab790=cache:Antes de Daguerre?) só troca se os fundos da produção ainda existirem.
+ * As capas anteriores ficam guardadas em capas/<canal>/antes/.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -19,8 +21,10 @@ const PASTA = path.resolve(process.env.PASTA_TRABALHO || "saida");
 const existe = (f: string) => fs.stat(f).then(() => true, () => false);
 const tokens = new Map<string, string>();
 
-for (const [prefixo, texto] of pares) {
-  const { data: vs } = await db.from("videos").select("id, canal_id, titulo, metadados, roteiro, youtube_video_id, canais(template)").gte("id", `${prefixo}-0000-0000-0000-000000000000`).lte("id", `${prefixo}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+for (const [prefixo, pedido] of pares) {
+  const soCache = pedido.startsWith("cache:");
+  const texto = soCache ? pedido.slice(6).trim() : pedido;
+  const { data: vs } = await db.from("videos").select("id, canal_id, titulo, metadados, roteiro, youtube_video_id, capa_caminho, canais(template)").gte("id", `${prefixo}-0000-0000-0000-000000000000`).lte("id", `${prefixo}-ffff-ffff-ffff-ffffffffffff`).limit(1);
   const v = vs?.[0];
   if (!v) { console.log("não achei", prefixo); continue; }
   const tp = validarTemplate((v.canais as unknown as { template: unknown }).template);
@@ -30,6 +34,7 @@ for (const [prefixo, texto] of pares) {
   await fs.mkdir(tmp, { recursive: true });
   let fundo = path.join(PASTA, v.id, "capa-fundo.jpg");
   if (!(await existe(fundo))) {
+    if (soCache) { console.log(prefixo, "não trocada: os fundos da produção não estão no cache"); continue; }
     fundo = path.join(tmp, "fundo.jpg");
     await criarProvedores(tp).imagem.gerar(`${meta.prompt_capa}. ${tp.capa.estilo}`, fundo);
     console.log(prefixo, "fundo novo da IA (o da produção não estava no cache)");
@@ -46,6 +51,14 @@ for (const [prefixo, texto] of pares) {
   }
   const capa = opcoes[0];
   const caminho = `${v.canal_id}/${v.id}.jpg`;
+  if (soCache && fundos[0] === fundo) { console.log(prefixo, "não trocada: a imagem real da 1ª opção não está no cache"); continue; }
+  if (soCache && v.capa_caminho && v.capa_caminho !== caminho) { console.log(prefixo, `não trocada: a capa escolhida é outra opção (${v.capa_caminho})`); continue; }
+  const { data: anterior } = await db.storage.from("capas").download(String(v.capa_caminho ?? caminho));
+  if (anterior) {
+    const { error } = await db.storage.from("capas").upload(`${v.canal_id}/antes/${v.id}-${Date.now()}.jpg`, Buffer.from(await anterior.arrayBuffer()), { contentType: "image/jpeg" });
+    if (error) throw new Error(`cópia da capa anterior: ${error.message}`);
+    console.log(prefixo, `capa anterior guardada (${v.capa_caminho})`);
+  }
   await db.storage.from("capas").upload(caminho, await fs.readFile(capa), { contentType: "image/jpeg", upsert: true });
   for (const [k, extra] of opcoes.slice(1).entries()) await db.storage.from("capas").upload(`${v.canal_id}/${v.id}-${k + 2}.jpg`, await fs.readFile(extra), { contentType: "image/jpeg", upsert: true });
   const sobras = [2, 3, 4].filter((k) => k > opcoes.length).map((k) => `${v.canal_id}/${v.id}-${k}.jpg`);
