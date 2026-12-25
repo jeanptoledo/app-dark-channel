@@ -22,6 +22,7 @@ function configDe(bruto: unknown): ConfigBasica | null {
       aprovaPauta: t.aprovacao.pauta, aprovaRoteiro: t.aprovacao.roteiro, checagem: t.qualidade.checagem_de_fatos, revisaoFinal: t.qualidade.revisao_final, pesquisaFunda: t.pauta.pesquisa_funda, esqueleto: t.qualidade.comite.esqueleto,
       comite: t.qualidade.comite.ativo, ciclos: t.qualidade.comite.ciclos, notaMinima: t.qualidade.comite.nota_minima, arte: t.qualidade.comite.imagens,
       ideias: t.pauta.ideias_por_rodada, temas: t.pauta.temas.join("\n"), vetados: t.pauta.vetados.join("\n"),
+      licoesPauta: t.qualidade.licoes.pauta.join("\n"), licoesPlano: t.qualidade.licoes.plano.join("\n"), licoesTitulo: t.qualidade.licoes.titulo.join("\n"),
     };
   } catch {
     return null;
