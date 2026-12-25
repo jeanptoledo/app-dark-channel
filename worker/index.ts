@@ -9,7 +9,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
-import { avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
+import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
 import { medirMaterial, pesquisarAmpla } from "../src/lib/core/pesquisa";
 import { NOMES_CLIMAS } from "../src/lib/core/climas";
@@ -164,7 +164,7 @@ async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
 // ---------------------------------------------------------------- 2. Roteiro
 async function tarefaRoteiro(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
-  const { data: v } = await db.from("videos").select("id, titulo, roteiro, nota_revisao, versao_roteiro, ideia_id, ideias(titulo, pergunta_central, resumo, termos_de_busca)").eq("id", t.video_id!).single();
+  const { data: v } = await db.from("videos").select("id, titulo, roteiro, nota_revisao, versao_roteiro, publicar_em, ideia_id, ideias(titulo, pergunta_central, resumo, termos_de_busca)").eq("id", t.video_id!).single();
   if (!v) throw new Error("Vídeo não encontrado");
   const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { titulo: string; pergunta_central: string; resumo: string; termos_de_busca: string[] } | null;
   const base = ideia ?? { titulo: v.titulo, pergunta_central: "", resumo: "", termos_de_busca: [] };
@@ -174,6 +174,10 @@ async function tarefaRoteiro(t: Tarefa) {
   let material = tp.pauta.pesquisar_wikipedia
     ? await pesquisarAmpla(base.termos_de_busca.length ? base.termos_de_busca : [base.titulo], tp.idioma.split("-")[0])
     : { fontes: [], texto: "" };
+  // O final convida para um vídeo que já vai estar no ar quando este estrear (sem data: os publicados até hoje).
+  const { data: doCanal } = await db.from("videos").select("id, titulo, publicar_em, metadados").eq("canal_id", canal.id).in("status", ["publicado", "agendado", "publicando", "aguardando_ok"]).not("publicar_em", "is", null).order("publicar_em", { ascending: false });
+  const limite = v.publicar_em ? Date.parse(v.publicar_em) : Date.now();
+  const outros_videos = (doCanal ?? []).filter((x) => x.id !== v.id && Date.parse(x.publicar_em) < limite).map((x) => (x.metadados as { titulo?: string } | null)?.titulo ?? x.titulo);
   const revisao = v.nota_revisao && v.roteiro ? { nota: v.nota_revisao, roteiroAnterior: v.roteiro as Roteiro } : undefined;
   const inicioRoteiro = new Date().toISOString();
   const aviso = (etapa: string) => {
@@ -186,7 +190,7 @@ async function tarefaRoteiro(t: Tarefa) {
     material = f.material;
     custosPesquisa.push(...f.custos);
   }
-  const escrito = await escreverRoteiro(tp, llmAnthropic(), base, material, revisao, aviso);
+  const escrito = await escreverRoteiro(tp, llmAnthropic(), { ...base, outros_videos }, material, revisao, aviso);
   const { checagem, custos } = escrito;
   let roteiro = escrito.roteiro;
   custos.push(...custosPesquisa);
@@ -303,8 +307,24 @@ async function tarefaProducao(t: Tarefa) {
   // Só um Short vai mudar: o vídeo longo (já montado e com prévia no painel) nem é aberto.
   const longoFica = soAnimacoes && antigos.so_short === true && !refazerImagens && !regravar.length && (await temNarracao(pasta, cenas.length));
   if (longoFica) console.log("  só o Short muda: o vídeo principal fica como está");
+  // Animações novas: reserva a abertura e a revelação final para o Opus. Correção pontual de vídeo pronto não muda o plano.
+  const custosPlano: Custo[] = [];
+  if (!longoFica && antigos.manter_htmls !== true && tp.visual.animacoes && tp.visual.animacoes_sob_medida >= 4) {
+    try {
+      const plano = await completarAnimacoes(tp, provs.llm, v.roteiro as Roteiro);
+      custosPlano.push(...plano.custos);
+      if (plano.novas.length) {
+        const { error } = await db.from("videos").update({ roteiro: plano.roteiro }).eq("id", v.id);
+        if (error) throw new Error(error.message);
+        v.roteiro = plano.roteiro;
+        console.log(`  animações planejadas: ${plano.novas.join("; ")}`);
+      }
+    } catch (e) {
+      console.warn("  plano de abertura e revelação falhou (segue o roteiro):", e instanceof Error ? e.message.slice(0, 200) : e);
+    }
+  }
   const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, curadoria });
-  const custos: Custo[] = r?.custos ?? [];
+  const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
     for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];

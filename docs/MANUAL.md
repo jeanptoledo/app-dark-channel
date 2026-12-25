@@ -184,6 +184,15 @@ entram nos pedidos ao comitê como pistas com peso, nunca como regra, e abaixo d
 - `relatorio` → `licoes:ver`, `licoes:aplicar` (copia as do YAML, trocando as do canal) e `licoes:comparar:NOME` (comitê de
   pautas sem e com as lições, com um plano de exemplo; não grava pauta nem roteiro).
 
+## Abertura, final e animações do Opus (desde 25/12/2026)
+
+- Roteiros novos: a introdução é uma frase de até 15 palavras (a lista de capítulos aparece só escrita, por pelo menos
+  1 s + 1,1 s por capítulo); o primeiro capítulo abre pelo conflito; o último dá primeiro a resposta mais provável; a última cena
+  convida para um vídeo do canal ligado ao assunto, que já estará no ar. O comitê cobra isso.
+- O Opus desenha 6 animações por vídeo (`visual.animacoes_sob_medida`; `relatorio` → `licoes:animacoes:6`). Gancho e último
+  capítulo vêm primeiro: se o plano não tem animação ali, `completarAnimacoes` reserva duas ilustrações ("Abertura" e "Revelação").
+  Se o desenho falhar, fica a imagem da cena. Correção pontual (`reproduzir:ID:cenas`) não muda o plano.
+
 ## Trilha e final do vídeo
 
 - Seis trilhas próprias (`src/lib/core/climas.ts`: piano, caixinha, flauta e tambor, cordas, viola, harpa e mar), tocadas por

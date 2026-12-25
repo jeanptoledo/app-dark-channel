@@ -147,7 +147,7 @@ ${ideias
 // ---------------------------------------------------------------- 2. Roteiro
 
 export type Revisao = { nota: string; roteiroAnterior: Roteiro; origem?: "dono" | "comite" };
-type IdeiaBase = Pick<Ideia, "titulo" | "pergunta_central" | "resumo">;
+type IdeiaBase = Pick<Ideia, "titulo" | "pergunta_central" | "resumo"> & { /** Vídeos do canal que já estarão no ar na estreia: o final convida para um deles. */ outros_videos?: string[] };
 
 /**
  * Roteiro completo: o Sonnet escreve, o checador confere os fatos e o comitê editorial avalia e pede melhorias
@@ -353,16 +353,22 @@ Se o material não sustenta essa duração com fatos novos a cada cena, faça um
 Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (cada cena = 1 imagem na tela).
 Estrutura, na ordem:
 ${lista(t.formato.estrutura)}
-Termine a última cena com esta chamada, adaptada ao assunto: "${t.formato.chamada_final}"
+Final (as 2 últimas cenas): uma pergunta específica desta história para responder nos comentários e, por último, um convite curto
+para ${ideia.outros_videos?.length ? `UM vídeo do canal desta lista, o mais ligado ao assunto, dizendo qual é a ligação. Cite o assunto do vídeo, sem data nem "próximo
+vídeo". Se nenhum tiver ligação real, faça só o convite geral:
+${lista(ideia.outros_videos.slice(0, 40))}
+Convite geral` : "o canal"}: "${t.formato.chamada_final}"
 ${t.formato.introducao_com_capitulos ? `
 Capítulos (obrigatório):
 - Divida a história em 4 a 6 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
 - Gancho (2 ou 3 cenas, antes da introdução, ~15 a 25 s): abra com o momento mais intrigante da história e termine com uma
   pergunta ou mistério que prenda o ouvinte. Não entregue o final. Uma frase solta seguida da lista de capítulos soa abrupta.
-- Introdução (1 cena, logo depois do gancho): o narrador apresenta o caminho da história em frases curtas e naturais,
-  como quem conversa, citando todos os capítulos pelo título exato e na ordem (os títulos aparecem na tela ao mesmo tempo).
-  Varie a forma a cada vídeo; evite fórmulas fixas como "Neste vídeo vamos contar" ou "Estão prontos?" e não leia números
-  ("um", "dois"). Termine passando a bola para o primeiro capítulo, sem pergunta de apresentador de palco.
+- Introdução (1 cena, logo depois do gancho): UMA frase de até 15 palavras (6 segundos) que aponta o caminho da história e puxa
+  para o primeiro capítulo. A lista dos títulos aparece escrita na tela ao mesmo tempo: não leia os títulos nem diga quantos são.
+  Exemplo de tom: "A resposta começa no mar, passa por uma prisão no Rio e chega à decisão de um rei."
+- Primeiro capítulo: a primeira frase já traz o conflito ou o que deu errado. Biografia e contexto da época cabem em no máximo
+  1 cena, e só depois disso.
+- Último capítulo: primeiro a resposta mais provável, com a prova mais forte do material; só depois o que continua em dúvida.
 - Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas do gancho e da introdução deixe "capitulo" vazio.
 - A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
@@ -431,7 +437,9 @@ ${pauta}
 - "personagem": uma pessoa (ou grupo) com objetivo e obstáculo, para a história não virar lista de fatos.
 - "capitulos": de 4 a 6, em ordem que faça a curiosidade crescer. A ordem dos fatos tem de ser clara para quem só ouve; um salto no
   tempo só vale se ajudar o suspense. Cada capítulo abre uma pergunta, usa fatos concretos do material e termina numa virada.
-- "final": guarde a revelação mais forte para cá e responda a promessa com clareza.
+- Primeiro capítulo: abre pelo conflito, com no máximo 1 cena de biografia ou contexto.
+- "final": guarde a revelação mais forte para cá e responda a promessa com clareza: primeiro a resposta mais provável e a prova mais
+  forte, depois o que continua em dúvida.
 - "duracao_minutos": entre ${Math.ceil(alvo * 0.6)} e ${alvo}. Conte os fatos bons que o material tem: cada cena de ${t.formato.segundos_por_cena} segundos precisa de um fato novo.
   Pouco material = vídeo mais curto, sem enrolação.
 - Use só fatos do material. Quando as fontes discordam, mostre a contradição: ela é parte da história.
@@ -551,13 +559,14 @@ Membros (avalie todos, nesta ordem):
    e deixa outra no ar? O último capítulo entrega a recompensa, respondendo com clareza a pergunta do gancho? O final deixa
    vontade de ver outro vídeo? A chamada final soa natural?
 3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
-   entre cenas e capítulos, introdução com capítulos natural, nada de frases proibidas, datas e números fáceis de acompanhar.
+   entre cenas e capítulos, introdução em uma frase, nada de frases proibidas, datas e números fáceis de acompanhar.
 4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
    As descrições de imagem são específicas, variadas e coerentes com a época? Aponte cenas abstratas demais para ilustrar.
 
 Observações importantes:
-- A introdução que apresenta os capítulos é FORMATO FIXO do canal, pedido pelo dono.
-  Não tire nota por ela existir; no máximo peça para soar mais natural, em frases curtas.
+- A introdução é UMA frase de até 15 palavras, com a lista dos capítulos só escrita na tela. Se ela ler os títulos ou passar disso,
+  peça para encurtar. Se o primeiro capítulo abrir com biografia ou contexto, ou se o último deixar a resposta mais provável
+  para depois das dúvidas, peça a troca da ordem, citando as cenas.
 - As descrições de imagem do roteiro são rascunho: depois o diretor de arte escolhe as imagens reais e refaz as descrições.
   O Diretor de arte avalia se a NARRAÇÃO de cada cena oferece algo concreto para mostrar, não a repetição dos rascunhos.
 - Cortar cenas de barriga é permitido (o vídeo pode ficar mais curto que o previsto).
@@ -652,6 +661,55 @@ ${roteiroNumerado(roteiro)}
   return { roteiro: { ...roteiro, cenas, direcao_arte: dados.direcao }, custo };
 }
 
+const LONGA = (a?: Animacao) => !!a && a.tipo !== "ficha";
+
+/**
+ * Reserva a abertura e a revelação final para o Opus ilustrar, quando o plano não tem animação ali. O trecho falado diz o que desenhar.
+ * Um roteiro quase sem animações ganha antes um plano novo (mapas, linhas do tempo e fichas), só nas cenas livres.
+ */
+export async function completarAnimacoes(t: Template, llm: Llm, roteiro: Roteiro): Promise<{ roteiro: Roteiro; novas: string[]; custos: Custo[] }> {
+  const cenas = roteiro.cenas.map((c) => ({ ...c }));
+  const custos: Custo[] = [];
+  const novas: string[] = [];
+  const n = cenas.length;
+  const cap = (i: number) => (cenas[i]?.capitulo ?? "").trim();
+  const ocupadas = () => {
+    const o = new Set<number>();
+    cenas.forEach((c, i) => { if (LONGA(c.animacao)) for (let j = i; j < i + (c.animacao!.cenas_seguidas ?? 1); j++) o.add(j); });
+    return o;
+  };
+  if (cenas.filter((c) => LONGA(c.animacao)).length < 4) {
+    const plano = await dirigirArte(t, llm, { ...roteiro, cenas });
+    custos.push(plano.custo);
+    plano.roteiro.cenas.forEach((c, i) => {
+      const a = c.animacao;
+      const o = ocupadas();
+      const k = a?.cenas_seguidas ?? 1;
+      // Documento fica de fora: aqui não há o material da pesquisa para provar o texto literal.
+      if (!a || a.tipo === "documento" || cenas[i].animacao || (LONGA(a) && Array.from({ length: k + 2 }, (_, j) => i - 1 + j).some((j) => o.has(j)))) return;
+      cenas[i].animacao = a;
+      novas.push(`cena ${i + 1}: ${a.tipo}`);
+    });
+  }
+  const primeiro = cenas.findIndex((_, i) => cap(i));
+  const ultimo = cap(n - 1) ? cenas.findIndex((_, i) => cap(i) === cap(n - 1)) : -1;
+  // A cena 1 leva o título do vídeo, a última do gancho leva a lista de capítulos e a primeira do capítulo leva o título dele.
+  const trechos: [string, number[]][] = [
+    ["Abertura", Array.from({ length: Math.max(0, primeiro - 2) }, (_, k) => k + 1)],
+    ["Revelação", ultimo > 0 ? Array.from({ length: Math.max(0, n - 2 - ultimo - 1) }, (_, k) => ultimo + 1 + k) : []],
+  ];
+  for (const [titulo, lugares] of trechos) {
+    const o = ocupadas();
+    if (!lugares.length || lugares.some((i) => o.has(i))) continue;
+    const i = lugares[0];
+    const k = Math.min(2, lugares.length);
+    for (let j = i; j < i + k; j++) cenas[j].animacao = undefined;
+    cenas[i].animacao = { tipo: "ilustracao", titulo, pontos: [], eventos: [], trecho: "", destaque: "", fonte: "", cenas_seguidas: k };
+    novas.push(`cena ${i + 1}: ${titulo.toLowerCase()} ilustrada`);
+  }
+  return { roteiro: { ...roteiro, cenas }, novas, custos };
+}
+
 /**
  * Valida as animações do diretor de arte: posição, dados mínimos, trecho literal do documento e o espaço entre elas.
  * Animações longas cobrem 1 a 3 cenas e não passam do capítulo; fichas ocupam uma cena sem outra animação.
@@ -665,7 +723,7 @@ export function validarAnimacoes(roteiro: Roteiro, lista: (Animacao & { cena: nu
   const ordenada = [...lista].sort((a, b) => Number(a.tipo === "ficha") - Number(b.tipo === "ficha") || a.cena - b.cena);
   for (const { cena, ...a } of ordenada) {
     const i = cena - 1;
-    if (i < 0 || i >= n || ocupada.has(i)) continue;
+    if (i < 0 || i >= n || ocupada.has(i) || a.tipo === "ilustracao") continue;
     if (a.tipo === "mapa" && a.pontos.length < 1) continue;
     if (a.tipo === "linha_do_tempo" && a.eventos.length < 2) continue;
     if (a.tipo === "ficha" && !a.titulo.trim()) continue;
@@ -895,7 +953,11 @@ ${temMapa ? "- Há um mapa-múndi carregado em window.MUNDO = { terra: [[ [lon,l
 - A faixa de baixo é da legenda do vídeo: nada de texto, rótulo, número ou elemento importante nos 280 px inferiores
   (y acima de 800). O fundo e o mapa podem continuar ali, sem informação.
 - Ritmo: entra em 0,5 s, a informação principal se revela até ~70% do tempo, e os últimos ~20% ficam estáveis para leitura.
-- Movimento elegante e com intenção (revelar percurso, contar números, aproximar o detalhe), sem efeitos gratuitos.
+${a.tipo === "ilustracao" ? `- Este trecho é ${a.titulo === "Abertura" ? "a ABERTURA do vídeo: quadro(0) já mostra a imagem mais marcante completa, grande e em movimento, sem tela vazia" : "a REVELAÇÃO final: a prova mais forte aparece com destaque e o desenho responde à pergunta do vídeo"}.
+- Conte com desenho e movimento (silhuetas, lugares, objetos), não com texto: no máximo 4 palavras por vez na tela, sem título fixo.
+- Só objetos, roupas, construções e transportes que existiam na época e no lugar. Cada desenho precisa ser entendido em meio segundo
+  e não pode parecer outra coisa. O que é suspeita ou lenda não pode aparecer desenhado como fato.
+` : ""}- Movimento elegante e com intenção (revelar percurso, contar números, aproximar o detalhe), sem efeitos gratuitos.
 Faça melhor do que um modelo genérico: escolha a forma visual que mais ajuda o espectador a entender ESTE trecho.`;
   return llm.gerar({ tarefa: "animador", sistema: sistemaCanal(t), prompt, schema: AnimacaoProntaSchema, maxTokens: 32000 });
 }

@@ -14,7 +14,7 @@ export const ListaIdeiasSchema = z.object({ ideias: z.array(IdeiaSchema) });
 
 /** Animação feita por código (mapa, linha do tempo, documento), no lugar da imagem da cena. */
 export const AnimacaoSchema = z.object({
-  tipo: z.enum(["mapa", "linha_do_tempo", "documento", "ficha"]),
+  tipo: z.enum(["mapa", "linha_do_tempo", "documento", "ficha", "ilustracao"]).describe("ilustracao: reservado ao app (abertura e revelação desenhadas pelo Opus)"),
   titulo: z.string().describe("Título curto na tela (ex.: 'A marcha de Aleixo Garcia, 1524'); na ficha, o nome ou número que surge sobre a imagem (ex.: 'Aleixo Garcia', '2.000 homens')"),
   pontos: z.array(z.object({ nome: z.string(), lat: z.number(), lon: z.number(), ano: z.string() })).describe("mapa: lugares na ordem do percurso (2 a 7), com coordenadas reais aproximadas; vazio nos outros tipos"),
   eventos: z.array(z.object({ ano: z.string(), texto: z.string() })).describe("linha_do_tempo: 3 a 6 marcos em ordem, texto de até 8 palavras; vazio nos outros tipos"),

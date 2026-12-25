@@ -242,6 +242,11 @@ export async function produzirVideo(
   }
   // Múltiplos exatos de um quadro: cada cena guarda o seu clipe pronto e o som continua casado com a imagem.
   const duracoes = (await Promise.all(audios.map(duracao))).map((d) => Math.ceil(d * FPS - 0.01) / FPS);
+  // A introdução é uma frase curta: a cena dura pelo menos o tempo de ler a lista de capítulos na tela.
+  if (comCapitulos && inicioCap[0].i > 0) {
+    const k = inicioCap[0].i - 1;
+    duracoes[k] = Math.max(duracoes[k], Math.ceil((1 + 1.1 * inicioCap.length) * FPS) / FPS + (k === 0 ? abertura : 0));
+  }
   const letreiros = new Map<number, Letreiro>();
   if (comCapitulos) {
     inicioCap.forEach((c, n) => letreiros.set(c.i, { topo: `CAPÍTULO ${n + 1}`, titulo: c.titulo }));
@@ -318,7 +323,10 @@ export async function produzirVideo(
     Object.entries(opcoes.htmls ?? {}).map(([k, x]) => [Number(k), { ...x, chave: x.chave ?? "" }] as const).filter(([i, x]) => x.chave === chaveDe(i)),
   );
   if (opcoes.pedirNovas !== false && t.visual.animacoes_sob_medida > 0) {
-    const escolhidas = [...longas].sort((a, b) => b.segundos - a.segundos).slice(0, t.visual.animacoes_sob_medida).filter(({ i }) => !sobMedida.has(i));
+    // Gancho e último capítulo primeiro (a ilustração só existe se o Opus desenhar), depois as mais longas.
+    const fimCap = comCapitulos ? inicioCap[inicioCap.length - 1].i : n;
+    const reservada = (i: number) => Number(roteiro.cenas[i].animacao?.tipo === "ilustracao" || i >= fimCap || (comCapitulos && i < inicioCap[0].i));
+    const escolhidas = [...longas].sort((a, b) => reservada(b.i) - reservada(a.i) || b.segundos - a.segundos).slice(0, t.visual.animacoes_sob_medida).filter(({ i }) => !sobMedida.has(i));
     let feitas = 0;
     for (const { i, k, segundos } of escolhidas) {
       progresso(`Animações sob medida (${++feitas} de ${escolhidas.length})`, 55);
@@ -342,6 +350,7 @@ export async function produzirVideo(
       const propria = sobMedida.get(i);
       const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: propria?.html.length ?? 0 });
       try {
+        if (!propria && roteiro.cenas[i].animacao?.tipo === "ilustracao") throw new Error("sem o desenho do Opus: fica a imagem da cena");
         if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
           let html: string | undefined;
           if (propria) {
@@ -351,7 +360,7 @@ export async function produzirVideo(
           try {
             await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao, html);
           } catch (e) {
-            if (!html) throw e;
+            if (!html || roteiro.cenas[i].animacao?.tipo === "ilustracao") throw e;
             console.warn(`animação sob medida da cena ${i + 1} não renderizou; usando o modelo pronto`);
             sobMedida.delete(i);
             await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
