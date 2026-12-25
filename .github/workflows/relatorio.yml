@@ -157,8 +157,9 @@ jobs:
           ARGS: ${{ github.event.inputs.video }}
         run: |
           # pautas-arquivo:data:Aleijadinho=2027-01-20 muda só a data planejada de uma pauta
+          # pautas-arquivo:produzir:ARQUIVO:2027-01-25 atualiza a pauta desse dia com o texto do arquivo e começa o roteiro (só com OK do dono)
           A="${ARGS#pautas-arquivo:}"
-          if [[ "$A" == data:* ]]; then npx tsx scripts/pauta-data.ts "${A#data:}"; else npx tsx scripts/pautas-arquivo.ts "$A"; fi
+          if [[ "$A" == data:* ]]; then npx tsx scripts/pauta-data.ts "${A#data:}"; elif [[ "$A" == produzir:* ]]; then npx tsx scripts/pauta-produzir.ts "${A#produzir:}"; else npx tsx scripts/pautas-arquivo.ts "$A"; fi
       - if: github.event.inputs.video == 'diag-pautas'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
