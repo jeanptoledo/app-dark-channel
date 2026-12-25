@@ -12,6 +12,10 @@ on:
         description: "Rodar já as tarefas que estão esperando (nova tentativa ou cota)"
         type: boolean
         default: true
+      resgatar:
+        description: "Só para emergência: número da rodada cuja pasta de trabalho deve voltar (deixe vazio)"
+        type: string
+        default: ""
 
 concurrency:
   group: worker
@@ -37,11 +41,13 @@ jobs:
       # Guarda a pasta de trabalho entre execuções: se uma produção falhar no meio, a próxima reaproveita
       # narração e imagens já pagas em vez de gerar tudo de novo.
       - name: Restaurar trabalho em andamento
+        id: restaurar
         uses: actions/cache/restore@v4
         with:
           path: saida
-          key: trabalho-${{ github.run_id }}
-          restore-keys: trabalho-
+          key: trabalho-${{ github.event.inputs.resgatar || github.run_id }}
+          restore-keys: ${{ github.event.inputs.resgatar && 'nenhuma-outra' || 'trabalho-' }}
+          fail-on-cache-miss: ${{ github.event.inputs.resgatar != '' && github.event.inputs.resgatar != null }}
       - name: Esvaziar a fila
         run: npx tsx worker/index.ts --uma-vez ${{ github.event.inputs.agora == 'true' && '--agora' || '' }}
         env:
@@ -60,9 +66,10 @@ jobs:
           HIGGSFIELD_API_KEY: ${{ secrets.HIGGSFIELD_API_KEY }}
           HIGGSFIELD_API_SECRET: ${{ secrets.HIGGSFIELD_API_SECRET }}
       - run: mkdir -p saida && touch saida/.manter
-        if: always()
+        if: always() && steps.restaurar.outcome == 'success'
+      # Rodada cancelada antes de restaurar não guarda nada: uma pasta vazia viraria a mais nova e esconderia a boa.
       - name: Guardar trabalho em andamento
-        if: always()
+        if: always() && steps.restaurar.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: saida
