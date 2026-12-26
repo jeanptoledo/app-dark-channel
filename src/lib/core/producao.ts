@@ -239,7 +239,7 @@ export async function produzirVideo(
   }
   // Abertura: alguns segundos só com música e vinheta, o narrador fala o título e então começa a história.
   let abertura = 0;
-  if (t.formato.abertura_com_titulo && roteiro.cenas.length) {
+  if (t.formato.abertura_com_titulo && !aberturaPronta && roteiro.cenas.length) {
     const falaTitulo = path.join(pasta, "titulo.mp3");
     if (!(await existe(falaTitulo))) custos.push(await p.voz.sintetizar(`${roteiro.titulo.replace(/[?!.…]+$/, "")}.`, falaTitulo));
     const RESPIRO = 1;
