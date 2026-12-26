@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// Os Araés: a pergunta sem resposta, sobre o mapa antigo de Goiás.
+const S=window.SEGUNDOS||7,I=imagens({p:'colombina.webp'});
+window.quadro=t=>{inicio();const u=t/S,z=lig(1.5,1.62,u);c.fillStyle='#1B120B';c.fillRect(0,0,L,A);camera(z,770,lig(1250,1130,u),()=>c.drawImage(I.p,0,0));tinge('#D8B47C',.7);tinge('#3A3040',.4);
+ const x=960+560*Math.sin(u*4.4-1.2),y=520+190*Math.sin(u*7);c.save();const m=c.createRadialGradient(x,y,120,x,y,640);m.addColorStop(0,'rgba(12,8,4,0)');m.addColorStop(1,'rgba(12,8,4,.72)');c.fillStyle=m;c.fillRect(0,0,L,A);c.restore();c.save();c.globalCompositeOperation='screen';brilho(x,y,430,'#FFD98A',.32);c.restore();
+ for(const [X,Y,k] of [[420,520,.14],[1010,640,.24],[1500,470,.34],[720,740,.44]]){const a=ss(k,k+.06,u);escrita('?',X,Y+10*Math.sin(t*1.6+k*20),130,'#FFD98A',a*(.55+.35*Math.sin(t*2+k*30)),'center',MAO,'normal')}
+ topo(.85,330);baixo(.6);escrita('Quem eram os Araés?',84,176,84,CLARO,ss(.06,.13,u));escrita('as fontes consultadas não dizem',90,250,52,'#FFD98A',ss(.4,.48,u));
+ poeira(t,'#FFE9B8',22,.45);credito(t,'Mapa de Goiás, por Francesco Tosi Colombina, 1751',ss(.2,.7,t));vinheta()};fonte();
+</script>
