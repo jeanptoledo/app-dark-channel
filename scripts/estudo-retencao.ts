@@ -71,20 +71,24 @@ if (modo === "roteiros" || modo === "completos") {
   }
 } else if (modo === "noar" || modo === "commons") {
   const mostrar = async (nome: string, url: string) => {
-    const r = await fetch(url, { headers: { "user-agent": "estudo-capas/1.0" } });
+    let r = await fetch(url, { headers: { "user-agent": "estudo-capas/1.0" } });
+    if (r.status === 429) {
+      await new Promise((ok) => setTimeout(ok, 5000));
+      r = await fetch(url, { headers: { "user-agent": "estudo-capas/1.0" } });
+    }
     if (!r.ok) { await imprimir(`EST ${nome}: ${r.status}`); return; }
     for (const l of Buffer.from(await r.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${nome} ${l}`);
   };
   for (const [k, item] of itens.entries()) {
     if (modo === "noar") { await mostrar(`noar-${item}.jpg`, `https://i.ytimg.com/vi/${item}/maxresdefault.jpg`); continue; }
-    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(item)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
     const j = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } }).then((r) => r.json());
     type Pagina = { index: number; title: string; imageinfo: { thumburl: string; width: number; height: number; extmetadata: Record<string, { value: string }> }[] };
     const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).sort((a, b) => a.index - b.index);
     for (const [i, x] of paginas.entries()) {
       const f = x.imageinfo[0];
       const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
-      await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")}`);
+      await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")} | ${limpo("DateTimeOriginal")} | ${limpo("ImageDescription")}`);
       if (i < 3 && /\.(jpe?g|png)/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
     }
   }
