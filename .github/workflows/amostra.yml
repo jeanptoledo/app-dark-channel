@@ -1,0 +1,40 @@
+name: amostra
+# Material para uma amostra de abertura (só lê a prévia e a pasta de trabalho; não muda nenhum vídeo).
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Começo do id do vídeo"
+        required: true
+      segundos:
+        description: "Segundos do começo"
+        default: "40"
+      cenas:
+        description: "Cenas (a partir de 1), separadas por vírgula"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  amostra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+      - uses: actions/cache/restore@v4
+        with:
+          path: saida
+          key: trabalho-amostra-${{ github.run_id }}
+          restore-keys: trabalho-
+      - env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VIDEO: ${{ github.event.inputs.video }}
+          SEGUNDOS: ${{ github.event.inputs.segundos }}
+          CENAS: ${{ github.event.inputs.cenas }}
+        run: npx tsx scripts/amostra-abertura.ts "$VIDEO" "$SEGUNDOS" "$CENAS"
