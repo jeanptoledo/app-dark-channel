@@ -48,6 +48,7 @@ const assistir = async (id: string) => {
     for (const l of (await fs.readFile(folha)).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${id}.jpg ${l}`);
   } catch (e) {
     await imprimir(`ABR ${id} erro: ${e instanceof Error ? e.message.slice(0, 200) : e}`);
+    await imprimir(`ABR ${id} página: ${p.url()} | ${(await p.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 400)}`);
   } finally {
     await contexto.close();
   }
