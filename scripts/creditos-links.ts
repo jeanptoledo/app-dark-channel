@@ -34,8 +34,9 @@ let d = m.descricao.replace(/https:\/\/commons\.wikimedia\.org\/wiki\/(File(?::|
 });
 const meta = (x: Pagina, k: string) => (x.imageinfo?.[0]?.extmetadata?.[k]?.value ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 d = d.replace(/^(.+), (CC [^,:\n]+): Wikimedia Commons$/gm, (linha, autor: string, lic: string) => {
-  const dele = paginas.filter((x) => meta(x, "Artist") === autor && meta(x, "LicenseShortName") === lic && !d.includes(`curid=${x.pageid}\n`));
+  const dele = paginas.filter((x) => meta(x, "Artist") === autor && meta(x, "LicenseShortName") === lic && !new RegExp(`curid=${x.pageid}\\b`).test(d));
   if (!dele.length) console.log(`LNK sem link: ${linha}`);
+  for (const x of dele) console.log(`LNK novo link: ${x.title} (${autor})${usados.some((u) => u.normalize("NFC") === x.title.normalize("NFC")) ? "" : " fora da lista do vídeo"}`);
   return dele.length ? `${autor}, ${lic}: ${dele.map(curto).join(" ")}` : linha;
 });
 // Fontes que saíram para caber: voltam, na ordem do roteiro, enquanto houver espaço.
