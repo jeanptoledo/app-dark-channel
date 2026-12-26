@@ -85,7 +85,7 @@ if (modo === "roteiros" || modo === "completos") {
     const origem = item.startsWith("cat=")
       ? `generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle=${encodeURIComponent(`Category:${item.slice(4)}`)}`
       : item.startsWith("arq=")
-        ? `titles=${encodeURIComponent(`File:${item.slice(4)}`)}`
+        ? `titles=${encodeURIComponent(`File:${item.slice(4).replaceAll("%2C", ",")}`)}`
         : `generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}`;
     const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&${origem}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
@@ -103,7 +103,7 @@ if (modo === "roteiros" || modo === "completos") {
       const f = x.imageinfo[0];
       const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
       await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")} | ${limpo("DateTimeOriginal")} | ${limpo("ImageDescription")}`);
-      if (i < 3 && /\.(jpe?g|png)/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
+      if (i < 3 && /\.(jpe?g|png|tiff?)$/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
     }
   }
 } else if (modo === "capitulos") {
