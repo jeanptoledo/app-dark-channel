@@ -197,7 +197,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           ARGS: ${{ github.event.inputs.video }}
         run: npx tsx scripts/playlists-ajustar.ts "${ARGS#playlists-ajustar:}"
-      - if: startsWith(github.event.inputs.video, 'embalagem')
+      - if: startsWith(github.event.inputs.video, 'embalagem') && !startsWith(github.event.inputs.video, 'embalagem-publicada:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -208,6 +208,14 @@ jobs:
         run: |
           A="${ARGS#embalagem}"; A="${A#:}"
           npx tsx scripts/comite-embalagem.ts "${A:-analisar}"
+      - if: startsWith(github.event.inputs.video, 'embalagem-publicada:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ARGS: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/embalagem-publicada.ts "${ARGS#embalagem-publicada:}"
       - if: startsWith(github.event.inputs.video, 'refazer-arte:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
