@@ -43,8 +43,18 @@ for (const c of canais ?? []) {
   console.log("origem do tráfego:", linhas(await rel(`dimensions=insightTrafficSourceType&metrics=views,estimatedMinutesWatched&sort=-views`)));
   console.log("dispositivo:", linhas(await rel(`dimensions=deviceType&metrics=views&sort=-views`)));
   console.log("país:", linhas(await rel(`dimensions=country&metrics=views&sort=-views&maxResults=5`)));
-  for (const id of ids.slice(0, 3)) {
-    console.log(`retenção ${id}:`, linhas(await rel(`dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRatio,relativeRetentionPerformance&filters=video==${id}`)));
-    console.log(`busca ${id}:`, linhas(await rel(`dimensions=insightTrafficSourceDetail&metrics=views&filters=video==${id};insightTrafficSourceType==YT_SEARCH&sort=-views&maxResults=10`)));
+  // Retenção e origem dos públicos com views (os mais novos ainda não têm dados: a API atrasa uns 2 dias).
+  for (const v of stats.filter((v) => Number(v.statistics.viewCount ?? 0) > 0)) {
+    const ret = await rel(`dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRatio,relativeRetentionPerformance&filters=video==${v.id}`);
+    if (ret.erro || !ret.rows?.length) {
+      console.log(`retenção ${v.id}: ${ret.erro ? `ERRO ${ret.erro}` : "sem dados ainda"}`);
+      continue;
+    }
+    const seg = String(v.contentDetails.duration).match(/PT(?:(\d+)M)?(?:(\d+)S)?/);
+    const total = Number(seg?.[1] ?? 0) * 60 + Number(seg?.[2] ?? 0);
+    // 100 pontos por vídeo: todos os primeiros 15 e depois um a cada 5.
+    const pontos = (ret.rows as number[][]).filter((_, i) => i < 15 || i % 5 === 4).map(([r, a, p]) => `${Math.round(r * total)}s:${Math.round(a * 100)}%${p != null ? `(${p.toFixed(2)})` : ""}`);
+    console.log(`retenção ${v.id} [segundo:quem assiste(comparado a vídeos do mesmo tamanho, 0 a 1)]: ${pontos.join(" ")}`);
+    console.log(`origem ${v.id}:`, linhas(await rel(`dimensions=insightTrafficSourceType&metrics=views,averageViewDuration&filters=video==${v.id}&sort=-views`)));
   }
 }
