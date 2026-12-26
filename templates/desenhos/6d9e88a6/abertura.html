@@ -21,7 +21,7 @@ const CENAS=[
   const k=suave(2.15,3.1,t),esc=ss(2.2,3,t);escurece(.5*esc);
   escrita('1917',110,420,210,CLARO,ss(.15,.6,t)*(1-ss(2.1,2.5,t)));
   credito(t,CRED.sp,ss(.2,.7,t)*(1-ss(2.3,2.7,t)));
-  if(k>0){const q=suave(3.9,6.2,t),z=lig(.3,.86,k)+.72*q,lev=ss(7.35,8.3,t);c.save();c.translate(960+40*(1-k),lig(1500,640,k)+lig(0,240,q));c.rotate(lig(-.5,-.025,k)+.012*Math.sin(t*1.1)-.03*lev);c.scale(z,z);pagina(t,1,pedido(t));
+  if(k>0){const q=suave(3.9,6.2,t),z=lig(.3,.86,k)+.5*q,lev=ss(7.35,8.3,t);c.save();c.translate(960+40*(1-k),lig(1500,640,k)+lig(0,122,q));c.rotate(lig(-.5,-.025,k)+.012*Math.sin(t*1.1)-.03*lev);c.scale(z,z);pagina(t,1,pedido(t));
     // o vento dobra o canto da folha
     if(lev>0){const d=250*lev;c.beginPath();c.moveTo(450,580-d);c.lineTo(450-d,580);c.lineTo(450,580);c.closePath();c.fillStyle='#1B120B';c.fill();c.beginPath();c.moveTo(450,580-d);c.lineTo(450-d,580);c.quadraticCurveTo(450-d*.95,580-d*.7,450-d*.82,580-d*.86);c.closePath();const g=c.createLinearGradient(450-d*.8,580-d*.8,450-d*.4,580-d*.4);g.addColorStop(0,'#F6EEDA');g.addColorStop(1,'#B7A883');c.fillStyle=g;c.fill()}
     c.restore();redemoinho(lig(2050,1560,ss(7.2,8.4,t)),1010,620,420,t,ss(7.2,7.7,t))}
