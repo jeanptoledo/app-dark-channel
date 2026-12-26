@@ -16,7 +16,7 @@ const PX=x=>960+(x+69.6)*137,PY=y=>585-(y+9.9)*139;
 const CENAS=[
 {a:0,b:11.7,d(t){const g=suave(2.5,6.6,t),k=Math.floor((RIO.length-1)*g),[hx,hy]=RIO[k],f=suave(6.3,7.6,t),q=suave(10.6,11.7,t);
   // a câmera segue a viagem e para no fosso
-  const z=lig(lig(1.85,2.1,ss(0,6,t)),1.95,f)*(1+.35*q);let x=lig(1430,hx-60,ss(0,3.4,t)),y=lig(377,hy-10,ss(0,3.4,t));x=lig(x,940,f);y=lig(y,360,f);x=Math.min(1920-960/z,x);y=Math.max(540/z,Math.min(736-540/z,y));
+  const z=lig(lig(1.85,2.1,ss(0,6,t)),1.95,f)*(1+.35*q);let x=lig(1430,hx-60,ss(0,3.4,t)),y=lig(377,hy-10,ss(0,3.4,t));x=lig(x,940,f);y=lig(y,360,f);x=Math.min(1896-960/z,x);y=Math.max(18+540/z,Math.min(736-540/z,y));
   c.fillStyle='#21170E';c.fillRect(0,0,L,A);
   camera(z,x,y,()=>{c.drawImage(I.m,0,0);c.save();c.lineCap='round';c.lineJoin='round';c.beginPath();for(let i=0;i<=k;i++)i?c.lineTo(...RIO[i]):c.moveTo(...RIO[i]);c.globalAlpha=.75;c.strokeStyle='#2F6F86';c.lineWidth=7;c.stroke();c.restore();
    // canoa na ponta do traço
@@ -29,7 +29,7 @@ const CENAS=[
   tinge('#F0DDB8',.5);tinge('#A8784A',.5*ss(7.8,9.2,t));
   escrita('1866',110,250,170,SANGUE,ss(.15,.6,t)*(1-ss(2.4,2.8,t)));
   // retrato
-  const rp=ss(2.9,3.5,t)*(1-ss(6.2,6.7,t));if(rp>0){c.save();c.globalAlpha=rp;c.translate(330,470);c.rotate(-.03);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#F1E8D2';c.fillRect(-210,-290,420,620);c.shadowColor='transparent';const w=390,h=w*I.r.height/I.r.width;c.drawImage(I.r,-195,-275,w,h);escrita('William Chandless',0,h-275+34,30,TINTA,1,'center');c.restore()}
+  const rp=ss(2.9,3.5,t)*(1-ss(6.2,6.7,t));if(rp>0){c.save();c.globalAlpha=rp;c.translate(330,470);c.rotate(-.03);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#F1E8D2';c.fillRect(-210,-290,420,620);c.shadowColor='transparent';const w=390,h=w*I.r.height/I.r.width;c.drawImage(I.r,-195,-275,w,h);escrita('William Chandless',0,h-275+34,30,TINTA,rp,'center');c.restore()}
   escrita('recriação',84,110,26,TINTA,.8*ss(8,8.4,t)*(1-q),'left','DejaVu Serif','italic');
   credito(t,t>2.9&&t<6.4?'Retrato por Lombardi & Co., c. 1880':'Mapa do rio Aquiry, por William Chandless',ss(.2,.7,t)*(1-q));vinheta();c.save();c.globalAlpha=ss(11.3,11.7,t);c.fillStyle='#FFE9B8';c.fillRect(0,0,L,A);c.restore()}},
 {a:11.7,b:23.15,d(t){const u=t-11.7;if(u<5.75){const z=lig(2.5,1.24,suave(0,3.4,u))-.01*u;camera(z,lig(790,800,u/5.75),lig(430,470,suave(0,3.4,u)),()=>{c.drawImage(I.b,0,0);nuvem(lig(-200,1800,(u+1)/7),420,420);passaros(t,300,330,.5,'#F3EBD6');luz(ANEL,ss(.6,3.9,u),.95,3.4/z*1.5)});tinge('#F3DDB0',.45);credito(t,'Acre · foto: D. Gurgel, Antiquity, 2021',ss(.5,1,u));poeira(t,'#FFF0C8',16,.25);c.save();c.globalAlpha=1-ss(0,.5,u);c.fillStyle='#FFE9B8';c.fillRect(0,0,L,A);c.restore()}
