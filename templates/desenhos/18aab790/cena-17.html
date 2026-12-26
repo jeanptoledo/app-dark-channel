@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script>
+// Zoofonia: do bico do tuiuiú que Florence desenhou em 1826 saem as notas de um pentagrama (melodia ilustrativa).
+const S=window.SEGUNDOS||8,I=imagens({p:'tuiuiu.webp'});
+window.quadro=t=>{inicio();const u=t/S;c.fillStyle='#EFE6D0';c.fillRect(0,0,L,A);camera(lig(1.0,1.08,u),960,540,()=>{c.save();c.globalCompositeOperation='multiply';c.drawImage(I.p,-10,60,1290,810);c.restore();
+  const on=(x,k)=>lig(372,280,(x-1250)/700)+k*30+22*Math.sin(x*.006-t*1.3),g=ss(.12*S,.4*S,t),X1=lig(1250,2050,g);
+  c.save();c.strokeStyle='#5A3420';c.lineWidth=3.4;for(let k=0;k<5;k++){c.beginPath();for(let x=1250;x<=X1;x+=12)x>1250?c.lineTo(x,on(x,k)):c.moveTo(x,on(x,k));c.stroke()}c.restore();
+  const N=[2,1,3,0,2,4,1,3,0,2,1,3];N.forEach((l,k)=>{const n=t-.3*S-k*.055*S;if(n<0)return;const x=1310+k*58,y=on(x,l),a=ss(0,.25,n),p=Math.max(0,1-n*2.2);c.save();c.globalAlpha=a;if(p>0)brilho(x,y,90,BRASA,.7*p);c.translate(x,y-14*Math.max(0,Math.sin(Math.min(n*4,PI))));c.fillStyle=c.strokeStyle=k%4==3?SANGUE:TINTA;c.save();c.rotate(-.35);c.beginPath();c.ellipse(0,0,17,12.5,0,0,7);c.fill();c.restore();c.lineWidth=5;const d=l>2?-1:1;c.beginPath();c.moveTo(d>0?-16:16,0);c.lineTo(d>0?-16:16,d*88);c.stroke();if(k%3==1){c.beginPath();c.moveTo(d>0?-16:16,d*88);c.quadraticCurveTo(d>0?14:46,d*70,d>0?10:40,d*42);c.stroke()}c.restore()})});
+ escrita('zoofonia',1240,740,104,SANGUE,ss(.12*S,.22*S,t),'left',MAO,'normal');escrita('a voz dos animais em notas',1246,812,40,TINTA,ss(.3*S,.4*S,t),'left','DejaVu Serif','italic');
+ credito(t,'Cabeça de tuiuiú, Hercule Florence, 1826 · notas ilustrativas',ss(.2,.7,t));vinheta()};fonte();
+</script>

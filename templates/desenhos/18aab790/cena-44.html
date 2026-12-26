@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script>
+// Os rótulos de botica impressos pela luz (recriação), com a sombra da janela passando.
+const S=window.SEGUNDOS||6;window.pronto=async()=>{};fonte();
+window.quadro=t=>{inicio();const u=t/S;c.fillStyle='#3A2616';c.fillRect(0,0,L,A);hach(0,A,'#1A0F07',.22,26);
+ camera(lig(1.02,1.12,u),lig(960,985,u),lig(520,480,u),()=>{c.save();c.translate(1110,480);c.rotate(lig(-.05,-.02,u));c.scale(1.05,1.05);folhaRotulos(1,0);c.restore();
+  // frascos de vidro ao lado
+  for(const [x,y,s,k] of [[330,820,1,'#5E7F6B'],[180,860,.8,'#8A5A2B'],[1810,860,.95,'#5B6E8A']]){c.save();c.translate(x,y);c.scale(s,s);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=30;c.shadowOffsetX=26;c.fillStyle=k;c.beginPath();c.moveTo(-34,-330);c.lineTo(34,-330);c.lineTo(34,-270);c.quadraticCurveTo(96,-240,96,-180);c.lineTo(96,0);c.lineTo(-96,0);c.lineTo(-96,-180);c.quadraticCurveTo(-96,-240,-34,-270);c.closePath();c.fill();c.shadowColor='transparent';c.fillStyle='#8B6B42';c.fillRect(-28,-372,56,46);c.fillStyle='rgba(255,250,230,.28)';c.fillRect(-74,-190,16,160);c.fillStyle='#EADFC4';c.fillRect(-62,-160,124,96);c.strokeStyle='#4A2630';c.lineWidth=3;c.strokeRect(-54,-152,108,80);c.fillStyle='#4A2630';c.fillRect(-34,-120,68,5);c.fillRect(-24,-104,48,4);c.restore()}
+  // luz da janela
+  c.save();c.globalCompositeOperation='screen';c.filter='blur(10px)';c.fillStyle='rgba(255,214,140,.34)';for(let i=0;i<2;i++)for(let j=0;j<3;j++){c.save();c.translate(lig(300,820,u)+i*330+j*70,120+j*270);c.transform(1,0,.26,1,0,0);c.fillRect(0,0,290,236);c.restore()}c.restore()});
+ escrita('1833',84,200,140,CLARO,ss(.1,.6,t));escrita('recriação',90,262,32,CLARO,.85*ss(.3,.8,t),'left','DejaVu Serif','italic');
+ poeira(t,'#FFE9B8',30,.45);credito(t,'Hercule Florence, Épreuve nº 2, 1833',ss(.2,.7,t));vinheta()};
+</script>

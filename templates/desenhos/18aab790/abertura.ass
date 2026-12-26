@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:03.08,Padrao,,0,0,0,,Campinas, 1833.
+Dialogue: 0,0:00:03.08,0:00:05.48,Padrao,,0,0,0,,Um desenhista francês prende rótulos
+Dialogue: 0,0:00:05.48,0:00:08.32,Padrao,,0,0,0,,de frascos de farmácia numa imagem feita
+Dialogue: 0,0:00:08.32,0:00:09.54,Padrao,,0,0,0,,só com luz.
+Dialogue: 0,0:00:09.90,0:00:12.69,Padrao,,0,0,0,,Seis anos depois, em Paris, o processo
+Dialogue: 0,0:00:12.69,0:00:14.85,Padrao,,0,0,0,,de Daguerre é anunciado ao público.
+Dialogue: 0,0:00:14.85,0:00:16.92,Padrao,,0,0,0,,É uma sensação internacional.
+Dialogue: 0,0:00:17.20,0:00:19.67,Padrao,,0,0,0,,Em Campinas, o desenhista segue longe
+Dialogue: 0,0:00:19.67,0:00:21.02,Padrao,,0,0,0,,dos grandes centros.
+Dialogue: 0,0:00:21.02,0:00:23.91,Padrao,,0,0,0,,Chama a si mesmo de Inventor no Exílio.
+Dialogue: 0,0:00:23.91,0:00:26.82,Padrao,,0,0,0,,E morre sem reconhecimento internacional.
+Dialogue: 0,0:00:27.10,0:00:29.52,Padrao,,0,0,0,,Mais de um século depois, um pesquisador
+Dialogue: 0,0:00:29.52,0:00:31.38,Padrao,,0,0,0,,vai atrás dos cadernos dele.
+Dialogue: 0,0:00:31.38,0:00:33.98,Padrao,,0,0,0,,Então, quem viu a fotografia primeiro?
+Dialogue: 0,0:00:35.10,0:00:39.08,Padrao,,0,0,0,,Hercule Florence nasceu em Nice, em 1804.
+Dialogue: 0,0:00:39.08,0:00:41.81,Padrao,,0,0,0,,Aos dezesseis anos, tornou-se grumete
+Dialogue: 0,0:00:41.81,0:00:44.12,Padrao,,0,0,0,,e foi assaltado em Antuérpia.

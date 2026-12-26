@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script>
+// Do negativo ao positivo, com a cópia de um diploma feita pelo próprio Florence.
+const S=window.SEGUNDOS||7,I=imagens({d:'diploma.webp'});fonte();
+let NEG,POS;const faz=()=>{if(NEG)return;const f=(inv,cor)=>{const e=document.createElement('canvas');e.width=1224;e.height=860;const g=e.getContext('2d');if(inv)g.filter='invert(1)';g.drawImage(I.d,0,0);g.filter='none';g.globalCompositeOperation=inv?'screen':'screen';g.fillStyle=inv?'#1D1220':'#3A2018';g.fillRect(0,0,1224,860);g.globalCompositeOperation='multiply';g.fillStyle=cor;g.fillRect(0,0,1224,860);return e};NEG=f(1,'#C9B8C4');POS=f(0,'#F0DDB4')};
+window.quadro=t=>{faz();inicio();const u=t/S,b=suave(.38*S,.85*S,t);c.fillStyle='#1B120B';c.fillRect(0,0,L,A);hach(0,A,OURO,.04,22);feixe(300,700,420,1500,980,.25+.5*ss(.25*S,.45*S,t));
+ c.save();c.translate(1060,490);c.scale(1+.05*u,1+.05*u);c.rotate(-.012);const w=1130,h=794;c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=60;c.shadowOffsetY=20;c.drawImage(NEG,-w/2,-h/2,w,h);c.shadowColor='transparent';
+ const x=lig(-w/2-60,w/2+60,b);c.save();c.beginPath();c.moveTo(-w/2,-h/2);c.lineTo(Math.min(w/2,x+70),-h/2);c.lineTo(Math.min(w/2,x-70),h/2);c.lineTo(-w/2,h/2);c.closePath();if(b>.02){c.clip();c.drawImage(POS,-w/2,-h/2,w,h)}c.restore();
+ if(b>0&&b<1){c.save();c.beginPath();c.rect(-w/2,-h/2,w,h);c.clip();c.globalCompositeOperation='screen';c.translate(x,0);c.rotate(.17);const g=c.createLinearGradient(-190,0,190,0);g.addColorStop(0,'rgba(255,217,138,0)');g.addColorStop(.5,'rgba(255,238,190,.95)');g.addColorStop(1,'rgba(255,217,138,0)');c.fillStyle=g;c.fillRect(-190,-700,380,1400);c.restore()}c.restore();
+ escrita('negativo',84,150,60,'#D9C6D6',ss(.05*S,.12*S,t)*(1-ss(.42*S,.5*S,t)));escrita('positivo',84,150,60,'#FFE3A6',ss(.72*S,.8*S,t));
+ poeira(t,'#FFE9B8',26,.4);credito(t,'Diploma copiado com luz por Florence · negativo simulado',ss(.2,.7,t));vinheta()};
+</script>

@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script src="europa.js"></script><script>
+// Abertura do Florence: a luz imprime os rótulos, Paris anuncia, o inventor no exílio, o caderno e o mapa da infância.
+const I=imagens({fz:'fazenda.webp',bv:'boulevard.webp',da:'daguerre.webp',fl:'florence.webp',ca:'caderno.webp',dp:'diploma.webp'});fonte();
+const EX=(x)=>960+(x-3.2)*62,EY=y=>560-(y-47.4)*88;
+const CENAS=[
+{a:0,b:9.9,d(t){const q=suave(2.6,4.1,t);camera(lig(1.24,1.52,suave(0,5,t)),lig(792,770,t/6),lig(515,560,t/6),()=>c.drawImage(I.fz,0,0));tinge('#F2D9A6',.4);nuvem(lig(-300,2300,t/6),300,520,.45);
+  if(t<3.4)passaros(t,900,150,.8,'#2A2018');
+  escurece(.78*q);feixe(-60,260,lig(700,560,q),lig(1000,1500,q),930,q*(.72+.06*Math.sin(t*3)));
+  if(q>0){c.save();c.translate(1010,lig(1500,478,q));c.rotate(-.035+.006*Math.sin(t*.8));const z=1.02+.012*Math.max(0,t-4);c.scale(z,z);folhaRotulos(ss(4.2,8.2,t),0);
+   // a mancha de luz que passa sobre o papel e revela
+   const b=ss(4,8.3,t);c.save();c.beginPath();c.rect(-440,-330,880,660);c.clip();c.globalCompositeOperation='screen';brilho(lig(-420,400,b),lig(-260,230,b),420,'#FFD98A',.62*(1-ss(8.2,9.2,t)));c.restore();c.restore()}
+  escrita('1833',110,240,170,CLARO,ss(.15,.6,t)*(1-ss(2.4,2.9,t)));escrita('Campinas',116,318,58,CLARO,ss(.15,.6,t)*(1-ss(2.4,2.9,t)));
+  escrita('rótulos: recriação',84,112,32,CLARO,.85*ss(4,4.5,t),'left','DejaVu Serif','italic');
+  poeira(t,'#FFE9B8',30,.5*q);credito(t,t<3.2?'Fazenda em Campinas, por Henrique Manzo':'Hercule Florence, Épreuve nº 2, 1833',ss(.2,.7,t)*(t<3.2?1-ss(2.7,3.2,t):ss(3.6,4.1,t)));vinheta();c.save();c.globalAlpha=ss(9.55,9.9,t);c.fillStyle='#FFF3D6';c.fillRect(0,0,L,A);c.restore()}},
+{a:9.9,b:17.2,d(t){const u=t-9.9,p=suave(0,6.5,u);camera(lig(1.12,1.62,p),lig(940,640,p),lig(560,800,p),()=>{c.drawImage(I.bv,0,0)});tinge('#E9D2A4',.75);
+  // a luz do dia passa pela rua
+  c.save();c.globalCompositeOperation='screen';const x=lig(-700,2500,u/7.3),g=c.createLinearGradient(x-520,0,x+520,260);g.addColorStop(0,'rgba(255,214,140,0)');g.addColorStop(.5,'rgba(255,214,140,.34)');g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(0,0,L,A);c.restore();
+  const n=ss(4.95,5.5,u);if(n>0){for(let k=0;k<4;k++){const v=((u-4.95)*.55+k*.25)%1;if((u-4.95)*.55<v-.0&&k*.25>(u-4.95)*.55)continue;c.save();c.globalAlpha=(1-v)*.7*n;c.strokeStyle='#FFE2A0';c.lineWidth=6*(1-v)+1;c.beginPath();c.arc(1500,470,260+v*1300,0,7);c.stroke();c.restore()}}
+  c.save();const gg=c.createLinearGradient(0,0,0,360);gg.addColorStop(0,'rgba(12,8,5,.72)');gg.addColorStop(1,'rgba(12,8,5,0)');c.fillStyle=gg;c.fillRect(0,0,L,360);c.restore();
+  escrita('1839',110,240,170,CLARO,ss(.15,.6,u));escrita('Paris',116,318,58,CLARO,ss(1.2,1.6,u));
+  brilho(1500,470,560,'#FFD98A',.35*n);cartela(I.da,lig(1700,1500,ss(3.1,3.8,u)),470,400,.03,ss(3.1,3.7,u),'Louis Daguerre');
+  poeira(t,'#FFF0C8',20,.35);credito(t,u<3.2?'Boulevard du Temple, por Louis Daguerre, 1838':'Rua: foto de Daguerre, 1838',ss(.4,.9,u));vinheta();c.save();c.globalAlpha=1-ss(0,.4,u);c.fillStyle='#FFF3D6';c.fillRect(0,0,L,A);c.restore()}},
+{a:17.2,b:27.1,d(t){const u=t-17.2,noite=ss(6.4,9.6,u);c.fillStyle='#1B120B';c.fillRect(0,0,L,A);hach(0,A,OURO,.035,22);brilho(1150,380,1100,BRASA,.26*(1-.75*noite));feixe(1500,1840,760,1420,960,.55*(1-noite),'#FFD890');
+  // o diploma copiado pela luz, com a nota escrita por ele
+  const e=ss(.3,1.4,u);c.save();c.globalAlpha=e;c.translate(1240+60*(1-e),500);c.rotate(.025);const z=.83+.012*u;c.scale(z,z);c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=60;c.shadowOffsetY=22;c.drawImage(I.dp,-612,-430);c.shadowColor='transparent';c.globalCompositeOperation='multiply';c.fillStyle='#E6CC98';c.fillRect(-612,-430,1224,860);c.globalCompositeOperation='screen';
+  const s=ss(.8,3.6,u);c.beginPath();c.rect(-612,-430,1224,860);c.clip();brilho(lig(-420,330,s),40,300,'#FFD98A',.4*(1-ss(3.4,4.2,u)));c.restore();
+  cartela(I.fl,370,430,440,-.025,ss(0,.6,u),'Hercule Florence');
+  // o nome que ele deu a si mesmo
+  const m=ss(3.9,5.9,u);if(m>0){c.save();c.beginPath();c.rect(640,700,1240*m,230);c.clip();const g=c.createLinearGradient(640,0,1880,0);g.addColorStop(0,'rgba(18,11,6,.0)');g.addColorStop(.12,'rgba(18,11,6,.86)');g.addColorStop(.88,'rgba(18,11,6,.86)');g.addColorStop(1,'rgba(18,11,6,0)');c.fillStyle=g;c.fillRect(640,712,1240,170);c.lineWidth=2.6;c.strokeStyle='#FFE3A6';c.textAlign='center';c.font='104px "Petit Formal Script"';c.strokeText('Inventor no Exílio',1260,832);escrita('Inventor no Exílio',1260,832,104,'#FFE3A6',1,'center',MAO,'normal');c.restore()}
+  escurece(.72*noite);poeira(t,'#FFE0A0',26,.45*(1-noite));credito(t,'Diploma copiado com luz por Florence, com nota dele',ss(1,1.5,u)*(1-noite*.6));vinheta()}},
+{a:27.1,b:35.1,d(t){const u=t-27.1,q=ss(4.4,6.35,u),fim=ss(6.95,7.75,u);c.fillStyle='#150E08';c.fillRect(0,0,L,A);
+  camera(lig(1.0,1.2,suave(0,6.6,u)),lig(700,720,u/8),lig(860,560,suave(0,5,u)),()=>{c.save();c.shadowColor='#000';c.shadowBlur=60;c.drawImage(I.ca,0,0);c.restore()});
+  tinge('#1E1610',1-ss(.1,3.4,u)*.96);tinge('#F3DDB0',.4);
+  // lanterna do pesquisador percorre a letra
+  const l=ss(.3,4,u);c.save();c.globalCompositeOperation='screen';brilho(lig(480,1350,l),lig(260,560,l),520,'#FFD98A',.34*(1-ss(4,5,u)));c.restore();
+  poeira(t,'#FFE9B8',46,.6);credito(t,'Caderno de Hercule Florence, 1840',ss(.5,1,u)*(1-q));
+  if(q>0){const r=lig(1500,150,q)*(1-fim*.97)+4;brilho(960,470,r*1.6,'#FFE9B8',.55*q);iris(960,470,r);brilho(960,470,Math.max(60,r*1.5),'#FFD98A',.35*q*(1-.6*fim))}vinheta()}},
+{a:35.1,b:60,d(t){const u=t-35.1,z=lig(.94,1.08,suave(0,9,u));c.fillStyle='#A9B7AE';c.fillRect(0,0,L,A);camera(z,960+40*ss(2,8,u),540,()=>{hach(-200,1300,TINTA,.05,17);c.save();c.lineJoin='round';for(const p of EUROPA){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(EX(x),EY(y)):c.moveTo(EX(x),EY(y)));c.closePath();c.fillStyle='#E9DDC0';c.fill();c.strokeStyle='#6B4A30';c.lineWidth=2.6;c.stroke()}c.restore();
+   const pin=(x,y,n,s,a,al,dx)=>{if(a<=0)return;const X=EX(x),Y=EY(y);brilho(X,Y,90,BRASA,.6*a);c.save();c.globalAlpha=a;c.fillStyle=SANGUE;c.beginPath();c.arc(X,Y,13+2*Math.sin(t*4),0,7);c.fill();c.strokeStyle=CLARO;c.lineWidth=4;c.stroke();c.restore();escrita(n,X+dx,Y+8,52,TINTA,a,al);escrita(s,X+dx,Y+56,36,SANGUE,a,al)};
+   pin(7.27,43.7,'Nice','nasce em 1804',ss(1.2,1.7,u),'left',34);pin(4.4,51.22,'Antuérpia','assaltado',ss(7.0,7.5,u),'left',34);
+   // o grumete no mar
+   const b=ss(4.9,5.6,u);if(b>0){const X=lig(EX(-6.6),EX(-6.0),ss(4.9,9.2,u)),Y=EY(47.0)+6*Math.sin(t*2);c.save();c.globalAlpha=b;c.translate(X,Y);c.rotate(.05*Math.sin(t*1.7));c.fillStyle='#3A2416';c.beginPath();c.moveTo(-78,0);c.lineTo(82,0);c.quadraticCurveTo(70,36,40,38);c.lineTo(-52,38);c.quadraticCurveTo(-74,30,-78,0);c.fill();c.fillRect(-32,-128,5,130);c.fillRect(20,-146,5,148);c.fillStyle='#F6EEDA';c.strokeStyle='#6B4A30';c.lineWidth=2.5;for(const [x,w,y,h] of [[-30,50,-118,44],[-30,60,-68,50],[22,54,-136,50],[22,66,-80,60]]){c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.quadraticCurveTo(x+w/2+14,y+h/2,x+w/2+4,y+h);c.lineTo(x-w/2+4,y+h);c.quadraticCurveTo(x-w/2+14,y+h/2,x-w/2,y);c.fill();c.stroke()}c.restore();escrita('grumete aos 16 anos',X,Y+92,38,TINTA,b,'center')}});
+  cartela(I.fl,1650,430,330,.03,ss(.2,.8,u),'Hercule Florence');
+  const g=c.createLinearGradient(0,0,900,0);g.addColorStop(0,'rgba(24,16,10,.85)');g.addColorStop(1,'rgba(24,16,10,0)');c.save();c.globalAlpha=ss(.2,.6,u);c.fillStyle=g;c.fillRect(0,40,900,116);c.restore();capitulo('O jovem que ficou',u);vinheta()}}];
+window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

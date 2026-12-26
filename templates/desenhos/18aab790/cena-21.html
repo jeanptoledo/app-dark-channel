@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script>
+// A chita na janela da loja: onde o sol bate, a cor vai embora; a tira coberta guarda a cor (desenho).
+const S=window.SEGUNDOS||8;window.pronto=async()=>{};fonte();
+const tec=(sat)=>{const e=document.createElement('canvas');e.width=1300;e.height=900;const g=e.getContext('2d');g.fillStyle=sat?'#7E2A22':'#D9C3A6';g.fillRect(0,0,1300,900);for(let j=0;j<9;j++)for(let i=0;i<12;i++){const x=i*118+(j%2)*59,y=j*106+30;g.save();g.translate(x,y);g.rotate((i+j)%2*.5);for(let k=0;k<6;k++){g.save();g.rotate(k*PI/3);g.fillStyle=sat?'#E7B756':'#E6D6B4';g.beginPath();g.ellipse(0,-20,9,17,0,0,7);g.fill();g.restore()}g.fillStyle=sat?'#23405E':'#B9B6A8';g.beginPath();g.arc(0,0,9,0,7);g.fill();g.strokeStyle=sat?'#2F5B45':'#C6C2A4';g.lineWidth=5;g.beginPath();g.moveTo(24,20);g.quadraticCurveTo(48,30,54,56);g.stroke();g.restore()}return e};
+const VIVO=tec(1),GASTO=tec(0);
+window.quadro=t=>{inicio();const u=t/S,g=suave(.22*S,.92*S,t);c.fillStyle='#2A1C11';c.fillRect(0,0,L,A);hach(0,A,OURO,.05,20);
+ camera(lig(1,1.09,u),990,500,()=>{
+  // janela
+  c.save();c.fillStyle='#F7E3AE';c.fillRect(90,70,330,470);brilho(255,300,620,'#FFD98A',.6);c.strokeStyle='#3B2616';c.lineWidth=18;c.strokeRect(90,70,330,470);c.lineWidth=11;c.beginPath();c.moveTo(255,70);c.lineTo(255,540);c.moveTo(90,225);c.lineTo(420,225);c.moveTo(90,385);c.lineTo(420,385);c.stroke();c.restore();
+  // balcão e peças de tecido
+  c.fillStyle='#4A2F1B';c.fillRect(-100,900,2200,300);[['#23405E',560],['#8E6A2B',640],['#2F5B45',720],['#7E2A22',800]].forEach(([k,y],i)=>{c.fillStyle=k;c.beginPath();c.roundRect(60+i*8,y,400-i*10,72,30);c.fill();c.fillStyle='rgba(255,240,200,.16)';c.fillRect(80+i*8,y+12,350,8);c.fillStyle='#E9DDC0';c.beginPath();c.ellipse(452-i*2,y+36,16,34,0,0,7);c.fill()});
+  // o pano pendurado, com ondas
+  const on=x=>10*Math.sin(x*.012+t*1.1);for(let x=0;x<1240;x+=10){const o=on(x),X=600+x,luzx=.86+.14*Math.sin(x*.012+t*1.1+1.2);c.drawImage(VIVO,x,0,10,800,X,96+o,10.6,790);const tira=x>820&&x<1010;const a=tira?0:g*ss(0,.35,g*1.5-(x/1240)*.5);if(a>0){c.globalAlpha=a;c.drawImage(GASTO,x,0,10,800,X,96+o,10.6,790);c.globalAlpha=1}c.fillStyle=`rgba(20,10,4,${(1-luzx)*1.5})`;c.fillRect(X,96+o,10.6,790)}
+  c.fillStyle='#3B2616';c.fillRect(570,78,1310,26);
+  // a tábua que cobria uma faixa sai no fim
+  const sai=suave(.62*S,.8*S,t);c.save();c.translate(0,-1000*sai);c.fillStyle='#5C3B22';c.fillRect(1418,60,196,850);c.fillStyle='rgba(255,220,160,.12)';c.fillRect(1430,60,16,850);c.restore();
+  feixe(200,470,lig(560,900,u),lig(1350,1840,u),930,.62)});
+ escrita('com sol',900,800,44,'#5A2A1C',ss(.8*S,.86*S,t),'center');escrita('sem sol',1535,800,40,CLARO,ss(.8*S,.86*S,t),'center');
+ poeira(t,'#FFE9B8',34,.5);credito(t,'Desenho: tecido estampado perde a cor ao sol',ss(.2,.7,t));vinheta()};
+</script>

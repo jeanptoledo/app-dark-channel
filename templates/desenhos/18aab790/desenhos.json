@@ -1,0 +1,50 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      34.0,
+      35.1
+    ]
+  },
+  "cenas": {
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    },
+    "44": {
+      "html": "cena-44.html",
+      "cenas": 1
+    },
+    "46": {
+      "html": "cena-46.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "29": "fala-29.mp3",
+    "32": "fala-32.mp3",
+    "38": "fala-38.mp3",
+    "49": "fala-49.mp3",
+    "55": "fala-55.mp3"
+  },
+  "creditos": [
+    "Fazenda em Campinas, 1840, de Henrique Manzo, Acervo do Museu Paulista da USP, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3AHenrique_Manzo_-_Fazenda_em_Campinas%2C_1840_-_3%2C_Acervo_do_Museu_Paulista_da_USP.jpg",
+    "Retrato de Hercule Florence, autor desconhecido, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ARetrato_de_H%C3%A9rcules_Florence.jpg",
+    "Domínio público, via Wikimedia Commons: Boulevard du Temple, de Louis Daguerre (1838), retrato de Daguerre, vista da janela em Le Gras, de Nicéphore Niépce, diploma copiado com luz por Hercule Florence, caderno (1840) e cabeça de tuiuiú (1826), de Florence"
+  ]
+}
