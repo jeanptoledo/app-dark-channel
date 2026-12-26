@@ -44,7 +44,7 @@ for (const s of (meta.shorts as { n: number; cenas: [number, number]; animado?: 
 if (modo !== "aplicar") { console.log("ABE só conferência; nada foi gravado"); process.exit(0); }
 const c = await db.storage.from("previas").copy(previa, copia);
 // Vídeo que já tinha subido ao YouTube não tem mais prévia no app: a versão anterior está lá.
-if (c.error && !/not found/i.test(c.error.message)) throw new Error(`cópia da versão atual: ${c.error.message}`);
+if (c.error && !/not found|already exists/i.test(c.error.message)) throw new Error(`cópia da versão atual: ${c.error.message}`);
 if (c.error) console.log("ABE sem prévia para copiar");
 const guardadas = { ...((meta.animacoes_sob_medida as Record<string, unknown> | undefined) ?? {}) };
 for (const k of Object.keys(guardadas)) if (Number(k) < ordem.length) delete guardadas[k];
