@@ -25,9 +25,6 @@
     "28": {
       "narracao": "Seguia também outro filho, mameluco: José Dias Pais. É dele que fala o começo desta história."
     },
-    "39": {
-      "narracao": "E voltamos a mil seiscentos e oitenta e um. Fernão Dias morre longe de São Paulo, provavelmente na Quinta do Sumidouro."
-    },
     "40": {
       "narracao": "E o que ele deixou? Pedras verdes. Depois da morte, o filho Garcia mostrou amostras a dom Rodrigo de Castelo Branco, enviado da Coroa."
     },
@@ -59,5 +56,11 @@
       "titulo": "André Figueiredo Rodrigues, Revista Brasileira de História, 2003",
       "url": "https://www.scielo.br/j/rbh/a/JKnyDCGyd6RwHYMwdTJDtNz/?lang=pt"
     }
-  ]
+  ],
+  "shorts": {
+    "1": [
+      39,
+      43
+    ]
+  }
 }
