@@ -106,6 +106,8 @@ visual:
   musica: musicas/brasil-enigmatico
   volume_musica: 0.18
   musica_sintetica: true
+  # Pedido do dono (25/12/2026): a trilha dos primeiros vídeos. As de piano, viola etc. distraíam da história.
+  trilha: antiga
 
 capa:
   estilo: >

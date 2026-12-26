@@ -168,8 +168,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5${animado ? "\\pos(540,1450)" : ""}\\fs58}Vídeo completo no canal\n`;
     await fs.writeFile(legendas, ass);
 
-    // Arco curto: suspense, drama no meio e revelação no fim.
-    const musica = await escolherMusica(t, roteiro.titulo, pasta, total, 0, [{ ini: 0, emocao: "suspense" }, { ini: total * 0.38, emocao: "drama" }, { ini: total * 0.7, emocao: "revelacao" }]);
+    const musica = await musicaDoShort(t, roteiro, pasta, total);
     const destino = `${base}.mp4`;
     await montarFinal({ video: mudo, narracao, destino, legendas, musica, volumeMusica: t.visual.volume_musica, duracao: total });
     if (!process.env.MANTER_SHORTS) for (const f of [...clipes, mudo, narracao]) await fs.rm(f, { force: true });
@@ -193,3 +192,20 @@ function tempo(s: number) {
   return `${h}:${String(m).padStart(2, "0")}:${seg}`;
 }
 const limpar = (x: string) => x.replace(/[{}\\\n]/g, " ").trim();
+
+/** Arco curto: suspense, drama no meio e revelação no fim (só nas trilhas que seguem a cena). */
+const musicaDoShort = (t: Template, roteiro: Roteiro, pasta: string, total: number) =>
+  escolherMusica(t, roteiro.titulo, pasta, total, 0, [{ ini: 0, emocao: "suspense" }, { ini: total * 0.38, emocao: "drama" }, { ini: total * 0.7, emocao: "revelacao" }]);
+
+/** Troca só a música de um Short pronto: a imagem é copiada como está e o som é refeito com a mesma narração. */
+export async function trocarMusicaDoShort(t: Template, roteiro: Roteiro, pasta: string, s: InfoShort, pronto: string, destino: string) {
+  const falas = Array.from({ length: s.cenas[1] - s.cenas[0] + 1 }, (_, j) => path.join(pasta, `cena-${nome(s.cenas[0] + j)}.mp3`));
+  if (s.abertura) falas.unshift(path.join(pasta, "shorts", `abertura-${createHash("sha1").update(s.abertura.frase).digest("hex").slice(0, 10)}.mp3`));
+  const total = (await Promise.all(falas.map((a) => duracao(a)))).reduce((a, b) => a + b, 0);
+  const antes = await duracao(pronto);
+  if (Math.abs(antes - total) > 0.6) throw new Error(`a narração tem ${total.toFixed(1)} s e o Short, ${antes.toFixed(1)} s`);
+  const narracao = `${destino}-narracao.wav`;
+  await juntarAudios(falas, narracao);
+  await montarFinal({ video: pronto, narracao, destino, musica: await musicaDoShort(t, roteiro, pasta, total), volumeMusica: t.visual.volume_musica, duracao: total, copiarVideo: true });
+  await fs.rm(narracao, { force: true });
+}

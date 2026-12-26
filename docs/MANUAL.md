@@ -195,12 +195,16 @@ entram nos pedidos ao comitê como pistas com peso, nunca como regra, e abaixo d
 
 ## Trilha e final do vídeo
 
+- **Em uso no Brasil Enigmático: `visual.trilha: antiga`**, a de acordes lentos dos primeiros vídeos, igual em todos (pedido do dono
+  em 25/12/2026: piano e viola distraíam da história). Trocar no canal: `relatorio` → `licoes:trilha:antiga` (ou `auto`, ou um clima).
+  Num vídeo pronto, trocar só o som: `reproduzir:ID:cenas:shorts` (o `:shorts` troca também o dos Shorts, sem desenhar de novo).
+- O resto desta lista vale quando `visual.trilha` é `auto` ou um clima.
 - Seis trilhas próprias (`src/lib/core/climas.ts`: piano, caixinha, flauta e tambor, cordas, viola, harpa e mar), tocadas por
   instrumentos simulados em código, sem direitos autorais. O Haiku marca a emoção de cada cena (calmo, suspense, ação, drama,
   revelação) e a música muda de andamento, acordes e intensidade junto, com um sopro crescente antes de ação e revelação. As
   emoções ficam em `metadados.emocoes` e valem enquanto a narração for a mesma. Trecho de menos de 6 s se junta ao anterior.
 - O worker escolhe um clima diferente dos vídeos que estreiam até 3 dias antes ou depois, e o guarda em `metadados.trilha`.
-  Para fixar um clima no canal: `visual.trilha` no template (`auto` por padrão). Ouvir: `npx tsx scripts/testar-climas.ts pasta`.
+  Para fixar um clima no canal: `visual.trilha` no template (`antiga` por padrão). Ouvir: `npx tsx scripts/testar-climas.ts pasta`.
 - Depois da última fala, 5 s de música com a imagem escurecendo (`visual.final_segundos`; 0 desliga). Shorts não têm esse final.
 - Vídeo já aprovado que precise ser remontado no envio usa a trilha e o final com que foi aprovado.
 

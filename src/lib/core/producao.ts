@@ -590,8 +590,12 @@ export async function escolherMusica(t: Template, titulo: string, pasta: string,
     if (!(await fs.stat(nova).then((s) => s.size > 0, () => false))) await comporTrilha(pedido, nova);
     return nova;
   }
-  const destino = path.join(pasta, "trilha-v2.mp3"); // v2: trilha audível (a v1, só graves, ficava inaudível)
-  if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao, destino);
+  // v2: trilha audível (a v1, só graves, ficava inaudível). O tamanho vai no nome: com o final de 5 s, ou num Short, a
+  // faixa guardada de outro tamanho recomeçaria no meio. A trilha-v2.mp3 é a dos vídeos de antes, sem o final.
+  const guardada = path.join(pasta, "trilha-v2.mp3");
+  if (!final && (await fs.stat(guardada).then((s) => s.size > 0, () => false))) return guardada;
+  const destino = path.join(pasta, `trilha-v2-${Math.ceil(duracao + final)}.mp3`);
+  if (!(await fs.stat(destino).then((s) => s.size > 0, () => false))) await trilhaSintetica(duracao + final, destino);
   return destino;
 }
 

@@ -2,10 +2,11 @@
  * Testa o pipeline inteiro sem gastar nada: roteiro, voz e imagens de mentira, montagem de verdade com FFmpeg.
  * Uso: npm run teste:pipeline        → gera saida/teste/final.mp4 e saida/teste/capa.jpg
  */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { escreverRoteiro } from "../src/lib/core/etapas";
-import { produzirShorts } from "../src/lib/core/shorts";
+import { produzirShorts, trocarMusicaDoShort } from "../src/lib/core/shorts";
 import { produzirVideo } from "../src/lib/core/producao";
 import { lerTemplate, type Template } from "../src/lib/core/template";
 import { imagemTeste } from "../src/lib/provedores/imagem";
@@ -110,3 +111,12 @@ const comAbertura = await produzirShorts(t, llm, roteiro, pasta, () => {}, [{ ..
 if (!(comAbertura.shorts[0]?.segundos > sh.shorts[0].segundos)) throw new Error("A abertura do Short não entrou");
 console.log(`Short com abertura: ${comAbertura.shorts[0].segundos} s (antes ${sh.shorts[0].segundos} s)`);
 console.log(`Short: ${sh.arquivos[0]} (${sh.shorts[0].segundos} s, cenas ${sh.shorts[0].cenas.join("-")})`);
+// Trocar só a música de um Short pronto: a imagem não muda e o som é outro.
+{
+  const novo = path.join(pasta, "short-musica.mp4");
+  await trocarMusicaDoShort({ ...t, visual: { ...t.visual, trilha: t.visual.trilha === "antiga" ? "mare" : "antiga" } }, roteiro, pasta, comAbertura.shorts[0], comAbertura.arquivos[0], novo);
+  const faixa = (arq: string, x: string) => execFileSync("ffmpeg", ["-v", "error", "-i", arq, "-map", `0:${x}`, "-c", "copy", "-f", "md5", "-"]).toString();
+  if (faixa(novo, "v") !== faixa(comAbertura.arquivos[0], "v")) throw new Error("A imagem do Short mudou na troca de música");
+  if (faixa(novo, "a") === faixa(comAbertura.arquivos[0], "a")) throw new Error("O som do Short não mudou");
+  console.log("Troca de música do Short: imagem igual, som novo");
+}

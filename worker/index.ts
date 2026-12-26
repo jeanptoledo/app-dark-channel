@@ -18,7 +18,7 @@ import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
 import { lerCuradoria } from "../src/lib/core/curadoria";
-import { assinaturaDoShort, produzirShorts, type InfoShort } from "../src/lib/core/shorts";
+import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
@@ -414,6 +414,23 @@ async function tarefaProducao(t: Tarefa) {
         console.warn("shorts com as imagens novas:", e instanceof Error ? e.message.slice(0, 300) : e);
       }
     }
+    // A música do canal mudou: os Shorts prontos trocam só o som, com o mesmo desenho.
+    if (antigos.musica_shorts === true) {
+      for (const x of shorts.filter((x) => !x.youtube_id)) {
+        progresso(`Trocando a música do Short ${x.n}`, 98);
+        const caminho = `${canal.id}/${v.id}-short-${x.n}.mp4`;
+        const { data: blob, error } = await db.storage.from("previas").download(caminho);
+        if (error || !blob) throw new Error(`Short ${x.n}: ${error?.message ?? "prévia não encontrada"}`);
+        await fs.mkdir(path.join(pasta, "shorts"), { recursive: true });
+        const [pronto, novo] = [path.join(pasta, "shorts", `short-${x.n}-antes.mp4`), path.join(pasta, "shorts", `short-${x.n}.mp4`)];
+        await fs.writeFile(pronto, Buffer.from(await blob.arrayBuffer()));
+        await trocarMusicaDoShort(tp, v.roteiro as Roteiro, pasta, x, pronto, novo);
+        const { error: e2 } = await db.storage.from("previas").upload(caminho, await fs.readFile(novo), { contentType: "video/mp4", upsert: true });
+        if (e2) throw new Error(`upload do Short ${x.n}: ${e2.message}`);
+        await fs.rm(pronto, { force: true });
+        console.log(`  Short ${x.n}: música trocada`);
+      }
+    }
   }
   else if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
     try {
@@ -433,7 +450,7 @@ async function tarefaProducao(t: Tarefa) {
 
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;

@@ -31,7 +31,12 @@ if (modo === "short") {
 // cenas que mudaram são montadas de novo.
 if (modo === "cenas") {
   if (!(await refazerAnimacoes(v.id, db, false, 0, true))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
-  console.log("na frente da fila (só as cenas que mudaram):", v.titulo);
+  // "cenas:shorts": a música do canal mudou; troca também a dos Shorts prontos, sem desenhar de novo.
+  if (numero === "shorts") {
+    const { data: x } = await db.from("videos").select("metadados").eq("id", v.id).single();
+    await db.from("videos").update({ metadados: { ...((x?.metadados ?? {}) as object), musica_shorts: true } }).eq("id", v.id);
+  }
+  console.log(`na frente da fila (só as cenas que mudaram${numero === "shorts" ? " e a música dos Shorts" : ""}):`, v.titulo);
   process.exit(0);
 }
 if (v.status !== "aguardando_ok" || v.youtube_video_id) throw new Error(`status ${v.status}${v.youtube_video_id ? " (já no YouTube)" : ""}: só produzo de novo vídeo pronto e não enviado`);

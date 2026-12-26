@@ -3,6 +3,7 @@
  * Uso: npx tsx scripts/licoes-canal.ts ver
  *      npx tsx scripts/licoes-canal.ts aplicar                      (copia as do YAML para o canal; troca as que estiverem lá)
  *      npx tsx scripts/licoes-canal.ts animacoes:6                  (quantas animações o Opus desenha por vídeo novo ou refeito)
+ *      npx tsx scripts/licoes-canal.ts trilha:antiga                (música de fundo do canal: antiga, auto ou o nome de um clima)
  *      npx tsx scripts/licoes-canal.ts comparar:janeiro-2027        (comitê de pautas sem e com as lições do YAML; não grava pauta)
  */
 import fs from "node:fs";
@@ -34,6 +35,13 @@ if (comando === "animacoes") {
   if (e) throw new Error(e.message);
 }
 console.log(`LIC animações do Opus por vídeo: ${t.visual.animacoes_sob_medida}`);
+
+if (comando === "trilha") {
+  t.visual.trilha = arquivo as typeof t.visual.trilha;
+  const { error: e } = await db.from("canais").update({ template: validarTemplate(t) }).eq("id", canal.id);
+  if (e) throw new Error(e.message);
+}
+console.log(`LIC trilha de fundo: ${t.visual.trilha}, final de ${t.visual.final_segundos} s`);
 
 if (comando === "comparar") {
   if (!/^[a-z0-9-]+$/.test(arquivo)) throw new Error("Informe o nome do arquivo em templates/pautas, sem .yaml");
