@@ -1,0 +1,44 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      33.7,
+      34.7
+    ]
+  },
+  "cenas": {
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 1
+    },
+    "79": {
+      "html": "cena-79.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "43": "fala-43.mp3",
+    "48": "fala-48.mp3"
+  },
+  "creditos": [
+    "Cidade de Goiás, de Fernando Stankuns, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3AChafariz_e_casa_de_c%C3%A2mara_e_cadeia_de_Goi%C3%A1s.jpg",
+    "Serra das Andorinhas, de Vilma Pinheiro, CC BY-SA 3.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ASerra_Das_Andorinhas_04.JPG",
+    "Mapa Geral dos Limites da Capitania de Goiás, de Francesco Tosi Colombina (1751), envio de Historiadorpúblico, CC BY-SA 4.0, via Wikimedia Commons (animado)",
+    "Domínio público, via Wikimedia Commons: Configuração da Chapada das Minas do Mato Grosso (século XVIII)"
+  ]
+}

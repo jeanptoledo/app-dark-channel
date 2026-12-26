@@ -453,9 +453,11 @@ async function tarefaProducao(t: Tarefa) {
     }
   }
 
+  // Remontagem que ainda vai ser conferida: só pede o OK depois de reproduzir:ID:liberar, para ninguém aprovar uma versão que ainda muda.
+  const emConferencia = soAnimacoes && !!(antigos as { em_conferencia?: boolean }).em_conferencia;
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
@@ -487,6 +489,7 @@ async function tarefaProducao(t: Tarefa) {
     );
     return;
   }
+  if (emConferencia) return;
   await avisar(
     `<b>Vídeo pronto para assistir:</b> ${h(meta.titulo)}\n${minutos} min, custo total ${usd(total)}.\n` +
       `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."}${shorts.length ? ` ${shorts.length} Shorts prontos também.` : ""} Ele só vai ao YouTube quando você aprovar.`,

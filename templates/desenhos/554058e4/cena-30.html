@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// Quase três anos: os dias passam sobre a serra e o brilho de ouro aparece e some.
+const S=window.SEGUNDOS||8,I=imagens({p:'serra2.webp'});
+window.quadro=t=>{inicio();const u=t/S,z=1.2*lig(1,1.08,u),X=x=>(x-800)*z+960,Y=y=>(y-560)*z+520;c.drawImage(I.p,X(0),Y(0),1600*z,1200*z);const C=SERRA2.map(([x,y])=>[X(x),Y(y)]),dia=u*3,f=.5-.5*Math.cos(dia*2*PI);
+ c.save();c.beginPath();c.rect(X(0),Y(1045),1600*z,300);c.clip();reflexo(t,0,1920,Y(1045),1080,50,'#FFE3B0',.6);c.restore();
+ for(let k=0;k<5;k++)nuvem(((k*520+t*260)%3000)-500,Y(700)+k%2*90,460,.5);
+ tinge('#D9A066',.6);tinge('#18204A',.82*f);
+ c.save();c.globalCompositeOperation='screen';for(let k=0;k<50;k++){c.globalAlpha=f*.8*Math.abs(Math.sin(t+k));c.fillStyle='#FFF3D6';const y=caso(k+50)*330+20;c.beginPath();c.arc((caso(k)*1920+t*24)%1920,y,1.2+caso(k+7)*1.4,0,7);c.fill()}c.restore();
+ atras(C,X(1167),Y(410),520,Math.max(0,Math.sin(dia*2*PI-.9))**2*.95*(1-ss(.86,.97,u)),t);nevoa(t*2,Y(880),.4,'230,205,170',6,30);
+ topo(.75);baixo(.65);const a=Math.min(3,Math.floor(u*3.4));['1722','1723','1724','1725'].forEach((n,k)=>escrita(n,84,196,130,CLARO,a===k?1:0));escrita('quase 3 anos de busca',90,272,54,'#FFD98A',ss(.4,.48,u));
+ poeira(t,'#FFE0A0',18,.35);credito(t,'Serra das Andorinhas, Pará, hoje',ss(.2,.7,t));vinheta()};fonte();
+</script>

@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// Abertura do Minas: a janela que se apaga em Vila Boa, a serra que brilha e some, a conta das datas e a pergunta.
+const I=imagens({vi:'vila.webp',se:'serra.webp',co:'colombina.webp',ru:'rua.webp'});fonte();
+const JAN=[[1220,345],[1243,345],[1274,345],[1320,345],[1375,345],[1404,345],[1428,345]];
+const CHAO=x=>888+16*Math.sin(x*.0037+2)+6*Math.sin(x*.012);
+const serra=(t,z,oy)=>{const C=SERRA.map(([x,y])=>[(x-960)*z+960,(y-60-540)*z+540+oy]);c.save();c.translate(960,540+oy);c.scale(z,z);c.translate(-960,-600);c.drawImage(I.se,0,0);onda(I.se,0,880,1920,560,t,4,6);c.restore();return C};
+const CENAS=[
+{a:0,b:9.7,d(t){const p=suave(0,8,t),z=lig(1.78,3.1,p),cx=lig(1010,1318,p),cy=lig(334,356,p),pt=(x,y)=>[(x-cx)*z+960,(y-cy)*z+560],n=ss(.2,3.4,t),fim=ss(7.0,7.6,t);c.fillStyle='#0B0F1C';c.fillRect(0,0,L,A);c.save();c.translate(960,560);c.scale(z,z);c.translate(-cx,-cy);c.drawImage(I.vi,0,0);c.restore();
+  tinge('#D98A4E',.85*ss(0,1,t)*(1-.55*n));tinge('#22305A',.9*n);tinge('#3A3550',.35*n);
+  for(let k=0;k<40;k++){const x=caso(k)*1920,y=caso(k+50)*330;c.save();c.globalAlpha=n*.8*(.4+.6*Math.abs(Math.sin(t*1.5+k)));c.fillStyle='#FFF3D6';c.beginPath();c.arc(x,y,1+caso(k+7)*1.4,0,7);c.fill();c.restore()}
+  // as janelas acendem, e só uma fica até o fim
+  JAN.forEach(([x,y],k)=>{const s=k===3,a=ss(1.4+k*.18,2+k*.18,t)*(s?1-fim:1-ss(4.4+k*.3,4.9+k*.3,t)*(1));if(a<=0)return;const [X,Y]=pt(x,y),w=13*z,h=22*z;c.save();c.globalAlpha=a*(.9+.1*Math.sin(t*9+k));c.fillStyle='#FFC765';c.fillRect(X-w/2,Y-h/2,w,h);c.fillStyle='#5A2E12';c.fillRect(X-1.5,Y-h/2,3,h);c.fillRect(X-w/2,Y-1.5,w,3);c.restore();c.save();c.globalCompositeOperation='screen';brilho(X,Y,(s?150:90)*z/2,'#FFB04A',a*.7);c.restore()});
+  const [wx,wy]=pt(1320,356),[,ch]=pt(1320,404);poOuro(t,5.4,wx,wy,ch,300,300,1-ss(8.9,9.6,t));
+  topo(.75);escrita('1740',84,200,140,CLARO,ss(-.2,.3,t));escrita('Vila Boa de Goiás',92,274,54,CLARO,ss(.5,1,t));
+  poeira(t,'#FFE0A0',16,.3);credito(t,'Cidade de Goiás, antiga Vila Boa, hoje',ss(.4,1,t));baixo(.6);vinheta();escurece(ss(9.4,9.7,t))}},
+{a:9.7,b:19.5,d(t){const u=t-9.7,z=lig(1.04,1.16,suave(0,9.8,u));const C=serra(t,z,20);tinge('#C98F58',.75);tinge('#2C2A44',.42);
+  const g=ss(6.9,8.3,u)*(1-ss(9,9.7,u)),pisca=ss(1,1.8,u)*(1-ss(2.4,3.3,u))*.4;atras(C,1450,C.find(p=>p[0]>1440)[1]+8,560,Math.max(g,pisca)*.95,t);
+  nevoa(t,560,.55,'236,208,170',7,16);nevoa(t+40,730,.6,'228,196,156',7,28);
+  c.fillStyle='#0D0A07';c.beginPath();c.moveTo(-10,1090);for(let X=-10;X<=1940;X+=20)c.lineTo(X,CHAO(X));c.lineTo(1940,1090);c.fill();
+  const T=[2,0,3,2,1,0,3,2,0,1,3,2,0,2];T.forEach((k,j)=>{const X=-120+u*88+(13-j)*104+(j%3)*22-520;if(X>-90&&X<2000)pessoa(X,CHAO(X)+12+(j%3)*6,132+(j*31%5)*7,t*4.4+j*1.7,k,'#0D0A07')});
+  topo(.8,400);escrita('Bartolomeu Bueno da Silva',84,176,82,CLARO,ss(.4,.9,u)*(1-ss(3.7,4,u)));escrita('o segundo Anhanguera',90,248,52,'#FFD98A',ss(2.4,2.9,u)*(1-ss(3.7,4,u)));
+  escrita('quase 3 anos no sertão',84,176,82,CLARO,ss(4.2,4.7,u));escrita('atrás da Serra dos Martírios',90,248,52,'#FFD98A',ss(7.8,8.4,u));
+  poeira(t,'#FFE0A0',22,.4);credito(t,'Serra das Andorinhas, Pará, hoje · silhuetas: recriação',ss(.3,.8,u));vinheta();escurece(Math.max(1-ss(0,.35,u),ss(9.5,9.8,u)))}},
+{a:19.5,b:30.1,d(t){const u=t-19.5,p=suave(0,10.6,u),q=ss(6.9,7.7,u);c.fillStyle='#1B120B';c.fillRect(0,0,L,A);const z=lig(1.27,1.36,p);camera(z,770,lig(560,1020,p),()=>c.drawImage(I.co,0,0));tinge('#D8B47C',.7);tinge('#4A3A2C',.35);
+  // a luz que procura a serra no mapa
+  const lx=960+620*Math.sin(u*.9+.4),ly=470+230*Math.sin(u*1.5),bu=ss(1.9,2.6,u)*(1-q);c.save();const m=c.createRadialGradient(lx,ly,120,lx,ly,620);m.addColorStop(0,'rgba(12,8,4,0)');m.addColorStop(1,'rgba(12,8,4,.78)');c.globalAlpha=bu;c.fillStyle=m;c.fillRect(0,0,L,A);c.restore();c.save();c.globalCompositeOperation='screen';brilho(lx,ly,420,'#FFD98A',.34*bu);c.restore();
+  const o=ss(.3,.7,u)*(1-ss(1.8,2.4,u));if(o>0){c.save();c.globalCompositeOperation='screen';brilho(1180,560,330,'#FFC04A',.8*o);c.restore();poOuro(u,.3,1180,470,640,70,240,o)}
+  topo(.88,330);const w=1-ss(6.7,7,u);escrita('ouro, em outro lugar',84,170,82,'#FFD98A',ss(.3,.8,u)*(1-ss(1.8,2.1,u)));escrita('a serra, ninguém reencontrou',84,170,82,CLARO,ss(2.2,2.8,u)*(1-ss(4.1,4.4,u)));escrita('a tradição: ele a viu ainda criança',84,170,74,CLARO,ss(4.5,5.1,u)*w);
+  if(q>0){escurece(.66*q);const da=(x,ano,l,a,k)=>{if(a<=0)return;c.save();c.beginPath();c.rect(x-330,250,660*k,300);c.clip();escrita(ano,x,470,190,'#FFE9BE',1,'center',MAO,'normal');c.restore();escrita(l,x,570,46,CLARO,a,'center')};
+   da(560,'1672','nascimento do filho',ss(7.7,8.1,u),ss(7.3,8.2,u));da(1360,'1673','teria visto a serra',ss(8.4,8.8,u),ss(8.0,8.8,u));
+   const k=ss(8.7,9.4,u);if(k>0){c.save();c.strokeStyle='#FFC04A';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(560,650);c.lineTo(lig(560,1360,k),650);c.stroke();c.restore();c.save();c.globalCompositeOperation='screen';brilho(960,740,360,'#FFB04A',.5*ss(9.1,9.6,u));c.restore();escrita('cerca de 1 ano de idade',960,776,88,'#FFD98A',ss(9.1,9.5,u),'center')}}
+  poeira(t,'#FFE9B8',24,.45);credito(t,'Mapa de Goiás, por Francesco Tosi Colombina, 1751',ss(.3,.8,u));vinheta();escurece(Math.max(1-ss(0,.35,u),ss(10.35,10.6,u)))}},
+{a:30.1,b:34.7,d(t){const u=t-30.1,z=lig(1.16,1.3,suave(0,4.6,u)),k=ss(2.6,3.6,u);const C=serra(t,z,60);tinge('#B9783F',.85);tinge('#1C1C34',.5+.35*k);
+  atras(C,1450+(z-1)*300,C.find(p=>p[0]>1440)[1]+8,640,(1-k)*ss(0,.8,u),t);nevoa(t,640,.4*(1-k),'230,190,140',6,20);
+  c.save();c.globalAlpha=k*.96;c.fillStyle='#07060A';c.beginPath();c.moveTo(-50,1130);C.forEach(q=>c.lineTo(...q));c.lineTo(1970,1130);c.fill();c.restore();
+  escrita('?',960,300,210,'#FFD98A',ss(2.2,2.7,u)*(1-ss(3.5,4.1,u)),'center');credito(t,'Serra das Andorinhas, Pará, hoje',ss(.2,.6,u)*(1-k));vinheta();escurece(Math.max(1-ss(0,.35,u),ss(3.5,4.4,u)))}},
+{a:34.7,b:60,d(t){const u=t-34.7,z=lig(1.27,1.36,suave(0,5.2,u)),cx=790,cy=lig(520,500,u/5),pt=(x,y)=>[(x-cx)*z+960,(y-cy)*z+540];c.fillStyle='#120C10';c.fillRect(0,0,L,A);camera(z,cx,cy,()=>c.drawImage(I.ru,0,0));tinge('#C9794A',.8);tinge('#2B2748',.62);
+  const J=[[87,322],[1245,477],[1127,496],[830,515],[695,506],[627,525]],vez=[.1,.6,1.2,1.9,2.6,3.2];
+  J.forEach(([x,y],k)=>{const a=ss(vez[k],vez[k]+.35,u);if(a<=0)return;const [X,Y]=pt(x,y),r=[150,130,120,90,80,70][k];c.save();c.globalCompositeOperation='screen';brilho(X,Y,r*1.7,'#FFB04A',.8*a*(.9+.1*Math.sin(t*7+k)));c.restore();voz(X,Y,r*2.0,t,a*.9,k*1.7,'#FFD36B');
+   if(k){const [px,py]=pt(...J[k-1]),h=ss(vez[k]-.45,vez[k]+.2,u);c.save();c.globalCompositeOperation='screen';c.strokeStyle='#FFD98A';c.lineWidth=5;c.setLineDash([4,16]);c.lineCap='round';c.globalAlpha=.9;c.beginPath();const mx=(px+X)/2,my=Math.min(py,Y)-150;for(let i=0;i<=40*h;i++){const v=i/40;c.lineTo((1-v)**2*px+2*v*(1-v)*mx+v*v*X,(1-v)**2*py+2*v*(1-v)*my+v*v*Y)}c.stroke();c.restore()}});
+  topo(.8,300);capitulo('Dois homens e um nome',u);escrita('de boca em boca',84,230,60,'#FFD98A',ss(3,3.6,u));poeira(t,'#FFE0A0',18,.4);credito(t,'Cidade de Goiás, hoje',ss(.3,.8,u));baixo(.65);vinheta();escurece(1-ss(0,.35,u))}}];
+window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

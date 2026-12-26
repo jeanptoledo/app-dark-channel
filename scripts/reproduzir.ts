@@ -27,9 +27,19 @@ if (modo === "short") {
   console.log("na frente da fila (só o Short animado):", v.titulo);
   process.exit(0);
 }
+// modo "liberar": a versão montada foi conferida; agora sim aparece no painel como "OK final".
+if (modo === "liberar") {
+  const { data: fila } = await db.from("tarefas").select("id").eq("video_id", v.id).eq("tipo", "producao").in("status", ["pendente", "rodando"]);
+  if (v.status !== "produzindo" || !(v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia || fila?.length) throw new Error(`status ${v.status}: não está em conferência`);
+  await db.from("videos").update({ status: "aguardando_ok", progresso: null, metadados: { ...((v.metadados ?? {}) as object), em_conferencia: undefined } }).eq("id", v.id);
+  console.log("liberado para o OK:", v.titulo);
+  process.exit(0);
+}
 // modo "cenas": depois de corrigir-cenas ou de mudar templates/acervos/<id>.json. Animações, título e capas ficam; só as
 // cenas que mudaram são montadas de novo.
 if (modo === "cenas") {
+  // Só pede o OK depois de conferido: ver o modo "liberar".
+  await db.from("videos").update({ metadados: { ...((v.metadados ?? {}) as object), em_conferencia: true } }).eq("id", v.id);
   if (!(await refazerAnimacoes(v.id, db, false, 0, true))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
   // "cenas:shorts": a música do canal mudou; troca também a dos Shorts prontos, sem desenhar de novo.
   if (numero === "shorts") {

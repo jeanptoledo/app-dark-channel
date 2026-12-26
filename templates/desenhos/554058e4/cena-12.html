@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// A tigela em chamas da lenda: o fogo se mexe e o reflexo toma o rio.
+const S=window.SEGUNDOS||8,I=imagens({p:'tigela.webp',f:'chama.webp'});
+window.quadro=t=>{inicio();const u=t/S,z=1.875*lig(1,1.1,u),X=x=>(x-610)*z+1130,Y=y=>(y-585)*z+560,am=ss(.3,.62,u);c.fillStyle='#0C0D0B';c.fillRect(0,0,L,A);c.drawImage(I.p,X(0),Y(0),1024*z,1024*z);if(X(0)>0){c.save();c.translate(X(0)+2,0);c.scale(-1,1);c.drawImage(I.p,0,Y(0),1024*z,1024*z);c.restore()}if(X(1024)<L){c.save();c.translate(X(1024)-2,0);c.scale(-1,1);c.drawImage(I.p,-1024*z,Y(0),1024*z,1024*z);c.restore()}
+ // as próprias chamas da imagem balançam, mais na ponta
+ const fogo=(alt,f,am2)=>{for(let y=380;y<652;y+=3){const v=(652-y)/272,d=(Math.sin(t*6+f-v*7)*6+Math.sin(t*9.5+f*2-v*13)*5)*v*am2;c.drawImage(I.p,485,y,185,3,X(485+d),Y(652-(652-y)*alt),185*z,3*z*alt+1)}};
+ fogo(1+.03*Math.sin(t*7),0,1);
+ // o rio pega a cor do fogo
+ c.save();c.globalCompositeOperation='screen';brilho(X(650),Y(500),900,'#D9481C',.42*am*(.9+.1*Math.sin(t*5)));c.restore();reflexo(t*1.6,lig(1100,250,am),lig(1400,1900,am),Y(440),Y(560),Math.round(lig(16,90,am)),'#FF9A3C',.9,50);
+ c.save();c.globalCompositeOperation='screen';c.restore();
+ // segunda camada de chamas, mais alta: cresce com a ameaça
+ c.save();c.globalAlpha=.45+.4*am;for(let y=0;y<252;y+=3){const v=(252-y)/255,al=1.06+.26*am+.05*Math.sin(t*5+1),d=(Math.sin(t*6.6+2.1-v*7)*10+Math.sin(t*10-v*13)*5)*v*1.5;c.drawImage(I.f,0,y,250,3,X(490+d),Y(652-(652-400-y)*al),250*z,3*z*al+1)}c.restore();c.save();c.globalCompositeOperation='screen';brilho(X(605),Y(570),420,'#FF8A2C',.45+.1*Math.sin(t*7));
+ for(let k=0;k<26;k++){const v=(t*.35+caso(k))%1;c.globalAlpha=(1-v)*.9;c.fillStyle='#FFC765';c.beginPath();c.arc(X(605)+(caso(k+3)-.5)*260+Math.sin(t*2+k)*22,Y(600)-v*620,2.6*(1-v)+1,0,7);c.fill()}c.restore();
+ topo(.8);baixo(.6);escrita('a lenda do Anhanguera',84,176,82,CLARO,ss(.04,.1,u));escrita('a ameaça de incendiar os rios',90,250,52,'#FFD98A',ss(.34,.42,u));credito(t,'ilustração',ss(.2,.7,t));vinheta()};fonte();
+</script>

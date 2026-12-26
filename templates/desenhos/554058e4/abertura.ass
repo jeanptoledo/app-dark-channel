@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.51,Padrao,,0,0,0,,Vila Boa de Goiás, 1740.
+Dialogue: 0,0:00:04.51,0:00:06.37,Padrao,,0,0,0,,O homem que abriu Goiás ao
+Dialogue: 0,0:00:06.37,0:00:09.56,Padrao,,0,0,0,,ouro morre pobre e sem poder.
+Dialogue: 0,0:00:09.95,0:00:12.29,Padrao,,0,0,0,,Ele era Bartolomeu Bueno da Silva,
+Dialogue: 0,0:00:12.29,0:00:13.71,Padrao,,0,0,0,,o segundo Anhanguera.
+Dialogue: 0,0:00:13.71,0:00:15.59,Padrao,,0,0,0,,Tinha passado quase três anos
+Dialogue: 0,0:00:15.59,0:00:17.28,Padrao,,0,0,0,,no sertão atrás de uma serra
+Dialogue: 0,0:00:17.28,0:00:19.36,Padrao,,0,0,0,,de ouro chamada Martírios.
+Dialogue: 0,0:00:19.80,0:00:21.48,Padrao,,0,0,0,,Achou ouro em outro lugar.
+Dialogue: 0,0:00:21.48,0:00:23.95,Padrao,,0,0,0,,Mas a serra, ninguém reencontrou.
+Dialogue: 0,0:00:23.95,0:00:25.28,Padrao,,0,0,0,,A tradição diz que ele
+Dialogue: 0,0:00:25.28,0:00:26.67,Padrao,,0,0,0,,a viu ainda criança.
+Dialogue: 0,0:00:26.67,0:00:27.93,Padrao,,0,0,0,,Só que, pelas datas,
+Dialogue: 0,0:00:27.93,0:00:30.04,Padrao,,0,0,0,,teria cerca de um ano de idade.
+Dialogue: 0,0:00:30.40,0:00:31.46,Padrao,,0,0,0,,Então, a serra de ouro
+Dialogue: 0,0:00:31.46,0:00:33.68,Padrao,,0,0,0,,dos Martírios existiu de verdade?
+Dialogue: 0,0:00:35.00,0:00:36.07,Padrao,,0,0,0,,O sertão conta essa
+Dialogue: 0,0:00:36.07,0:00:37.46,Padrao,,0,0,0,,história há muito tempo.
+Dialogue: 0,0:00:37.46,0:00:39.44,Padrao,,0,0,0,,É lenda, passada de boca em boca.
