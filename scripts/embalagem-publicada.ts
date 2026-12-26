@@ -16,9 +16,11 @@ const itens = z.array(Item).parse(parse(await fs.readFile(`templates/embalagens/
 const db = supabaseServico();
 
 for (const novo of itens) {
-  const { data: vs } = await db.from("videos").select("id, canal_id, status, youtube_video_id, metadados, capa_caminho").gte("id", `${novo.id}-0000-0000-0000-000000000000`).lte("id", `${novo.id}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+  const { data: vs } = await db.from("videos").select("id, canal_id, status, youtube_video_id, publicar_em, metadados, capa_caminho").gte("id", `${novo.id}-0000-0000-0000-000000000000`).lte("id", `${novo.id}-ffff-ffff-ffff-ffffffffffff`).limit(1);
   const v = vs?.[0];
-  if (!v?.youtube_video_id || v.status !== "publicado") throw new Error(`${novo.id}: não é um vídeo publicado (${v?.status ?? "não achei"})`);
+  // Logo depois da estreia o app ainda pode mostrar "agendado".
+  const noAr = v?.status === "publicado" || (v?.status === "agendado" && new Date(v.publicar_em) <= new Date());
+  if (!v?.youtube_video_id || !noAr) throw new Error(`${novo.id}: não é um vídeo publicado (${v?.status ?? "não achei"})`);
   const { data: s } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", v.canal_id).maybeSingle();
   const acesso = await yt.accessToken(s?.youtube_refresh_token as string);
   const api = async (caminho: string, init?: RequestInit) => {
