@@ -6,7 +6,7 @@ import { supabaseServico } from "../src/lib/core/banco";
 import { accessToken } from "../src/lib/integracoes/youtube";
 
 const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch" };
-const plano = (s: string) => { let d = s; try { d = decodeURIComponent(s); } catch { /* endereço cortado no meio */ } return d.replace(/_/g, " ").normalize("NFC").toLowerCase(); };
+const plano = (s: string) => { let d = s; try { d = decodeURIComponent(s); } catch { /* endereço cortado no meio */ } return d.replace(/_/g, " ").normalize("NFC"); };
 type Meta = { descricao?: string; fontes?: { creditos: number; lista: string[] } };
 type Pagina = { pageid?: number; title: string; imageinfo?: { extmetadata?: Record<string, { value: string }> }[] };
 
