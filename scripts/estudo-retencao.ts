@@ -6,6 +6,10 @@
  *                                   (os quadros públicos que o próprio YouTube gera), em base64 no log
  *   comite-estudo:retencao:ID,ID    curva de retenção dos nossos vídeos (YouTube Analytics)
  *   comite-estudo:descricoes:ID,ID  descrição pública de vídeos do YouTube (capítulos e ferramentas citadas)
+ *   comite-estudo:embalagem:ID,ID   título, descrição, tags, fontes e todas as opções de capa guardadas (base64 no log)
+ *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
+ *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
+ *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
 import { execFileSync } from "node:child_process";
@@ -40,6 +44,48 @@ if (modo === "roteiros" || modo === "completos") {
     await imprimir(`EST animações: ${animadas.map((a) => `[${a.i + 1}@${seg(a.i)}s ${a.tipo}]`).join(" ")} | Opus: ${opus.join(",") || "-"}`);
     await imprimir(`EST comitê: geral ${ultimo?.nota ?? "-"} | retenção ${ret?.nota ?? "-"} | ${(ret?.melhorias ?? []).slice(0, 4).join(" || ").slice(0, 900)}`);
     for (const [i, c] of r.cenas.entries()) if (completo || i < 6 || i >= r.cenas.length - 5) await imprimir(`EST [${i + 1}@${seg(i)}s${c.capitulo ? ` ${c.capitulo}` : ""}${completo && c.animacao ? ` | ${c.animacao.tipo} x${c.animacao.cenas_seguidas ?? 1}: ${c.animacao.titulo}` : ""}] ${c.narracao}`);
+  }
+} else if (modo === "embalagem") {
+  const { data } = await db.from("videos").select("id, canal_id, titulo, metadados, capa_caminho");
+  for (const v of (data ?? []).filter((x) => itens.some((p) => x.id.startsWith(p)))) {
+    await imprimir(`EST ${v.id.slice(0, 8)} ${v.titulo} | capa em uso: ${v.capa_caminho}`);
+    await imprimir(`META ${JSON.stringify(v.metadados)}`);
+    for (const f of [`${v.id}.jpg`, `${v.id}-2.jpg`, `${v.id}-3.jpg`, `${v.id}-4.jpg`]) {
+      const { data: blob } = await db.storage.from("capas").download(`${v.canal_id}/${f}`);
+      if (!blob) continue;
+      for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${f} ${l}`);
+    }
+  }
+} else if (modo === "buscas") {
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  for (const termo of itens) {
+    const s = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=pt-BR&gl=BR&ie=utf-8&oe=utf-8&q=${encodeURIComponent(termo)}`).then((r) => r.json() as Promise<[string, string[]]>).catch((e) => [termo, [`falhou: ${e}`]] as const);
+    await imprimir(`EST SUGESTÕES ${termo}: ${s[1].join(" | ") || "nenhuma"}`);
+    const b = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&regionCode=BR&relevanceLanguage=pt&maxResults=12&q=${encodeURIComponent(termo)}`, { headers: { authorization } }).then((r) => r.json());
+    const ids = (b.items ?? []).map((x: { id: { videoId: string } }) => x.id.videoId).join(",");
+    if (!ids) { await imprimir(`EST busca sem resultado: ${b.error?.message ?? "-"}`.slice(0, 200)); continue; }
+    const d = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}`, { headers: { authorization } }).then((r) => r.json());
+    for (const x of d.items ?? []) await imprimir(`EST   ${x.statistics.viewCount} views | ${x.snippet.title} | ${x.snippet.channelTitle} | ${x.snippet.publishedAt.slice(0, 10)}`);
+  }
+} else if (modo === "noar" || modo === "commons") {
+  const mostrar = async (nome: string, url: string) => {
+    const r = await fetch(url, { headers: { "user-agent": "estudo-capas/1.0" } });
+    if (!r.ok) { await imprimir(`EST ${nome}: ${r.status}`); return; }
+    for (const l of Buffer.from(await r.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${nome} ${l}`);
+  };
+  for (const [k, item] of itens.entries()) {
+    if (modo === "noar") { await mostrar(`noar-${item}.jpg`, `https://i.ytimg.com/vi/${item}/maxresdefault.jpg`); continue; }
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(item)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
+    const j = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } }).then((r) => r.json());
+    type Pagina = { index: number; title: string; imageinfo: { thumburl: string; width: number; height: number; extmetadata: Record<string, { value: string }> }[] };
+    const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).sort((a, b) => a.index - b.index);
+    for (const [i, x] of paginas.entries()) {
+      const f = x.imageinfo[0];
+      const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
+      await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")}`);
+      if (i < 3 && /\.(jpe?g|png)/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
+    }
   }
 } else if (modo === "canais") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
