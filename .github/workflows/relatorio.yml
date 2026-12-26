@@ -345,6 +345,7 @@ jobs:
           ARGS: ${{ github.event.inputs.video }}
         run: |
           which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          if [[ "$ARGS" == comite-estudo:assistir:* ]]; then npx tsx scripts/assistir-abertura.ts "${ARGS#comite-estudo:assistir:}"; exit; fi
           npx tsx scripts/estudo-retencao.ts "${ARGS#comite-estudo:}"
       - if: startsWith(github.event.inputs.video, 'quadros-short:')
         env:
