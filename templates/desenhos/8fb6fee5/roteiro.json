@@ -1,0 +1,63 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Mil seiscentos e oitenta e um. No sertão, longe de São Paulo, morre um velho bandeirante. Seu título: governador das esmeraldas."
+    },
+    "2": {
+      "narracao": "Cerca de seiscentos homens partiram com ele. Foram sete anos de busca, e companheiros o abandonaram. E, no caminho, ele mandou enforcar o próprio filho."
+    },
+    "3": {
+      "narracao": "Ele deixou pedras verdes. O filho Garcia as mostrou ao enviado da Coroa como esmeraldas. Mas o enviado teve dúvidas."
+    },
+    "4": {
+      "narracao": "Então, Fernão Dias chegou a encontrar uma esmeralda de verdade?"
+    },
+    "5": {
+      "narracao": "Para entender essa busca, é preciso voltar a São Paulo. Nessa época, era um vilarejo muito pobre, com cerca de dois mil habitantes."
+    },
+    "28": {
+      "narracao": "Seguia também outro filho, mameluco: José Dias Pais. É dele que fala o começo desta história."
+    },
+    "39": {
+      "narracao": "E voltamos a mil seiscentos e oitenta e um. Fernão Dias morre longe de São Paulo, provavelmente na Quinta do Sumidouro."
+    },
+    "40": {
+      "narracao": "E o que ele deixou? Pedras verdes. Depois da morte, o filho Garcia mostrou amostras a dom Rodrigo de Castelo Branco, enviado da Coroa."
+    },
+    "41": {
+      "narracao": "Uma certidão de outubro de mil seiscentos e oitenta e um fala em pedras verdes transparentes, que diziam ser esmeraldas. Dom Rodrigo tinha dúvidas. E se não fossem o que pareciam?"
+    },
+    "49": {
+      "narracao": "Atenção: a certidão descreve pedras verdes e transparentes. O nome turmalina vem de historiadores, muito depois."
+    },
+    "53": {
+      "narracao": "Segunda: eram turmalinas verdes, tomadas por esmeraldas. É o que historiadores afirmam. Na Corte, as pedras não foram reconhecidas como de boa qualidade."
+    },
+    "57": {
+      "narracao": "Está registrada a morte, em mil seiscentos e oitenta e um, provavelmente na Quinta do Sumidouro. E as pedras verdes, mostradas pelo filho."
+    },
+    "60": {
+      "narracao": "Em aberto: onde foram parar aquelas amostras. Não encontramos nenhum exame moderno delas."
+    },
+    "61": {
+      "narracao": "A resposta honesta: ele achou pedras verdes, e isso está documentado. Que eram turmalinas é a explicação dos historiadores. Falta um exame que prove."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Francisco Eduardo de Andrade, USP, 2002",
+      "url": "https://www.teses.usp.br/teses/disponiveis/8/8137/tde-09012023-154627/publico/2002_FranciscoEduardoAndrade_Pt2.pdf"
+    },
+    {
+      "titulo": "André Figueiredo Rodrigues, Revista Brasileira de História, 2003",
+      "url": "https://www.scielo.br/j/rbh/a/JKnyDCGyd6RwHYMwdTJDtNz/?lang=pt"
+    }
+  ]
+}

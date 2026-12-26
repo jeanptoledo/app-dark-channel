@@ -1,0 +1,55 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      33.18,
+      34.23
+    ]
+  },
+  "cenas": {
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "40": {
+      "html": "cena-40.html",
+      "cenas": 1
+    },
+    "41": {
+      "html": "cena-41.html",
+      "cenas": 1
+    },
+    "45": {
+      "html": "cena-45.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "28": "fala-28.mp3",
+    "39": "fala-39.mp3",
+    "40": "fala-40.mp3",
+    "41": "fala-41.mp3",
+    "49": "fala-49.mp3",
+    "53": "fala-53.mp3",
+    "57": "fala-57.mp3",
+    "60": "fala-60.mp3",
+    "61": "fala-61.mp3"
+  },
+  "creditos": [
+    "Parque do Sumidouro, de Mayra L. Carvalho Marques, CC BY-SA 4.0, via Wikimedia Commons (animado): https://commons.wikimedia.org/wiki/File%3AParque_Estadual_do_Sumidouro_Mayra_Carvalho_Marques_(02).jpg https://commons.wikimedia.org/wiki/File%3AParque_Estadual_do_Sumidouro_Mayra_Carvalho_Marques_(01).jpg",
+    "Turmalina verde, de Mauro Cateb, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ABrazilian_green_tourmaline.jpg",
+    "Turmalina melancia, de W.carter, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3APale_watermelon_tourmaline_crystal_2.jpg",
+    "Domínio público, via Wikimedia Commons: Morte de Fernão Dias Paes Leme, de Antônio Parreiras (por volta de 1920), e pintura do Pátio do Colégio, de Benedito Calixto"
+  ]
+}

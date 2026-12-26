@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="fernao.js"></script><script>
+// Abertura do Fernão Dias: a morte pintada por Parreiras, a tropa que some na gruta, a pedra verde e a dúvida.
+const I=imagens({pa:'parreiras.webp',gr:'gruta.webp',tu:'turmalina.webp',vi:'vila.webp'});fonte();
+let FU=null;const borrao=()=>{if(FU)return FU;const k=document.createElement('canvas');k.width=480;k.height=270;const q=k.getContext('2d');q.filter='blur(9px)';q.drawImage(I.pa,-20,-60,520,406);return FU=k};
+const GEMA=[[602,543],[1263,690],[1178,1064],[511,885]];
+const gema=(t,z,cy)=>{const pt=([x,y])=>[(x-887)*z+960,(y-803)*z+cy];c.save();c.translate(960,cy);c.scale(z,z);c.translate(-887,-803);c.fillStyle='#d9d3cf';c.fillRect(-2000,-2000,6000,6000);c.drawImage(I.tu,0,0);c.restore();return GEMA.map(pt)};
+const caminho=G=>{c.beginPath();G.forEach(p=>c.lineTo(...p));c.closePath()};
+const CENAS=[
+{a:0,b:9.81,d(t){const p=suave(0,9.8,t),dia=1-ss(1.5,7.5,t);c.drawImage(borrao(),0,0,L,A);tinge('#5A4630',.8);escurece(.45+.25*(1-dia));
+  // o quadro na moldura; as pessoas ficam como o pintor fez
+  const X=870,Y=128,W=960,H=732;c.save();c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=60;c.shadowOffsetY=18;c.fillStyle='#3A2814';c.fillRect(X-22,Y-22,W+44,H+44);c.restore();c.strokeStyle='#B08D4A';c.lineWidth=5;c.strokeRect(X-20,Y-20,W+40,H+40);c.lineWidth=2;c.strokeRect(X-5,Y-5,W+10,H+10);
+  c.save();c.beginPath();c.rect(X,Y,W,H);c.clip();const z=lig(1.24,1.34,p),cx=lig(400,390,p),cy=lig(312,290,p);c.translate(X+W/2,Y+H/2);c.scale(z,z);c.translate(-cx,-cy);c.drawImage(I.pa,0,0);c.setTransform(1,0,0,1,0,0);
+  tinge('#C98A4A',.5*(1-dia));tinge('#1E2A4C',.72*(1-dia));c.globalCompositeOperation='screen';brilho(X+330,Y+110,420,'#FFD36B',.42*dia+.05*Math.sin(t*2)*dia);c.globalCompositeOperation='source-over';
+  for(let k=0;k<14;k++){const f=(t*.11+caso(k))%1,x=X+W*caso(k+20)+60*Math.sin(t*.9+k*2),y=Y-20+f*(H+40);c.save();c.globalAlpha=.75*Math.sin(f*PI);c.translate(x,y);c.rotate(t*1.3+k);c.fillStyle=k%2?'#B9772E':'#8A5A24';c.beginPath();c.ellipse(0,0,11,5,0,0,7);c.fill();c.restore()}c.restore();
+  escrita('1681',84,270,170,CLARO,ss(-.2,.3,t));escrita('longe de São Paulo',90,346,50,CLARO,ss(2.4,2.9,t));
+  const g=(txt,y,a,b)=>{c.save();c.beginPath();c.rect(60,y-120,lig(0,780,ss(a,b,t)),190);c.clip();escrita(txt,84,y,86,'#8FD6A6',1,'left',MAO,'normal');c.restore()};
+  escrita('seu título',90,500,44,CINZA,ss(6.3,6.8,t));g('governador',610,7.1,8);g('das esmeraldas',734,7.9,9);
+  poeira(t,'#FFE0A0',16,.3);credito(t,'Antônio Parreiras, por volta de 1920 (pintura feita séculos depois)',ss(.4,1,t));baixo(.6);vinheta();escurece(ss(9.5,9.8,t))}},
+{a:9.81,b:20.55,d(t){const u=t-9.81,p=suave(0,10.7,u),z=lig(1.04,1.13,p);c.fillStyle='#050505';c.fillRect(0,0,L,A);c.save();c.translate(960,560);c.scale(z,z);c.translate(-960,-735);c.drawImage(I.gr,0,0);c.restore();
+  tinge('#D8B070',.35);tinge('#26304A',.25+.45*ss(6.4,9,u));c.save();c.globalCompositeOperation='screen';brilho(960,470,620,'#E8D9A0',.34*(1-ss(6.8,9.4,u))+.05);c.restore();
+  nevoa(t,600,.5,'226,226,200',7,16);const chao=x=>846+10*Math.sin(x*.006)+5*Math.sin(x*.021);
+  c.save();c.fillStyle='#060504';c.beginPath();c.moveTo(-10,1090);for(let x=-10;x<=1940;x+=20)c.lineTo(x,chao(x)-3+5*Math.abs(Math.sin(x*.05)));c.lineTo(1940,1090);c.fill();c.restore();
+  // a fila encolhe a cada frase, do fim para o começo; no fim sobra ele
+  tropa(u,16,1260,96,chao,196,24,'#060504',j=>j===0?99:j>8?3.3+(16-j)*.16:j>3?4.9+(9-j)*.24:6.9+(4-j)*.45);nevoa(t+30,820,.62,'214,214,190',8,30);
+  topo(.8,360);const f1=1-ss(2.7,3,u),f2=1-ss(6.3,6.6,u);escrita('cerca de 600 homens',84,176,84,CLARO,ss(.3,.8,u)*f1);escrita('7 anos de busca',84,176,84,CLARO,ss(3.1,3.6,u)*f2);escrita('e a tropa encolhe',90,250,52,'#FFD98A',ss(4.9,5.4,u)*f2);
+  escrita('o próprio filho',84,176,84,'#E9B08A',ss(8.2,8.8,u));poeira(t,'#FFE0A0',18,.35);credito(t,'Parque do Sumidouro, MG, hoje · silhuetas: recriação',ss(.3,.8,u));vinheta();escurece(Math.max(1-ss(0,.35,u),ss(10.4,10.7,u)))}},
+{a:20.55,b:29.1,d(t){const u=t-20.55,z=lig(1,1.09,suave(0,8.6,u)),G=gema(t,z,615);tinge('#B9925E',.75);tinge('#3A2C24',.72);
+  c.save();caminho(G);c.clip();c.globalCompositeOperation='screen';c.fillStyle='rgba(70,190,130,.22)';c.fillRect(0,0,L,A);const x=lig(300,1600,(u*.28)%1);const g=c.createLinearGradient(x-170,0,x+170,120);g.addColorStop(0,'rgba(190,255,215,0)');g.addColorStop(.5,'rgba(200,255,220,.75)');g.addColorStop(1,'rgba(190,255,215,0)');c.fillStyle=g;c.fillRect(0,0,L,A);c.restore();
+  c.save();c.globalCompositeOperation='screen';brilho(960,615,620,'#3FBF86',.3+.06*Math.sin(t*2));for(let k=0;k<7;k++){const q=.5+k*.3+.05*Math.sin(t+k);c.globalAlpha=.13*(.6+.4*Math.sin(t*1.4+k*2));c.fillStyle='#8FE8B8';c.beginPath();c.moveTo(1060,690);c.lineTo(1060+1500*Math.cos(q-.05),690+1500*Math.sin(q-.05));c.lineTo(1060+1500*Math.cos(q+.05),690+1500*Math.sin(q+.05));c.fill()}c.restore();
+  topo(.85,380);const f=1-ss(1.9,2.2,u);escrita('ele deixou pedras verdes',84,176,84,CLARO,ss(.3,.8,u)*f);escrita('mostradas ao enviado da Coroa',84,120,46,CLARO,ss(2.3,2.8,u));
+  c.save();c.beginPath();c.rect(60,120,lig(0,1000,ss(4.8,5.9,u)),220);c.clip();escrita('esmeraldas',84,244,124,'#8FD6A6',1,'left',MAO,'normal');c.restore();escrita('?',830,262,170,'#FFD98A',ss(6.6,7.1,u)*(.85+.15*Math.sin(t*3)));
+  poeira(t,'#CFF5DC',22,.35);credito(t,'imagem: turmalina verde, não é a pedra dele',ss(.3,.8,u));baixo(.6);vinheta();escurece(1-ss(0,.35,u))}},
+{a:29.1,b:34.23,d(t){const u=t-29.1,z=lig(1.09,1.14,suave(0,5.1,u)),k=ss(1.2,3.2,u),G=gema(t,z,615);tinge('#B9925E',.75);tinge('#3A2C24',.72);c.save();c.globalCompositeOperation='screen';brilho(960,615,620,'#3FBF86',.33*(1-k));c.restore();escurece(.97*k);
+  c.save();c.globalCompositeOperation='screen';c.strokeStyle='#9FF0C4';c.lineJoin='round';const m=(a,b,q)=>[lig(a[0],b[0],q),lig(a[1],b[1],q)];const a=k*(1-ss(4.1,5,u));for(const [w,o] of [[14,.16],[4,.95]]){c.lineWidth=w;c.globalAlpha=o*a;caminho(G);c.stroke();c.lineWidth=w*.6;const ce=m(G[0],G[2],.5),D=G.map(p=>m(p,ce,.3));caminho(D);c.stroke();G.forEach((p,i)=>{c.beginPath();c.moveTo(...p);c.lineTo(...D[i]);c.stroke()})}c.restore();
+  escrita('?',960,250,190,'#FFD98A',ss(2.4,2.9,u)*(1-ss(4.1,4.8,u)),'center');credito(t,'imagem: turmalina verde',1-k);vinheta();escurece(ss(4.2,5,u))}},
+{a:34.23,b:90,d(t){const u=t-34.23,p=suave(0,10.4,u),z=lig(1.68,1.82,p);c.save();c.translate(960,540);c.scale(z,z);c.translate(-lig(610,650,p),-lig(338,345,p));c.drawImage(I.vi,0,0);c.restore();
+  nuvem(((t*60)%2600)-300,760,520,.4);nuvem(((t*60+1300)%2600)-300,900,460,.35);tinge('#E0B27A',.5);passaros(u,240,330,1.1,'#2A1C10');
+  topo(.88,400);capitulo('Uma vila pobre',u);escrita('cerca de 2 mil habitantes',84,236,64,'#FFD98A',ss(8.1,8.7,u));poeira(t,'#FFE0A0',18,.4);credito(t,'Pintura de Benedito Calixto, feita séculos depois',ss(.3,.8,u));baixo(.65);vinheta();escurece(1-ss(0,.35,u))}}];
+window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

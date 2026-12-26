@@ -1,6 +1,7 @@
 /**
  * Troca o roteiro de um vídeo pronto para combinar com a abertura desenhada (templates/desenhos/<id8>/roteiro.json):
  * { "ordem": [posição antiga de cada cena do começo, ou -1], "textos": { "cena": { "narracao", "ficha"?, ... } } }.
+ * "fontes": [{ titulo, url }] (opcional) entram no começo da lista de fontes da descrição.
  * A versão anterior (roteiro e metadados) fica em metadados.antes_da_abertura; ":voltar" desfaz.
  * Uso: npx tsx scripts/aplicar-abertura.ts 14dec2c7[:aplicar|:voltar]   (sem nada, só mostra)
  */
@@ -28,7 +29,7 @@ if (modo === "voltar") {
   process.exit(0);
 }
 if (antes) throw new Error("a abertura já foi aplicada");
-const { ordem, textos } = JSON.parse(await fs.readFile(`templates/desenhos/${p}/roteiro.json`, "utf8")) as { ordem: number[]; textos: Record<string, Partial<Roteiro["cenas"][number]> & { sem_animacao?: boolean }> };
+const { ordem, textos, fontes = [] } = JSON.parse(await fs.readFile(`templates/desenhos/${p}/roteiro.json`, "utf8")) as { ordem: number[]; textos: Record<string, Partial<Roteiro["cenas"][number]> & { sem_animacao?: boolean }>; fontes?: Roteiro["fontes"] };
 const velho = v.roteiro as Roteiro;
 const cenas = velho.cenas.map((c, i) => ({ ...(i < ordem.length && ordem[i] >= 0 ? velho.cenas[ordem[i]] : c) }));
 const capitulo1 = velho.cenas.find((c) => c.capitulo)?.capitulo;
@@ -49,7 +50,7 @@ if (c.error) console.log("ABE sem prévia para copiar");
 const guardadas = { ...((meta.animacoes_sob_medida as Record<string, unknown> | undefined) ?? {}) };
 for (const k of Object.keys(guardadas)) if (Number(k) < ordem.length) delete guardadas[k];
 const { error } = await db.from("videos").update({
-  roteiro: { ...velho, cenas },
+  roteiro: { ...velho, cenas, fontes: [...fontes, ...velho.fontes.filter((f) => !fontes.some((n) => n.url === f.url))] },
   metadados: { ...meta, animacoes_sob_medida: guardadas, ordem_das_cenas: ordem, antes_da_abertura: { roteiro: velho, descricao: meta.descricao, capitulos: meta.capitulos, animacoes_sob_medida: meta.animacoes_sob_medida } },
 }).eq("id", v.id).eq("status", "aguardando_ok");
 if (error) throw new Error(error.message);
