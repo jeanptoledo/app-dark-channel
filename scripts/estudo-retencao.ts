@@ -82,7 +82,15 @@ if (modo === "roteiros" || modo === "completos") {
   for (const [k, item] of itens.entries()) {
     if (modo === "noar") { await mostrar(`noar-${item}.jpg`, `https://i.ytimg.com/vi/${item}/maxresdefault.jpg`); continue; }
     const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
-    const j = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } }).then((r) => r.json());
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+    let j: any = {};
+    for (let t = 0; t < 4; t++) {
+      const r = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } });
+      j = r.ok ? await r.json() : { error: { info: `HTTP ${r.status}` } };
+      if (!j.error) break;
+      await new Promise((ok) => setTimeout(ok, 4000));
+    }
+    if (!j.query) await imprimir(`EST busca ${k + 1} "${item}": ${j.error?.info ?? "nada encontrado"}`);
     type Pagina = { index: number; title: string; imageinfo: { thumburl: string; width: number; height: number; extmetadata: Record<string, { value: string }> }[] };
     const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).sort((a, b) => a.index - b.index);
     for (const [i, x] of paginas.entries()) {
