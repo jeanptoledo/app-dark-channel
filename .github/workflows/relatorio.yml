@@ -150,7 +150,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           ARGS: ${{ github.event.inputs.video }}
-        run: if [ "$ARGS" = conferir-canal:creditos ]; then npx tsx scripts/creditos-conferir.ts; else npx tsx scripts/canal-conferir.ts "${ARGS#conferir-canal:}"; fi
+        run: if [ "$ARGS" = conferir-canal:creditos ]; then npx tsx scripts/creditos-conferir.ts; elif [[ "$ARGS" == conferir-canal:links:* ]]; then npx tsx scripts/creditos-links.ts "${ARGS#conferir-canal:links:}"; else npx tsx scripts/canal-conferir.ts "${ARGS#conferir-canal:}"; fi
       - if: startsWith(github.event.inputs.video, 'horario-envio:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

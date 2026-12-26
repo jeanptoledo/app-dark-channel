@@ -8,7 +8,7 @@ import { accessToken } from "../src/lib/integracoes/youtube";
 const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch" };
 const plano = (s: string) => { let d = s; try { d = decodeURIComponent(s); } catch { /* endereço cortado no meio */ } return d.replace(/_/g, " ").normalize("NFC").toLowerCase(); };
 type Meta = { descricao?: string; fontes?: { creditos: number; lista: string[] } };
-type Pagina = { title: string; imageinfo?: { extmetadata?: Record<string, { value: string }> }[] };
+type Pagina = { pageid?: number; title: string; imageinfo?: { extmetadata?: Record<string, { value: string }> }[] };
 
 const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, canal_id, youtube_video_id, metadados").in("status", ["publicado", "agendado", "publicando", "aguardando_ok"]).order("publicar_em", { ascending: true });
@@ -44,7 +44,7 @@ for (const v of vs ?? []) {
       if (!e) { semResposta++; console.log(`CRE   sem página no Commons: ${p.title}`); continue; }
       const l = e.LicenseShortName?.value ?? "?";
       if (/public domain|^pd|cc0|no restrictions/i.test(l)) continue;
-      if (!texto.includes(plano(p.title.replace(/^File:/, "")))) falta.push(`${p.title} | ${(e.Artist?.value ?? "?").replace(/<[^>]+>/g, "").trim().slice(0, 80)} | ${l}`);
+      if (!texto.includes(plano(p.title.replace(/^File:/, ""))) && !new RegExp(`curid=${p.pageid}\\b`).test(d)) falta.push(`${p.title} | ${(e.Artist?.value ?? "?").replace(/<[^>]+>/g, "").trim().slice(0, 80)} | ${l}`);
     }
   }
   console.log(`CRE ${v.id.slice(0, 8)} ${v.status} (${onde}) ${v.titulo.slice(0, 45)}: ${d.length} letras, ${lista.length} origens, ${m.fontes?.creditos ?? "?"} créditos esperados, faltam ${falta.length}, sem resposta ${semResposta}${d.trim() === daqui.trim() ? "" : ", texto do YouTube difere do app"} | fim: ${d.slice(-90).replace(/\n/g, " / ")}`);
