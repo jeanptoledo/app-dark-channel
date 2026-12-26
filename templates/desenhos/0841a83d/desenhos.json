@@ -1,0 +1,43 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      37.22,
+      38.27
+    ]
+  },
+  "cenas": {
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "51": {
+      "html": "cena-51.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "10": "fala-10.mp3",
+    "11": "fala-11.mp3",
+    "45": "fala-45.mp3",
+    "49": "fala-49.mp3",
+    "50": "fala-50.mp3",
+    "51": "fala-51.mp3"
+  },
+  "creditos": [
+    "Praia do Cassino com outro naufrágio, de PercioNeto, CC BY-SA 3.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ANavio_Altair%2C_encalhado_na_Praia_do_Cassino.jpg",
+    "Farol do Albardão, de Cesar Barreto / Marinha do Brasil, CC BY-SA 2.0, via Wikimedia Commons (animado): https://commons.wikimedia.org/wiki/File%3AFarol_do_Albard%C3%A3o_-_Santa_Vit%C3%B3ria_do_Palmar_RS_(52112105317).jpg",
+    "Domínio público, via Wikimedia Commons: estudo para Questão Christie, de Victor Meirelles (1864), e William Dougal Christie, de Camille Silvy (1861)"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Dezesseis de junho de 1861. Numa praia deserta do extremo sul do Brasil, o cônsul britânico chega a um navio encalhado. Os barris estão forçados e vazios."
+    },
+    "2": {
+      "narracao": "Dez corpos já estavam enterrados. Entre eles, uma mulher e uma menina."
+    },
+    "3": {
+      "narracao": "Alguém tinha saqueado a carga. Dos mortos, só o comandante foi identificado. E a história não parou naquela praia."
+    },
+    "4": {
+      "narracao": "Navios de guerra britânicos capturaram cinco navios brasileiros diante do Rio. Como um naufrágio levou o Brasil a romper com o Império Britânico?"
+    },
+    "5": {
+      "narracao": "O Prince of Wales nunca chegou ao destino. Em dois de abril de 1861, o mercante britânico deixa Glasgow, na Escócia, rumo a Buenos Aires."
+    },
+    "10": {
+      "narracao": "Na manhã de dezesseis, ele chega à praia. É a cena do começo deste vídeo. Dez homens armados da polícia de Tahim já estavam lá."
+    },
+    "11": {
+      "narracao": "O subdelegado conta quem foi enterrado: oito homens, uma mulher e uma menina. Só o comandante, John McKinnon, foi identificado. Mas os jornais da região não concordavam: dois falaram em cinco corpos."
+    },
+    "45": {
+      "narracao": "Mas e o naufrágio, que começou tudo isso? Não encontramos uma explicação definitiva para ele."
+    },
+    "49": {
+      "narracao": "Quem esvaziou os barris? O mais provável é que tenha sido gente da região. Um pesquisador conta pelo menos catorze indiciados. Outro historiador fala em um só condenado. Suspeitos fugiram para o Uruguai. O assassinato dos náufragos é só suspeita."
+    },
+    "50": {
+      "narracao": "E os náufragos? Na praia, só o comandante foi identificado. Mas um nome voltou: William Gray, o contramestre. Uma descendente o achou na lista da tripulação, guardada na Inglaterra."
+    },
+    "51": {
+      "narracao": "E o rompimento veio depois da captura de cinco navios brasileiros. Da mulher e da menina enterradas no Albardão, não encontramos os nomes."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Moira Stewart, Pirates, Shipwrecks and War, Glasgow Life / Mitchell Library",
+      "url": "https://www.glasgowlife.org.uk/libraries/family-history/stories-and-blogs-from-the-mitchell/your-stories-on-using-our-family-history-resources/moira-stewart-pirates-shipwrecks-and-war"
+    },
+    {
+      "titulo": "Geison Siqueira Tavares da Cruz, trabalho sobre a Questão Christie, UFRRJ, 2014",
+      "url": "https://rima.ufrrj.br/jspui/bitstream/20.500.14407/66/1/CRUZ%2c%20Geison%20Siqueira%20Tavares%20da%202014.pdf"
+    },
+    {
+      "titulo": "Universidade Federal Fluminense, trabalho de pós-graduação em História",
+      "url": "https://www.historia.uff.br/stricto/td/1698.pdf"
+    }
+  ],
+  "shorts": {
+    "2": [
+      1,
+      4
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="prince.js"></script><script>
+// Christie em 1861, em moldura, diante do porto do Rio (a imagem que a cena já tinha).
+const S=window.SEGUNDOS||8,I=imagens({p:'porto.webp',f:'christie.webp'});
+window.quadro=t=>{inicio();const u=t/S,p=suave(0,1,u),z=lig(1.5,1.62,p);c.fillStyle='#E9DCC0';c.fillRect(0,0,L,A);c.save();c.translate(960,540);c.scale(z,z);c.translate(-lig(1000,900,p),-385);c.drawImage(I.p,0,0);c.restore();
+ tinge('#C79A62',.45);const g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(18,11,7,.86)');g.addColorStop(.55,'rgba(18,11,7,.5)');g.addColorStop(1,'rgba(18,11,7,.12)');c.fillStyle=g;c.fillRect(0,0,L,A);
+ // moldura com a foto, sem ampliar demais
+ const a=ss(.12,.24,u),w=452,h=682,X=lig(150,172,p),Y=150;c.save();c.globalAlpha=a;c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=50;c.shadowOffsetY=16;c.fillStyle='#3A2814';c.fillRect(X-26,Y-26,w+52,h+52);c.restore();c.save();c.globalAlpha=a;c.strokeStyle='#B08D4A';c.lineWidth=5;c.strokeRect(X-23,Y-23,w+46,h+46);c.fillStyle='#D9C8A0';c.fillRect(X-8,Y-8,w+16,h+16);
+ c.beginPath();c.rect(X,Y,w,h);c.clip();const k=lig(1.68,1.8,p);c.translate(X+w/2,Y+h/2);c.scale(k,k);c.imageSmoothingQuality='high';c.drawImage(I.f,-137.5+2,-207.5+4);c.restore();
+ c.save();c.beginPath();c.rect(X,Y,w,h);c.clip();tinge('#D9A868',.35*a);const x=lig(X-300,X+w+300,ss(.3,.75,u)),q=c.createLinearGradient(x-130,0,x+130,70);q.addColorStop(0,'rgba(255,235,200,0)');q.addColorStop(.5,'rgba(255,235,200,.24)');q.addColorStop(1,'rgba(255,235,200,0)');c.globalCompositeOperation='screen';c.fillStyle=q;c.fillRect(X,Y,w,h);c.restore();
+ mao('William Dougal',760,400,104,'#FFD98A',.4*S,.52*S,t);mao('Christie',760,540,118,'#FFD98A',.5*S,.6*S,t);
+ escrita('ministro britânico no Brasil',764,650,50,CLARO,ss(.64,.7,u));escrita('desde 1859',764,722,50,CLARO,ss(.8,.86,u));
+ poeira(t,'#FFE0A0',20,.4);credito(t,'foto: Camille Silvy, 1861',ss(.2,.28,u));baixo(.6);vinheta()};fonte();
+</script>

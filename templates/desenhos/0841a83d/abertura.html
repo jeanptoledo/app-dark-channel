@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="antiga.js"></script><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="prince.js"></script><script>
+// Abertura do Prince of Wales: a praia hoje que vira 1861, as covas e os barris (animação que o vídeo já tinha), os cinco navios e a rota.
+const I=imagens({ca:'cassino.webp',pr:'praia.webp',me:'meirelles.webp',ma:'mapa.webp'});fonte();
+// animação antiga no tempo dela: ta = instante do desenho antigo
+const velha=ta=>{c.drawImage(antiga(ta),0,0)};
+const onde=(t,P)=>{for(let i=0;i<P.length-1;i++)if(t<=P[i+1][0])return lig(P[i][1],P[i+1][1],Math.max(0,Math.min(1,(t-P[i][0])/(P[i+1][0]-P[i][0]))));return P.at(-1)[1]};
+// rota no mapa, em pontos do próprio mapa (a parte de baixo, no Atlântico)
+const ROTA=curva([[1112,528],[1040,612],[985,650],[938,716],[888,772],[838,806]],false),RESTO=curva([[838,806],[806,852],[764,868],[718,846],[709,829]],false);
+const CENAS=[
+{a:0,b:12.74,d(t){const p=suave(0,12.7,t),z=lig(1.02,1.12,p),k=ss(6.6,9.2,t);c.save();c.translate(960,540);c.scale(z,z);c.translate(-lig(960,930,p),-lig(560,600,p));c.drawImage(I.ca,0,0);
+  // ondas e reflexo: faixas da própria foto que balançam
+  onda(I.ca,0,742,L,60,t,5,5);c.drawImage(I.ca,0,0,L,740,0,0,L,740);onda(I.ca,0,905,L,250,t,7,6);
+  // o destroço moderno dá lugar ao navio à vela
+  if(k>0){c.save();c.globalAlpha=k;c.drawImage(I.pr,0,0);onda(I.pr,0,742,L,60,t,5,5);c.restore();
+   c.save();c.globalAlpha=k*.55;for(let j=0;j<9;j++){const y=770+j*17+4*Math.sin(t*1.4+j),x=((t*(26+j*5)+j*330)%900)-450;c.strokeStyle='#C9D1D0';c.lineWidth=2+j*.5;c.beginPath();for(let q=-40;q<=1980;q+=30)c.lineTo(q,y+5*Math.sin(q*.012+t*1.7+j*1.9)+3*Math.sin((q+x)*.03));c.stroke()}c.restore();
+   c.save();c.globalAlpha=k*.26;c.translate(0,1770);c.scale(1,-1);barca(760,850,880,-.085,.0,'#1B1511','#CFC5AB');c.restore();
+   barca(760,886,880,.085,.0,'#1D1713','#CFC5AB',k);c.save();c.globalAlpha=k*.8;c.lineCap='round';for(let j=0;j<4;j++){c.strokeStyle=j%2?'#AEB8B7':'#CBD3D1';c.lineWidth=9-j*2;c.beginPath();for(let q=330+j*24;q<=1190-j*20;q+=14)c.lineTo(q,(872+j*9)+6*Math.sin(q*.035+t*2.6+j*2)+4*Math.sin(q*.017-t*1.7));c.stroke()}c.restore();
+   const b=ss(9.4,10.1,t);barril(1330,968,150,0,0,b);barril(1530,975,150,1.25,1,ss(9.7,10.4,t));barril(1290,1000,120,-1.3,1,ss(10,10.7,t))}
+  c.restore();tinge('#C9A878',.25+.45*k);tinge('#33414F',.28);chuva(t,190,.75);nevoa(t,700,.35,'200,208,210',6,22);topo(.55,340);
+  const f1=1-ss(4.2,4.6,t),f2=1-ss(9.7,10.1,t);escrita('16 de junho',1150,250,84,CLARO,ss(.2,.7,t)*f1);escrita('de 1861',1150,350,84,CLARO,ss(.8,1.3,t)*f1);
+  escrita('extremo sul',1150,250,78,CLARO,ss(4.6,5.1,t)*f2);escrita('do Brasil',1150,340,78,CLARO,ss(4.8,5.3,t)*f2);escrita('barris vazios',1230,250,78,'#FFD98A',ss(10.4,11,t));
+  credito(t,'Praia do Cassino, RS, hoje. Outro naufrágio',ss(.3,.8,t)*(1-ss(6.8,7.4,t)));credito(t,'navio à vela: recriação',ss(7.9,8.5,t));baixo(.6);vinheta();escurece(ss(12.45,12.72,t))}},
+{a:12.74,b:18.74,d(t){velha(onde(t,[[12.74,.1],[15.1,2.2],[15.6,2.6],[17.1,3.2],[18.4,4.1],[18.74,4.3]]));escurece(Math.max(1-ss(12.74,13.05,t),ss(18.5,18.72,t)))}},
+{a:18.74,b:20.98,d(t){velha(onde(t,[[18.74,6.72],[20.98,7.45]]));topo(.5,300);escrita('carga saqueada',84,176,84,CLARO,ss(19,19.5,t));escurece(Math.max(1-ss(18.74,18.98,t),ss(20.78,20.96,t)))}},
+{a:20.98,b:24.05,d(t){velha(onde(t,[[20.98,5.05],[24.05,5.72]]));topo(.5,300);const a=ss(22.2,22.7,t);c.save();c.globalCompositeOperation='screen';brilho(342,560,190,'#FFD98A',.55*a);c.restore();
+  escrita('o comandante',84,110,44,CLARO,a);mao('John McKinnon',84,200,86,'#FFD98A',22.4,23.4,t);c.save();c.globalAlpha=ss(23,23.4,t);c.strokeStyle='#FFD98A';c.lineWidth=4;c.beginPath();c.moveTo(342,250);c.lineTo(342,470);c.stroke();c.restore();escurece(Math.max(1-ss(20.98,21.2,t),ss(23.85,24.03,t)))}},
+{a:24.05,b:26.97,d(t){velha(onde(t,[[24.05,7.1],[25.5,7.5],[26.97,8.0]]));escurece(Math.max(1-ss(24.05,24.28,t),ss(26.7,26.95,t)))}},
+{a:26.97,b:32.35,d(t){const u=t-26.97,g=c.createLinearGradient(0,0,0,700);g.addColorStop(0,'#3A2A2C');g.addColorStop(.45,'#8A5238');g.addColorStop(.8,'#D79A55');g.addColorStop(1,'#F0C67E');c.fillStyle=g;c.fillRect(0,0,L,700);c.save();c.globalCompositeOperation='screen';brilho(1330,640,640,'#FFC46A',.5);c.restore();
+  // o contorno do Rio ao fundo
+  c.fillStyle='#6E4634';c.beginPath();c.moveTo(0,640);c.quadraticCurveTo(110,560,220,600);c.quadraticCurveTo(300,520,390,585);c.quadraticCurveTo(450,600,500,600);c.bezierCurveTo(530,470,560,418,590,418);c.bezierCurveTo(640,418,650,560,690,612);c.quadraticCurveTo(740,560,800,600);c.quadraticCurveTo(900,625,980,640);c.fill();
+  const m=c.createLinearGradient(0,636,0,1080);m.addColorStop(0,'#B47C4C');m.addColorStop(.25,'#5B5147');m.addColorStop(1,'#1F2A2C');c.fillStyle=m;c.fillRect(0,636,L,450);reflexo(t,900,1780,650,1000,46,'#FFDDA0',.6,60);reflexo(t+9,0,1920,680,1060,50,'#9DB0AC',.3,70);
+  // cinco navios brasileiros, tomados um a um
+  const q=[2.1,2.75,3.4,4.05,4.7];let n=0;for(let j=0;j<5;j++){const s=1-ss(q[j],q[j]+.55,u),x=1770-j*165-u*9,y=668+(j%2)*16;if(u>q[j])n++;barca(x,y+3*Math.sin(t*1.3+j),150,.015*Math.sin(t+j),1,'#2A1B12','#F0E2C4',s);if(s<1&&s>0){c.save();c.globalCompositeOperation='screen';brilho(x,y-40,110,'#FFD98A',.5*Math.sin(s*PI));c.restore()}}
+  vapor(lig(-260,560,suave(0,5.6,u)),884,900,t,'#15100D');nevoa(t,690,.3,'240,200,150',6,18);topo(.8,380);
+  escrita('navios de guerra britânicos',84,150,64,CLARO,ss(.4,.9,u)*(1-ss(1.8,2.1,u)));escrita(String(n),84,230,150,'#FFD98A',ss(2.1,2.3,u));escrita(n===1?'navio brasileiro capturado':'navios brasileiros capturados',200,220,54,CLARO,ss(2.1,2.5,u));
+  credito(t,'recriação',ss(.3,.8,u));baixo(.5);vinheta();escurece(Math.max(1-ss(0,.3,u),ss(5.1,5.36,u)))}},
+{a:32.35,b:38.27,d(t){const u=t-32.35,p=suave(0,5.9,u),z=lig(1.02,1.16,p);c.save();c.translate(960,540);c.scale(z,z);c.translate(-lig(960,900,p),-lig(690,650,p));c.drawImage(I.me,0,0);c.restore();
+  c.save();c.globalCompositeOperation='screen';brilho(1500,170,620,'#FFB45A',.34+.05*Math.sin(t*1.7));brilho(700,1000,520,'#FFB45A',.14);c.restore();nevoa(t,350,.34,'226,190,150',7,30);nevoa(t+20,470,.2,'210,170,130',6,24);
+  topo(.82,400);const n=1-ss(4.7,5,u);escrita('1861: um naufrágio',84,150,70,CLARO,ss(.3,.8,u));escrita('1863: o rompimento',84,246,70,'#FFD98A',ss(2.6,3.2,u));escrita('?',930,244,170,'#FFD98A',ss(4.1,4.5,u)*(.85+.15*Math.sin(t*3)));
+  poeira(t,'#FFE0A0',20,.35);credito(t,'Victor Meirelles, estudo para "Questão Christie", 1864',ss(.3,.8,u));baixo(.7);vinheta();escurece(Math.max(1-ss(0,.35,u),ss(5.35,5.9,u)))}},
+{a:38.27,b:90,d(t){const u=t-38.27,p=suave(0,11,u),z=lig(3.02,2.72,p),X=lig(868,890,p),Y=lig(742,712,p),pt=([x,y])=>[(x-X)*z+960,(y-Y)*z+540];c.save();c.imageSmoothingQuality='high';c.translate(960,540);c.scale(z,z);c.translate(-X,-Y);c.drawImage(I.ma,0,0);c.restore();tinge('#D9B98A',.5);
+  const R=ROTA.map(pt),Q=RESTO.map(pt),g=suave(6.1,10.3,u),fim=Q.at(-1);
+  // Buenos Aires, o destino
+  const a=ss(.6,1.1,u);c.save();c.globalAlpha=a;c.strokeStyle='#8E3325';c.lineWidth=8;c.beginPath();c.arc(fim[0],fim[1],26+4*Math.sin(t*3),0,7);c.stroke();c.setLineDash([16,16]);c.lineWidth=7;c.globalAlpha=a*.85;c.beginPath();Q.forEach(q=>c.lineTo(...q));c.stroke();c.restore();
+  const rot=(txt,x,y,cor,k)=>{if(k<=0)return;c.save();c.globalAlpha=k;c.font='bold 44px "DejaVu Serif"';const w=c.measureText(txt).width;c.fillStyle='rgba(36,24,15,.88)';c.fillRect(x-20,y-48,w+40,68);c.fillStyle=cor;c.fillText(txt,x,y);c.restore()};
+  rot('Buenos Aires',fim[0]-400,fim[1]+16,CLARO,ss(.8,1.3,u));
+  c.save();c.lineCap='round';c.lineJoin='round';const m=Math.floor((R.length-1)*g);if(g>0){for(const [w,cor] of [[15,'rgba(36,24,15,.55)'],[8,'#8E3325']]){c.strokeStyle=cor;c.lineWidth=w;c.beginPath();for(let i=0;i<=m;i++)c.lineTo(...R[i]);c.stroke()}}c.restore();
+  const e=R[m];if(g>0)barca(e[0],e[1]+8,170,.03*Math.sin(t*2)-.09*ss(10,10.6,u),1,'#24180F','#F3EBD6',ss(6,6.4,u),-1);
+  const x=R.at(-1),k=Math.max(ss(1.4,1.9,u)*(1-ss(5.6,6,u)),ss(10.2,10.6,u));c.save();c.globalAlpha=k;c.strokeStyle='#8E3325';c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(x[0]-24,x[1]+6);c.lineTo(x[0]+24,x[1]+54);c.moveTo(x[0]+24,x[1]+6);c.lineTo(x[0]-24,x[1]+54);c.stroke();c.restore();
+  rot('de Glasgow, na Escócia',1290,250,'#FFD98A',ss(6.2,6.7,u));
+  topo(.86,330);capitulo('A viagem e o naufrágio',u);escrita('2 de abril de 1861',84,226,64,'#FFD98A',ss(3.2,3.7,u));poeira(t,'#FFE0A0',16,.35);credito(t,'Mapa de S. A. Mitchell, anos 1860 · rota aproximada',ss(.3,.8,u));baixo(.5);vinheta();escurece(1-ss(0,.35,u))}}];
+window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

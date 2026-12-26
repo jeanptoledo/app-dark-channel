@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.89,Padrao,,0,0,0,,16 de junho de 1861.
+Dialogue: 0,0:00:03.89,0:00:05.59,Padrao,,0,0,0,,Numa praia deserta do extremo
+Dialogue: 0,0:00:05.59,0:00:07.72,Padrao,,0,0,0,,sul do Brasil, o cônsul britânico
+Dialogue: 0,0:00:07.72,0:00:09.63,Padrao,,0,0,0,,chega a um navio encalhado.
+Dialogue: 0,0:00:09.63,0:00:12.48,Padrao,,0,0,0,,Os barris estão forçados e vazios.
+Dialogue: 0,0:00:12.99,0:00:15.50,Padrao,,0,0,0,,Dez corpos já estavam enterrados.
+Dialogue: 0,0:00:15.50,0:00:17.13,Padrao,,0,0,0,,Entre eles, uma mulher
+Dialogue: 0,0:00:17.13,0:00:18.49,Padrao,,0,0,0,,e uma menina.
+Dialogue: 0,0:00:18.99,0:00:21.05,Padrao,,0,0,0,,Alguém tinha saqueado a carga.
+Dialogue: 0,0:00:21.05,0:00:22.92,Padrao,,0,0,0,,Dos mortos, só o comandante
+Dialogue: 0,0:00:22.92,0:00:24.12,Padrao,,0,0,0,,foi identificado.
+Dialogue: 0,0:00:24.12,0:00:25.38,Padrao,,0,0,0,,E a história não parou
+Dialogue: 0,0:00:25.38,0:00:26.72,Padrao,,0,0,0,,naquela praia.
+Dialogue: 0,0:00:27.22,0:00:28.91,Padrao,,0,0,0,,Navios de guerra britânicos
+Dialogue: 0,0:00:28.91,0:00:30.35,Padrao,,0,0,0,,capturaram cinco navios
+Dialogue: 0,0:00:30.35,0:00:32.52,Padrao,,0,0,0,,brasileiros diante do Rio.
+Dialogue: 0,0:00:32.52,0:00:34.79,Padrao,,0,0,0,,Como um naufrágio levou o Brasil a
+Dialogue: 0,0:00:34.79,0:00:37.27,Padrao,,0,0,0,,romper com o Império Britânico?
+Dialogue: 0,0:00:38.52,0:00:40.13,Padrao,,0,0,0,,O Prince of Wales nunca
+Dialogue: 0,0:00:40.13,0:00:41.38,Padrao,,0,0,0,,chegou ao destino.
+Dialogue: 0,0:00:41.38,0:00:44.49,Padrao,,0,0,0,,Em 2 de abril de 1861,
+Dialogue: 0,0:00:44.49,0:00:46.69,Padrao,,0,0,0,,o mercante britânico deixa Glasgow,
+Dialogue: 0,0:00:46.69,0:00:49.13,Padrao,,0,0,0,,na Escócia, rumo a Buenos Aires.

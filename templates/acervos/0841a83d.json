@@ -1,0 +1,44 @@
+{
+  "imagens": [
+    {
+      "nome": "prince-navio",
+      "url": "arquivo:templates/acervos/img/prince-navio.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        }
+      ]
+    },
+    {
+      "nome": "prince-covas",
+      "url": "arquivo:templates/acervos/img/prince-covas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 2
+        }
+      ]
+    },
+    {
+      "nome": "prince-barris",
+      "url": "arquivo:templates/acervos/img/prince-barris.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 3
+        }
+      ]
+    },
+    {
+      "nome": "prince-meirelles",
+      "url": "arquivo:templates/acervos/img/prince-meirelles.jpg",
+      "credito": "Domínio público, via Wikimedia Commons: estudo para Questão Christie, de Victor Meirelles (1864)",
+      "usos": [
+        {
+          "cena": 4
+        }
+      ]
+    }
+  ]
+}
