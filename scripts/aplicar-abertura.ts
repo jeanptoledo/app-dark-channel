@@ -32,16 +32,20 @@ const { ordem, textos } = JSON.parse(await fs.readFile(`templates/desenhos/${p}/
 const velho = v.roteiro as Roteiro;
 const cenas = velho.cenas.map((c, i) => ({ ...(i < ordem.length && ordem[i] >= 0 ? velho.cenas[ordem[i]] : c) }));
 const capitulo1 = velho.cenas.find((c) => c.capitulo)?.capitulo;
+// A última cena da abertura já é a 1ª do capítulo 1 (ou a primeira cena antiga que ficou, se houver).
+const comeco = ordem.some((x) => x >= 0) ? ordem.findIndex((x) => x >= 0) : ordem.length - 1;
 ordem.forEach((de, i) => {
   if (de < 0) cenas[i] = { ...cenas[i], animacao: undefined, ano: "" };
-  cenas[i].capitulo = i < ordem.findIndex((x) => x >= 0) ? "" : capitulo1;
+  cenas[i].capitulo = i < comeco ? "" : capitulo1;
 });
 for (const [k, { sem_animacao, ...t }] of Object.entries(textos)) cenas[Number(k) - 1] = { ...cenas[Number(k) - 1], ...t, ...(sem_animacao ? { animacao: undefined } : {}) };
 cenas.forEach((c, i) => { if (JSON.stringify(c) !== JSON.stringify(velho.cenas[i])) console.log(`ABE [${i + 1}] {${c.capitulo ?? ""}} ${c.ano ? `(${c.ano}) ` : ""}${c.narracao}${c.animacao ? ` | ${c.animacao.tipo}: ${c.animacao.titulo}` : ""}`); });
 for (const s of (meta.shorts as { n: number; cenas: [number, number]; animado?: boolean }[] | undefined) ?? []) console.log(`ABE Short ${s.n}: cenas ${s.cenas[0] + 1} a ${s.cenas[1] + 1}${s.animado ? " (animado)" : ""}`);
 if (modo !== "aplicar") { console.log("ABE só conferência; nada foi gravado"); process.exit(0); }
 const c = await db.storage.from("previas").copy(previa, copia);
-if (c.error) throw new Error(`cópia da versão atual: ${c.error.message}`);
+// Vídeo que já tinha subido ao YouTube não tem mais prévia no app: a versão anterior está lá.
+if (c.error && !/not found/i.test(c.error.message)) throw new Error(`cópia da versão atual: ${c.error.message}`);
+if (c.error) console.log("ABE sem prévia para copiar");
 const guardadas = { ...((meta.animacoes_sob_medida as Record<string, unknown> | undefined) ?? {}) };
 for (const k of Object.keys(guardadas)) if (Number(k) < ordem.length) delete guardadas[k];
 const { error } = await db.from("videos").update({

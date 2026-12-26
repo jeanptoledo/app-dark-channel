@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="saci.js"></script><script>
+// Lobato (foto real) e o jornal que faz a pergunta: as interrogações saem da página.
+const S=window.SEGUNDOS||6.5,I=imagens({lo:'lobato.webp'});
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S;c.fillStyle='#21170E';c.fillRect(0,0,L,A);hach(0,A,OURO,.05,22);brilho(560,420,900,BRASA,.3+.03*Math.sin(t*7));
+ const z=1.28+.09*u;c.save();c.beginPath();c.rect(80,0,960,A);c.clip();c.translate(560,A/2);c.scale(z,z);c.drawImage(I.lo,-400-10*u,-lig(424,398,u));c.restore();
+ let g=c.createLinearGradient(860,0,1042,0);g.addColorStop(0,'rgba(33,23,14,0)');g.addColorStop(1,'#21170E');c.fillStyle=g;c.fillRect(860,0,184,A);g=c.createLinearGradient(78,0,210,0);g.addColorStop(0,'#21170E');g.addColorStop(1,'rgba(33,23,14,0)');c.fillStyle=g;c.fillRect(78,0,134,A);
+ const e=suave(.1,1.1,t);c.save();c.translate(lig(2300,1430,e),560);c.rotate(lig(.3,.035,e)+.008*Math.sin(t));c.scale(.8,.8);
+ pagina(t,1,()=>{escrita('INQUÉRITO',450,292,52,TINTA,1,'center');escrita('sobre o',450,346,34,TINTA,.9,'center','DejaVu Serif','italic');escrita('SACI',450,470,116,SANGUE,1,'center');const q=ss(3.0,3.5,t);c.save();c.translate(450,640);c.scale(.7+.3*q,.7+.3*q);brilho(0,-60,210,'#E3AE55',.5*q);escrita('?',0,30,230,SANGUE,q,'center');c.restore()});c.restore();
+ for(let k=0;k<9;k++){const v=(t-3.5-k*.27)/2.4;if(v<=0||v>=1)continue;const x=1430+(k%5-2)*40+Math.sin(k*2.3)*330*v,y=620-560*v;c.save();c.translate(x,y);c.rotate(.5*Math.sin(k+t*1.6));escrita('?',0,0,46+(k%3)*16,k%2?'#EDB24A':CLARO,Math.sin(PI*v),'center');c.restore()}
+ poeira(t,'#F0D9A0',22,.35);credito(t,'Monteiro Lobato (foto de época, autor desconhecido)',ss(.3,.8,t))};
+</script>

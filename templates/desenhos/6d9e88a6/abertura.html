@@ -1,0 +1,65 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="saci.js"></script><script>
+// Abertura do Saci: o pedido de 1917, as duas versões, as três pistas no mapa antigo, a pergunta e a 1ª cena do capítulo 1.
+const I=imagens({sp:'sao-paulo.webp',es:'estrada.webp',mapa:'mapa.webp',mf:'missoes-frente.webp',mc:'missoes-ceu.webp'});
+const carrega=window.pronto;window.pronto=async()=>{await document.fonts.load('80px "Petit Formal Script"');await carrega()};
+function cobre(img,z,fx,fy,dx=0){const e=Math.max(L/img.width,A/img.height)*z,w=img.width*e,h=img.height*e;c.drawImage(img,-(w-L)*fx+dx,-(h-A)*fy,w,h)}
+function tinge(cor,a=1,modo='multiply'){c.save();c.globalCompositeOperation=modo;c.globalAlpha=a;c.fillStyle=cor;c.fillRect(0,0,L,A);c.restore()}
+function escurece(a){if(a<=0)return;c.save();c.globalAlpha=a;c.fillStyle='#0B0705';c.fillRect(0,0,L,A);c.restore()}
+function centro(txt,y,tam,cor,a,f,peso){escrita(txt,450,y,tam,cor,a,'center',f,peso)}
+const pedido=f=>()=>{centro('AOS LEITORES',280,46,TINTA,1);c.fillStyle=TINTA;c.fillRect(350,304,200,3);
+  const pal=(txt,y,i,tam,cor=TINTA,fam='DejaVu Serif',peso='bold')=>{const a=ss(i-.05,i+.3,f);c.font=`${peso} ${tam}px "${fam}"`;const w=c.measureText(txt).width;if(a>0&&tam<100){c.save();c.globalAlpha=.6*a*(1-.4*ss(i+.6,i+1.6,f));c.fillStyle='#E3AE55';c.fillRect(450-w/2-12,y-tam*.8,(w+24)*a,tam*1.05);c.restore()}centro(txt,y,tam,cor,.16+.84*a,fam,peso)};
+  pal('Contem',378,6.4,56);pal('o que sabem',452,6.7,52);pal('sobre o',524,7.25,46);pal('SACI',660,7.5,136,SANGUE)};
+// a estrada ao anoitecer, com o chão onde o Saci pisa
+const CHAO=850;
+function estrada(t,z,fx,noite){cobre(I.es,z,fx,.8);tinge(mist('#B9A79A','#55586E',noite));const g=c.createLinearGradient(0,640,0,1080);g.addColorStop(0,'rgba(12,8,5,0)');g.addColorStop(1,'rgba(12,8,5,.72)');c.fillStyle=g;c.fillRect(0,600,L,480)}
+// pontos no mapa (px da imagem)
+const P={br:[0,0],pt:[0,0],yo:[0,0]};
+const CENAS=[
+{a:0,b:8.4,d(t){camera(1.02+.012*t,960+14*t,540-6*t,()=>cobre(I.sp,1.04,.5,.4));tinge('#E3CDA6');passaros(t,120,170,.8,'#4A3A2C');
+  const k=suave(2.15,3.1,t),esc=ss(2.2,3,t);escurece(.5*esc);
+  escrita('1917',960,420,230,CLARO,ss(.15,.7,t)*(1-ss(2.1,2.5,t)),'center');
+  credito(t,CRED.sp,ss(.2,.7,t)*(1-ss(2.3,2.7,t)));
+  if(k>0){const q=suave(3.9,6.2,t),z=lig(.3,.86,k)+.72*q,lev=ss(7.35,8.3,t);c.save();c.translate(960+40*(1-k),lig(1500,640,k)+lig(0,240,q));c.rotate(lig(-.5,-.025,k)+.012*Math.sin(t*1.1)-.03*lev);c.scale(z,z);pagina(t,1,pedido(t));
+    // o vento dobra o canto da folha
+    if(lev>0){const d=250*lev;c.beginPath();c.moveTo(450,580-d);c.lineTo(450-d,580);c.lineTo(450,580);c.closePath();c.fillStyle='#1B120B';c.fill();c.beginPath();c.moveTo(450,580-d);c.lineTo(450-d,580);c.quadraticCurveTo(450-d*.95,580-d*.7,450-d*.82,580-d*.86);c.closePath();const g=c.createLinearGradient(450-d*.8,580-d*.8,450-d*.4,580-d*.4);g.addColorStop(0,'#F6EEDA');g.addColorStop(1,'#B7A883');c.fillStyle=g;c.fill()}
+    c.restore();redemoinho(lig(2050,1560,ss(7.2,8.4,t)),1010,620,420,t,ss(7.2,7.7,t))}
+  poeira(t,'#FFF0C8',20,.32)}},
+{a:8.4,b:16,d(t){const u=t-8.4;camera(1.02+.01*u,960+8*u,540,()=>{estrada(t,1.12,lig(.35,.6,u/7.6),.55+.05*u);brilho(960,430,760,'#9FB0C8',.13);
+   const X=960,vem=suave(0,2.1,u),passa=ss(4.0,4.35,u)*(1-ss(4.75,5.5,u));
+   // 1a versão: uma perna só, dá dois pulos; 2a: manco
+   const p=u<4.3?[2.75,3.4].reduce((s,i)=>s+(u>i&&u<i+.55?(u-i)/.55:0),0):0;
+   if(u<4.5)saci(X,CHAO,1.32,t,{modo:'uma',pulo:p,a:ss(1.9,2.4,u)*(1-ss(4.25,4.5,u))});else saci(X+22*Math.sin(Math.max(0,u-5)*2.2),CHAO,1.32,t,{modo:'manco',a:ss(4.5,4.85,u)});
+   redemoinho(lig(2150,X,vem),CHAO+14,lig(420,720,vem),lig(260,430,vem),t,1-ss(1.95,2.8,u));if(passa>0)redemoinho(X,CHAO+14,740,450,t,passa)});
+  escrita('uma perna só',1240,470,58,CLARO,ss(3.0,3.35,u)*(1-ss(4.1,4.4,u)));escrita('ou manco',1240,470,58,CLARO,ss(5.75,6.05,u));escrita('de um pé?',1240,546,58,CLARO,ss(6.0,6.3,u));
+  poeira(t,'#E8D9B8',26,.3);vinheta();credito(t,CRED.es,ss(.2,.7,u))}},
+{a:16,b:28.4,d(t){const u=t-16,W=I.mapa.width,H=I.mapa.height;
+  if(t<26.1){const q=suave(0,1.3,u),v1=suave(1.3,2.5,u),v2=suave(4.35,5.5,u),v3=suave(7.0,8.3,u);let x=P.br[0],y=P.br[1],z=ZB;
+   x=lig(x,P.pt[0],v1);y=lig(y,P.pt[1],v1);x=lig(x,P.yo[0],v2);y=lig(y,P.yo[1],v2);x=lig(x,MEIO[0],v3);y=lig(y,MEIO[1],v3);z=lig(ZB*(.86+.14*q),ZB*1.05,v1);z=lig(z,ZG,v3);
+   const m=960/z,n=540/z;x=Math.max(m,Math.min(W-m,x));y=Math.max(n,Math.min(H-n,y));
+   camera(z,x,y,()=>{c.drawImage(I.mapa,0,0);const pt=(p,i,cor)=>{const a=ss(i,i+.4,u);if(a<=0)return;brilho(p[0],p[1],150/z*1.6,cor,.75*a*(.8+.2*Math.sin(t*5)));c.strokeStyle=cor;for(let k=0;k<2;k++){const r=((t*.7+k*.5)%1);c.save();c.globalAlpha=a*(1-r);c.lineWidth=5/z;c.beginPath();c.arc(p[0],p[1],(14+80*r)/z,0,7);c.stroke();c.restore()}c.fillStyle=cor;c.beginPath();c.arc(p[0],p[1],13/z,0,7);c.fill();c.strokeStyle=TINTA;c.lineWidth=3/z;c.stroke()};
+    const traco=(p,i,cor)=>{const g=ss(i,i+1.1,u);if(g<=0)return;c.save();c.strokeStyle=TINTA;c.lineCap='round';for(const [w,co] of [[12,TINTA],[6,cor]]){c.lineWidth=w/z;c.strokeStyle=co;c.beginPath();for(let k=0;k<=50;k++){const e=g*k/50,X=lig(p[0],P.br[0],e),Y=lig(p[1],P.br[1],e)-CURVA*Math.sin(PI*e);k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke()}c.restore()};
+    traco(P.pt,7.0,SANGUE);traco(P.yo,7.3,BRASA);pt(P.br,.35,'#E9B65A');pt(P.pt,2.3,'#D24A32');pt(P.yo,5.2,BRASA)});
+   tinge('#F0DDB8',.5);escurece(.42*ss(8,9.4,u));
+   const cart=(txt,sub,a)=>{if(a<=0)return;c.save();c.globalAlpha=a;c.fillStyle='rgba(24,16,10,.82)';c.fillRect(1160,360,620,190);c.fillStyle=OURO;c.fillRect(1160,360,8,190);c.restore();escrita(txt,1204,446,54,CLARO,a);escrita(sub,1204,508,34,'#E3C98F',a,'left','DejaVu Serif','italic')};
+   cart('o nome','vem do tupi',ss(.5,.8,u)*(1-ss(1.4,1.7,u)));cart('o gorro','lembra o trasgo, de Portugal',ss(2.4,2.7,u)*(1-ss(4.4,4.7,u)));cart('a perna só','um gnomo da lenda iorubá',ss(5.3,5.6,u)*(1-ss(7.0,7.3,u)));
+   if(u>2.4&&u<4.8)gorro(780,470,2.1,t,.05*Math.sin(t*2));
+   if(u>5.2&&u<7.3)saci(750,720,.95,t,{pulo:((u-5.2)%.9)/.6<1?((u-5.2)%.9)/.6:0,a:ss(5.2,5.5,u)*(1-ss(7,7.3,u))});
+   const s=ss(8.3,9.1,u);saci(960,CHAO,1.38,t,{a:s,luz:'#E9B65A'});credito(t,CRED.mapa,ss(.2,.6,u))}
+  else{const f=t-26.1;camera(1.06+.012*f,960,560,()=>{estrada(t,1.12,.5,1);brilho(960,430,760,'#9FB0C8',.12);
+   const some=ss(.15,.7,f);saci(960,CHAO,1.38,t,{a:1-some});redemoinho(960+260*ss(.9,1.6,f),CHAO+14-120*ss(.9,1.6,f),760,460*(1-.4*ss(.8,1.6,f)),t,ss(0,.35,f)*(1-ss(.85,1.55,f)));
+   // só o gorro fica, caindo no chão
+   const q=ss(.55,1.35,f),pula=q>=1?0:Math.abs(Math.sin(q*PI*1.5))*(1-q);brilho(960,CHAO-20,330,'#E3AE55',.34*ss(.9,1.5,f));c.save();c.globalAlpha=ss(.45,.65,f);c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.ellipse(965,CHAO+14,110,14,0,0,7);c.fill();gorro(960,lig(330,CHAO-6,q*q)-60*pula,1.55,t*.4,lig(-.8,-.12,q));c.restore()});
+   vinheta();credito(t,CRED.es,1-ss(1.3,1.8,f))}}},
+{a:28.4,b:40,d(t){const u=t-28.4;camera(1.01+.004*u,960,540,()=>c.drawImage(I.mc,0,-120,1920,1440));
+  // nuvens desenhadas, atrás das ruínas
+  for(let k=0;k<5;k++){const X=((k*520+u*34)%2600)-340,Y=120+(k*97)%250;for(let j=0;j<7;j++){const x=X+(j-3)*62+30*Math.sin(j*3.7+k),y=Y+34*Math.sin(j*2.1+k*1.7),r=(130-14*Math.abs(j-3))*(1+.35*Math.sin(j*1.7+k*2));const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,250,240,.24)');g.addColorStop(1,'rgba(255,250,240,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}}
+  passaros(t,900,230,.7,'#1E2A44');
+  camera(1.03+.022*u,960,620,()=>{c.drawImage(I.mf,0,-190);redemoinho(lig(1980,760,u/5.2),1010,330,190,t,.85*ss(0,.4,u),'#D9A878')});
+  // sombra de nuvem passando na fachada
+  c.save();c.globalCompositeOperation='multiply';const nx=lig(-300,1900,u/5);const g=c.createRadialGradient(nx,620,0,nx,620,560);g.addColorStop(0,'rgba(110,100,120,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,350,L,730);c.restore();
+  escrita('1',84,112,64,CLARO,ss(.3,.8,u));escrita('Um mito sem dono',146,108,42,CLARO,ss(.3,.8,u),'left','DejaVu Serif','normal');c.save();c.globalAlpha=ss(.3,.8,u);c.fillStyle=OURO;c.fillRect(84,134,lig(0,450,ss(.4,1.3,u)),5);c.restore();
+  credito(t,CRED.ms,ss(.2,.7,u))}}];
+const CRED={sp:'São Paulo',es:'Estrada',mapa:'Mapa',ms:'São Miguel das Missões · foto: Leandro Kibisz'};
+let ZB=1,ZG=1,MEIO=[960,540],CURVA=200;
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

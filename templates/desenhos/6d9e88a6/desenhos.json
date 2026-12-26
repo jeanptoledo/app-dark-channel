@@ -1,0 +1,41 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      27.35,
+      28.4
+    ]
+  },
+  "cenas": {
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 1
+    },
+    "78": {
+      "html": "cena-78.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "27": "fala-27.mp3",
+    "34": "fala-34.mp3",
+    "51": "fala-51.mp3",
+    "57": "fala-57.mp3"
+  },
+  "creditos": [
+    "São Miguel das Missões, foto de Leandro Kibisz, CC BY-SA 3.0, via Wikimedia Commons (céu refeito e animado): https://commons.wikimedia.org/wiki/File:Ruinas-saomiguel1.jpg",
+    "São Miguel das Missões vista do alto, foto de Fernando Gomes, CC BY-SA 4.0, via Wikimedia Commons (animada)",
+    "Chapada dos Veadeiros, foto de Andréa Favero, CC BY-SA 4.0, via Wikimedia Commons (animada)"
+  ]
+}
