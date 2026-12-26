@@ -1,0 +1,66 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script src="atlantico.js"></script><script>
+// Abertura do Raposo: a tropa diante de Gurupá, a fila que encolhe, a estátua e a carta lacrada, a mata que fecha e a travessia de 1618.
+const I=imagens({gu:'gurupa.webp',fr:'fritz.webp',es:'estatua.webp',pe:'peperi.webp'});
+const RIO=curva([[420,880],[520,890],[580,855],[620,805],[700,822],[770,808],[870,767],[920,778],[980,805],[1100,817],[1200,795],[1320,756],[1430,766],[1510,732],[1560,706],[1640,686]],false);
+const MX=x=>960+(x+27)*12,MY=y=>500-(y-8)*12;
+const CHAO=x=>858+14*Math.sin(x*.004+1)+6*Math.sin(x*.013);
+const CENAS=[
+{a:0,b:11.7,d(t){const p=suave(0,11.7,t),n=ss(7.4,8.1,t);c.fillStyle='#17110B';c.fillRect(0,0,L,A);
+  // a gravura inteira, com a água correndo
+  c.save();const z=lig(1.62,1.82,p),x=lig(-1000,-40,p);c.translate(x,-40);c.scale(z,z);c.drawImage(I.gu,0,0);onda(I.gu,0,435,1804,116,t,2.6,4);c.restore();
+  tinge('#E8C991',.62);tinge('#3A3226',.18+.32*n);
+  brilho(lig(1500,1050,p),190,900,'#FFD98A',.26);
+  nevoa(t,690,.75);
+  // margem escura e a tropa que sai da mata
+  c.fillStyle='#0D0A07';c.beginPath();c.moveTo(-10,1090);for(let X=-10;X<=1940;X+=20)c.lineTo(X,CHAO(X));c.lineTo(1940,1090);c.fill();
+  const T=[0,2,1,0,1,3,2,0,1,3,0];T.forEach((k,j)=>{const X=2010-Math.max(0,t+5.6-j*.78)*lig(100,92,j/10)+(j%3)*16;if(X<2000)pessoa(X,CHAO(X)+16+(j%3)*7,188+(j*31%5)*7,t*4.3+j*1.7,k,'#0D0A07',1,-1)});
+  nevoa(t+20,860,.34,'214,200,170',6,40);
+  for(let j=0;j<7;j++)folha(1990-j%2*50,300+j*92,480+j%3*60,PI-.45+j*.15+.03*Math.sin(t+j),'#0B0A06');
+  c.save();const h=c.createLinearGradient(0,0,0,400);h.addColorStop(0,'rgba(16,10,6,.93)');h.addColorStop(.72,'rgba(16,10,6,.8)');h.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=h;c.fillRect(0,0,L,400);c.restore();escrita('c. 1651',84,196,130,CLARO,ss(-.2,.25,t)*(1-ss(7,7.4,t)));escrita('fortaleza de Gurupá, Pará',90,272,50,CLARO,ss(.5,1,t)*(1-ss(7,7.4,t)));
+  escrita('59 brancos',84,190,124,CLARO,n);escrita('e alguns indígenas',90,270,56,'#FFD98A',ss(9.6,10.1,t));
+  poeira(t,'#F0D9A0',18,.3);credito(t,'Gurupá em 1756, por João André Schwebel · silhuetas: recriação',ss(.4,1,t));vinheta();escurece(ss(11.35,11.7,t))}},
+{a:11.7,b:20.9,d(t){const u=t-11.7,g=suave(5.2,8.6,u),z=lig(1.14,1.3,suave(0,9,u));c.fillStyle='#17110B';c.fillRect(0,0,L,A);
+  camera(z,lig(960,1090,suave(3,9,u)),900,()=>{c.drawImage(I.fr,0,0)});tinge('#D9B473',.55);tinge('#5A4630',.35);
+  camera(z,lig(960,1090,suave(3,9,u)),900,()=>luz(RIO,g,ss(5.2,5.5,u),4));
+  const gg=c.createLinearGradient(0,520,0,900);gg.addColorStop(0,'rgba(13,10,7,0)');gg.addColorStop(.75,'rgba(13,10,7,.62)');gg.addColorStop(1,'#0D0A07');c.fillStyle=gg;c.fillRect(0,520,L,560);
+  // a fila que enche a tela e vai sumindo, contra a névoa clara
+  c.save();c.translate(960,740);c.scale(1,.2);brilho(0,0,1150,'#E9C587',.85);c.restore();nevoa(t,740,.5,'236,205,150',8,20);
+  const N=78,vivos=lig(N,6,suave(5.0,8.3,u));for(let j=0;j<N;j++){const f=j%3,o=(j*47)%N,a=ss(o-1.5,o+1.5,vivos)*ss(j*.024,j*.024+.5,u+.35);if(a<=0)continue;const X=((j*83+u*52+f*31)%2110)-90;pessoa(X,772+f*52,138+f*20+(j*13%4)*5,u*4.6+j*1.9,j%7==0?2:j%9==0?0:j%4==1?3:1,['#4A3520','#2A1C10','#0F0A06'][f],a)}
+  c.save();const h=c.createLinearGradient(0,0,0,340);h.addColorStop(0,'rgba(16,10,6,.85)');h.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=h;c.fillRect(0,0,L,340);c.restore();
+  const q=ss(5.1,5.5,u);escrita('1648',84,190,124,CLARO,ss(.2,.6,u)*(1-q));escrita('partida de São Paulo, mais de mil indígenas',90,264,48,CLARO,ss(1.9,2.4,u)*(1-q));
+  escrita('mais de 10.000 km',84,184,108,'#FFD98A',ss(5.4,5.9,u));escrita('de rios e sertão',90,260,52,CLARO,ss(7.2,7.6,u));
+  poeira(t,'#FFE0A0',22,.4);credito(t,'Rio Amazonas, por Samuel Fritz, 1707',ss(.3,.8,u));vinheta();escurece(1-ss(0,.35,u))}},
+{a:20.9,b:28.7,d(t){const u=t-20.9,s=suave(0,7.5,u),q=ss(4.95,5.7,u);c.fillStyle='#140D08';c.fillRect(0,0,L,A);
+  c.save();c.drawImage(I.es,0,40,1300,1290,800,-40,1130,1121);c.globalCompositeOperation='multiply';c.fillStyle='#A98B66';c.fillRect(780,0,1140,A);
+  // a luz gira em volta da estátua, que não se mexe
+  const lx=lig(1000,1800,s),g=c.createRadialGradient(lx,lig(260,360,s),60,lx,430,880);g.addColorStop(0,'#fff');g.addColorStop(.45,'#9a8468');g.addColorStop(1,'#1d140c');c.fillStyle=g;c.fillRect(780,0,1140,A);c.restore();
+  const d=c.createLinearGradient(780,0,1180,0);d.addColorStop(0,'#140D08');d.addColorStop(1,'rgba(20,13,8,0)');c.fillStyle=d;c.fillRect(780,0,420,A);c.save();c.globalCompositeOperation='screen';brilho(lx,240,620,'#FFD98A',.22);c.restore();
+  escrita('Antônio',84,190,104,CLARO,ss(.55,1,u));escrita('Raposo Tavares',84,300,104,CLARO,ss(1,1.6,u));c.fillStyle=OURO;c.fillRect(88,334,lig(0,640,ss(1.3,2.2,u)),5);
+  // a prata oficial
+  const pr=ss(2.6,3.1,u)*(1-q);if(pr>0){c.save();c.globalAlpha=pr;c.translate(440,610);const P=[[-150,70],[-128,-18],[-66,-84],[10,-104],[92,-70],[146,-4],[158,72],[60,96],[-70,98]];c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();const m=c.createLinearGradient(-150,-100,160,100);m.addColorStop(0,'#8E9498');m.addColorStop(.35,'#DDE3E4');m.addColorStop(.6,'#7C8387');m.addColorStop(1,'#4A5054');c.fillStyle=m;c.shadowColor='#000';c.shadowBlur=40;c.fill();c.shadowColor='transparent';for(const [T,al] of [[[[-128,-18],[-66,-84],[-30,-10],[-70,98],[-150,70]],.22],[[[-66,-84],[10,-104],[42,-28],[-30,-10]],.5],[[[42,-28],[92,-70],[146,-4],[70,40]],.18],[[[-30,-10],[42,-28],[70,40],[60,96],[-70,98]],.08]]){c.beginPath();T.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=`rgba(255,255,255,${al})`;c.fill();c.strokeStyle='rgba(40,46,50,.5)';c.lineWidth=2;c.stroke()}
+   c.globalCompositeOperation='screen';const b=ss(3.4,4.6,u),X=lig(-120,110,b);brilho(X,-50,120,'#F4FAFF',.8*Math.sin(PI*b));c.restore();escrita('oficialmente: prata',440,800,56,'#E6ECEE',pr,'center')}
+  // a carta que não se abre
+  if(q>0){c.save();c.globalAlpha=q;c.translate(450,lig(700,600,q));c.rotate(-.05+.008*Math.sin(u*1.4));const k=1+.03*(u-5);c.scale(k,k);c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=60;c.shadowOffsetY=20;c.fillStyle='#E4D3AC';c.fillRect(-300,-170,600,340);c.shadowColor='transparent';const m=c.createLinearGradient(0,-170,0,170);m.addColorStop(0,'rgba(120,80,40,.05)');m.addColorStop(1,'rgba(90,55,25,.35)');c.fillStyle=m;c.fillRect(-300,-170,600,340);c.strokeStyle='rgba(90,60,30,.6)';c.lineWidth=3;c.beginPath();c.moveTo(-300,-170);c.lineTo(0,40);c.lineTo(300,-170);c.moveTo(-300,170);c.lineTo(-60,0);c.moveTo(300,170);c.lineTo(60,0);c.stroke();lacre(0,24,70,1);c.restore();c.save();c.globalCompositeOperation='screen';brilho(450,625,260,BRASA,.28*(1+.4*Math.sin(u*4))*q);c.restore();escrita('missão secreta',450,860,60,'#FFD98A',ss(5.9,6.5,u),'center')}
+  poeira(t,'#FFE0A0',24,.4);credito(t,'Estátua de Luigi Brizzolara, Museu Paulista'+(u>4.9?' · carta: recriação':''),ss(.4,.9,u));vinheta();escurece(Math.max(1-ss(0,.3,u),ss(7.5,7.8,u)))}},
+{a:28.7,b:33.4,d(t){const u=t-28.7,k=suave(.2,3.6,u),fim=ss(3.0,3.9,u);c.fillStyle='#000';c.fillRect(0,0,L,A);
+  camera(lig(1.0,1.14,suave(0,4.7,u)),980,lig(540,520,suave(0,4.7,u)),()=>{c.drawImage(I.pe,0,0,1600,900,0,0,1920,1080);c.save();c.scale(1.2,1.2);onda(I.pe,0,400,1600,430,t,3,5);c.restore()});
+  tinge('#B4683E',.85);tinge('#2A2030',.35+.5*fim);
+  // o sol da foto vira o lacre, e o lacre apaga
+  c.save();c.globalCompositeOperation='screen';brilho(975,270,520,BRASA,.6*(1-fim));reflexo(t,820,1130,560,900,34,'#FFB070',.8*(1-fim));c.restore();
+  lacre(975,270,118,1,1-fim);if(fim>0){c.save();c.globalAlpha=fim*.86;c.fillStyle='#0A0706';c.beginPath();c.arc(975,270,135,0,7);c.fill();c.restore()}
+  mata(t,k);credito(t,'Foz do rio Peperi-Guaçu, foto atual',ss(.2,.6,u)*(1-ss(2.4,3,u)));vinheta();escurece(Math.max(1-ss(0,.35,u),ss(3.2,4.3,u)))}},
+{a:33.4,b:60,d(t){const u=t-33.4,zo=suave(8.3,9.9,u),z0=lig(8.2,9.2,suave(0,8.5,u)),z=lig(z0,1.12,zo),cx=lig(MX(-7.9),930,zo),cy=lig(MY(37.6)+10,515,zo);c.fillStyle='#8FA8A2';c.fillRect(0,0,L,A);
+  camera(z,cx,cy,()=>{c.save();c.lineJoin='round';for(const p of COSTAS){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(MX(x),MY(y)):c.moveTo(MX(x),MY(y)));c.closePath();c.fillStyle='#E9DDC0';c.fill();c.strokeStyle='#6B4A30';c.lineWidth=2.6/z;c.stroke()}c.restore()});
+  const pt=(x,y)=>[(MX(x)-cx)*z+960,(MY(y)-cy)*z+540];
+  hach(0,A,TINTA,.045,17);
+  const pin=(x,y,n,s,a,al,dx)=>{if(a<=0)return;const [X,Y]=pt(x,y);brilho(X,Y,90,BRASA,.6*a);c.save();c.globalAlpha=a;c.fillStyle=SANGUE;c.beginPath();c.arc(X,Y,13+2*Math.sin(t*4),0,7);c.fill();c.strokeStyle=CLARO;c.lineWidth=4;c.stroke();c.restore();escrita(n,X+dx,Y+4,50,TINTA,a,al);escrita(s,X+dx,Y+56,40,SANGUE,a,al)};
+  // a rota de 1618
+  const R=curva([[-9.2,38.6],[-15,31],[-22,18],[-29,4],[-33,-8],[-37,-18],[-45,-24.2]],false).map(([x,y])=>pt(x,y)),g=suave(9.4,12.6,u);if(g>0){const m=Math.floor((R.length-1)*g);c.save();c.strokeStyle=SANGUE;c.lineWidth=6;c.setLineDash([18,13]);c.beginPath();R.slice(0,m+1).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.restore();const [X,Y]=R[m];c.save();c.translate(X,Y+5*Math.sin(t*2)-14);c.scale(.62,.62);c.rotate(.05*Math.sin(t*1.7));c.fillStyle='#3A2416';c.beginPath();c.moveTo(-82,0);c.lineTo(78,0);c.quadraticCurveTo(74,30,52,38);c.lineTo(-40,38);c.quadraticCurveTo(-70,36,-82,0);c.fill();c.fillRect(-25,-146,5,148);c.fillRect(27,-128,5,130);c.fillStyle='#F6EEDA';c.strokeStyle='#6B4A30';c.lineWidth=2.5;for(const [x,w,y,h] of [[-24,54,-136,50],[-24,66,-80,60],[28,50,-118,44],[28,60,-68,50]]){c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.lineTo(x+w/2-4,y+h);c.quadraticCurveTo(x,y+h+10,x-w/2-4,y+h);c.quadraticCurveTo(x-w/2-14,y+h/2,x-w/2,y);c.fill();c.stroke()}c.restore()}
+  c.save();c.globalAlpha=.8*(1-zo);c.strokeStyle='#8A6A48';c.lineWidth=4;c.setLineDash([14,10]);c.beginPath();[[-8.87,41.87],[-8.2,42.1],[-8.1,41.8],[-6.6,41.9],[-6.2,41.6],[-6.9,41],[-6.9,40.3],[-7,39.7],[-7.5,39.65],[-7,39.1],[-7.05,38.9],[-7.3,38.4],[-6.95,38.2],[-7.5,37.55],[-7.4,37.17]].forEach((p,i)=>i?c.lineTo(...pt(...p)):c.moveTo(...pt(...p)));c.stroke();c.restore();if(zo<.5)passaros(u,500,560,1,'#2F4642');
+  escrita('PORTUGAL',...pt(-11.9,39.7),70,'#2F4642',ss(.4,1,u)*(1-zo)*.8,'center');
+  pin(-7.8,37.55,zo<.5?'São Miguel do Pinheiro':'Portugal','1598',ss(4.9,5.5,u)*(zo<.5?1-ss(.0,.45,zo):ss(.55,1,zo)),'right',-36);
+  pin(-46.2,-23.9,'Brasil','1618',ss(11.7,12.3,u),'right',-36);
+  if(zo>.6)escrita('Oceano Atlântico',...pt(-36,24),44,'#3E5A56',ss(.6,1,zo),'center','DejaVu Serif','italic');
+  const f=c.createLinearGradient(0,0,900,0);f.addColorStop(0,'rgba(24,16,10,.85)');f.addColorStop(1,'rgba(24,16,10,0)');c.save();c.globalAlpha=ss(.2,.6,u);c.fillStyle=f;c.fillRect(0,40,900,116);c.restore();capitulo('Um Paulista no Sertão',u);vinheta()}}];
+window.quadro=t=>{c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

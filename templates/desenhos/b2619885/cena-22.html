@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script>
+// A tropa se divide: duas fileiras de luz se separam sobre o mapa de 1756, e uma delas some.
+const S=window.SEGUNDOS||13,I=imagens({p:'paraguai.webp'});
+const T0=curva([[690,500],[735,455],[790,412],[830,372],[858,345]],false),R1=curva([[858,345],[870,320],[890,300],[905,255],[930,215],[945,180],[955,135],[958,100]],false),R2=curva([[858,345],[905,340],[945,322],[985,330],[1025,300],[1060,285]],false);
+const Z=t=>lig(2.05,2.25,t/S),CX=870,CY=300;
+window.quadro=t=>{const u=t/S,z=Z(t),pt=([x,y])=>[(x-CX)*z+960,(y-CY)*z+560];c.fillStyle='#1B120B';c.fillRect(0,0,L,A);c.save();c.translate(960,560);c.scale(z,z);c.translate(-CX,-CY);c.drawImage(I.p,0,0);c.restore();tinge('#D2AC6C',1);tinge('#4A3828',.55);brilho(...pt([858,330]),720,'#FFC98A',.3);
+ const P=[T0,R1,R2].map(p=>p.map(pt)),g0=ss(.02,.16,u),g1=suave(.19,.5,u),g2=suave(.19,.62,u),some=ss(.72,.9,u);
+ luz(P[0],g0,1-.55*ss(.3,.6,u),5);luz(P[1],g1,1,5);luz(P[2],g2,1-some,5,'#FFB37A');
+ // pontinhos: cada fileira é gente andando
+ for(const [p,g,a] of [[P[1],g1,1],[P[2],g2,1-some]])for(let k=0;k<14;k++){const v=g*(p.length-1)-k*3.2-((t*2)%1)*0;if(g<=0||v<0)continue;const q=p[Math.floor(v)],[x,y]=q;c.save();c.globalAlpha=a*.95;c.fillStyle='#FFF4D6';c.beginPath();c.arc(x+4*Math.sin(t*5+k),y+3*Math.cos(t*6+k),5,0,7);c.fill();c.restore()}
+ const placa=(x,y,a,l1,l2,cor)=>{if(a<=0)return;c.save();c.globalAlpha=a;c.font='bold 50px "DejaVu Serif"';let w=c.measureText(l1).width;c.font='italic 38px "DejaVu Serif"';w=Math.max(w,c.measureText(l2).width);c.fillStyle='rgba(18,11,6,.86)';c.fillRect(x-26,y-58,w+52,l2?138:82);c.restore();escrita(l1,x,y,50,CLARO,a);if(l2)escrita(l2,x,y+56,38,cor,a,'left','DejaVu Serif','italic')};
+ placa(250,330,ss(.27,.32,u),'Raposo Tavares','segue com uma companhia','#FFD98A');placa(1010,770,ss(.36,.41,u),'Antônio Pereira de Azevedo',u>.7?'destino desconhecido':'segue com a outra','#FFB37A');
+ const [ex,ey]=P[2].at(-1);escrita('?',ex+6,ey+34,150,'#FFD98A',some*(.8+.2*Math.sin(t*3)),'center');
+ poeira(t,'#FFE0A0',24,.4);credito(t,'Carte du Paraguay, 1756 · linhas ilustrativas',ss(.2,.7,t));vinheta()};
+</script>

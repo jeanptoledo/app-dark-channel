@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script>
+// M'Bororé: canoas em silhueta se enfrentam no rio e as dos bandeirantes recuam, sobre a foto real da foz do Peperi-Guaçu.
+const S=window.SEGUNDOS||13,I=imagens({p:'peperi.webp'});
+window.quadro=t=>{const u=t/S,ch=suave(0,.34,u),re=suave(.42,.72,u),me=ss(.66,.76,u);camera(lig(1.02,1.12,u),960,540,()=>{c.save();c.scale(1.2,1.2);c.translate(0,-90);c.drawImage(I.p,0,0);onda(I.p,0,430,1600,390,t,2.6,5);c.restore();});
+ tinge('#C98A56',.72);tinge('#2B2438',.28);c.save();c.globalCompositeOperation='screen';brilho(975,30,620,'#FFC98A',.4);c.restore();reflexo(t,700,1300,520,860,40,'#FFD9A0',.7);nevoa(t,470,.45,'240,205,165');
+ for(let k=0;k<5;k++){const y=590+k*52+(k%2)*12,w=230+k*34;canoa(lig(-260-k*60,640-k*70,ch)-re*(1050+k*70),y,w,t*5+k,4,'#0E0A08',1,re>.05?-1:1);canoa(lig(2200+k*70,1290+k*62,ch)-re*(330-k*20)+6*Math.sin(t+k),y-14,w,t*5.4+k*2,4,'#0E0A08',1,-1)}
+ // clarões e fumaça no encontro
+ for(let k=0;k<9;k++){const n=t-S*(.27+k*.021),x=[800,1130,720,1190,850,1080,760,1160,900][k],y=590+(k*61%200);if(n<0||n>3.2)continue;brilho(x,y,190,'#FFD08A',.95*Math.max(0,1-n*5));brilho(x+n*26,y-n*30,70+n*70,'#D9CDB8',.4*(1-n/3.2))}
+ c.save();const h=c.createLinearGradient(0,0,0,330);h.addColorStop(0,'rgba(16,10,6,.8)');h.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=h;c.fillRect(0,0,L,330);c.restore();
+ escrita("M'Bororé, 1641",84,176,96,CLARO,ss(.03,.08,u));escrita('os guaranis vencem os bandeirantes',90,248,48,'#FFD98A',ss(.36,.42,u)*(1-me));escrita('a captura rende menos, e a Coroa quer metais',90,248,48,'#FFD98A',me);
+ poeira(t,'#FFE0A0',20,.35);credito(t,'Foz do Peperi-Guaçu, foto atual · canoas: recriação',ss(.2,.7,t));vinheta()};
+</script>

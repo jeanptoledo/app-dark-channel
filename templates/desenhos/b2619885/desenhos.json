@@ -1,0 +1,40 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      32.2,
+      33.4
+    ]
+  },
+  "cenas": {
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "28": "fala-28.mp3"
+  },
+  "creditos": [
+    "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), estátua de Raposo Tavares, de Luigi Brizzolara, Partida da Monção, de José Ferraz de Almeida Júnior (1897), Carte du Paraguay (1756) e ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional)"
+  ]
+}

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script>
+// De volta a Gurupá: a foto das ruínas do forte, com o rio e a névoa em movimento.
+const S=window.SEGUNDOS||9,I=imagens({p:'forte.webp'});
+window.quadro=t=>{const u=t/S,p=suave(-.05,1.05,u),z=lig(1.42,1.56,p);c.save();c.translate(lig(-60,-900,p),lig(-10,-60,p));c.scale(z,z);c.drawImage(I.p,0,0);c.save();c.beginPath();c.moveTo(0,110);c.lineTo(1920,110);c.lineTo(1920,215);c.lineTo(880,235);c.lineTo(650,285);c.lineTo(540,360);c.lineTo(330,500);c.lineTo(290,620);c.lineTo(0,700);c.clip();reflexo(t,0,1900,120,640,150,'#FFF6DC',.6,30);reflexo(t+9,0,1900,120,640,120,'#8F7E50',.4,34);c.restore();c.restore();
+ tinge('#D9B67A',.8);tinge('#3A3040',.3);c.save();c.globalCompositeOperation='screen';brilho(lig(300,1200,u),160,700,'#FFD98A',.3);c.restore();
+ nevoa(t,330,.7,'240,226,190',7,30);nevoa(t+30,820,.55,'230,214,180',7,44);passaros(t,300,210,.9,'#2A2018');
+ c.save();const h=c.createLinearGradient(0,0,0,340);h.addColorStop(0,'rgba(16,10,6,.85)');h.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=h;c.fillRect(0,0,L,340);const b=c.createLinearGradient(0,780,0,1080);b.addColorStop(0,'rgba(16,10,6,0)');b.addColorStop(1,'rgba(16,10,6,.75)');c.fillStyle=b;c.fillRect(0,780,L,300);c.restore();
+ escrita('Gurupá, por volta de 1651',84,170,84,CLARO,ss(.06,.13,u));escrita('59 brancos e alguns indígenas',90,246,52,'#FFD98A',ss(.72,.79,u));
+ poeira(t,'#FFE9B8',22,.4);credito(t,'Ruínas do forte de Gurupá, 1929-1930, Arquivo Nacional',ss(.2,.7,t));vinheta()};
+</script>
