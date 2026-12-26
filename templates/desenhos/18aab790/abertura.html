@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script src="europa.js"></script><script>
 // Abertura do Florence: a luz imprime os rótulos, Paris anuncia, o inventor no exílio, o caderno e o mapa da infância.
 const I=imagens({fz:'fazenda.webp',bv:'boulevard.webp',da:'daguerre.webp',fl:'florence.webp',ca:'caderno.webp',dp:'diploma.webp'});fonte();
-const EX=(x)=>960+(x-3.2)*62,EY=y=>560-(y-47.4)*88;
+const EX=(x)=>960+(x-3.2)*62,EY=y=>485-(y-47.4)*88;
 const CENAS=[
 {a:0,b:9.9,d(t){const q=suave(2.6,4.1,t);camera(lig(1.24,1.52,suave(0,5,t)),lig(792,770,t/6),lig(515,560,t/6),()=>c.drawImage(I.fz,0,0));tinge('#F2D9A6',.4);nuvem(lig(-300,2300,t/6),300,520,.45);
   if(t<3.4)passaros(t,900,150,.8,'#2A2018');
