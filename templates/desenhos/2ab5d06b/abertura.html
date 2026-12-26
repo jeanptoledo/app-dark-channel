@@ -1,0 +1,60 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mapa.js"></script><script src="figuras.js"></script><script>
+// Abertura do Acre: o fosso das festas no mapa de Chandless, a vista do alto, a vala vazia, a pergunta e o mapa do Acre.
+const I=imagens({m:'mapa-aquiry.webp',r:'chandless.webp',b:'batista.webp',q:'atlantica.webp',v:'vala.webp'});
+const RIO=curva([[1805,150],[1790,200],[1755,240],[1715,250],[1680,285],[1635,325],[1605,375],[1560,420],[1505,440],[1475,470],[1430,475],[1380,458],[1328,452],[1325,500],[1322,545],[1290,562],[1230,565],[1160,568],[1080,562],[1040,550],[1000,520],[960,508],[930,535],[895,575],[850,588],[800,590],[750,555],[710,510]],false);
+// a vala redonda de Severino Batista, medida na foto (1600 x 996)
+const ANEL=curva([[345,450],[370,380],[450,290],[570,215],[720,180],[880,180],[1030,205],[1140,260],[1200,340],[1205,420],[1165,500],[1080,590],[950,645],[800,662],[670,635],[560,590],[430,545],[365,500]]);
+function pessoa(x,y,s,t,f){const p=Math.sin(t*5+f);c.save();c.translate(x,y-Math.abs(p)*5*s);c.scale(s,s);c.strokeStyle=c.fillStyle='#1A100A';c.lineCap='round';c.lineWidth=7;c.beginPath();c.moveTo(0,-34);c.lineTo(-7+3*p,0);c.moveTo(0,-34);c.lineTo(7+3*p,0);c.moveTo(0,-58);c.lineTo(-17,-66-9*p);c.moveTo(0,-58);c.lineTo(17,-66+9*p);c.stroke();c.lineWidth=13;c.beginPath();c.moveTo(0,-56);c.lineTo(0,-36);c.stroke();c.beginPath();c.arc(0,-74,8.5,0,7);c.fill();c.restore()}
+function fogueira(x,y,s,t){brilho(x,y-20*s,260*s*(1+.05*Math.sin(t*9)),BRASA,.6);for(const [l,h,co,f] of [[24,86,SANGUE,0],[18,66,BRASA,1.7],[10,42,'#FFE3A0',3]]){const m=Math.sin(t*8+f)*9*s;c.fillStyle=co;c.beginPath();c.moveTo(x-l*s,y);c.bezierCurveTo(x-l*1.2*s,y-h*.5*s,x+m*.4,y-h*.6*s,x+m,y-h*s*(1+.08*Math.sin(t*11+f)));c.bezierCurveTo(x+l*.5*s,y-h*.5*s,x+l*1.2*s,y-h*.4*s,x+l*s,y);c.closePath();c.fill()}for(let k=0;k<12;k++){const v=(t*.4+k*.137)%1;c.save();c.globalAlpha=1-v;c.fillStyle='#FFC66B';c.beginPath();c.arc(x+Math.sin(k*5+v*5)*46*s*v,y-(40+v*240)*s,2.6*s*(1-v*.5),0,7);c.fill();c.restore()}}
+const EL=(cx,cy,a,b)=>curva(Array.from({length:16},(_,k)=>[cx+a*Math.cos(k*PI/8-PI/2),cy+b*Math.sin(k*PI/8-PI/2)]));
+// casa e paliçada que não se completam: riscos de giz (recriação)
+const giz=(segs,g,a)=>{c.save();c.lineCap='round';c.strokeStyle=CLARO;c.shadowColor='#FFE9B8';c.shadowBlur=14;c.globalAlpha=a;c.lineWidth=6;const n=segs.length*g;segs.forEach(([x,y,X,Y],i)=>{const k=Math.max(0,Math.min(1,n-i));if(k<=0)return;c.beginPath();c.moveTo(x,y);c.lineTo(lig(x,X,k),lig(y,Y,k));c.stroke()});c.restore()};
+const CASA=[[690,640,690,440],[1230,640,1230,440],[690,640,1230,640],[620,460,960,230],[1300,460,960,230],[620,460,1300,460],[900,640,900,530],[900,530,1020,530],[1020,530,1020,640],[790,345,790,460],[960,230,960,460],[1130,345,1130,460]];
+const PALI=Array.from({length:19},(_,k)=>{const x=250+k*79,y=650-130*Math.sin(PI*k/18)*-1;return[[x,y,x,y-250],[x,y-250,x+14,y-286]]}).flat();
+function folha(x,y,s,r,cor,t){c.save();c.translate(x,y);c.rotate(r+.05*Math.sin(t*1.6+x));c.scale(s,s);c.fillStyle=cor;for(let k=0;k<9;k++){for(const d of [-1,1]){c.save();c.translate(0,-k*34);c.rotate(d*(1.05-k*.05));c.beginPath();c.ellipse(0,-58,11,62-k*4,0,0,7);c.fill();c.restore()}}c.fillRect(-4,-320,8,330);c.restore()}
+const PX=x=>960+(x+69.6)*137,PY=y=>585-(y+9.9)*139;
+const CENAS=[
+{a:0,b:11.7,d(t){const g=suave(2.5,6.6,t),k=Math.floor((RIO.length-1)*g),[hx,hy]=RIO[k],f=suave(6.3,7.6,t),q=suave(10.6,11.7,t);
+  // a câmera segue a viagem e para no fosso
+  const z=lig(lig(1.85,2.1,ss(0,6,t)),1.95,f)*(1+.35*q);let x=lig(1430,hx-60,ss(0,3.4,t)),y=lig(377,hy-10,ss(0,3.4,t));x=lig(x,940,f);y=lig(y,360,f);x=Math.min(1920-960/z,x);y=Math.max(540/z,Math.min(736-540/z,y));
+  c.fillStyle='#21170E';c.fillRect(0,0,L,A);
+  camera(z,x,y,()=>{c.drawImage(I.m,0,0);c.save();c.lineCap='round';c.lineJoin='round';c.beginPath();for(let i=0;i<=k;i++)i?c.lineTo(...RIO[i]):c.moveTo(...RIO[i]);c.globalAlpha=.75;c.strokeStyle='#2F6F86';c.lineWidth=7;c.stroke();c.restore();
+   // canoa na ponta do traço
+   if(g>0&&f<1){c.save();c.globalAlpha=1-f;c.translate(hx,hy);c.rotate(.06*Math.sin(t*4));c.fillStyle='#1A100A';c.beginPath();c.moveTo(-26,-5);c.quadraticCurveTo(0,9,26,-5);c.quadraticCurveTo(0,17,-26,-5);c.fill();c.fillRect(-2,-20,4,20);c.beginPath();c.arc(0,-24,4.5,0,7);c.fill();c.strokeStyle='#1A100A';c.lineWidth=2;c.beginPath();c.moveTo(9,-22);c.lineTo(-9+5*Math.sin(t*4),9);c.stroke();c.restore()}
+   // o círculo por baixo do papel
+   const el=EL(940,345,150,66),fraco=.10+.05*Math.sin(t*2);luz(el,1,fraco*(1-f),3);
+   if(f>0){c.save();c.globalAlpha=.55*f;c.strokeStyle='#5A3A20';c.lineWidth=13;c.beginPath();el.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.restore();
+    const e=ss(7.8,9.4,t);luz(el,ss(6.5,7.8,t),.55+.45*e,3.2);
+    if(e>0){c.save();c.globalAlpha=e;const G=[[-74,-8,.42],[-46,20,.5],[46,22,.5],[76,-6,.42],[-26,-24,.36],[28,-25,.36]];G.filter(p=>p[1]<0).forEach((p,i)=>pessoa(940+p[0],345+p[1],p[2],t,i*1.7));fogueira(940,352,.42,t);G.filter(p=>p[1]>=0).forEach((p,i)=>pessoa(940+p[0],345+p[1],p[2],t,i*1.7+3));c.restore()}}});
+  tinge('#F0DDB8',.5);tinge('#A8784A',.5*ss(7.8,9.2,t));
+  escrita('1866',110,250,170,SANGUE,ss(.15,.6,t)*(1-ss(2.4,2.8,t)));
+  // retrato
+  const rp=ss(2.9,3.5,t)*(1-ss(6.2,6.7,t));if(rp>0){c.save();c.globalAlpha=rp;c.translate(330,470);c.rotate(-.03);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#F1E8D2';c.fillRect(-210,-290,420,620);c.shadowColor='transparent';const w=390,h=w*I.r.height/I.r.width;c.drawImage(I.r,-195,-275,w,h);escrita('William Chandless',0,h-275+34,30,TINTA,1,'center');c.restore()}
+  escrita('recriação',84,110,26,TINTA,.8*ss(8,8.4,t)*(1-q),'left','DejaVu Serif','italic');
+  credito(t,t>2.9&&t<6.4?'Retrato por Lombardi & Co., c. 1880':'Mapa do rio Aquiry, por William Chandless',ss(.2,.7,t)*(1-q));vinheta();c.save();c.globalAlpha=ss(11.3,11.7,t);c.fillStyle='#FFE9B8';c.fillRect(0,0,L,A);c.restore()}},
+{a:11.7,b:23.15,d(t){const u=t-11.7;if(u<5.75){const z=lig(2.5,1.24,suave(0,3.4,u))-.01*u;camera(z,lig(790,800,u/5.75),lig(430,470,suave(0,3.4,u)),()=>{c.drawImage(I.b,0,0);nuvem(lig(-200,1800,(u+1)/7),420,420);passaros(t,300,330,.5,'#F3EBD6');luz(ANEL,ss(.6,3.9,u),.95,3.4/z*1.5)});tinge('#F3DDB0',.45);credito(t,'Acre · foto: D. Gurgel, Antiquity, 2021',ss(.5,1,u));poeira(t,'#FFF0C8',16,.25);c.save();c.globalAlpha=1-ss(0,.5,u);c.fillStyle='#FFE9B8';c.fillRect(0,0,L,A);c.restore()}
+  else{const w=u-5.75;camera(1.64+.035*w,592+4*w,lig(400,430,w/5.7),()=>{c.drawImage(I.q,0,0);nuvem(lig(-300,1500,w/6),360,420,.5);luz(CIRC,ss(.05,.8,w),1,3);luz(QUAD,ss(.75,1.9,w),1,3)});tinge('#F3DDB0',.5);
+   const a=ss(2.9,3.4,w);const g=c.createLinearGradient(1920,0,820,0);g.addColorStop(0,`rgba(20,14,8,${.85*a})`);g.addColorStop(.6,`rgba(20,14,8,${.6*a})`);g.addColorStop(1,'rgba(20,14,8,0)');c.fillStyle=g;c.fillRect(820,700,1100,140);escrita('há cerca de 2 mil anos',1836,790,60,CLARO,a,'right');credito(t,'Acre · foto aérea: Acta Amazonica 54(4)',ss(.1,.5,w))}vinheta()}},
+{a:23.15,b:33.45,d(t){const u=t-23.15,W=1290,H=895,z=1.5+.022*u,noite=ss(6.8,10.2,u);camera(z,645+6*u,lig(455,425,u/10.3),()=>c.drawImage(I.v,0,0));tinge('#D9C8A4',.6);tinge('#4C5A62',.75*noite);
+  for(let k=0;k<5;k++){const x=((k*470+u*42)%2700)-400;c.save();c.translate(x,640+30*Math.sin(k*2));c.scale(1.6,.32);const g=c.createRadialGradient(0,0,0,0,0,330);g.addColorStop(0,'rgba(245,240,225,.34)');g.addColorStop(1,'rgba(245,240,225,0)');c.fillStyle=g;c.fillRect(-330,-330,660,660);c.restore()}
+  giz(CASA,ss(.5,2.5,u),.95*(1-ss(2.7,3.8,u)));giz(PALI,ss(4.0,5.6,u),.95*(1-ss(6.0,7.0,u)));
+  // poeira que leva o risco embora
+  for(const [i,cx,cy,lx] of [[2.8,960,450,360],[6.0,960,560,760]]){const v=(u-i)/1.5;if(v>0&&v<1)for(let k=0;k<60;k++){const x=cx+((k*97)%200-100)/100*lx+v*90*(1+k%3),y=cy+((k*53)%200-100)/100*170-v*120;c.save();c.globalAlpha=(1-v)*.8;c.fillStyle='#FFEFC8';c.beginPath();c.arc(x,y,2+(k%4),0,7);c.fill();c.restore()}}
+  {const g=c.createLinearGradient(0,0,0,330);g.addColorStop(0,'rgba(12,9,5,.72)');g.addColorStop(.6,'rgba(12,9,5,.5)');g.addColorStop(1,'rgba(12,9,5,0)');c.fillStyle=g;c.fillRect(0,0,L,330)}escrita('moradia?',960,150,58,CLARO,ss(.9,1.4,u)*(1-ss(2.9,3.6,u)),'center');escrita('fortaleza?',960,150,58,CLARO,ss(4.2,4.7,u)*(1-ss(6.1,6.8,u)),'center');escrita('século IX',960,240,96,CLARO,ss(7.4,7.9,u),'center');
+  // a mata avança pelas bordas
+  const m=suave(7.2,10.1,u);if(m>0)for(let k=0;k<22;k++){const d=k%2?1:-1,j=k>>1,x=960+d*lig(1220,560+((j*173)%430),m),y=1130-((j*61)%120);folha(x,y,1.0+((j*37)%60)/70,-d*(.12+((j*29)%50)/140),j%3?'#101A10':'#1A2A18',t)}
+  credito(t,'Vala vista do chão · foto: Acta Amazonica 54(4)',ss(.2,.7,u));vinheta()}},
+{a:33.45,b:38.65,d(t){const u=t-33.45,ap=ss(3.75,4.35,u);camera(1.26+.03*u,800,480,()=>{c.drawImage(I.b,0,0);tinge2(ss(-1,2.6,u));c.save();const p=.85+.15*Math.sin(t*3);luz(ANEL,1,p*(1-ap),4.6);c.restore();brilho(780,420,520,BRASA,.28*(1-ap))});
+  poeira(t,'#FFD98A',26,.45*(1-ap));escurece(.45*ap);credito(t,'Acre · foto: D. Gurgel, Antiquity, 2021',1-ss(3.2,3.7,u));vinheta()}},
+{a:38.65,b:60,d(t){const u=t-38.65,z=lig(.82,1,suave(0,2,u))+.006*u;c.fillStyle='#E4D8BB';c.fillRect(0,0,L,A);camera(z,960,540,()=>{hach(-200,1300,TINTA,.045,17);
+   c.save();c.strokeStyle=AGUA;c.lineWidth=3.2;c.lineJoin='round';c.globalAlpha=.7;for(const r of RIOS){c.beginPath();r.forEach(([x,y],i)=>i?c.lineTo(PX(x),PY(y)):c.moveTo(PX(x),PY(y)));c.stroke()}c.restore();
+   const forma=()=>{c.beginPath();ESTADO.forEach(([x,y],i)=>i?c.lineTo(PX(x),PY(y)):c.moveTo(PX(x),PY(y)));c.closePath()};
+   // a foto real dentro do contorno do estado
+   c.save();forma();c.shadowColor='rgba(40,24,10,.6)';c.shadowBlur=34;c.shadowOffsetY=12;c.fillStyle='#3A4A24';c.fill();c.restore();c.save();forma();c.clip();c.drawImage(I.b,330-8*u,180,1290,803);c.save();c.globalAlpha=.25;c.fillStyle='#F3DDB0';c.fillRect(0,0,L,A);c.restore();c.save();c.translate(330-8*u,180);c.scale(1290/1600,1290/1600);luz(ANEL,ss(.6,2.6,u),.9,5);c.restore();c.restore();forma();c.strokeStyle='#5A2A1C';c.lineWidth=6;c.lineJoin='round';c.stroke();
+   escrita('ACRE',PX(-70.6),PY(-9.25),74,CLARO,ss(1.0,1.5,u),'center');
+   [['Amazonas',-68.4,-7.15,4.8],['Rondônia',-64.6,-9.6,5.6],['Bolívia',-66.6,-11.55,7.25],['Peru',-73.3,-11.55,8.15]].forEach(([n,x,y,i],k)=>{const a=ss(i,i+.35,u);escrita(n,PX(x),PY(y)-14*(1-a),54,k<2?TINTA:'#8E3325',.18+.82*a,'center')})});
+  // faixa atrás do nome do capítulo
+  const g=c.createLinearGradient(0,0,900,0);g.addColorStop(0,'rgba(24,16,10,.85)');g.addColorStop(1,'rgba(24,16,10,0)');c.save();c.globalAlpha=ss(.2,.6,u);c.fillStyle=g;c.fillRect(0,40,900,116);c.restore();capitulo('Desenhos vistos do alto',u);credito(t,'Na foto: D. Gurgel, Antiquity, 2021',ss(1,1.5,u))}}];
+function tinge2(n){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=n;c.fillStyle='#3F4A74';c.fillRect(0,0,1600,996);c.restore()}
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+</script>

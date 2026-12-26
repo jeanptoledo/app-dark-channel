@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// As estradas antigas do mapa publicado (em vermelho) acendem do centro para fora.
+const S=window.SEGUNDOS||7,I=imagens({m:'estradas.webp',p:'pontos.webp'});
+const T=document.createElement('canvas');T.width=1395;T.height=838;const k=T.getContext('2d');
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S,z=lig(1.42,1.95,suave(0,S,t)),r=lig(0,780,suave(.4,.72*S,t));
+ camera(z,lig(690,735,u),lig(420,392,u),()=>{c.drawImage(I.m,0,0);c.save();c.globalAlpha=.55;c.fillStyle='#F6F2DF';c.globalCompositeOperation='multiply';c.fillStyle='#D8C49A';c.fillRect(0,0,1395,838);c.restore();
+  k.globalCompositeOperation='source-over';k.clearRect(0,0,1395,838);k.drawImage(I.p,0,0);k.globalCompositeOperation='destination-in';const g=k.createRadialGradient(735,450,0,735,450,Math.max(1,r));g.addColorStop(0,'#000');g.addColorStop(.85,'#000');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,1395,838);
+  c.save();c.shadowColor='#FF5A1E';c.shadowBlur=26+8*Math.sin(t*4);c.drawImage(T,0,0);c.drawImage(T,0,0);c.restore();
+  if(r>5&&r<770){c.save();c.globalAlpha=.5*(1-r/780);c.strokeStyle=BRASA;c.lineWidth=5;c.beginPath();c.arc(735,450,r,0,7);c.stroke();c.restore()}});
+ const f=c.createLinearGradient(0,0,1000,0);f.addColorStop(0,'rgba(20,14,8,.88)');f.addColorStop(.6,'rgba(20,14,8,.7)');f.addColorStop(1,'rgba(20,14,8,0)');c.save();c.globalAlpha=ss(.3,.8,t);c.fillStyle=f;c.fillRect(0,56,1000,110);c.restore();
+ c.save();c.globalAlpha=ss(.4,.9,t);c.fillStyle='#E5442A';c.beginPath();c.arc(108,111,15,0,7);c.fill();c.restore();escrita('trechos de estradas antigas',146,130,48,CLARO,ss(.4,.9,t));
+ credito(t,'Mapa: Kalliola e outros, 2026',ss(.2,.7,t));vinheta()};
+</script>

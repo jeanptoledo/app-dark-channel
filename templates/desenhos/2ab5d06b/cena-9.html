@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="figuras.js"></script><script>
+// A luz percorre os fossos na foto real: primeiro o círculo, depois o quadrado.
+const S=window.SEGUNDOS||9,I=imagens({q:'atlantica.webp'});
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S,g=suave(.42*S,.62*S,t),z=lig(1.72,1.9,u);
+ camera(z,lig(560,640,g),lig(560,300,g),()=>{c.drawImage(I.q,0,0);nuvem(lig(-300,1500,u),420,430,.5);passaros(t,200,250,.35,'#F3EBD6');luz(CIRC,ss(.18*S,.48*S,t),1,2.6);luz(QUAD,ss(.62*S,.9*S,t),1,2.6)});
+ tinge('#F3DDB0',.5);const f=c.createLinearGradient(0,0,900,0);f.addColorStop(0,'rgba(20,14,8,.8)');f.addColorStop(1,'rgba(20,14,8,0)');c.save();c.globalAlpha=ss(.42*S,.48*S,t);c.fillStyle=f;c.fillRect(0,56,900,110);c.restore();
+ escrita('círculo',84,132,60,CLARO,ss(.46*S,.5*S,t)*(1-ss(.6*S,.64*S,t)));escrita('quadrado',84,132,60,CLARO,ss(.8*S,.84*S,t));
+ poeira(t,'#FFF0C8',14,.25);credito(t,'Acre · foto aérea: Acta Amazonica 54(4)',ss(.2,.7,t));vinheta()};
+</script>
