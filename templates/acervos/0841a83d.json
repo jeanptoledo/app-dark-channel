@@ -39,6 +39,26 @@
           "cena": 4
         }
       ]
+    },
+    {
+      "nome": "prince-taim",
+      "url": "commons:Estação Ecologica do Taim-Rio Grande do Sul-Brasil-André Barroso da Veiga01.jpg",
+      "credito": "André Barroso da Veiga, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Ecologica_do_Taim-Rio_Grande_do_Sul-Brasil-Andr%C3%A9_Barroso_da_Veiga01.jpg",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "prince-mapa-sul",
+      "url": "arquivo:templates/acervos/img/prince-mapa-sul.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 46
+        }
+      ]
     }
   ]
 }
