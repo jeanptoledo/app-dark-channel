@@ -81,10 +81,16 @@ if (modo === "roteiros" || modo === "completos") {
   };
   for (const [k, item] of itens.entries()) {
     if (modo === "noar") { await mostrar(`noar-${item}.jpg`, `https://i.ytimg.com/vi/${item}/maxresdefault.jpg`); continue; }
-    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
+    // "cat=Nome" lista uma categoria e "arq=Nome.jpg" pega um arquivo, sem passar pela busca (que às vezes recusa).
+    const origem = item.startsWith("cat=")
+      ? `generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle=${encodeURIComponent(`Category:${item.slice(4)}`)}`
+      : item.startsWith("arq=")
+        ? `titles=${encodeURIComponent(`File:${item.slice(4)}`)}`
+        : `generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}`;
+    const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&${origem}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     let j: any = {};
-    for (let t = 0; t < 4; t++) {
+    for (let t = 0; t < 8; t++) {
       const r = await fetch(u, { headers: { "user-agent": "estudo-capas/1.0" } });
       j = r.ok ? await r.json() : { error: { info: `HTTP ${r.status}` } };
       if (!j.error) break;
@@ -92,7 +98,7 @@ if (modo === "roteiros" || modo === "completos") {
     }
     if (!j.query) await imprimir(`EST busca ${k + 1} "${item}": ${j.error?.info ?? "nada encontrado"}`);
     type Pagina = { index: number; title: string; imageinfo: { thumburl: string; width: number; height: number; extmetadata: Record<string, { value: string }> }[] };
-    const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).sort((a, b) => a.index - b.index);
+    const paginas = (Object.values(j.query?.pages ?? {}) as Pagina[]).filter((x) => x.imageinfo).sort((a, b) => a.index - b.index);
     for (const [i, x] of paginas.entries()) {
       const f = x.imageinfo[0];
       const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
