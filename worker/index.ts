@@ -4,6 +4,7 @@
  *   npm run worker            → fica rodando e olha a fila a cada 20 s
  *   npm run worker:uma-vez    → esvazia a fila e sai (para rodar agendado)
  */
+import { caberDescricao } from "../src/lib/core/descricao";
 import { corrigirRoteiro, revisarOrtografia, textosDoRoteiro } from "../src/lib/core/ortografia";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -336,7 +337,7 @@ async function tarefaProducao(t: Tarefa) {
     // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
     const marca = "\n\nCapítulos:\n";
     const [velha, nova] = [String(antigos.descricao ?? ""), r.metadados.descricao];
-    if (velha.includes(marca) && nova.includes(marca)) r.metadados.descricao = (velha.slice(0, velha.indexOf(marca)) + nova.slice(nova.indexOf(marca))).slice(0, 4990);
+    if (velha.includes(marca) && nova.includes(marca)) r.metadados.descricao = caberDescricao(velha.slice(0, velha.indexOf(marca)) + nova.slice(nova.indexOf(marca)));
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;

@@ -1,3 +1,4 @@
+import { caberDescricao, comCreditos } from "./descricao";
 import { aplicarFalas, type Desenhos } from "./desenhos";
 import { aplicarCuradoria, type Curadoria } from "./curadoria";
 import { createHash } from "node:crypto";
@@ -538,10 +539,7 @@ export async function produzirVideo(
   custos.push(m.custo);
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
   const creditos = [...new Set([...(desenhos?.creditos ?? []), ...(await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => ""))))].filter(Boolean))];
-  if (creditos.length) {
-    const bloco = `Créditos das imagens (licenças abertas):\n${creditos.join("\n")}`;
-    m.metadados.descricao = `${m.metadados.descricao}\n\n${bloco}`.slice(0, 4990);
-  }
+  m.metadados.descricao = caberDescricao(comCreditos(m.metadados.descricao, creditos));
   const fundoCapa = path.join(pasta, "capa-fundo.jpg");
   if (!(await existe(fundoCapa))) {
     try {
