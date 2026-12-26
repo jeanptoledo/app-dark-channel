@@ -690,7 +690,9 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
   const shorts = meta?.shorts ?? [];
-  if (!meta || !shorts.some((s) => !s.youtube_id)) return;
+  // Já no YouTube, mas sem data: a estreia foi suspensa para refazer só o vídeo longo (scripts/trocar-longo.ts).
+  const suspenso = (s: InfoShort) => !!s.youtube_id && !s.publicar_em;
+  if (!meta || !shorts.some((s) => !s.youtube_id || suspenso(s))) return;
   const tp = canal.template;
   const pasta = path.join(PASTA, videoId, "shorts");
   await fs.mkdir(pasta, { recursive: true });
@@ -701,29 +703,34 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
   for (const { short: s, dias } of ordemDosShorts(shorts)) {
-    if (s.youtube_id) continue;
+    if (s.youtube_id && !suspenso(s)) continue;
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
-    let arquivo = path.join(pasta, `short-${s.n}.mp4`);
-    if (!(await fs.stat(arquivo).then(() => true, () => false))) {
-      const { data: blob } = await db.storage.from("previas").download(caminho);
-      if (!blob) {
-        console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
-        perdidos.push(s.n);
-        continue;
-      }
-      arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
-      await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
-    }
     // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
     const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, tp.shorts.horarios, ocupados);
-    const id = await yt.enviarVideo(acesso, arquivo, {
+    const dados: yt.DadosUpload = {
       titulo: s.titulo.slice(0, 95),
       descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
       tags: meta.tags,
       categoria: tp.seo.categoria_youtube,
       idioma: tp.idioma,
       sintetico: tp.qualidade.conteudo_sintetico,
-    });
+    };
+    let id = s.youtube_id;
+    if (id) await yt.atualizarDados(acesso, id, dados); // a descrição passa a apontar para o vídeo longo novo
+    else {
+      let arquivo = path.join(pasta, `short-${s.n}.mp4`);
+      if (!(await fs.stat(arquivo).then(() => true, () => false))) {
+        const { data: blob } = await db.storage.from("previas").download(caminho);
+        if (!blob) {
+          console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
+          perdidos.push(s.n);
+          continue;
+        }
+        arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
+        await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
+      }
+      id = await yt.enviarVideo(acesso, arquivo, dados);
+    }
     await yt.publicar(acesso, id, quando, tp.qualidade.conteudo_sintetico);
     s.youtube_id = id;
     s.publicar_em = (quando ?? new Date()).toISOString();
