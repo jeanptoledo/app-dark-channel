@@ -18,14 +18,16 @@ const { data: vs } = await db.from("videos").select("id, canal_id, voz, metadado
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 const { data: blob, error } = await db.storage.from("previas").download(`${v.canal_id}/${v.id}.mp4`);
-if (!blob) throw new Error(error?.message ?? "prévia não encontrada");
+if (!blob) console.log(`SEM PREVIA ${error?.message ?? ""} (vídeo já enviado?)`);
 const ff = (...a: string[]) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a]);
 const enviar = async (nome: string, f: string) => {
   for (const parte of (await fs.readFile(f)).toString("base64").match(/.{1,4000}/g) ?? []) console.log(`ARQ ${nome} ${parte}`);
 };
-await fs.writeFile("/tmp/previa.mp4", Buffer.from(await blob.arrayBuffer()));
-ff("-i", "/tmp/previa.mp4", "-t", seg, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "/tmp/comeco.mp4");
-await enviar("comeco.mp4", "/tmp/comeco.mp4");
+if (blob) {
+  await fs.writeFile("/tmp/previa.mp4", Buffer.from(await blob.arrayBuffer()));
+  ff("-i", "/tmp/previa.mp4", "-t", seg, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "/tmp/comeco.mp4");
+  await enviar("comeco.mp4", "/tmp/comeco.mp4");
+}
 
 const pasta = path.join("saida", v.id);
 const nomes = await fs.readdir(pasta).catch(() => [] as string[]);
