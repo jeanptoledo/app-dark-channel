@@ -10,6 +10,7 @@
  *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
  *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
+ *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
 import { execFileSync } from "node:child_process";
@@ -85,6 +86,26 @@ if (modo === "roteiros" || modo === "completos") {
       const limpo = (c: string) => (f.extmetadata[c]?.value ?? "-").replace(/<[^>]+>/g, "").trim().slice(0, 90);
       await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")}`);
       if (i < 3 && /\.(jpe?g|png)/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
+    }
+  }
+} else if (modo === "capitulos") {
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  const get = (u: string) => fetch(`https://www.googleapis.com/youtube/v3/${u}`, { headers: { authorization } }).then((r) => r.json());
+  for (const canal of itens) {
+    const ch = (await get(`channels?part=contentDetails,snippet&${canal.startsWith("UC") ? `id=${canal}` : `forHandle=${encodeURIComponent(canal)}`}`)).items?.[0];
+    if (!ch) { await imprimir(`EST ${canal}: não encontrado`); continue; }
+    const ids: string[] = [];
+    let pagina = "";
+    do {
+      const p = await get(`playlistItems?part=contentDetails&playlistId=${ch.contentDetails.relatedPlaylists.uploads}&maxResults=50${pagina ? `&pageToken=${pagina}` : ""}`);
+      ids.push(...(p.items ?? []).map((x: { contentDetails: { videoId: string } }) => x.contentDetails.videoId));
+      pagina = p.nextPageToken ?? "";
+    } while (pagina && ids.length < 300);
+    await imprimir(`EST === ${ch.snippet.title} | ${ids.length} vídeos lidos`);
+    for (let i = 0; i < ids.length; i += 50) for (const x of (await get(`videos?part=statistics,contentDetails,snippet&id=${ids.slice(i, i + 50).join(",")}`)).items ?? []) {
+      const caps = [...String(x.snippet.description).matchAll(/(?:^|\s)((?:\d+:)?\d{1,2}:\d{2})\s*[-–—|:]?\s*([^\n]{0,45})/g)].slice(0, 3).map((m) => `${m[1]} ${m[2].trim()}`);
+      if (caps[0]?.match(/^0?0:00/) && caps.length === 3) await imprimir(`CAP ${x.id} ${x.statistics.viewCount} ${x.contentDetails.duration} | ${x.snippet.title.slice(0, 70)} | ${caps.join(" / ")}`);
     }
   }
 } else if (modo === "canais") {
