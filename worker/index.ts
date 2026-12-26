@@ -18,6 +18,7 @@ import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
 import { lerCuradoria } from "../src/lib/core/curadoria";
+import { lerDesenhos, moverCenas } from "../src/lib/core/desenhos";
 import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
@@ -294,6 +295,10 @@ async function tarefaProducao(t: Tarefa) {
   const antigos = (v.metadados ?? {}) as Record<string, unknown>;
   const soAnimacoes = antigos.so_animacoes === true;
   // Se as imagens se perderam do cache, a pesquisa de imagens reais roda de novo (sem ela, tudo viraria desenho de IA).
+  const desenhos = await lerDesenhos(v.id);
+  // Cenas que trocaram de lugar no roteiro: imagens e narração da pasta acompanham.
+  const ordem = antigos.ordem_das_cenas as number[] | undefined;
+  if (ordem && (await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)) && (await moverCenas(pasta, ordem))) console.log("  imagens e narração mudaram de lugar com as cenas");
   const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
@@ -323,11 +328,11 @@ async function tarefaProducao(t: Tarefa) {
       console.warn("  plano de abertura e revelação falhou (segue o roteiro):", e instanceof Error ? e.message.slice(0, 200) : e);
     }
   }
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
-    for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    for (const k of ["titulo", ...(refazerImagens || curadoria || desenhos || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length || desenhos ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
     // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
     const marca = "\n\nCapítulos:\n";
     const [velha, nova] = [String(antigos.descricao ?? ""), r.metadados.descricao];

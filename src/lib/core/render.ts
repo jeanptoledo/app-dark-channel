@@ -317,7 +317,7 @@ ${linhas.join("\n")}
 }
 
 /** Vídeo final: imagem + narração + (música baixa) + (legendas), H.264/AAC pronto para o YouTube. */
-export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string; copiarVideo?: boolean; /** Segundos só de música no fim, depois da fala. */ final?: number }) {
+export async function montarFinal(op: { video: string; narracao: string; destino: string; legendas?: string; musica?: string; volumeMusica: number; duracao: number; efeitos?: string; copiarVideo?: boolean; /** Segundos só de música no fim, depois da fala. */ final?: number; /** Trecho em que tudo se cala (de, até). */ silencio?: [number, number] }) {
   const pasta = path.dirname(op.video);
   const args = ["-y", "-loglevel", "error", "-i", op.video, "-i", op.narracao];
   if (op.musica) args.push("-stream_loop", "-1", "-i", op.musica);
@@ -344,9 +344,10 @@ export async function montarFinal(op: { video: string; narracao: string; destino
   const fx = op.efeitos
     ? `;[${idxFx}:a]aresample=44100,volume=0.6[fx];[a0][fx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]`
     : `;[a0]alimiter=limit=0.95[a]`;
+  const calar = op.silencio ? `;[a]volume='if(between(t,${op.silencio[0]},${op.silencio[1]}),max(0,max(1-(t-${op.silencio[0]})/0.3,(t-${op.silencio[1] - 0.1})/0.1)),1)':eval=frame[b]` : "";
   args.push(
-    "-filter_complex", op.copiarVideo ? `${a}${fx}` : `${v};${a}${fx}`,
-    "-map", op.copiarVideo ? "0:v" : "[v]", "-map", "[a]",
+    "-filter_complex", op.copiarVideo ? `${a}${fx}${calar}` : `${v};${a}${fx}${calar}`,
+    "-map", op.copiarVideo ? "0:v" : "[v]", "-map", calar ? "[b]" : "[a]",
     ...(op.copiarVideo ? ["-c:v", "copy"] : ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"]),
     // Sem -shortest: o loudnorm segura ~3 s de áudio (look-ahead) e o -shortest cortava o fim da narração.
     "-c:a", "aac", "-b:a", "192k", "-t", op.duracao.toFixed(3), "-movflags", "+faststart",

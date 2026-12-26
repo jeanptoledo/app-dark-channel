@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:03.26,Padrao,,0,0,0,,1853.
+Dialogue: 0,0:00:03.26,0:00:06.84,Padrao,,0,0,0,,Perto de Iguape, no litoral paulista, homens
+Dialogue: 0,0:00:06.84,0:00:09.51,Padrao,,0,0,0,,velhos ainda lembram palavras de uma língua
+Dialogue: 0,0:00:09.51,0:00:10.90,Padrao,,0,0,0,,que se calou.
+Dialogue: 0,0:00:11.00,0:00:13.58,Padrao,,0,0,0,,Um século e meio antes, ela estava
+Dialogue: 0,0:00:13.58,0:00:15.83,Padrao,,0,0,0,,dentro das casas de São Paulo.
+Dialogue: 0,0:00:15.83,0:00:18.96,Padrao,,0,0,0,,A língua das famílias, escreveu Antônio Vieira,
+Dialogue: 0,0:00:18.96,0:00:20.90,Padrao,,0,0,0,,era a dos índios.
+Dialogue: 0,0:00:20.90,0:00:23.19,Padrao,,0,0,0,,O português, os meninos iam aprender na
+Dialogue: 0,0:00:23.19,0:00:24.18,Padrao,,0,0,0,,escola.
+Dialogue: 0,0:00:24.20,0:00:26.59,Padrao,,0,0,0,,Depois, uma lei chamou essa língua de
+Dialogue: 0,0:00:26.59,0:00:30.77,Padrao,,0,0,0,,invenção verdadeiramente abominável, e diabólica.
+Dialogue: 0,0:00:30.80,0:00:32.68,Padrao,,0,0,0,,Mas a lei mirava as aldeias, não
+Dialogue: 0,0:00:32.68,0:00:34.10,Padrao,,0,0,0,,essas casas.
+Dialogue: 0,0:00:34.10,0:00:35.78,Padrao,,0,0,0,,Então, quem calou a língua de São
+Dialogue: 0,0:00:35.78,0:00:36.77,Padrao,,0,0,0,,Paulo?
+Dialogue: 0,0:00:37.70,0:00:40.71,Padrao,,0,0,0,,Junho de 1698.
+Dialogue: 0,0:00:40.71,0:00:43.70,Padrao,,0,0,0,,O governador Artur de Sá e Meneses
+Dialogue: 0,0:00:43.70,0:00:45.44,Padrao,,0,0,0,,pede ao rei padres que falem a
+Dialogue: 0,0:00:45.44,0:00:47.01,Padrao,,0,0,0,,língua dos índios.

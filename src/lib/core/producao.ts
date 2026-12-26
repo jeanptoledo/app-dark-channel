@@ -1,3 +1,4 @@
+import { aplicarFalas, type Desenhos } from "./desenhos";
 import { aplicarCuradoria, type Curadoria } from "./curadoria";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
@@ -63,7 +64,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; desenhos?: Desenhos } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -209,6 +210,8 @@ export async function produzirVideo(
     return f;
   });
 
+  const { desenhos } = opcoes;
+  if (desenhos) await aplicarFalas(desenhos, pasta);
   const passoVoz = faixa(25, 55, "Narração");
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
@@ -221,10 +224,13 @@ export async function produzirVideo(
     .map((c, i) => ({ i, titulo: (c.capitulo ?? "").trim() }))
     .filter((c, k, arr) => c.titulo && (c.i === 0 || (roteiro.cenas[c.i - 1].capitulo ?? "").trim() !== c.titulo) && arr.findIndex((x) => x.i === c.i) === k);
   const comCapitulos = t.formato.introducao_com_capitulos && inicioCap.length >= 2;
+  // Abertura desenhada: já traz o começo do capítulo 1, então saem a lista de capítulos, a pausa e o cartão dele.
+  const aberturaPronta = desenhos?.abertura;
+  const comCartao = aberturaPronta ? inicioCap.filter((c) => c.i >= aberturaPronta.cenas) : inicioCap;
   const PAUSA = 2.8;
   const pausas = roteiro.cenas.map(() => 0);
   if (comCapitulos) {
-    for (const c of inicioCap) {
+    for (const c of comCartao) {
       const comPausa = path.join(pasta, `cena-${String(c.i).padStart(3, "0")}-pausa.wav`);
       if (!(await existe(comPausa))) await comPausaNoInicio(audios[c.i], PAUSA, comPausa);
       audios[c.i] = comPausa;
@@ -246,15 +252,15 @@ export async function produzirVideo(
   // Múltiplos exatos de um quadro: cada cena guarda o seu clipe pronto e o som continua casado com a imagem.
   const duracoes = (await Promise.all(audios.map(duracao))).map((d) => Math.ceil(d * FPS - 0.01) / FPS);
   // A introdução é uma frase curta: a cena dura pelo menos o tempo de ler a lista de capítulos na tela.
-  if (comCapitulos && inicioCap[0].i > 0) {
+  if (comCapitulos && !aberturaPronta && inicioCap[0].i > 0) {
     const k = inicioCap[0].i - 1;
     duracoes[k] = Math.max(duracoes[k], Math.ceil((1 + 1.1 * inicioCap.length) * FPS) / FPS + (k === 0 ? abertura : 0));
   }
   const letreiros = new Map<number, Letreiro>();
   if (comCapitulos) {
-    inicioCap.forEach((c, n) => letreiros.set(c.i, { topo: `CAPÍTULO ${n + 1}`, titulo: c.titulo }));
+    inicioCap.forEach((c, n) => comCartao.includes(c) && letreiros.set(c.i, { topo: `CAPÍTULO ${n + 1}`, titulo: c.titulo }));
     const ultimaIntro = inicioCap[0].i - 1;
-    if (ultimaIntro >= 0) {
+    if (ultimaIntro >= 0 && !aberturaPronta) {
       letreiros.set(ultimaIntro, { topo: "NESTE VÍDEO", titulo: inicioCap.map((c, n) => `${n + 1}. ${c.titulo}`).join("\n"), pequeno: true, ate: duracoes[ultimaIntro] });
     }
   }
@@ -308,6 +314,17 @@ export async function produzirVideo(
   const longas: { i: number; k: number; segundos: number }[] = [];
   if (t.visual.animacoes) {
     roteiro.cenas.forEach((c, i) => {
+      if (aberturaPronta && i < aberturaPronta.cenas) {
+        if (i === 0) longas.push({ i, k: aberturaPronta.cenas, segundos: duracoes.slice(0, aberturaPronta.cenas).reduce((x, y) => x + y, 0) });
+        else cobertas.add(i);
+        return;
+      }
+      const pronto = desenhos?.cenas[String(i + 1)];
+      if (pronto) {
+        longas.push({ i, k: pronto.cenas, segundos: duracoes.slice(i, i + pronto.cenas).reduce((x, y) => x + y, 0) });
+        for (let j = i + 1; j < i + pronto.cenas; j++) cobertas.add(j);
+        return;
+      }
       const a = c.animacao;
       if (!a || cobertas.has(i)) return;
       if (a.tipo === "ficha") return void fichas.set(i, { titulo: a.titulo, linha: a.destaque });
@@ -325,6 +342,13 @@ export async function produzirVideo(
   const sobMedida = new Map<number, { html: string; ideia: string; chave: string }>(
     Object.entries(opcoes.htmls ?? {}).map(([k, x]) => [Number(k), { ...x, chave: x.chave ?? "" }] as const).filter(([i, x]) => mesmoDesenho(x.chave, chaveDe(i))),
   );
+  // Desenhos com imagens reais guardados no repositório: entram no lugar dos outros e não vão para o banco.
+  const doRepositorio = new Map<number, string>();
+  if (desenhos) {
+    if (aberturaPronta) doRepositorio.set(0, aberturaPronta.html);
+    for (const [cena, { html }] of Object.entries(desenhos.cenas)) doRepositorio.set(Number(cena) - 1, html);
+    for (const [i, html] of doRepositorio) sobMedida.set(i, { html: await fs.readFile(path.join(desenhos.pasta, html), "utf8"), ideia: "desenho com imagens reais", chave: chaveDe(i) });
+  }
   if (opcoes.pedirNovas !== false && t.visual.animacoes_sob_medida > 0) {
     // Gancho e último capítulo primeiro (a ilustração só existe se o Opus desenhar), depois as mais longas.
     const fimCap = comCapitulos ? inicioCap[inicioCap.length - 1].i : n;
@@ -352,18 +376,19 @@ export async function produzirVideo(
       const f = path.join(pasta, `animacao-${String(i).padStart(3, "0")}.mp4`);
       // Refaz quando a animação ou a duração mudou (o arquivo .json guarda o que foi renderizado).
       const propria = sobMedida.get(i);
-      const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: propria?.html.length ?? 0 });
+      const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: doRepositorio.has(i) ? resumo(propria!.html) : (propria?.html.length ?? 0) });
       try {
         if (!propria && roteiro.cenas[i].animacao?.tipo === "ilustracao") throw new Error("sem o desenho do Opus: fica a imagem da cena");
         if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
           let html: string | undefined;
           if (propria) {
             html = propria.html;
-            if (roteiro.cenas[i].animacao!.tipo === "mapa") { const mundo = await dadosDoMapa(); html = html.replace(/<head[^>]*>/i, (m) => `${m}<script>window.MUNDO=${mundo};</script>`); }
+            if (!doRepositorio.has(i) && roteiro.cenas[i].animacao!.tipo === "mapa") { const mundo = await dadosDoMapa(); html = html.replace(/<head[^>]*>/i, (m) => `${m}<script>window.MUNDO=${mundo};</script>`); }
           }
           try {
-            await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao, html);
+            await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao, html, doRepositorio.has(i) ? desenhos!.pasta : undefined);
           } catch (e) {
+            if (doRepositorio.has(i)) throw e;
             if (!html || roteiro.cenas[i].animacao?.tipo === "ilustracao") throw e;
             console.warn(`animação sob medida da cena ${i + 1} não renderizou; usando o modelo pronto`);
             sobMedida.delete(i);
@@ -428,7 +453,8 @@ export async function produzirVideo(
         return x;
       });
       legenda = path.join(pasta, `${nome}.ass`);
-      await escreverLegendas(daqui, legenda, largura, altura);
+      if (aberturaPronta && i === 0) await fs.copyFile(path.join(desenhos!.pasta, aberturaPronta.legenda), legenda);
+      else await escreverLegendas(daqui, legenda, largura, altura);
       textoLegenda = await fs.readFile(legenda, "utf8");
     }
     const tem = (x: string) => fs.stat(x).then(() => true, () => false);
@@ -492,17 +518,17 @@ export async function produzirVideo(
     const inicios: number[] = [];
     duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
     efeitos = path.join(pasta, "vinhetas.wav");
-    await faixaDeVinhetas(vinheta, [...(abertura > 0 ? [0.3] : []), ...inicioCap.map((c) => inicios[c.i] + (c.i === 0 ? abertura : 0))], total, efeitos);
+    await faixaDeVinhetas(vinheta, [...(abertura > 0 ? [0.3] : []), ...comCartao.map((c) => inicios[c.i] + (c.i === 0 ? abertura : 0))], total, efeitos);
   }
   // Clipes, narração e trilha iguais aos do final.mp4 guardado: ele continua valendo.
   const somDasCenas = await Promise.all(audios.map(async (a) => resumo(await fs.readFile(a))));
-  const chaveFinal = resumo(JSON.stringify({ v: VERSAO_MONTAGEM, clipes: chaves.filter(Boolean), somDasCenas, musica: musica && path.basename(musica), volume: t.visual.volume_musica, total: total.toFixed(4), capitulos: inicioCap.map((c) => c.i), abertura }));
+  const chaveFinal = resumo(JSON.stringify({ v: VERSAO_MONTAGEM, clipes: chaves.filter(Boolean), somDasCenas, musica: musica && path.basename(musica), volume: t.visual.volume_musica, total: total.toFixed(4), capitulos: inicioCap.map((c) => c.i), abertura, ...(aberturaPronta?.silencio ? { silencio: aberturaPronta.silencio } : {}) }));
   const finalIgual = (await existe(video)) && (await fs.readFile(`${video}.chave`, "utf8").catch(() => "")) === chaveFinal;
   if (!finalIgual) {
     await fs.rm(`${video}.chave`, { force: true });
     await concatenar(clipes, videoMudo);
     await juntarAudios(audios, narracao, duracoes.map((d, i) => (i === n - 1 ? d + finalSeg : d)));
-    await montarFinal({ video: videoMudo, narracao, destino: video, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos, copiarVideo: true, final: finalSeg });
+    await montarFinal({ video: videoMudo, narracao, destino: video, musica, volumeMusica: t.visual.volume_musica, duracao: total, efeitos, copiarVideo: true, final: finalSeg, silencio: aberturaPronta?.silencio });
     await fs.writeFile(`${video}.chave`, chaveFinal);
     for (const x of [videoMudo, narracao]) await fs.rm(x, { force: true });
   }
@@ -511,7 +537,7 @@ export async function produzirVideo(
   const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
   custos.push(m.custo);
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
-  const creditos = [...new Set((await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => "")))).filter(Boolean))];
+  const creditos = [...new Set([...(desenhos?.creditos ?? []), ...(await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => ""))))].filter(Boolean))];
   if (creditos.length) {
     const bloco = `Créditos das imagens (licenças abertas):\n${creditos.join("\n")}`;
     m.metadados.descricao = `${m.metadados.descricao}\n\n${bloco}`.slice(0, 4990);
@@ -547,7 +573,7 @@ export async function produzirVideo(
     creditos: creditos.length,
     lista: [...new Set(origens.filter(Boolean))].slice(0, 120),
   };
-  const animacoesSobMedida = Object.fromEntries(sobMedida);
+  const animacoesSobMedida = Object.fromEntries([...sobMedida].filter(([i]) => !doRepositorio.has(i)));
   return { emocoes, video, capa, capas, fontes, animacoesSobMedida, metadados: m.metadados, duracaoTotal: total, custos, refeitas, finalIgual };
 }
 

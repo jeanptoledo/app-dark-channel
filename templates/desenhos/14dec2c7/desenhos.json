@@ -1,0 +1,46 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      36.5,
+      37.7
+    ]
+  },
+  "cenas": {
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 2
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "7": "fala-7.mp3",
+    "9": "fala-9.mp3",
+    "39": "fala-39.mp3",
+    "40": "fala-40.mp3",
+    "42": "fala-42.mp3",
+    "52": "fala-52.mp3",
+    "53": "fala-53.mp3"
+  },
+  "creditos": [
+    "Padre Antônio Vieira, gravura de C. Legrand, c. 1841, CC BY-SA 4.0, via Wikimedia Commons (cortada e colorida): https://commons.wikimedia.org/wiki/File:Pe._Ant%C3%B4nio_Vieira.jpg",
+    "Domínio público, via Wikimedia Commons: Arnaud Pallière (São Paulo, 1821), J.-B. Debret (antigo colégio dos jesuítas, 1827; aldeia em Cantagalo, 1834), retrato do Marquês de Pombal (séc. XVIII), Benedito Calixto (Fundação de São Vicente, 1900), José de Anchieta (Arte de gramática, 1595), Militão de Azevedo (Rua Direita, 1862)"
+  ]
+}
