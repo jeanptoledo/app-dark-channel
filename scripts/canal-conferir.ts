@@ -59,7 +59,7 @@ for (const c of canais ?? []) {
         d && d.papel !== "versão antiga" && y.status.privacyStatus === "private" && !y.status.publishAt && "PRIVADO SEM DATA",
         y.status.uploadStatus !== "processed" && `envio: ${y.status.uploadStatus}`,
       ].filter(Boolean);
-      console.log(`YT ${y.id} | ${y.status.publishAt ? "agendado" : y.status.privacyStatus} | ${hora(quando)} | ${y.contentDetails.duration} | ${y.statistics?.viewCount ?? 0} views | subiu ${String(y.snippet.publishedAt).slice(0, 16)} | ${d ? `${d.papel} | ${d.nome}` : "-"}${alerta.length ? ` | <<< ${alerta.join("; ")}` : ""}`);
+      console.log(`YT ${y.id} | ${y.status.publishAt ? "agendado" : y.status.privacyStatus} | ${hora(quando)} | ${y.contentDetails.duration} | ${y.statistics?.viewCount ?? 0} views | "${y.snippet.title}" | subiu ${String(y.snippet.publishedAt).slice(0, 16)} | ${d ? `${d.papel} | ${d.nome}` : "-"}${alerta.length ? ` | <<< ${alerta.join("; ")}` : ""}`);
     }
   for (const [id, d] of dono) if (!noYoutube.has(id)) console.log(`YT ${id} | não existe mais no YouTube | ${d.papel} | ${d.nome}`);
 
