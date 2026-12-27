@@ -286,7 +286,11 @@ async function tarefaProducao(t: Tarefa) {
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
-  await conferirCanalYoutube(tp, segredo.youtube_refresh_token);
+  // Montar não depende do YouTube: se a conexão venceu, o vídeo fica pronto e o envio confere o canal de novo.
+  await conferirCanalYoutube(tp, segredo.youtube_refresh_token).catch((e) => {
+    if (!/Google OAuth:/.test(String(e))) throw e;
+    console.warn("conexão do YouTube vencida; montando assim mesmo");
+  });
 
   const pasta = path.join(PASTA, v.id);
   const progresso = medidorDeProgresso(v.id);
