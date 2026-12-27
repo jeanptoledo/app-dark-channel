@@ -41,6 +41,10 @@ for (const c of cenas.split(",").filter(Boolean).map(Number)) {
   if (!nomes.includes(path.basename(f))) { console.log(`SEM IMAGEM ${c}`); continue; }
   ff("-i", f, "-vf", "scale='min(1600,iw)':-2", "-q:v", "4", "/tmp/c.jpg");
   await enviar(`c${c}.jpg`, "/tmp/c.jpg");
+  const som = f.replace(/jpg$/, "mp3");
+  if (!nomes.includes(path.basename(som))) continue;
+  await enviar(`c${c}.mp3`, som);
+  console.log(`TEMPOS c${c} ${(await fs.readFile(`${som}.tempos.json`, "utf8").catch(() => "[]")).replace(/\s+/g, " ")}`);
 }
 
 if (falas) {
