@@ -65,7 +65,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; desenhos?: Desenhos } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; desenhos?: Desenhos; /** Título, abertura da descrição, tags e capa que o vídeo já tem. */ metadados?: Metadados } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -535,8 +535,8 @@ export async function produzirVideo(
   }
 
   progresso("Título, descrição e capa", 92);
-  const m = await gerarMetadados(t, p.llm, roteiro, duracoes);
-  custos.push(m.custo);
+  const m = await gerarMetadados(t, p.llm, roteiro, duracoes, opcoes.metadados);
+  if (m.custo) custos.push(m.custo);
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
   const creditos = [...new Set([...(desenhos?.creditos ?? []), ...(await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => ""))))].filter(Boolean))];
   m.metadados.descricao = caberDescricao(comCreditos(m.metadados.descricao, creditos));

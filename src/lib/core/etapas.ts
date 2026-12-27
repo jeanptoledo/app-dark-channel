@@ -786,7 +786,8 @@ export function capitulosComTempo(roteiro: Roteiro, duracoes: number[]) {
   return lista;
 }
 
-export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[]): Promise<{ metadados: Metadados; custo: Custo }> {
+/** prontos: textos que o vídeo já tem (remontagem); com eles, só capítulos e fontes são refeitos e a IA não é chamada. */
+export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[], prontos?: Metadados): Promise<{ metadados: Metadados; custo?: Custo }> {
   const capitulos = capitulosComTempo(roteiro, duracoes);
   // O YouTube só mostra capítulos com pelo menos 3 marcas, a primeira em 0:00 e cada uma com 10 s ou mais.
   const capitulosValidos = capitulos.length >= 3 && capitulos.every((c, i) => i === 0 || c.inicio - capitulos[i - 1].inicio >= 10);
@@ -821,7 +822,7 @@ Tags: 8 a 15, específicas do caso.
 
 Roteiro:
 ${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
-  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
+  const { dados, custo } = prontos ? { dados: prontos, custo: undefined } : await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
   const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
   const descricao = [dados.descricao.trim(), blocoCapitulos, fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
   const tags = [...new Set([...dados.tags, ...t.seo.tags_fixas])].slice(0, 30);

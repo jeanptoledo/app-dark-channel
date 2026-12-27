@@ -22,6 +22,7 @@ import { lerCuradoria } from "../src/lib/core/curadoria";
 import { lerDesenhos, moverCenas } from "../src/lib/core/desenhos";
 import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
+import { MetadadosSchema } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
@@ -333,7 +334,10 @@ async function tarefaProducao(t: Tarefa) {
       console.warn("  plano de abertura e revelação falhou (segue o roteiro):", e instanceof Error ? e.message.slice(0, 200) : e);
     }
   }
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
+  // Remontagem: os textos que o vídeo já tem são os que valem, então a IA não é chamada para escrevê-los de novo.
+  const textos = MetadadosSchema.safeParse(antigos), corte = textos.success ? textos.data.descricao.indexOf("\n\nCapítulos:\n") : -1;
+  const metadadosProntos = soAnimacoes && textos.success && corte > 0 ? { ...textos.data, descricao: textos.data.descricao.slice(0, corte) } : undefined;
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
