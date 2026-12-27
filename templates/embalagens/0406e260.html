@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../desenhos/comum/misto.js"></script><script src="../desenhos/0406e260/rio.js"></script><script>
+// Fundo da capa: a foto real de Roosevelt e Rondon (Kermit Roosevelt, 1914), sem mexer nos rostos, com um mapa em branco ao lado.
+const I=imagens({du:'../desenhos/0406e260/dupla.webp'});
+window.quadro=()=>{inicio();c.imageSmoothingQuality='high';c.fillStyle='#0F1512';c.fillRect(0,0,L,A);const w=1180,sw=1000;
+ c.filter='brightness(1.12) contrast(1.12)';c.drawImage(I.du,235,170,sw,sw*1080/w,0,0,w,1080);c.filter='none';tinge('#E8C98A',.55);
+ const g=c.createLinearGradient(w-300,0,w+2,0);g.addColorStop(0,'rgba(15,21,18,0)');g.addColorStop(1,'#0F1512');c.fillStyle=g;c.fillRect(w-300,0,304,A);c.fillStyle='#0F1512';c.fillRect(w,0,L-w,A)};
+</script>
