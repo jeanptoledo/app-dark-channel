@@ -13,6 +13,10 @@
       "html": "cena-19.html",
       "cenas": 1
     },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
     "23": {
       "html": "cena-23.html",
       "cenas": 1
@@ -21,8 +25,16 @@
       "html": "cena-24.html",
       "cenas": 1
     },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    },
     "40": {
       "html": "cena-40.html",
+      "cenas": 1
+    },
+    "48": {
+      "html": "cena-48.html",
       "cenas": 1
     },
     "52": {

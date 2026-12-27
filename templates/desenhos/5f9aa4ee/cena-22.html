@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cobra.js"></script><script>
+// As outras versões: o trem que parecia cobra soltando fumaça e a jiboia dos camelôs; no fim, ninguém sabe.
+const S=window.SEGUNDOS||12;fonte();
+window.quadro=t=>{inicio();const u=t/S,v=suave(.4,.5,u),f=ss(.78,.86,u);
+ if(v<1){c.save();c.translate(-1920*v,0);const g=c.createLinearGradient(0,0,0,900);g.addColorStop(0,'#1C2530');g.addColorStop(.7,'#6A5038');g.addColorStop(1,'#A06A38');c.fillStyle=g;c.fillRect(0,0,L,A);c.fillStyle='#1E1F1A';c.beginPath();c.moveTo(0,1100);for(let x=0;x<=1920;x+=16)c.lineTo(x,650+50*Math.sin(x*.004+1)+18*Math.sin(x*.011));c.lineTo(1920,1100);c.fill();c.fillStyle='#0E0D0B';c.fillRect(0,850,L,240);c.fillStyle='#A88445';c.fillRect(0,850,L,6);trem(lig(1150,330,Math.min(1,u/.5)),846,1.12,t);topo(.6,300);escrita('um trem?',90,190,96,CLARO,ss(.14,.2,u));c.restore()}
+ if(v>0){c.save();c.translate(1920*(1-v),0);palco('#5A4426','#130D07',1180,450);
+  // a barraca do camelô, com toldo listrado e a cobra na caixa
+  for(let k=0;k<9;k++){c.fillStyle=k%2?'#E2D3AC':'#8E3325';c.beginPath();c.moveTo(760+k*100,70);c.lineTo(860+k*100,70);c.lineTo(870+k*104,200);c.arc(818+k*104,200,52,0,PI);c.closePath();c.fill()}c.fillStyle='#3A2413';c.fillRect(775,200,20,690);c.fillRect(1672,200,20,690);cobra(1190,850,.72,t,{limpa:1});
+  c.fillStyle='#6B4524';c.strokeStyle='#1D1008';c.lineWidth=7;c.fillRect(860,800,680,110);c.strokeRect(860,800,680,110);c.beginPath();c.moveTo(860,838);c.lineTo(1540,838);c.moveTo(860,874);c.lineTo(1540,874);c.stroke();escrita('uma jiboia?',90,330,88,CLARO,ss(.52,.58,u)*(1-f));escrita('camelôs de São Paulo',90,415,44,'#FFD98A',ss(.56,.62,u)*(1-f),'left','DejaVu Serif','normal');c.restore()}
+ if(f>0){escurece(.78*f);escrita('Quem disse primeiro?',960,430,100,CLARO,f,'center');escrita('ninguém sabe',960,570,84,'#FFD98A',ss(.88,.94,u),'center')}
+ credito(t,'recriação',ss(.04,.09,u));baixo(.5,240);vinheta()};
+</script>

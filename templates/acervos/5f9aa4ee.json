@@ -19,6 +19,16 @@
           "cena": 52
         }
       ]
+    },
+    {
+      "nome": "cobra-tres",
+      "url": "arquivo:templates/acervos/img/cobra-tres.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 48
+        }
+      ]
     }
   ]
 }
