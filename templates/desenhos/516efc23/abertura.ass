@@ -10,10 +10,10 @@ Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.30,0:00:03.67,Padrao,,0,0,0,,10 de fevereiro de 1965.
-Dialogue: 0,0:00:04.05,0:00:06.46,Padrao,,0,0,0,,22h30, no Galeão.
-Dialogue: 0,0:00:06.46,0:00:07.91,Padrao,,0,0,0,,Os passageiros da Panair
-Dialogue: 0,0:00:07.91,0:00:09.58,Padrao,,0,0,0,,embarcam para a Europa.
+Dialogue: 0,0:00:00.25,0:00:04.05,Padrao,,0,0,0,,10 de fevereiro de 1965.
+Dialogue: 0,0:00:04.05,0:00:06.29,Padrao,,0,0,0,,22h30, no Galeão.
+Dialogue: 0,0:00:06.29,0:00:07.69,Padrao,,0,0,0,,Os passageiros da Panair
+Dialogue: 0,0:00:07.69,0:00:09.58,Padrao,,0,0,0,,embarcam para a Europa.
 Dialogue: 0,0:00:09.58,0:00:11.84,Padrao,,0,0,0,,Mas o avião não é da Panair.
 Dialogue: 0,0:00:12.49,0:00:14.07,Padrao,,0,0,0,,É um Boeing da Varig.
 Dialogue: 0,0:00:14.07,0:00:15.88,Padrao,,0,0,0,,Doze horas antes, o governo
