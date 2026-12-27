@@ -1,0 +1,24 @@
+{
+  "imagens": [
+    {
+      "nome": "rio-lobo",
+      "url": "arquivo:templates/acervos/img/rio-lobo.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "rio-rondon",
+      "url": "arquivo:templates/acervos/img/rio-rondon.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    }
+  ]
+}

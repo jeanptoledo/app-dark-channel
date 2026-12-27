@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="rio.js"></script><script>
+// Abertura do Rio da Dúvida: Roosevelt na canoa, a corredeira que leva as canoas, os dois chefes, os três palpites e a nascente.
+const I=imagens({ro:'roosevelt.webp',ca:'canoas.webp',du:'dupla.webp'});fonte();
+const CENAS=[
+{a:0,b:11.21,d(t){const p=suave(0,11.2,t);foto(I.ro,lig(1010,1090,p),lig(760,730,p),lig(1.03,1.5,p));tinge('#C9C39A',.3);tinge('#FFF6DA',.16,'soft-light');
+  c.save();c.globalCompositeOperation='multiply';const g=c.createRadialGradient(1010,500,300,1010,560,1200);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#6A746A');c.fillStyle=g;c.fillRect(0,0,L,A);c.restore();
+  chuva(t,260,.75);nevoa(t,860,.22,'200,212,200',6,30);topo(.75,380);const f=1-ss(5.4,5.9,t);escrita('abril de 1914',90,170,78,CLARO,ss(.4,1,t)*f);escrita('Amazônia',90,255,56,'#FFD98A',ss(2.8,3.4,t)*f,'left','DejaVu Serif','normal');escrita('perna infeccionada',90,170,66,CLARO,ss(7.3,7.8,t));escrita('febre',90,255,56,'#FFD98A',ss(9,9.5,t),'left','DejaVu Serif','normal');
+  credito(t,'Theodore Roosevelt na expedição, 1914',ss(.4,1,t));baixo(.65);vinheta();escurece(ss(10.85,11.2,t))}},
+{a:11.21,b:19.68,d(t){const u=t-11.21,q=ss(2.5,3.2,u);
+  if(q<1){const p=suave(0,3.2,u);foto(I.ca,lig(900,1050,p),lig(560,620,p),lig(1.06,1.25,p));tinge('#C9C39A',.4);chuva(t,120,.4);topo(.6,300);credito(t,'canoas da expedição, foto de 1914',ss(.2,.6,u))}
+  if(q>0){c.save();c.globalAlpha=q;c.fillStyle='#22302B';c.fillRect(0,0,L,A);const g=c.createLinearGradient(0,0,0,640);g.addColorStop(0,'#1A2420');g.addColorStop(1,'#5C6B5A');c.fillStyle=g;c.fillRect(0,0,L,680);margem(t,640);corredeira(t);c.restore();
+   if(q>.6){// cinco canoas descem; uma a uma, viram e somem
+    for(let k=0;k<4;k++){const s=2.7+k*.32,x=180+k*430+(u-2.6)*70,v=ss(s+.5,s+1.7,u),y=agua(x,t)+22+k%2*46;if(v<1){c.save();c.beginPath();c.rect(0,0,L,y+16);c.clip();c.translate(x,y+v*96);c.rotate(.12*Math.sin(t*2+k)+v*.75);canoa(0,0,250,0,0,'#0A0806',q);c.restore();c.save();c.globalCompositeOperation='screen';brilho(x,y,120,'#DCE8DE',.4*v*(1-v)*4);c.restore()}}
+    const cx=lig(330,1560,ss(3.9,8.4,u)*.5+(u-3.9)/9),cy=agua(cx,t)+34;chapeu(cx,cy,1.5,.12*Math.sin(t*2.2),ss(3.9,4.4,u));
+    c.save();c.lineCap='round';c.strokeStyle='#D9E6DC';for(let j=0;j<4;j++){c.globalAlpha=.5*ss(4,4.5,u);c.lineWidth=5;c.beginPath();c.moveTo(cx-130+j*70,cy+22+j%2*9);c.lineTo(cx-90+j*70,cy+20+j%2*9);c.stroke()}c.restore()}
+   chuva(t,170,.6*q);credito(t,'recriação',ss(3.2,3.6,u))}
+  escrita('dois homens',90,170,78,CLARO,ss(2.9,3.3,u));escrita('um se afogou',90,260,52,'#FFD98A',ss(3.9,4.3,u),'left','DejaVu Serif','normal');escrita('um foi morto por um companheiro',90,330,52,'#FFD98A',ss(5.1,5.6,u),'left','DejaVu Serif','normal');baixo(.6);vinheta();escurece(Math.max(1-ss(0,.3,u),ss(8.1,8.45,u)))}},
+{a:19.68,b:28.52,d(t){const u=t-19.68,q=ss(3.4,4.1,u);
+  if(q<1){const p=suave(.6,3.6,u);foto(I.du,lig(805,990,p),lig(560,520,p),lig(1.2,1.75,p));tinge('#E3CFA0',.45);const g=c.createLinearGradient(1160,0,1920,0);g.addColorStop(0,'rgba(14,12,8,0)');g.addColorStop(1,'rgba(14,12,8,.85)');c.fillStyle=g;c.fillRect(1160,0,760,A);escrita('coronel',1420,410,54,'#FFD98A',ss(1.8,2.2,u),'left','DejaVu Serif','normal');escrita('Rondon',1420,500,96,CLARO,ss(1.9,2.4,u));credito(t,'Roosevelt e Rondon, foto de Kermit, 1914',ss(.3,.7,u))}
+  if(q>0){c.save();c.globalAlpha=q;const P=proj(lig(-10.9,-10.1,suave(3.4,8.8,u)),-60.0,lig(200,176,suave(3.4,8.8,u)),960,500);papelMapa(P);const R=linha(RIOS.duv,P),g=suave(3.8,5.6,u)*.3;const z=R[0];risca(R,g,'#24485A',13);c.fillStyle='#8E3325';c.beginPath();c.arc(z[0],z[1],15,0,7);c.fill();const r2=R.slice(Math.floor((R.length-1)*.3));const f=risca(r2,suave(5.4,6.8,u)*.34,'#24485A',12,1,1);const k=R[Math.floor((R.length-1)*.55)];escrita('?',k[0]+10,k[1]+40,230,'#8E3325',ss(6.2,6.7,u)*(.86+.14*Math.sin(t*3)),'center');escrita('nascente',z[0]+40,z[1]+14,44,TINTA,ss(4,4.5,u)*q);
+   mao('Rio da Dúvida',P([-10,-59.8])[0],P([-10.75,-59.8])[1],104,'#24180F',6.4,7.8,u);c.restore();credito(t,'esquema',ss(4.2,4.6,u))}
+  baixo(.55);vinheta();escurece(Math.max(1-ss(0,.3,u),ss(8.45,8.82,u)))}},
+{a:28.52,b:33.81,d(t){const u=t-28.52,p=suave(0,5.3,u);const g=c.createRadialGradient(960,480,80,960,540,1200);g.addColorStop(0,'#22332D');g.addColorStop(1,'#070B0A');c.fillStyle=g;c.fillRect(0,0,L,A);const P=proj(lig(-10.4,-9.7,p),-60.2,lig(225,176,p),960,560);
+  const R=linha(RIOS.duv,P),b=Math.floor((R.length-1)*2/12);c.save();c.globalCompositeOperation='screen';luz(R.slice(0,b+1),ss(0,.9,u),1,4,'#BFE0EE');c.restore();
+  ['jip','mad','tap'].forEach((n,k)=>{const Q=linha(PALP[n],P);const f=risca(Q,suave(.8+k*.15,3.1+k*.15,u)*(n==='mad'?.62:1),'#FFD98A',11,.95,1);if(f&&u<3.6)brilho(f[0],f[1],80,'#FFD98A',.8);if(f&&u>=2.6)escrita('?',f[0]+(k-1)*70,f[1]-20,150,'#FFD98A',ss(2.6,3.1,u)*(.84+.16*Math.sin(t*3+k)),'center')});
+  // quatro lanternas; algumas se apagam: quem sai vivo?
+  poeira(t,'#CFE3D8',26,.35);credito(t,'esquema dos três palpites',ss(.4,.8,u));baixo(.5);vinheta();escurece(Math.max(1-ss(0,.3,u),ss(4.85,5.27,u)))}},
+{a:33.81,b:99,d(t){const u=t-33.81,p=suave(0,10.8,u),P=proj(lig(-11.2,-10.6,p),lig(-61.3,-61.6,p),lig(230,205,p),1000,500);papelMapa(P);const R=linha(RIOS.duv,P),z=R[0];
+  risca(R,suave(2.4,8.2,u)*.27,'#24485A',14);const k=R[Math.floor((R.length-1)*.27)];if(u>2)pino(z,t,ss(2,2.5,u));
+  if(u>8){c.save();c.globalAlpha=ss(8.2,8.8,u);c.strokeStyle='#8E3325';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(k[0]-46,k[1]-26);c.lineTo(k[0]+46,k[1]-26);c.stroke();c.restore();escrita('fim desconhecido',k[0]+70,k[1]-12,46,'#8E3325',ss(8.4,9,u))}
+  escrita('nascente',z[0]+50,z[1]+16,50,TINTA,ss(2.6,3.1,u));escrita('fora de todos os mapas',z[0]+50,z[1]+78,38,TINTA,ss(5.4,5.9,u),'left','DejaVu Serif','normal');
+  c.save();c.beginPath();c.rect(0,0,L,A);c.clip();const h=640,wd=430,x=370,y=555;c.translate(x,y);c.rotate(-.02);c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=50;c.shadowOffsetY=18;c.fillStyle='#EDE6D3';c.fillRect(-wd/2-20,-h/2-20,wd+40,h+40);c.restore();c.drawImage(I.du,600,210,660,660*h/wd,-wd/2,-h/2,wd,h);c.restore();
+  topo(.8,230);capitulo('Um rio fora dos mapas',u);credito(t,'Cândido Rondon, foto de 1914',ss(.3,.8,u));escrita('1909',960,330,120,'#8E3325',ss(.4,.9,u)*(1-ss(9.9,10,u)*0),'center');baixo(.5);vinheta();escurece(1-ss(0,.35,u))}}];
+window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
+// pino do mapa
+function pino(p,t,a,cor='#8E3325'){if(a<=0)return;c.save();c.globalAlpha=a;c.strokeStyle=cor;c.lineWidth=8;c.beginPath();c.arc(p[0],p[1],24+4*Math.sin(t*3),0,7);c.stroke();c.fillStyle=cor;c.beginPath();c.arc(p[0],p[1],9,0,7);c.fill();c.restore()}
+</script>
