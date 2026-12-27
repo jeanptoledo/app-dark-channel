@@ -3,6 +3,7 @@
  * tempo de cada palavra da introdução. Só lê; não muda nada no vídeo. Sai no log em base64 (linhas "ARQ nome base64").
  * Com um arquivo de templates/amostras/, também grava as falas dele com a voz do canal (gasta crédito de voz) e manda o
  * desenho sob medida da abertura e a narração da 1ª cena, sem guardar nada no banco.
+ * Com segundos = 0, em vez do começo manda só o som do vídeo inteiro (som-0.mp3) e o dos Shorts (som-1.mp3 em diante).
  * Uso: npx tsx scripts/amostra-abertura.ts 14dec2c7 40 2,14,40 [abertura-tupi]   (id, segundos do começo, cenas a partir de 1)
  */
 import { execFileSync } from "node:child_process";
@@ -23,7 +24,15 @@ const ff = (...a: string[]) => execFileSync("ffmpeg", ["-y", "-loglevel", "error
 const enviar = async (nome: string, f: string) => {
   for (const parte of (await fs.readFile(f)).toString("base64").match(/.{1,4000}/g) ?? []) console.log(`ARQ ${nome} ${parte}`);
 };
-if (blob) {
+if (seg === "0") {
+  for (const n of [0, 1, 2, 3, 4]) {
+    const { data } = await db.storage.from("previas").download(`${v.canal_id}/${v.id}${n ? `-short-${n}` : ""}.mp4`);
+    if (!data) { console.log(`SEM SOM ${n}`); continue; }
+    await fs.writeFile("/tmp/som.mp4", Buffer.from(await data.arrayBuffer()));
+    ff("-i", "/tmp/som.mp4", "-vn", "-ac", "1", "-ar", "22050", "-b:a", "48k", "/tmp/som.mp3");
+    await enviar(`som-${n}.mp3`, "/tmp/som.mp3");
+  }
+} else if (blob) {
   await fs.writeFile("/tmp/previa.mp4", Buffer.from(await blob.arrayBuffer()));
   ff("-i", "/tmp/previa.mp4", "-t", seg, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "/tmp/comeco.mp4");
   await enviar("comeco.mp4", "/tmp/comeco.mp4");
