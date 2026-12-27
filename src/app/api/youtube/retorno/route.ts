@@ -20,6 +20,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.redirect(new URL(`/painel/canais?youtube=canal-errado&nome=${encodeURIComponent(yt.nome)}`, req.url));
     }
     await db.from("canais_segredos").upsert({ canal_id: canalId, youtube_refresh_token: refreshToken, atualizado_em: new Date().toISOString() });
+    // Envios que esperavam a reconexão voltam para a fila já.
+    await db.from("tarefas").update({ executar_apos: new Date().toISOString() }).eq("canal_id", canalId).eq("tipo", "publicar").eq("status", "pendente").ilike("erro", "Google OAuth%");
     await db.from("canais").update({ youtube_canal_id: yt.id, youtube_canal_nome: yt.nome }).eq("id", canalId);
     return voltar("ok");
   } catch (e) {

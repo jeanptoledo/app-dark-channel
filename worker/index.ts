@@ -791,6 +791,18 @@ async function executar(t: Tarefa) {
       await avisar("Acabou o crédito da API da Anthropic (Claude). Recarregue em console.anthropic.com > Billing; o app continua sozinho em até 1 hora.");
       return;
     }
+    if (/Google OAuth:.*(expired|revoked|invalid_grant)/i.test(msg)) {
+      // A conexão com o YouTube venceu (a cada 7 dias, com o app do Google em modo de teste): espera a reconexão sem gastar tentativa.
+      await db
+        .from("tarefas")
+        .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: new Date(Date.now() + 1800_000).toISOString(), atualizado_em: new Date().toISOString() })
+        .eq("id", t.id);
+      if (t.video_id) {
+        await db.from("videos").update({ progresso: { etapa: "Vídeo pronto, aguardando: a conexão com o YouTube venceu. Toque em Reconectar YouTube, em Canais", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
+      }
+      await avisar("A conexão do app com o YouTube venceu. Abra Painel > Canais > Reconectar YouTube; o envio continua sozinho depois.", [[{ texto: "Abrir Canais", url: linkPainel("/painel/canais") }]]);
+      return;
+    }
     if (/uploadLimitExceeded|exceeded the number of videos/i.test(msg)) {
       // Limite diário de envios do canal no YouTube: o vídeo está pronto; tenta de novo quando a leva de envios mais antiga
       // completar 24 h (ideia do Jean, confere com as recusas de 22 a 24/12), sem gastar tentativa.
