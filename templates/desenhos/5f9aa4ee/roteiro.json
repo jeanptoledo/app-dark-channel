@@ -1,0 +1,120 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Setembro de 1944. Perto de Massarosa, na Itália, um soldado brasileiro carrega um canhão. Na granada, alguém escreveu à mão: a cobra está fumando."
+    },
+    "2": {
+      "narracao": "Pouco antes, no Brasil, se dizia que era mais fácil uma cobra fumar do que o país entrar na guerra."
+    },
+    "3": {
+      "narracao": "Só que navios brasileiros foram afundados. Mais de 600 pessoas morreram em poucos dias. E o Brasil mandou cerca de 25 mil homens para a Itália."
+    },
+    "4": {
+      "narracao": "Como uma piada de descrença foi parar no ombro desses soldados?"
+    },
+    "5": {
+      "narracao": "Em 1939, a guerra começa na Europa, e Getúlio Vargas evita escolher lado. Até ali, o Brasil era o maior comprador não europeu de produtos alemães."
+    },
+    "9": {
+      "narracao": "Em julho, Hitler aprova um plano para atacar navios dentro dos portos brasileiros. Depois desiste, com receio de levar o continente inteiro à guerra. Mas a restrição de atacar navios do Brasil já tinha caído."
+    },
+    "10": {
+      "narracao": "Na noite de quinze de agosto, o Baependy é torpedeado, depois de sair de Salvador. Duzentos e quinze passageiros e cinquenta e cinco tripulantes morrem.",
+      "animacao": {
+        "tipo": "mapa",
+        "fonte": "",
+        "pontos": [
+          {
+            "ano": "saída",
+            "lat": -12.97,
+            "lon": -38.51,
+            "nome": "Salvador"
+          },
+          {
+            "ano": "15 ago 1942",
+            "lat": -11.6,
+            "lon": -37.1,
+            "nome": "Litoral de Sergipe"
+          }
+        ],
+        "titulo": "O U-507 no litoral, agosto de 1942",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "",
+        "cenas_seguidas": 2
+      }
+    },
+    "11": {
+      "narracao": "Na mesma noite, o Araraquara. Na madrugada, o Aníbal Benévolo. No dia dezessete, o Itagiba e o Arará. Entre a noite do dia quinze e o dia dezessete, o U-507 afundou cinco navios. Mais de seiscentas pessoas morreram."
+    },
+    "19": {
+      "narracao": "Esse ceticismo virou a piada do começo deste vídeo. Durante muito tempo, ela foi atribuída a Hitler. Um historiador da FEB trata isso como anedota."
+    },
+    "22": {
+      "narracao": "Há outras versões. Uma fala de um trem que parecia uma cobra soltando fumaça. Outra, de camelôs de São Paulo que usavam uma jiboia para atrair o público. Quem disse primeiro, ninguém sabe."
+    },
+    "23": {
+      "narracao": "O primeiro distintivo da FEB nem tinha cobra: era um escudo verde com a palavra Brasil. A cobra com o cachimbo só chegou ao braço dos soldados na Itália, no início de mil novecentos e quarenta e cinco."
+    },
+    "24": {
+      "narracao": "O sargento Ewaldo Meyer é apontado como autor do desenho. Antes disso, a frase já aparecia escrita nas granadas. E os soldados viraram os Cobras Fumantes."
+    },
+    "25": {
+      "narracao": "Mas, para a cobra chegar ao ombro, a tropa precisava primeiro chegar à Itália."
+    },
+    "29": {
+      "narracao": "A FEB não separava soldados por cor. O Exército americano tinha unidades segregadas, como a nonagésima segunda divisão. Mas havia racismo: há relato de um general que mandou tirar negros de um desfile, e de oficiais que ignoraram a ordem."
+    },
+    "44": {
+      "narracao": "Perto do fim, em Collecchio e Fornovo di Taro, a FEB cerca as tropas inimigas. Depois de combates, rendem-se a centésima quadragésima oitava divisão alemã, do general Otto Fretter-Pico, restos da nonagésima e tropas italianas fascistas."
+    },
+    "47": {
+      "narracao": "Só da FEB, na Itália, as fontes contam entre quatrocentos e cinquenta e quatro e quatrocentos e sessenta e três mortos. O número maior soma Exército, Marinha e Aeronáutica."
+    },
+    "51": {
+      "narracao": "Segundo a lenda, três soldados cercados em Montese recusaram a rendição e lutaram até a última bala. Os alemães os teriam enterrado como heróis."
+    },
+    "52": {
+      "narracao": "Os três existiram e morreram na guerra. Mas os documentos contam outra coisa: cada um morreu de um jeito, e um deles, fora de Montese. Os alemães enterraram outros três brasileiros com homenagem, em janeiro de mil novecentos e quarenta e cinco."
+    }
+  },
+  "shorts": {
+    "1": [
+      1,
+      4
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Artilharia expedicionária (Memorial da FEB)",
+      "url": "https://memorialdafeb.com/2024/07/12/artilharia-expedicionaria/"
+    },
+    {
+      "titulo": "A cobra vai fumar: origem da expressão, com Cesar Campiani Maximiano (Terra)",
+      "url": "https://www.terra.com.br/noticias/expressao-a-cobra-vai-fumar-se-popularizou-apos-ser-adotada-pelo-exercito-na-segunda-guerra,a20102a8734bb654cfdf77efea8cfe32sofoocia.html"
+    },
+    {
+      "titulo": "Por quem a cobra fumou (Pesquisa Fapesp)",
+      "url": "https://revistapesquisa.fapesp.br/por-quem-a-cobra-fumou/"
+    },
+    {
+      "titulo": "Veteranos da FEB (Agência Senado)",
+      "url": "https://www12.senado.leg.br/noticias/especiais/arquivo-s/veteranos-da-feb-viveram-anos-de-abandono-apos-vitoria-em-monte-castelo"
+    },
+    {
+      "titulo": "U-507 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/U-507"
+    },
+    {
+      "titulo": "Montese: a história dos três soldados pode não ser verdadeira (Jornalismo de Guerra)",
+      "url": "https://jornalismodeguerra.wordpress.com/2020/09/25/montese-historia-de-brasileiros-que-teriam-lutado-ate-morrer-pode-nao-ser-verdadeira/"
+    }
+  ]
+}

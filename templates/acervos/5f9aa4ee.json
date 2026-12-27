@@ -1,0 +1,24 @@
+{
+  "imagens": [
+    {
+      "nome": "cobra-montese",
+      "url": "arquivo:templates/acervos/img/cobra-montese.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "cobra-fichas",
+      "url": "arquivo:templates/acervos/img/cobra-fichas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 52
+        }
+      ]
+    }
+  ]
+}

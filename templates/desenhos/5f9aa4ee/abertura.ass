@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.77,Padrao,,0,0,0,,Setembro de 1944.
+Dialogue: 0,0:00:03.77,0:00:05.78,Padrao,,0,0,0,,Perto de Massarosa, na Itália,
+Dialogue: 0,0:00:05.78,0:00:07.01,Padrao,,0,0,0,,um soldado brasileiro
+Dialogue: 0,0:00:07.01,0:00:08.44,Padrao,,0,0,0,,carrega um canhão.
+Dialogue: 0,0:00:08.44,0:00:10.98,Padrao,,0,0,0,,Na granada, alguém escreveu à mão:
+Dialogue: 0,0:00:10.98,0:00:12.81,Padrao,,0,0,0,,a cobra está fumando.
+Dialogue: 0,0:00:13.41,0:00:15.60,Padrao,,0,0,0,,Pouco antes, no Brasil, se dizia
+Dialogue: 0,0:00:15.60,0:00:17.57,Padrao,,0,0,0,,que era mais fácil uma cobra fumar
+Dialogue: 0,0:00:17.57,0:00:19.70,Padrao,,0,0,0,,do que o país entrar na guerra.
+Dialogue: 0,0:00:20.20,0:00:21.74,Padrao,,0,0,0,,Só que navios brasileiros
+Dialogue: 0,0:00:21.74,0:00:23.02,Padrao,,0,0,0,,foram afundados.
+Dialogue: 0,0:00:23.02,0:00:25.20,Padrao,,0,0,0,,Mais de 600 pessoas morreram
+Dialogue: 0,0:00:25.20,0:00:26.48,Padrao,,0,0,0,,em poucos dias.
+Dialogue: 0,0:00:26.48,0:00:27.46,Padrao,,0,0,0,,E o Brasil mandou
+Dialogue: 0,0:00:27.46,0:00:29.43,Padrao,,0,0,0,,cerca de 25 mil homens
+Dialogue: 0,0:00:29.43,0:00:30.72,Padrao,,0,0,0,,para a Itália.
+Dialogue: 0,0:00:31.32,0:00:33.05,Padrao,,0,0,0,,Como uma piada de descrença
+Dialogue: 0,0:00:33.05,0:00:35.24,Padrao,,0,0,0,,foi parar no ombro desses soldados?
+Dialogue: 0,0:00:36.84,0:00:39.19,Padrao,,0,0,0,,Em 1939,
+Dialogue: 0,0:00:39.19,0:00:40.99,Padrao,,0,0,0,,a guerra começa na Europa,
+Dialogue: 0,0:00:40.99,0:00:43.84,Padrao,,0,0,0,,e Getúlio Vargas evita escolher lado.
+Dialogue: 0,0:00:43.84,0:00:45.55,Padrao,,0,0,0,,Até ali, o Brasil era
+Dialogue: 0,0:00:45.55,0:00:47.54,Padrao,,0,0,0,,o maior comprador não europeu
+Dialogue: 0,0:00:47.54,0:00:49.21,Padrao,,0,0,0,,de produtos alemães.
