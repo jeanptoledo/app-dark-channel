@@ -38,7 +38,8 @@
       "ano": "1570"
     },
     "19": {
-      "narracao": "foto 02. A vila antiga se apaga num mapa desenhado, e a nova se acende à beira do Ivaí."
+      "narracao": "Por volta de mil quinhentos e oitenta e nove, uma epidemia de varíola matou muitos indígenas e espanhóis. A vila mudou de lugar, para a beira do rio Ivaí.",
+      "ano": "1589"
     },
     "29": {
       "narracao": "Dezembro de mil seiscentos e trinta e um. A fuga começa no rio Paranapanema, no norte do atual Paraná.",
@@ -61,12 +62,14 @@
       "capitulo": "A fuga pelos rios"
     },
     "33": {
-      "narracao": "foto 04, Sete Quedas em 1982. A água corre, e canoas vazias desenhadas somem na espuma. Legenda: \"Sete Quedas em 1982. Hoje estão sob o lago de Itaipu\".",
-      "capitulo": "A fuga pelos rios"
+      "narracao": "Depois veio uma barreira maior: o Salto das Sete Quedas. Umas trezentas canoas foram soltas na correnteza, e a água as despedaçou.",
+      "capitulo": "A fuga pelos rios",
+      "ano": "1631"
     },
     "34": {
-      "narracao": "mapa desenhado da rota: Paranapanema, Paraná, Sete Quedas, atual Argentina. Fecha na foto 06, San Ignacio Miní.",
-      "capitulo": "A fuga pelos rios"
+      "narracao": "O resto do caminho começou a pé, contornando as quedas. Dos doze mil, cerca de quatro mil chegaram à atual Argentina e ergueram de novo Loreto e San Ignacio.",
+      "capitulo": "A fuga pelos rios",
+      "ano": "1632"
     },
     "35": {
       "narracao": "Sem os indígenas e sem os jesuítas, as cidades espanholas ficaram expostas. Em mil seiscentos e trinta e dois, uma bandeira paulista cercou Vila Rica por três meses.",
@@ -84,8 +87,9 @@
       "capitulo": "A fuga pelos rios"
     },
     "38": {
-      "narracao": "uma fila de luzes cruza o rio Paraná à noite, com o crucifixo à frente, em silhueta pequena.",
-      "capitulo": "A fuga pelos rios"
+      "narracao": "Um relato de mil seiscentos e sessenta e quatro conta como os demais saíram: o bispo Cristóbal de Aresti ia junto, com um crucifixo nas mãos.",
+      "capitulo": "A fuga pelos rios",
+      "ano": "1632"
     },
     "39": {
       "narracao": "Eles cruzaram o rio Paraná e refizeram a vila mais a oeste. Ela mudou de lugar tantas vezes que ganhou o apelido de \"Andariega\".",
@@ -122,8 +126,9 @@
       "capitulo": "O sítio perdido"
     },
     "47": {
-      "narracao": "foto 07. Zoom até as palavras \"Ciudad Real de Guayra\" e \"Tambo\", que se acendem.",
-      "capitulo": "O sítio perdido"
+      "narracao": "Ali há ruínas de taipa, e por perto só se achou ferro, nada de ouro. O lugar ficou conhecido como Tambo das Minas de Ferro. Um mapa de mil setecentos e cinquenta e seis já traz o nome Tambo naquela região.",
+      "capitulo": "O sítio perdido",
+      "ano": "1756"
     },
     "48": {
       "narracao": "Nem todos concordam. O arqueólogo Igor Chmyz sugeriu outro ponto, perto de Doutor Camargo.",
