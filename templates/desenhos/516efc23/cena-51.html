@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="panair.js"></script><script>
+// 1965, arredores de Paris: a poltrona vazia, o chapéu e a mala junto da janela (recriação).
+const V=window.VERT,W=V?1080:1920,H=V?1920:1080,S=window.SEGUNDOS||11;fonte();
+window.quadro=t=>{inicio();const u=V?.6:t/S;c.fillStyle='#120E0C';c.fillRect(0,0,W,H);const x=V?540:1040,b=V?1290:900,z=lig(1,1.07,suave(0,1,u));c.save();c.translate(x,b-300);c.scale(z,z);c.translate(-x,-b+300);
+ // janela
+ const jw=V?760:900,jh=V?700:690,jx=x-jw/2,jy=b-(V?760:760);c.save();c.beginPath();c.rect(jx,jy,jw,jh);c.clip();const g=c.createLinearGradient(0,jy,0,jy+jh);g.addColorStop(0,'#1D2C48');g.addColorStop(.65,'#6B6A7C');g.addColorStop(1,'#D09A6A');c.fillStyle=g;c.fillRect(jx,jy,jw,jh);
+ const hy=jy+jh*.86;c.fillStyle='#39405A';const tx=x+jw*.2;c.beginPath();c.moveTo(tx-62,hy);c.quadraticCurveTo(tx-16,hy-120,tx-5,hy-330);c.lineTo(tx+5,hy-330);c.quadraticCurveTo(tx+16,hy-120,tx+62,hy);c.lineTo(tx+36,hy);c.quadraticCurveTo(tx,hy-70,tx-36,hy);c.closePath();c.fill();c.fillRect(tx-30,hy-112,60,9);c.fillRect(tx-14,hy-206,28,7);
+ c.fillStyle='#262C40';for(let k=0;k<16;k++){const h=50+80*caso(k+4),X=jx+k*jw/15-20;c.fillRect(X,hy-h+30,jw/15+4,h+200);c.fillRect(X+14,hy-h+6,9,30)}for(let k=0;k<26;k++){const X=jx+caso(k)*jw,Y=hy+10+caso(k+20)*70;c.fillStyle=`rgba(255,206,128,${.4+.5*caso(k+9)*(.7+.3*Math.sin(t*1.5+k))})`;c.fillRect(X,Y,7,10)}
+ c.strokeStyle='#C9D2DC';for(let k=0;k<90;k++){const X=jx+caso(k+50)*jw,Y=jy+((caso(k+90)*jh+t*(420+200*caso(k)))%jh);c.globalAlpha=.1+.2*caso(k+3);c.lineWidth=1.5;c.beginPath();c.moveTo(X,Y);c.lineTo(X-4,Y+26);c.stroke()}c.restore();
+ c.strokeStyle='#2B1D13';c.lineWidth=26;c.strokeRect(jx,jy,jw,jh);c.lineWidth=14;c.beginPath();c.moveTo(x,jy);c.lineTo(x,jy+jh);c.moveTo(jx,jy+jh*.4);c.lineTo(jx+jw,jy+jh*.4);c.stroke();
+ c.fillStyle='#1B130E';c.fillRect(-200,b-50,W+400,H);c.save();c.globalCompositeOperation='screen';c.scale(1,.25);brilho(x,(b+10)*4,620,'#D09A6A',.3);c.restore();
+ // poltrona
+ const px=x-jw*.2;c.fillStyle='#0A0705';c.beginPath();c.moveTo(px-150,b+40);c.lineTo(px-168,b-150);c.quadraticCurveTo(px-160,b-196,px-112,b-186);c.lineTo(px-118,b-330);c.quadraticCurveTo(px,b-400,px+118,b-330);c.lineTo(px+112,b-186);c.quadraticCurveTo(px+160,b-196,px+168,b-150);c.lineTo(px+150,b+40);c.closePath();c.fill();c.strokeStyle='rgba(224,164,108,.55)';c.lineWidth=4;c.beginPath();c.moveTo(px-118,b-330);c.quadraticCurveTo(px,b-400,px+118,b-330);c.stroke();c.beginPath();c.moveTo(px-112,b-140);c.quadraticCurveTo(px,b-160,px+112,b-140);c.stroke();
+ // chapéu na poltrona e mala no chão
+ c.fillStyle='#3A2A1B';c.beginPath();c.ellipse(px,b-152,74,14,0,0,7);c.fill();c.beginPath();c.moveTo(px-42,b-156);c.quadraticCurveTo(px-40,b-214,px-8,b-206);c.quadraticCurveTo(px+38,b-216,px+42,b-156);c.fill();c.fillStyle='#120B06';c.fillRect(px-42,b-172,84,14);
+ const mx=x+jw*.24;c.fillStyle='#5A3A20';c.beginPath();c.roundRect(mx-112,b-126,224,160,14);c.fill();c.strokeStyle='#1A0F07';c.lineWidth=5;c.stroke();c.fillStyle='#2B1A0D';c.fillRect(mx-78,b-126,18,160);c.fillRect(mx+60,b-126,18,160);c.lineWidth=11;c.beginPath();c.arc(mx,b-128,34,PI,0);c.stroke();c.restore();
+ if(!V){topo(.55,260);escrita('1965',90,170,96,CLARO,ss(.36,.42,u));escrita('arredores de Paris',90,244,50,'#FFE7B0',ss(.56,.62,u),'left','DejaVu Serif','normal');credito(t,'recriação',1);baixo(.6);vinheta()}};
+</script>

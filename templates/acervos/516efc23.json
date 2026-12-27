@@ -1,12 +1,42 @@
 {
   "imagens": [
     {
-      "nome": "panair-moedas",
-      "url": "arquivo:templates/acervos/img/panair-moedas.jpg",
+      "nome": "panair-moedas-2",
+      "url": "arquivo:templates/acervos/img/panair-moedas-2.jpg",
       "credito": "",
       "usos": [
         {
           "cena": 46
+        }
+      ]
+    },
+    {
+      "nome": "panair-placas",
+      "url": "arquivo:templates/acervos/img/panair-placas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 47
+        }
+      ]
+    },
+    {
+      "nome": "panair-paris",
+      "url": "arquivo:templates/acervos/img/panair-paris.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 51
+        }
+      ]
+    },
+    {
+      "nome": "panair-acordo",
+      "url": "arquivo:templates/acervos/img/panair-acordo.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 52
         }
       ]
     }
