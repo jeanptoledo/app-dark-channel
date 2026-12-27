@@ -1,6 +1,36 @@
 {
   "imagens": [
     {
+      "nome": "rio-rondon-v",
+      "url": "arquivo:templates/acervos/img/rio-rondon-v.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "rio-palpites",
+      "url": "arquivo:templates/acervos/img/rio-palpites.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "rio-roosevelt",
+      "url": "arquivo:templates/acervos/img/rio-roosevelt.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
       "nome": "rio-lobo",
       "url": "arquivo:templates/acervos/img/rio-lobo.jpg",
       "credito": "",
@@ -11,12 +41,32 @@
       ]
     },
     {
-      "nome": "rio-rondon",
-      "url": "arquivo:templates/acervos/img/rio-rondon.jpg",
+      "nome": "rio-mata",
+      "url": "arquivo:templates/acervos/img/rio-mata.jpg",
       "credito": "",
       "usos": [
         {
-          "cena": 5
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "rio-expedicao",
+      "url": "arquivo:templates/acervos/img/rio-expedicao.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 43
+        }
+      ]
+    },
+    {
+      "nome": "rio-canoas",
+      "url": "arquivo:templates/acervos/img/rio-canoas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 44
         }
       ]
     }
