@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1080 height=1920></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="aleixo.js"></script><script>
+// Imagens em pé para os Shorts (saem em templates/acervos/img): 1 Potosí, 2 Huayna Capac, 3 a prata.
+const I=imagens({tr:'traco.webp',po:'poma.webp',lh:'lhama.webp'});
+const fundo=(a,b,x,y)=>{const g=c.createRadialGradient(x,y,100,540,960,1300);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,1080,1920)};
+window.quadro=n=>{inicio();c.imageSmoothingQuality='high';if(n==1){fundo('#33414A','#0B1013',540,700);c.save();c.translate(540,900);c.scale(1.12,1.12);c.translate(-1000,-640);c.globalAlpha=.9;c.drawImage(traco(I.tr,'#C4D5DD'),0,0);c.restore();c.save();c.globalCompositeOperation='screen';brilho(510,420,620,'#BFD8E4',.6);brilho(510,330,220,'#FFFFFF',.6);c.restore()}
+if(n==2){fundo('#EADCBB','#A98A5A',540,800);c.save();c.translate(540,960);c.scale(.76,.76);c.translate(-860,-1560);c.drawImage(traco(I.po,'#2A1A0E'),0,0);c.restore()}
+if(n==3){fundo('#3C454B','#090B0D',500,760);const m=c.createLinearGradient(0,1330,0,1920);m.addColorStop(0,'rgba(74,55,38,0)');m.addColorStop(.12,'rgba(74,55,38,.9)');m.addColorStop(1,'#120C08');c.fillStyle=m;c.fillRect(0,1330,1080,590);lhama(I.lh,450,1420,900,1,.6);[[800,1440,62],[900,1470,44],[720,1490,40],[840,1510,34]].forEach(([x,y,r],k)=>pepita(x,y-r*.5,r,k+1,1,1))}};fonte();
+</script>

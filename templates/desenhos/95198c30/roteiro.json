@@ -1,0 +1,127 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Por volta de 1524, um náufrago português deixa a costa de Santa Catarina e caminha para o oeste. Ele ouviu falar de uma montanha de prata."
+    },
+    "2": {
+      "narracao": "Meses depois, chega à fronteira do Império Inca, anos antes de Pizarro. E manda de volta uma prova: amostras de metal."
+    },
+    "3": {
+      "narracao": "Ele nunca voltou. Uma carta de 1528 conta que os homens que foram até lá morreram no caminho, por causa do que traziam."
+    },
+    "4": {
+      "narracao": "Que caminho levou Aleixo Garcia até os incas antes de Pizarro?"
+    },
+    "5": {
+      "narracao": "Tudo começa com um ataque e um naufrágio. No início do século dezesseis, a costa do Sul pertencia a povos indígenas."
+    },
+    "16": {
+      "narracao": "Foi ali que a montanha de prata entrou na vida dele. E, com ela, a história de um poderoso rei branco."
+    },
+    "18": {
+      "narracao": "Aleixo decidiu agir. Partiu com poucos companheiros europeus e um grupo de indígenas."
+    },
+    "19": {
+      "narracao": "No caminho, o grupo cresceu. Uma crônica fala em mais de dois mil indígenas. O destino era o Império Inca, o Tawantinsuyo."
+    },
+    "31": {
+      "narracao": "Isso bastaria para sustentar tantos homens por meses? Não encontramos registro que responda."
+    },
+    "38": {
+      "narracao": "Potosí era uma montanha de prata. Talvez a mesma das histórias que Aleixo ouvira em Santa Catarina. Isso é hipótese."
+    },
+    "40": {
+      "narracao": "Aleixo chegou a ver o grande inca? Não encontramos registro de um encontro."
+    },
+    "45": {
+      "narracao": "Ali, a expedição foi atacada. Por quem? As fontes discordam: os payaguás, guaranis ou os próprios aliados de Aleixo."
+    },
+    "48": {
+      "narracao": "E a prata? Uma parte chegou ao litoral. Antes de morrer, ele mandou mensageiros com amostras, e a carta de mil quinhentos e vinte e oito fala nelas."
+    },
+    "51": {
+      "narracao": "O cronista Ruy Díaz de Guzmán conheceu esse filho. E contou que ele tinha o nome do pai: Alejo García."
+    },
+    "53": {
+      "narracao": "Depois dele, em mil quinhentos e trinta e um, Martim Afonso de Sousa mandou oitenta homens para o interior, atrás de prata e ouro.",
+      "animacao": {
+        "tipo": "linha_do_tempo",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Quem seguiu para o interior depois de Aleixo",
+        "trecho": "",
+        "eventos": [
+          {
+            "ano": "1525",
+            "texto": "Aleixo morre no rio Paraguai"
+          },
+          {
+            "ano": "1531",
+            "texto": "Martim Afonso manda 80 homens ao interior"
+          },
+          {
+            "ano": "1541",
+            "texto": "Cabeza de Vaca percorre o caminho"
+          },
+          {
+            "ano": "1553",
+            "texto": "Ulrich Schmidl faz o percurso inverso"
+          }
+        ],
+        "destaque": "",
+        "cenas_seguidas": 3
+      }
+    },
+    "68": {
+      "narracao": "E o nome? Um dos registros mais antigos de Peabiru está na obra do jesuíta Pedro Lozano, no século dezoito.",
+      "animacao": {
+        "tipo": "ficha",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Pedro Lozano",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "jesuíta, citou o nome Peabiru no século 18",
+        "cenas_seguidas": 1
+      }
+    },
+    "71": {
+      "narracao": "Rosana Bond liga o caminho à lenda de Sumé, um ancestral que teria passado por ali. Em mil quinhentos e quarenta e nove, o padre Nóbrega já ouvia essa história, com pegadas marcadas na pedra."
+    }
+  },
+  "shorts": {
+    "1": [
+      1,
+      4
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Carta de Luis Ramírez, 1528 (edição de Juan Francisco Maura)",
+      "url": "https://parnaseo.uv.es/Lemir/Textos/Ramirez.pdf"
+    },
+    {
+      "titulo": "Ruy Díaz de Guzmán, Historia argentina, livro I, capítulo V",
+      "url": "https://www.cervantesvirtual.com/obra-visor/historia-argentina-del-descubrimiento-poblacion-y-conquista-de-las-provincias-del-rio-de-la-plata--0/html/ff57d7e8-82b1-11df-acc7-002185ce6064_13.html"
+    },
+    {
+      "titulo": "De Santa Catarina aos incas: 500 anos da saga de Peabiru (IHU/DW, 2024)",
+      "url": "https://www.ihu.unisinos.br/categorias/638407-de-santa-catarina-aos-incas-500-anos-da-saga-de-peabiru"
+    },
+    {
+      "titulo": "Pedro D. B. Brocco, revista Passagens, 2020 (Nóbrega e Sumé)",
+      "url": "https://www.redalyc.org/journal/3373/337363055009/337363055009.pdf"
+    },
+    {
+      "titulo": "Maria Cecília Guirado, 2000 (expedição de 1531)",
+      "url": "https://revistas.rcaap.pt/aham/article/download/46987/31704"
+    }
+  ]
+}
