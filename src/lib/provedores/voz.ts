@@ -12,7 +12,7 @@ export interface Voz {
 }
 
 /** Nomes que a voz lê com a sílaba errada, em qualquer canal. Só muda o que é falado: a legenda usa o texto do roteiro. */
-const PRONUNCIAS_GERAIS: Record<string, string> = { Varig: "Várig" };
+const PRONUNCIAS_GERAIS: Record<string, string> = { Varig: "Várig", Panair: "Panér" };
 
 /** Troca palavras pela grafia que a voz pronuncia certo (ex.: "Tiradentes" → "Tira-dentes"). */
 export function aplicarPronuncias(texto: string, pronuncias: Record<string, string>) {
