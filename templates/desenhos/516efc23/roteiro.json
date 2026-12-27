@@ -23,10 +23,12 @@
       "narracao": "Para medir a queda, é preciso ver a altura. Em outubro de 1929, nasceu no Rio a NYRBA do Brasil, do americano Ralph O'Neill, com hidroaviões. No ano seguinte, a Pan Am a comprou, e ela virou Panair do Brasil."
     },
     "10": {
-      "narracao": "Esse voo ligava o Rio à Europa. Em abril de mil novecentos e quarenta e seis, a Panair foi a primeira companhia estrangeira a pousar no aeroporto de Heathrow, em Londres. Era a única brasileira com concessão para a Europa."
+      "narracao": "Esse voo ligava o Rio à Europa. Em abril de mil novecentos e quarenta e seis, a Panair foi a primeira companhia estrangeira a pousar no aeroporto de Heathrow, em Londres. Era a única brasileira com concessão para a Europa.",
+      "ano": "1946"
     },
     "14": {
-      "narracao": "No Brasil, \"padrão Panair\" virou sinônimo de excelência. Seus jatos apareceram até no cinema. Era esse prestígio que estava prestes a desaparecer."
+      "narracao": "No Brasil, \"padrão Panair\" virou sinônimo de excelência. Seus jatos apareceram até no cinema. Era esse prestígio que estava prestes a desaparecer.",
+      "ano": ""
     },
     "25": {
       "narracao": "O que aconteceu nas horas antes daquele embarque?"
@@ -104,16 +106,20 @@
       "narracao": "Em julho, veio outro decreto-lei, o seiscentos e sessenta e nove. Ele proibia empresas de aviação de pedir concordata. A porta se fechou de novo."
     },
     "58": {
-      "narracao": "A falência, porém, só foi levantada em mil novecentos e noventa e cinco. Trinta anos depois."
+      "narracao": "A falência, porém, só foi levantada em mil novecentos e noventa e cinco. Trinta anos depois.",
+      "ano": "1995"
     },
     "59": {
-      "narracao": "Para isso, a Panair ainda pagou um valor à União. Ela voltou a existir, mas só no papel."
+      "narracao": "Para isso, a Panair ainda pagou um valor à União. Ela voltou a existir, mas só no papel.",
+      "ano": ""
     },
     "61": {
-      "narracao": "Em dezembro de dois mil e vinte, um juiz federal do Rio reconheceu que o Estado perseguiu Celso da Rocha Miranda. Celso tinha morrido em mil novecentos e oitenta e seis."
+      "narracao": "Em dezembro de dois mil e vinte, um juiz federal do Rio reconheceu que o Estado perseguiu Celso da Rocha Miranda. Celso tinha morrido em mil novecentos e oitenta e seis.",
+      "ano": "2020"
     },
     "62": {
-      "narracao": "E em novembro de dois mil e vinte e quatro, quase sessenta anos depois, o Estado brasileiro pediu desculpas aos cerca de cinco mil funcionários da Panair. Sem indenização."
+      "narracao": "E em novembro de dois mil e vinte e quatro, quase sessenta anos depois, o Estado brasileiro pediu desculpas aos cerca de cinco mil funcionários da Panair. Sem indenização.",
+      "ano": "2024"
     },
     "63": {
       "narracao": "Então, como ela sumiu em cinco dias? Tiraram as linhas de uma vez, e a Justiça decretou a falência logo depois. A dívida cobrada, disse o Supremo, não existia. E o próprio Estado reconheceu a perseguição."
