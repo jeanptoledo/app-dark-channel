@@ -39,6 +39,16 @@
           "cena": 25
         }
       ]
+    },
+    {
+      "nome": "aleixo-mapa",
+      "url": "arquivo:templates/acervos/img/aleixo-mapa.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 86
+        }
+      ]
     }
   ]
 }
