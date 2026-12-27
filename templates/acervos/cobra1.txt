@@ -1,3 +1,4 @@
-busca:Getúlio Vargas 1939
-busca:Getúlio Vargas retrato oficial presidente
-busca:Montese 1945 Força Expedicionária
+commons:Getulio Vargas (1930).jpg
+busca:Getulio Vargas 1940
+busca:Getúlio Vargas Arquivo Nacional
+busca:Montese FEB
