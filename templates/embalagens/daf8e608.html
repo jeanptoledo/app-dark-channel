@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../desenhos/comum/misto.js"></script><script src="../desenhos/daf8e608/cidades.js"></script><script>
+// Fundo da capa: a maquete de Vila Rica (foto real) com o carimbo do mapa de 1732.
+const I=imagens({vi:'../desenhos/daf8e608/maquete.webp'});
+window.quadro=()=>{inicio();c.imageSmoothingQuality='high';c.fillStyle='#0F1512';c.fillRect(0,0,L,A);const w=1330;
+ c.save();c.beginPath();c.rect(0,0,w,A);c.clip();c.filter='brightness(1.15) contrast(1.3) saturate(.8)';c.translate(640,540);c.rotate(-.07);c.scale(1.3,1.3);c.translate(-1040,-530);c.drawImage(I.vi,0,0);c.restore();tinge('#F2CF96',.6);
+ const v=c.createRadialGradient(620,540,360,620,540,900);v.addColorStop(0,'rgba(10,12,8,0)');v.addColorStop(1,'rgba(10,12,8,.75)');c.fillStyle=v;c.fillRect(0,0,L,A);
+ c.save();c.translate(600,560);c.rotate(-.16);c.strokeStyle='#D0281A';c.lineWidth=22;c.fillStyle='rgba(242,226,190,.93)';c.fillRect(-430,-150,860,300);c.strokeRect(-430,-150,860,300);c.strokeStyle='#D0281A';c.lineWidth=6;c.strokeRect(-404,-124,808,248);escrita('DESTR.',0,66,182,'#C92516',1,'center','DejaVu Sans');c.restore();
+ const g=c.createLinearGradient(w-260,0,w+2,0);g.addColorStop(0,'rgba(15,21,18,0)');g.addColorStop(1,'#0F1512');c.fillStyle=g;c.fillRect(w-260,0,264,A);c.fillStyle='#0F1512';c.fillRect(w,0,L-w,A)};
+</script>

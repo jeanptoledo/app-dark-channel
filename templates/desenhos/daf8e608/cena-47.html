@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cidades.js"></script><script>
+// O mapa de 1756: Ciudad Real de Guayra e Tambo se acendem.
+const S=window.SEGUNDOS||15,I=imagens({ma:'mapa1756.webp'});fonte();
+window.quadro=t=>{inicio();const u=t/S,p=suave(.38,.68,u),z=Math.exp(lig(Math.log(1.12),Math.log(5.2),p))+.2*ss(.7,1,u),X=lig(960,1168,Math.min(1,p*1.3)),Y=lig(640,548,p);c.fillStyle='#1A130C';c.fillRect(0,0,L,A);foto(I.ma,X,Y,z);tinge('#EBCF98',.6);escurece(.2*ss(.66,.74,u));
+ naFoto(X,Y,z,()=>{for(const [x,y,w,h,r,a] of [[1163,531,98,38,-.24,.7],[1205,566,58,22,-.14,.82]]){const q=ss(a,a+.06,u);if(q<=0)continue;c.save();c.translate(x,y);c.rotate(r);c.globalCompositeOperation='multiply';c.fillStyle=`rgba(255,196,84,${.75*q})`;c.beginPath();c.roundRect(-w/2,-h/2,w,h,6);c.fill();c.globalCompositeOperation='source-over';c.strokeStyle=`rgba(165,40,27,${q})`;c.lineWidth=1.6;c.stroke();c.restore()}});
+ topo(.72,310);escrita('ruínas de taipa, ferro, nada de ouro',90,170,58,CLARO,ss(.06,.12,u)*(1-ss(.36,.42,u)));escrita('Tambo das Minas de Ferro',90,170,70,CLARO,ss(.44,.5,u)*(1-ss(.62,.67,u)));escrita('1756',90,170,96,CLARO,ss(.68,.73,u));credito(t,'Mapa francês do Paraguai, 1756',1);poeira(t,'#FFF3CF',24,.3);baixo(.5);vinheta()};
+</script>

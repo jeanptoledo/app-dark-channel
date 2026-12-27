@@ -1,0 +1,190 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Num mapa jesuíta de 1732, no meio do atual Paraná, aparece uma palavra abreviada: destruída."
+    },
+    "2": {
+      "narracao": "Ali ficava Vila Rica, uma cidade espanhola, com praça, igreja e ruas retas. E não era a única. Às margens do rio Paraná, havia Ciudad Real."
+    },
+    "3": {
+      "narracao": "Em 1632, as duas foram abandonadas. Meses antes, doze mil indígenas já tinham fugido da região pelos rios, em setecentas balsas."
+    },
+    "4": {
+      "narracao": "Quem tirou do mapa as cidades espanholas do Paraná?"
+    },
+    "5": {
+      "narracao": "O Guairá ficava no limite entre dois impérios. No século 16, a linha do Tratado de Tordesilhas, que separava as terras de Espanha e de Portugal, marcava o leste da região. Era mata densa, entre os rios Iguaçu, Paraná e Tietê."
+    },
+    "13": {
+      "narracao": "Ele ia para leste, a umas sessenta léguas de Ciudad Real, onde suspeitava haver minas de ouro.",
+      "ano": "1570"
+    },
+    "14": {
+      "narracao": "Levava quarenta homens e cinquenta e três cavalos."
+    },
+    "15": {
+      "narracao": "A vila nasceu em mil quinhentos e setenta, nas terras de um líder guarani, Coraciberá. As fontes divergem no mês, entre fevereiro e maio.",
+      "ano": "1570"
+    },
+    "16": {
+      "narracao": "Esse primeiro sítio ficava no vale do Piquiri. Onde, exatamente? Os arqueólogos têm uma pista, e ela volta no fim.",
+      "ano": "1570"
+    },
+    "19": {
+      "narracao": "foto 02. A vila antiga se apaga num mapa desenhado, e a nova se acende à beira do Ivaí."
+    },
+    "29": {
+      "narracao": "Dezembro de mil seiscentos e trinta e um. A fuga começa no rio Paranapanema, no norte do atual Paraná.",
+      "ano": "1631",
+      "capitulo": "A fuga pelos rios"
+    },
+    "30": {
+      "narracao": "As reduções do Guairá tinham sido atacadas uma após a outra. Agora era a vez de abandonar Loreto e Santo Inácio.",
+      "ano": "1631",
+      "capitulo": "A fuga pelos rios"
+    },
+    "31": {
+      "narracao": "Montoya decidiu tirar todo mundo de lá. Cerca de doze mil indígenas desceram o rio, em setecentas balsas e canoas.",
+      "ano": "1631",
+      "capitulo": "A fuga pelos rios"
+    },
+    "32": {
+      "narracao": "Perto de Ciudad Real, colonos espanhóis tentaram barrar a passagem. Eles viviam do trabalho daqueles indígenas. Não conseguiram.",
+      "ano": "1631",
+      "capitulo": "A fuga pelos rios"
+    },
+    "33": {
+      "narracao": "foto 04, Sete Quedas em 1982. A água corre, e canoas vazias desenhadas somem na espuma. Legenda: \"Sete Quedas em 1982. Hoje estão sob o lago de Itaipu\".",
+      "capitulo": "A fuga pelos rios"
+    },
+    "34": {
+      "narracao": "mapa desenhado da rota: Paranapanema, Paraná, Sete Quedas, atual Argentina. Fecha na foto 06, San Ignacio Miní.",
+      "capitulo": "A fuga pelos rios"
+    },
+    "35": {
+      "narracao": "Sem os indígenas e sem os jesuítas, as cidades espanholas ficaram expostas. Em mil seiscentos e trinta e dois, uma bandeira paulista cercou Vila Rica por três meses.",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "36": {
+      "narracao": "Quem comandava? O nome mais lembrado é o de Antonio Raposo Tavares. Mas a arqueóloga Claudia Parellada escreve que ainda há dúvidas sobre os comandantes.",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "37": {
+      "narracao": "Os paulistas fizeram uma oferta: que todos se mudassem para perto de São Paulo. O tenente Francisco Benítez recusou. Outros moradores aceitaram.",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "38": {
+      "narracao": "uma fila de luzes cruza o rio Paraná à noite, com o crucifixo à frente, em silhueta pequena.",
+      "capitulo": "A fuga pelos rios"
+    },
+    "39": {
+      "narracao": "Eles cruzaram o rio Paraná e refizeram a vila mais a oeste. Ela mudou de lugar tantas vezes que ganhou o apelido de \"Andariega\".",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "40": {
+      "narracao": "Em mil seiscentos e oitenta e dois, recebeu licença para se fixar perto do Ybytyruzú. É a atual Villarrica, no Paraguai.",
+      "ano": "1682",
+      "capitulo": "A fuga pelos rios"
+    },
+    "41": {
+      "narracao": "E Ciudad Real? Quando chegou a notícia do cerco, os moradores também foram embora. A cidade ficou vazia.",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "42": {
+      "narracao": "Então elas não sumiram de repente. Foram esvaziadas. Mas falta uma peça: onde Vila Rica nasceu?",
+      "ano": "1632",
+      "capitulo": "A fuga pelos rios"
+    },
+    "43": {
+      "capitulo": "O sítio perdido"
+    },
+    "44": {
+      "capitulo": "O sítio perdido"
+    },
+    "45": {
+      "capitulo": "O sítio perdido"
+    },
+    "46": {
+      "narracao": "Voltemos àquela pista. Em mil novecentos e oitenta e nove, pesquisadores apontaram o lugar da primeira Vila Rica: o município de Nova Cantu, no centro do Paraná.",
+      "ano": "1989",
+      "capitulo": "O sítio perdido"
+    },
+    "47": {
+      "narracao": "foto 07. Zoom até as palavras \"Ciudad Real de Guayra\" e \"Tambo\", que se acendem.",
+      "capitulo": "O sítio perdido"
+    },
+    "48": {
+      "narracao": "Nem todos concordam. O arqueólogo Igor Chmyz sugeriu outro ponto, perto de Doutor Camargo.",
+      "capitulo": "O sítio perdido"
+    },
+    "50": {
+      "narracao": "Foram mapeadas em mil oitocentos e sessenta e cinco pelos irmãos Keller. As escavações arqueológicas vieram a partir de mil novecentos e cinquenta e nove.",
+      "ano": "1865"
+    },
+    "51": {
+      "narracao": "As ruínas viraram patrimônio em mil novecentos e quarenta e oito. Hoje ficam dentro do Parque Estadual de Vila Rica do Espírito Santo.",
+      "ano": "1948"
+    },
+    "53": {
+      "narracao": "O sítio de Ciudad Real fica em Terra Roxa. Foi tombado em dois mil e oito.",
+      "ano": "2008"
+    },
+    "55": {
+      "narracao": "E a pergunta do começo? Foram as bandeiras paulistas. As cidades perderam os indígenas que as sustentavam. Depois veio o cerco, e os moradores partiram.",
+      "ano": "1632"
+    },
+    "56": {
+      "narracao": "Uns foram para o lado paraguaio, onde Villarrica existe até hoje. Outros foram para São Paulo, a terra de quem os cercava."
+    },
+    "57": {
+      "narracao": "Ainda se discute quem comandou o cerco, e se Nova Cantu guarda mesmo a primeira Vila Rica."
+    },
+    "58": {
+      "narracao": "O nome mais lembrado nesse cerco deixou outro enigma: Raposo Tavares, que atravessou a América do Sul."
+    }
+  },
+  "shorts": {
+    "1": [
+      1,
+      4
+    ],
+    "2": [
+      49,
+      51
+    ],
+    "4": [
+      35,
+      37
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Vila Rica do Espírito Santo, Museu Paranaense (Claudia Parellada)",
+      "url": "https://www.museuparanaense.pr.gov.br/sites/mupa/arquivos_restritos/files/documento/2020-09/ebook_a_heranca_de_um_tesouro.pdf"
+    },
+    {
+      "titulo": "Um tesouro herdado: vestígios da cidade colonial de Villa Rica (Claudia Parellada)",
+      "url": "https://www.academia.edu/4865196/"
+    },
+    {
+      "titulo": "Antonio Ruiz de Montoya y el gran éxodo (Sergio Páez)",
+      "url": "https://www.isparm.edu.ar/static/eligiendo-el-cristal/data/04-2020/PAEZ-SERGIO_Antonio_Ruiz_de_Montoya_y_el_gran_exodo.pdf"
+    },
+    {
+      "titulo": "Revista de Indias, 2019",
+      "url": "https://revistadeindias.revistas.csic.es/index.php/revistadeindias/article/download/1110/1183/1603"
+    }
+  ]
+}

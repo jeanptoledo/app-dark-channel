@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cidades.js"></script><script>
+// O caminho da fuga: Paranapanema, Paraná, Sete Quedas a pé, até a atual Argentina.
+const S=window.SEGUNDOS||13,I=imagens({mi:'ignacio.webp'});fonte();
+window.quadro=t=>{inicio();const u=t/S,g=suave(.04,.62,u),q=ss(.74,.8,u),P=proj(lig(-23.6,-25.6,g),lig(-53.4,-54.4,g),lig(270,205,suave(0,.6,u)),960,440);mapa(P,230,1,.12);
+ const R=linha([...RIO.panema.slice(3),...RIO.parana.slice(4,8),[-26.3,-54.75],[-27,-55.3],[-27.2,-55.45]],P),f=risca(R,g,'#8E3325',11,1);if(f){c.save();c.globalCompositeOperation='multiply';brilho(f[0],f[1],70,'#8E3325',.4);c.restore();c.fillStyle='#8E3325';c.beginPath();c.arc(f[0],f[1],15+3*Math.sin(t*5),0,7);c.fill()}
+ for(const [n,k,a,dx,dy,al] of [['Loreto e Santo Inácio','loreto',.03,150,-44,'right'],['Sete Quedas','quedas',.24,-34,8,'right'],['Loreto e San Ignacio','mini',.6,40,20,'left']]){ponto(P,LUGAR[k],ss(a,a+.05,u));const [x,y]=P(LUGAR[k]);nome(n,x+dx,y+dy,46,'#24180F',ss(a,a+.05,u)*(k==='quedas'?1-ss(.34,.39,u):1),al)}
+ const [x,y]=P([-25.1,-54.5]);nome('a pé',x+46,y,44,'#8E3325',ss(.3,.36,u),'left','rgba(235,221,187,.9)','DejaVu Serif','italic');nome('atual Argentina',...P([-28.2,-55.9]),44,'#6B4A22',ss(.56,.62,u)*(1-q),'center','rgba(235,221,187,.9)','DejaVu Serif','italic');
+ if(q>0){c.save();c.globalAlpha=q;const p=suave(.74,1,u),X=lig(930,980,p),Y=lig(640,600,p),z=lig(1.06,1.16,p);c.save();c.imageSmoothingQuality='high';c.translate(960,540);c.scale(z,z);c.translate(-X,-Y);c.drawImage(I.mi,0,0);c.restore();c.restore();tinge('#EBCF9C',.4*q)}
+ topo(.65,300);escrita('12 mil partiram',90,160,72,CLARO,ss(.4,.46,u));escrita('cerca de 4 mil chegaram',90,238,54,'#FFD98A',ss(.5,.56,u));credito(t,q>.5?'San Ignacio Miní hoje, ruínas de data posterior':'mapa recriado',1);baixo(.5);vinheta()};
+</script>

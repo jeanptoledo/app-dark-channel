@@ -1,0 +1,45 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      39.25,
+      40.63
+    ]
+  },
+  "cenas": {
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac"
+  },
+  "creditos": [
+    "Domínio público, via Wikimedia Commons: mapa da Companhia de Jesus (1732); Salto das Sete Quedas (B. Rondon, 1929 a 1930, Arquivo Nacional, e autor desconhecido, 1982); mapa do Paraguai (Paris, 1756)",
+    "Claudia Parellada, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:MaquetealtaresolVillaRica.jpg",
+    "Josep M. Gracia, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Main_facade_of_the_church_at_San_Ignacio_Mini,_Misiones,_Argentina.jpg"
+  ]
+}
