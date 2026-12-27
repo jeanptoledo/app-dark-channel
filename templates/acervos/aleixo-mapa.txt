@@ -1,0 +1,1 @@
+commons:Cabot world map.jpg#recorte=0.29,0.395,0.34,0.36

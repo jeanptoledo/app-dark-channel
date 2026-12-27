@@ -1,6 +1,7 @@
 /**
  * Folha de contato de imagens da internet (uma por linha do arquivo, "url"), para olhar as figuras antes de usar num vídeo.
  * Sai no log em base64 (linhas "B64 "). "commons:Nome do arquivo.jpg" usa o Wikimedia Commons.
+ * "commons:Arquivo.jpg#recorte=0.3,0.4,0.32,0.32" pega o original e mostra só esse pedaço (x, y, largura e altura, de 0 a 1).
  * Uso: npx tsx scripts/folha-imagens.ts templates/acervos/lista.txt [largura=640] [colunas=3]
  */
 import fs from "node:fs/promises";
@@ -24,8 +25,10 @@ for (let k = 0; k < urls.length; k++) {
 }
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), "folha-"));
 let n = 0;
-for (const [k, u] of urls.entries()) {
-  const url = u.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(u.slice(8))}?width=1920` : u;
+for (const [k, linha] of urls.entries()) {
+  const [u, recorte] = linha.split("#recorte=");
+  const r4 = recorte?.split(",").map(Number);
+  const url = u.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(u.slice(8))}${r4 ? "" : "?width=1920"}` : u;
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch((e) => e as Error);
   if (r instanceof Error || !r.ok) { console.log(`FI ${k + 1} falhou (${r instanceof Error ? r.message : r.status}): ${u.slice(-170)}`); continue; }
   if (u.startsWith("commons:")) {
@@ -40,7 +43,7 @@ for (const [k, u] of urls.entries()) {
   await fs.writeFile(f, Buffer.from(await r.arrayBuffer()));
   const dim = await executar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f]).catch(() => "?");
   console.log(`FI ${k + 1} ${String(dim).trim()} ${u.slice(-170)}`);
-  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", f, "-frames:v", "1", "-vf", `scale=${L}:${Math.round(L * 0.75)}:force_original_aspect_ratio=decrease,pad=${L}:${Math.round(L * 0.75)}:(ow-iw)/2:(oh-ih)/2:gray,drawtext=text='${k + 1}':x=6:y=6:fontsize=30:fontcolor=yellow:box=1:boxcolor=black,format=rgb24`, path.join(dir, `q-${String(n++).padStart(3, "0")}.png`)]);
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", f, "-frames:v", "1", "-vf", `${r4 ? `crop=iw*${r4[2]}:ih*${r4[3]}:iw*${r4[0]}:ih*${r4[1]},` : ""}scale=${L}:${Math.round(L * 0.75)}:force_original_aspect_ratio=decrease,pad=${L}:${Math.round(L * 0.75)}:(ow-iw)/2:(oh-ih)/2:gray,drawtext=text='${k + 1}':x=6:y=6:fontsize=30:fontcolor=yellow:box=1:boxcolor=black,format=rgb24`, path.join(dir, `q-${String(n++).padStart(3, "0")}.png`)]);
   await new Promise((ok) => setTimeout(ok, 700));
 }
 if (n) {
