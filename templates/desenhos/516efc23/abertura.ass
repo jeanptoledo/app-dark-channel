@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.05,Padrao,,0,0,0,,10 de fevereiro de 1965.
+Dialogue: 0,0:00:04.05,0:00:06.46,Padrao,,0,0,0,,22h30, no Galeão.
+Dialogue: 0,0:00:06.46,0:00:07.91,Padrao,,0,0,0,,Os passageiros da Panair
+Dialogue: 0,0:00:07.91,0:00:09.58,Padrao,,0,0,0,,embarcam para a Europa.
+Dialogue: 0,0:00:09.58,0:00:11.84,Padrao,,0,0,0,,Mas o avião não é da Panair.
+Dialogue: 0,0:00:12.44,0:00:13.95,Padrao,,0,0,0,,É um Boeing da Varig.
+Dialogue: 0,0:00:13.95,0:00:15.71,Padrao,,0,0,0,,Doze horas antes, o governo
+Dialogue: 0,0:00:15.71,0:00:17.08,Padrao,,0,0,0,,tinha suspendido as linhas
+Dialogue: 0,0:00:17.08,0:00:17.95,Padrao,,0,0,0,,da Panair.
+Dialogue: 0,0:00:17.95,0:00:19.56,Padrao,,0,0,0,,E a concorrente já estava
+Dialogue: 0,0:00:19.56,0:00:21.19,Padrao,,0,0,0,,com um avião pronto.
+Dialogue: 0,0:00:21.79,0:00:23.96,Padrao,,0,0,0,,Cinco dias depois, a empresa
+Dialogue: 0,0:00:23.96,0:00:25.60,Padrao,,0,0,0,,que levava o Brasil à Europa
+Dialogue: 0,0:00:25.60,0:00:27.04,Padrao,,0,0,0,,estava falida.
+Dialogue: 0,0:00:27.04,0:00:29.03,Padrao,,0,0,0,,Cerca de 5 mil pessoas
+Dialogue: 0,0:00:29.03,0:00:30.67,Padrao,,0,0,0,,perderam o emprego.
+Dialogue: 0,0:00:30.67,0:00:31.79,Padrao,,0,0,0,,E nenhum credor
+Dialogue: 0,0:00:31.79,0:00:33.79,Padrao,,0,0,0,,tinha pedido a falência.
+Dialogue: 0,0:00:34.39,0:00:35.65,Padrao,,0,0,0,,Como uma das maiores
+Dialogue: 0,0:00:35.65,0:00:37.18,Padrao,,0,0,0,,companhias aéreas do país
+Dialogue: 0,0:00:37.18,0:00:39.15,Padrao,,0,0,0,,desapareceu em cinco dias?
+Dialogue: 0,0:00:40.75,0:00:42.23,Padrao,,0,0,0,,Para medir a queda,
+Dialogue: 0,0:00:42.23,0:00:43.95,Padrao,,0,0,0,,é preciso ver a altura.
+Dialogue: 0,0:00:43.95,0:00:46.91,Padrao,,0,0,0,,Em outubro de 1929,
+Dialogue: 0,0:00:46.91,0:00:49.19,Padrao,,0,0,0,,nasceu no Rio a NYRBA do Brasil,
+Dialogue: 0,0:00:49.19,0:00:51.33,Padrao,,0,0,0,,do americano Ralph O'Neill,
+Dialogue: 0,0:00:51.33,0:00:52.76,Padrao,,0,0,0,,com hidroaviões.
+Dialogue: 0,0:00:52.76,0:00:54.99,Padrao,,0,0,0,,No ano seguinte, a Pan Am
+Dialogue: 0,0:00:54.99,0:00:56.66,Padrao,,0,0,0,,a comprou, e ela virou
+Dialogue: 0,0:00:56.66,0:00:58.60,Padrao,,0,0,0,,Panair do Brasil.

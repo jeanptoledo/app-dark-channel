@@ -1,0 +1,14 @@
+{
+  "imagens": [
+    {
+      "nome": "panair-moedas",
+      "url": "arquivo:templates/acervos/img/panair-moedas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 46
+        }
+      ]
+    }
+  ]
+}

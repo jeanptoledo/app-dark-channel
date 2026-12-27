@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../desenhos/comum/misto.js"></script><script src="../desenhos/516efc23/panair.js"></script><script>
+// Fundo da capa: a foto real dos aviões da Panair abandonados no Galeão (1969).
+const I=imagens({ab:'../desenhos/516efc23/aband.webp'});
+window.quadro=()=>{inicio();c.imageSmoothingQuality='high';c.fillStyle='#0F1512';c.fillRect(0,0,L,A);const w=1400,sw=1262;
+ c.filter='brightness(.98) contrast(1.22)';c.drawImage(I.ab,465,130,sw,sw*1080/w,0,0,w,1080);c.filter='none';tinge('#E8C98A',.5);
+ const g=c.createLinearGradient(w-260,0,w+2,0);g.addColorStop(0,'rgba(15,21,18,0)');g.addColorStop(1,'#0F1512');c.fillStyle=g;c.fillRect(w-260,0,264,A);c.fillStyle='#0F1512';c.fillRect(w,0,L-w,A)};
+</script>

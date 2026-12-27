@@ -1,0 +1,184 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Dez de fevereiro de 1965. Dez e meia da noite, no Galeão. Os passageiros da Panair embarcam para a Europa. Mas o avião não é da Panair."
+    },
+    "2": {
+      "narracao": "É um Boeing da Varig. Doze horas antes, o governo tinha suspendido as linhas da Panair. E a concorrente já estava com um avião pronto."
+    },
+    "3": {
+      "narracao": "Cinco dias depois, a empresa que levava o Brasil à Europa estava falida. Cerca de cinco mil pessoas perderam o emprego. E nenhum credor tinha pedido a falência."
+    },
+    "4": {
+      "narracao": "Como uma das maiores companhias aéreas do país desapareceu em cinco dias?"
+    },
+    "5": {
+      "narracao": "Para medir a queda, é preciso ver a altura. Em outubro de 1929, nasceu no Rio a NYRBA do Brasil, do americano Ralph O'Neill, com hidroaviões. No ano seguinte, a Pan Am a comprou, e ela virou Panair do Brasil."
+    },
+    "10": {
+      "narracao": "Esse voo ligava o Rio à Europa. Em abril de mil novecentos e quarenta e seis, a Panair foi a primeira companhia estrangeira a pousar no aeroporto de Heathrow, em Londres. Era a única brasileira com concessão para a Europa."
+    },
+    "14": {
+      "narracao": "No Brasil, \"padrão Panair\" virou sinônimo de excelência. Seus jatos apareceram até no cinema. Era esse prestígio que estava prestes a desaparecer."
+    },
+    "25": {
+      "narracao": "O que aconteceu nas horas antes daquele embarque?"
+    },
+    "26": {
+      "narracao": "Naquela manhã, a Panair recebeu o aviso: suas linhas estavam suspensas. O ato era do ministro da Aeronáutica, brigadeiro Eduardo Gomes."
+    },
+    "30": {
+      "narracao": "No balcão do Galeão, funcionários da Panair não sabiam de nada, e a lista de passageiros foi parar na Varig. Um jurista afirma que o dono da concorrente soube antes de sair no Diário Oficial. Quem avisou?"
+    },
+    "32": {
+      "narracao": "O país ficou chocado. Parte dos funcionários foi para a Varig. Outros deixaram a profissão, ou o Brasil."
+    },
+    "37": {
+      "narracao": "Segundo a Comissão da Verdade, o ministro Eduardo Gomes visitou o juiz antes da decisão. Há relatos de que foi exigir a falência."
+    },
+    "38": {
+      "narracao": "Em quinze de fevereiro, no primeiro dia útil depois do pedido, o juiz negou a concordata e decretou a falência.",
+      "animacao": {
+        "tipo": "linha_do_tempo",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Cinco dias, de suspensão a falência",
+        "trecho": "",
+        "eventos": [
+          {
+            "ano": "10 fev 1965",
+            "texto": "Governo suspende as linhas da Panair"
+          },
+          {
+            "ano": "Dias depois",
+            "texto": "Panair pede concordata preventiva"
+          },
+          {
+            "ano": "15 fev 1965",
+            "texto": "Juiz nega a concordata e decreta a falência"
+          }
+        ],
+        "destaque": "",
+        "cenas_seguidas": 2
+      }
+    },
+    "46": {
+      "narracao": "Um levantamento citado em pesquisa acadêmica compara as dívidas. As quatro maiores companhias aéreas deviam quase vinte e quatro bilhões de cruzeiros. A Panair, menos de um quinto disso."
+    },
+    "49": {
+      "narracao": "Ruben Berta, que comandava a Varig, era próximo do governo militar, segundo a biografia de Simonsen. Um acordo entre eles é uma suspeita.",
+      "animacao": {
+        "tipo": "ficha",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Ruben Berta",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "comandava a Varig",
+        "cenas_seguidas": 1
+      }
+    },
+    "50": {
+      "narracao": "Em dois mil e quatorze, a Comissão Nacional da Verdade concluiu que a Panair foi fechada por razões políticas."
+    },
+    "51": {
+      "narracao": "Simonsen não viu o veredito da história. Pouco mais de um mês depois da falência, morreu nos arredores de Paris, aos cinquenta e seis anos."
+    },
+    "52": {
+      "narracao": "Perseguir um empresário é uma coisa. Provar quem combinou o quê, com quem, é outra. Nas fontes que consultamos, não encontramos um documento desse acordo."
+    },
+    "54": {
+      "narracao": "Em março de mil novecentos e sessenta e nove, um decreto-lei desapropriou os aviões da Panair que estavam arrendados às concorrentes."
+    },
+    "55": {
+      "narracao": "A empresa reagiu. Pediu uma concordata suspensiva, para sair da falência, pagar os credores e voltar a voar."
+    },
+    "56": {
+      "narracao": "Em julho, veio outro decreto-lei, o seiscentos e sessenta e nove. Ele proibia empresas de aviação de pedir concordata. A porta se fechou de novo."
+    },
+    "58": {
+      "narracao": "A falência, porém, só foi levantada em mil novecentos e noventa e cinco. Trinta anos depois."
+    },
+    "59": {
+      "narracao": "Para isso, a Panair ainda pagou um valor à União. Ela voltou a existir, mas só no papel."
+    },
+    "61": {
+      "narracao": "Em dezembro de dois mil e vinte, um juiz federal do Rio reconheceu que o Estado perseguiu Celso da Rocha Miranda. Celso tinha morrido em mil novecentos e oitenta e seis."
+    },
+    "62": {
+      "narracao": "E em novembro de dois mil e vinte e quatro, quase sessenta anos depois, o Estado brasileiro pediu desculpas aos cerca de cinco mil funcionários da Panair. Sem indenização."
+    },
+    "63": {
+      "narracao": "Então, como ela sumiu em cinco dias? Tiraram as linhas de uma vez, e a Justiça decretou a falência logo depois. A dívida cobrada, disse o Supremo, não existia. E o próprio Estado reconheceu a perseguição."
+    },
+    "64": {
+      "narracao": "Falta uma peça: quem avisou a Varig, antes daquela noite no Galeão?"
+    },
+    "65": {
+      "narracao": "Em vinte e oito de julho de mil novecentos e cinquenta, um Constellation da Panair bateu no Morro do Chapéu, perto de Porto Alegre. As cinquenta e uma pessoas a bordo morreram."
+    },
+    "66": {
+      "narracao": "Aquele foi um dia de luto para a companhia. Quinze anos depois, viria o fim."
+    },
+    "57": {
+      "animacao": {
+        "tipo": "linha_do_tempo",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "A longa batalha na Justiça",
+        "trecho": "",
+        "eventos": [
+          {
+            "ano": "Mar 1969",
+            "texto": "Decreto-lei 496 desapropria os aviões"
+          },
+          {
+            "ano": "Jul 1969",
+            "texto": "Decreto-lei 669 proíbe a concordata"
+          },
+          {
+            "ano": "1984",
+            "texto": "Supremo: a dívida cobrada não existia"
+          },
+          {
+            "ano": "1995",
+            "texto": "A falência é levantada"
+          }
+        ],
+        "destaque": "",
+        "cenas_seguidas": 3
+      }
+    }
+  },
+  "shorts": {
+    "1": [
+      1,
+      4
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "A história da Panair (TCC de Fausto Botelho Mendonça, PUC Goiás)",
+      "url": "https://repositorio.pucgoias.edu.br/jspui/bitstream/123456789/4970/1/TCC%20Fausto%20Botelho%20Mendonca.pdf"
+    },
+    {
+      "titulo": "Os 60 anos de luta pela memória da Panair (O Povo)",
+      "url": "https://mais.opovo.com.br/jornal/reportagem/2024/05/23/os-60-anos-de-luta-pela-memoria-da-panair-no-brasil-e-no-ceara.html"
+    },
+    {
+      "titulo": "Juiz reconhece perseguição do Estado a empresário (Conjur, 2020)",
+      "url": "https://conjur.com.br/2020-dez-23/juiz-reconhece-perseguicao-estado-empresario-durante-ditadura/"
+    },
+    {
+      "titulo": "Brasil pede perdão a 5 mil funcionários da Panair (Congresso em Foco, 2024)",
+      "url": "https://www.congressoemfoco.com.br/noticia/6562/brasil-pede-perdao-a-5-mil-funcionarios-da-panair-empresa-aerea-fechada-pela-ditadura"
+    }
+  ]
+}
