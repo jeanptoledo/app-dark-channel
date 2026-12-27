@@ -7,5 +7,5 @@ window.quadro=t=>{inicio();const u=V?.9:t/S;palco('#4A3B24','#100C07',V?540:960,
  for(const [s,n] of [[-1,'?'],[1,'?']]){const X=s*w*.24,Y=h/2-110;c.strokeStyle='#24180F';c.lineWidth=4;c.beginPath();c.moveTo(X-150,Y);c.lineTo(X+150,Y);c.stroke();escrita(n,X,Y-22,120,'#A5281B',ss(.25,.35,u),'center')}
  // lupa
  const lx=V?170:lig(-270,270,suave(.42,.95,u))+30*Math.sin(t*.9),ly=V?-60:-60+90*Math.sin(u*7),r=112;c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=24;c.strokeStyle='#5A3A1C';c.lineWidth=34;c.lineCap='round';c.beginPath();c.moveTo(lx+r*.78,ly+r*.78);c.lineTo(lx+r*1.75,ly+r*1.75);c.stroke();c.strokeStyle='#C79A48';c.lineWidth=16;c.beginPath();c.arc(lx,ly,r,0,7);c.stroke();c.restore();c.fillStyle='rgba(255,250,232,.45)';c.beginPath();c.arc(lx,ly,r-8,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=7;c.beginPath();c.arc(lx,ly,r-26,-2.6,-1.7);c.stroke();c.restore();
- if(!V){topo(.6,260);escrita('acordo com a Varig?',90,140,60,CLARO,ss(.2,.28,u));escrita('nenhum documento encontrado',90,212,48,'#FFD98A',ss(.72,.8,u),'left','DejaVu Serif','normal');credito(t,'recriação',1);baixo(.6);vinheta()}};
+ if(!V){topo(.6,260);escrita('acordo com a Varig?',90,140,60,CLARO,ss(.2,.28,u));escrita('nenhum documento encontrado',90,206,43,'#FFD98A',ss(.72,.8,u),'left','DejaVu Serif','normal');credito(t,'recriação',1);baixo(.6);vinheta()}};
 </script>
