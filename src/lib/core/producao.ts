@@ -22,7 +22,7 @@ async function quadrosDoDesenho(arquivo: string, duracoes: number[], primeira: n
   let antes = 0;
   for (const [j, d] of duracoes.entries()) {
     const destino = path.join(pasta, `cena-${String(primeira + j).padStart(3, "0")}.quadro.jpg`);
-    await extrairQuadro(arquivo, antes + d * 0.75, destino);
+    await extrairQuadro(arquivo, antes + Math.max(d * 0.75, d - 1), destino); // perto do fim: o texto que se escreve na tela já está inteiro
     antes += d;
   }
 }

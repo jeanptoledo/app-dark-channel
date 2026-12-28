@@ -15,7 +15,7 @@ const p = (process.argv[2] ?? "").trim();
 if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
 const novo = z.object({ shorts: z.record(z.string(), z.object({ gancho: z.string().max(60).optional(), titulo: z.string().max(95).optional(), descricao: z.string().optional(), cenas: z.tuple([z.number().int().min(1), z.number().int().min(1)]).optional() }).strict()), sem_tags: z.array(z.string()).optional() }).strict().parse(JSON.parse(await fs.readFile(`templates/correcoes/${p}.textos.json`, "utf8")));
 const db = supabaseServico();
-const { data: vs } = await db.from("videos").select("id, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+const { data: vs } = await db.from("videos").select("id, canal_id, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 const conferindo = v?.status === "produzindo" && Boolean((v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia);
 if (conferindo) {
@@ -35,6 +35,9 @@ const shorts = (meta.shorts ?? []).map((s): InfoShort => {
 });
 const { error } = await db.from("videos").update({ metadados: { ...meta, shorts, ...(novo.sem_tags && meta.tags ? { tags: meta.tags.filter((t) => !novo.sem_tags!.includes(t)) } : {}) } }).eq("id", v.id).eq("status", v.status);
 if (error) throw new Error(error.message);
+// Trecho novo: sem a prévia antiga, a montagem refaz o Short (sem isto ele só seria refeito em vídeo com imagens escolhidas à mão).
+const trocados = shorts.filter((x) => novo.shorts[String(x.n)]?.cenas).map((x) => `${v.canal_id}/${v.id}-short-${x.n}.mp4`);
+if (trocados.length) await db.storage.from("previas").remove(trocados);
 for (const s of shorts.filter((x) => novo.shorts[String(x.n)])) {
   const refaz = (meta.regravar ?? []).some((i) => i >= s.cenas[0] && i <= s.cenas[1]);
   console.log(`TXT Short ${s.n}: ${s.gancho} | ${s.titulo} | ${s.descricao} | ${refaz || novo.shorts[String(s.n)].cenas ? "será refeito na montagem (reproduzir:ID:cenas)" : "ATENÇÃO: o Short não será refeito, o gancho antigo continua na imagem"}`);
