@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "caneca30-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Recife, Brazil, January 1825: inside the yard of a colonial stone fort, three barefoot prisoners in ragged cotton shirts and chains stand with crossed arms and heads turned away, refusing, in front of an empty wooden gallows; an 1820s infantry officer in a blue tailcoat with white cross belts, epaulettes and a tall black shako points at the gallows. No modern uniforms, no caps. No text, no letters.",
+   "estilo": "Copper engraving from the seventeenth century, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "caneca30-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Recife, Brazil, January 1825: yard of a colonial stone fort at morning, a line of chained barefoot prisoners in ragged cotton shirts turn their faces away from an empty wooden gallows, an 1820s officer in blue tailcoat, white breeches, epaulettes and a tall black shako gestures angrily at them. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
