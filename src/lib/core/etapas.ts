@@ -632,6 +632,13 @@ export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro, mater
 1. "direcao": UMA direção visual para o vídeo inteiro, escolhida pelo contexto da história (época, região, clima, emoção):
    paleta de 4 a 5 cores, tom (quente/frio/neutro), luz e textura. Todas as imagens de IA vão seguir exatamente isso,
    para o vídeo não misturar uma imagem envelhecida com outra de cores fortes. Base do canal: ${t.visual.estilo.trim()}
+   A TÉCNICA é a que existia na época da história, como se um artista ou fotógrafo daquele tempo tivesse registrado a cena:
+   até 1600, gravura em metal de livro de viagem ou iluminura; de 1600 a 1700, óleo de pintor holandês viajante (à maneira de
+   Frans Post) e gravura; de 1700 a 1850, aquarela e litografia de viajante (à maneira de Debret e Rugendas) e óleo histórico;
+   de 1850 a 1900, fotografia em albumina, sépia, pose parada; de 1900 a 1945, fotografia preto e branco em placa de vidro ou
+   de jornal; de 1945 a 1970, preto e branco de imprensa ou cor desbotada; depois de 1970, foto colorida de filme.
+   Vídeo que atravessa épocas usa a técnica do período principal. "estilo_ingles" diz a técnica, o ano aproximado, o material
+   (verniz craquelado, papel com manchas, grão da placa) e termina com "No text, no signature, no frame".
    Ajuste a base ao assunto (ex.: Amazônia úmida = verdes profundos e névoa; sertão = ocres e luz dura; Corte imperial = dourados e vermelhos escuros).
 
 2. Para cada cena:
@@ -641,6 +648,10 @@ export async function dirigirArte(t: Template, llm: Llm, roteiro: Roteiro, mater
   ("ouro", "rio", "floresta", "mina"), que trazem fotos sem relação. Meta: busca em cerca de 2 de cada 3 cenas,
   priorizando as cenas que citam algo concreto. Vazio quando a cena é só clima ou emoção.
 - "imagem": em inglês, SÓ o conteúdo para a IA desenhar caso o acervo não tenha nada: lugar, época, objetos, enquadramento.
+  De 25 a 60 palavras, mostrando exatamente a AÇÃO que a narração conta (quem faz o quê, onde), com roupas, armas, casas,
+  barcos, plantas e relevo certos para aquele lugar e ano. Pessoas pequenas dentro da paisagem ou de costas, nunca um rosto
+  em destaque. Nada de símbolo genérico (folha na água, ampulheta, mapa sobre a mesa, corvo, vela) no lugar do acontecimento.
+  Plantas e bichos do lugar: diga quais, e nunca savana africana, pinheiro europeu ou cacto onde não existe.
   NÃO escreva estilo, cores, luz ou técnica (isso vem da direção). Sem pessoas famosas reconhecíveis e sem texto.
   Varie os planos (geral, médio, detalhe) e evite repetir a mesma composição em cenas seguidas.
 

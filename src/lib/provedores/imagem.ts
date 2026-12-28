@@ -46,6 +46,7 @@ export function imagemCloudflare(t: Template, conta = process.env.CLOUDFLARE_ACC
       const corpo = (await r.json().catch(() => null)) as { success?: boolean; result?: { image?: string }; errors?: unknown } | null;
       if (!r.ok || !corpo?.result?.image) throw new Error(`Cloudflare ${r.status}: ${JSON.stringify(corpo?.errors ?? corpo).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(corpo.result.image, "base64"));
+      if (flux2) await fs.writeFile(`${destino}.recriacao`, t.visual.modelo);
       // Custo só acima da franquia diária grátis; aqui registramos o valor cheio para saber quanto custaria.
       const neurons = flux2 ? neuronsFlux2(t.visual.modelo, FLUX2.largura, FLUX2.altura, FLUX2.passos) : neuronsFluxSchnell(1024, 1024, passos);
       const usd = (neurons / 1000) * PRECOS.cloudflare.porMilNeurons;

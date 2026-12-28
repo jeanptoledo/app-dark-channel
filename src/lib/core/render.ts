@@ -211,6 +211,9 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
   const zoom = movimento === "nenhum" ? `scale=${largura}:${altura}` : `zoompan=${zoomExpr}:d=${quadros}:s=${largura}x${altura}:fps=${FPS}`;
   let filtro = movimento === "nenhum" ? `${base},${zoom},fps=${FPS}` : `${base},${zoom}`;
   if (acabamento) filtro += `,${acabamento}`;
+  // Imagem criada por IA diz que é recriação, para não parecer documento da época (só nas geradas desde 28/12/2026).
+  if (!doAcervo && (await fs.stat(`${imagem}.recriacao`).then(() => true, () => false)))
+    filtro += `,drawtext=fontfile='${await arquivoFonte()}':text='Recriação':fontsize=${Math.round(Math.min(largura, altura) * 0.026)}:fontcolor=white@0.9:box=1:boxcolor=black@0.45:boxborderw=10:x=w-tw-${Math.round(largura * 0.03)}:y=${Math.round(altura * (altura > largura ? 0.12 : 0.045))}`;
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
   else if (linhaDoTempo) filtro += `,${await filtroLinhaDoTempo(linhaDoTempo, destino, largura, altura)}`;
   if (ficha && !letreiro) filtro += `,${await filtroFicha(ficha, destino, largura, altura, segundos - final)}`;

@@ -86,11 +86,11 @@ voz:
 
 visual:
   provedor: cloudflare
-  modelo: "@cf/black-forest-labs/flux-1-schnell"
+  modelo: "@cf/black-forest-labs/flux-2-klein-9b"
   estilo: >
-    oil painting in the style of 19th century Brazilian historical painters, visible brush strokes, aged canvas texture,
-    deep forest greens and old gold tones, dramatic chiaroscuro light, historical atmosphere, highly detailed, no text, no watermark
-  negativo: text, letters, watermark, logo, cartoon, anime, gore
+    looks like an authentic artwork or photograph made in the period of the scene, visible material texture (brush strokes,
+    engraved lines, paper stains or film grain), natural muted colors, historically accurate clothing, tools, buildings and plants
+  negativo: text, letters, signature, watermark, logo, cartoon, anime, 3d render, plastic skin, glossy digital art, gore
   proporcao: "16:9"
   movimento: zoom-lento
   legendas: true

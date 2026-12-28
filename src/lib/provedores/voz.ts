@@ -21,17 +21,58 @@ export function aplicarPronuncias(texto: string, pronuncias: Record<string, stri
   return t;
 }
 
+/** Acima disto a voz mudou no meio da fala. Medido em 28/12/2026: 135 falas boas ficaram até 1,52; a ruim do Raposo deu 1,78. */
+const SALTO_MAXIMO = 1.65;
+
+/** Quanto o trecho mais alto da fala (1,5 s, sem contar o começo, que é naturalmente mais forte) passa do volume normal dela. */
+export async function saltoDeVoz(arquivo: string) {
+  const cru = `${arquivo}.raw`;
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", arquivo, "-ac", "1", "-ar", "8000", "-f", "s16le", cru]);
+  const b = await fs.readFile(cru);
+  await fs.rm(cru, { force: true });
+  const pcm = new Int16Array(b.buffer, b.byteOffset, Math.floor(b.length / 2));
+  const passos: number[] = []; // energia de cada 0,1 s
+  for (let i = 0; i + 800 <= pcm.length; i += 800) passos.push(pcm.subarray(i, i + 800).reduce((a, x) => a + x * x, 0) / 800);
+  const janelas: number[] = [];
+  for (let i = 0; i + 15 <= passos.length; i += 5) janelas.push(Math.sqrt(passos.slice(i, i + 15).reduce((a, x) => a + x, 0) / 15));
+  if (janelas.length <= 6) return 1;
+  const mediana = [...janelas].sort((a, b) => a - b)[Math.floor(janelas.length / 2)];
+  return mediana ? Math.max(...janelas.slice(4)) / mediana : 1;
+}
+
 /** ElevenLabs: a melhor voz em português hoje. https://elevenlabs.io/docs/api-reference/text-to-speech/convert */
 export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = process.env.ELEVENLABS_API_KEY): Voz {
   if (!apiKey) throw new Error("Falta ELEVENLABS_API_KEY.");
+  const chave = apiKey;
   const modelo = t.voz.modelo ?? "eleven_multilingual_v2";
   return {
     async sintetizar(texto, destino) {
+      const custo = await gravar(texto, destino);
+      // Às vezes a voz muda no meio da fala (fica mais alta e mais grave): grava de novo e fica com a tomada mais regular.
+      let melhor = await saltoDeVoz(destino);
+      for (let n = 0; n < 2 && melhor > SALTO_MAXIMO; n++) {
+        const outra = `${destino}.outra.mp3`;
+        const c = await gravar(texto, outra);
+        custo.usd += c.usd;
+        custo.quantidade = (custo.quantidade ?? 0) + (c.quantidade ?? 0);
+        const salto = await saltoDeVoz(outra);
+        console.warn(`voz irregular (${melhor.toFixed(2)}), gravada de novo: ${salto.toFixed(2)}`);
+        if (salto < melhor) {
+          melhor = salto;
+          for (const x of ["", ".tempos.json"]) await fs.copyFile(`${outra}${x}`, `${destino}${x}`).catch(() => undefined);
+        }
+        for (const x of ["", ".tempos.json"]) await fs.rm(`${outra}${x}`, { force: true });
+      }
+      return custo;
+    },
+    alinhar,
+  };
+  async function gravar(texto: string, destino: string): Promise<Custo> {
       const fala = aplicarPronuncias(texto, t.voz.pronuncias);
       // "with-timestamps": além do áudio, devolve o tempo de cada letra. Usamos para a legenda andar junto com a fala.
       const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vozId)}/with-timestamps?output_format=mp3_44100_128`, {
         method: "POST",
-        headers: { "xi-api-key": apiKey, "content-type": "application/json" },
+        headers: { "xi-api-key": chave, "content-type": "application/json" },
         body: JSON.stringify({
           text: fala,
           model_id: modelo,
@@ -43,19 +84,18 @@ export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = proces
       await fs.writeFile(destino, Buffer.from(j.audio_base64, "base64"));
       if (j.alignment?.characters?.length) await fs.writeFile(`${destino}.tempos.json`, JSON.stringify(temposDasPalavras(j.alignment)));
       return { provedor: "elevenlabs", item: modelo, usd: custoElevenLabs(modelo, fala.length), quantidade: fala.length, unidade: "caracteres" };
-    },
-    async alinhar(audio, texto) {
+  }
+  async function alinhar(audio: string, texto: string): Promise<Custo> {
       const form = new FormData();
       form.append("file", new Blob([new Uint8Array(await fs.readFile(audio))], { type: "audio/mpeg" }), "cena.mp3");
       form.append("text", aplicarPronuncias(texto, t.voz.pronuncias));
-      const r = await fetch("https://api.elevenlabs.io/v1/forced-alignment", { method: "POST", headers: { "xi-api-key": apiKey }, body: form });
+      const r = await fetch("https://api.elevenlabs.io/v1/forced-alignment", { method: "POST", headers: { "xi-api-key": chave }, body: form });
       if (!r.ok) throw new Error(`ElevenLabs alinhamento ${r.status}: ${(await r.text()).slice(0, 200)}`);
       const j = (await r.json()) as { words?: { text: string; start: number; end: number }[] };
       const palavras = (j.words ?? []).filter((w) => w.text.trim()).map((w) => ({ ini: w.start, fim: w.end }));
       await fs.writeFile(`${audio}.tempos.json`, JSON.stringify(palavras));
       return { provedor: "elevenlabs", item: "alinhamento (legendas)", usd: 0, quantidade: palavras.length, unidade: "palavras" };
-    },
-  };
+  }
 }
 
 /**

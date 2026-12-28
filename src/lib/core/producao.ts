@@ -142,7 +142,7 @@ export async function produzirVideo(
       await fs.writeFile(arquivoDirecao, JSON.stringify(direcao));
     }
   }
-  const descricaoIA = (d: string) => (direcao ? `${direcao.estilo_ingles.trim()}. Scene: ${d}` : d);
+  const descricaoIA = (d: string) => (direcao ? (t.visual.modelo.includes("/flux-2-") ? `${d.trim().replace(/\.$/, "")}. ${direcao.estilo_ingles.trim()}` : `${direcao.estilo_ingles.trim()}. Scene: ${d}`) : d);
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
   const imagemVizinha = async (i: number) => {
@@ -463,7 +463,7 @@ export async function produzirVideo(
     const origem = animacao?.arquivo ?? animado ?? img;
     const chave = resumo(
       JSON.stringify({
-        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), segundos: segundos.toFixed(4),
+        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), ...((await tem(`${img}.recriacao`)) && !(await tem(`${img}.acervo`)) ? { recriacao: true } : {}), segundos: segundos.toFixed(4),
         largura, altura, i: i % 4, movimento: parada ? "nenhum" : t.visual.movimento, letreiro: letreiros.get(i), linha: linhas.get(i), ficha: fichas.get(i), acabamento, legenda: textoLegenda,
         ...(final ? { final } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
       }),

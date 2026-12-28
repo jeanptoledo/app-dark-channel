@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.24,Padrao,,0,0,0,,Recife,
+Dialogue: 0,0:00:01.24,0:00:02.29,Padrao,,0,0,0,,13 de janeiro
+Dialogue: 0,0:00:02.29,0:00:04.82,Padrao,,0,0,0,,de 1825,
+Dialogue: 0,0:00:04.82,0:00:06.42,Padrao,,0,0,0,,nove horas da manhã.
+Dialogue: 0,0:00:06.42,0:00:08.61,Padrao,,0,0,0,,A forca está pronta.
+Dialogue: 0,0:00:08.61,0:00:10.63,Padrao,,0,0,0,,O condenado é um frade,
+Dialogue: 0,0:00:10.63,0:00:12.61,Padrao,,0,0,0,,professor e jornalista,
+Dialogue: 0,0:00:12.61,0:00:14.76,Padrao,,0,0,0,,que enfrentou o imperador.
+Dialogue: 0,0:00:15.26,0:00:16.49,Padrao,,0,0,0,,Ele sobe calmo.
+Dialogue: 0,0:00:16.49,0:00:18.33,Padrao,,0,0,0,,Um homem que diz ter visto a cena
+Dialogue: 0,0:00:18.33,0:00:19.38,Padrao,,0,0,0,,escreveu que não havia
+Dialogue: 0,0:00:19.38,0:00:20.33,Padrao,,0,0,0,,sinal de susto,
+Dialogue: 0,0:00:20.33,0:00:22.25,Padrao,,0,0,0,,nem exibição de coragem.
+Dialogue: 0,0:00:22.75,0:00:24.31,Padrao,,0,0,0,,Falta só uma coisa:
+Dialogue: 0,0:00:24.31,0:00:26.03,Padrao,,0,0,0,,alguém que puxe a corda.
+Dialogue: 0,0:00:26.03,0:00:27.60,Padrao,,0,0,0,,E ninguém puxa.
+Dialogue: 0,0:00:28.20,0:00:29.74,Padrao,,0,0,0,,O que aconteceu naquela manhã
+Dialogue: 0,0:00:29.74,0:00:30.47,Padrao,,0,0,0,,para o Império
+Dialogue: 0,0:00:30.47,0:00:31.70,Padrao,,0,0,0,,não conseguir enforcar
+Dialogue: 0,0:00:31.70,0:00:32.73,Padrao,,0,0,0,,um frade?
+Dialogue: 0,0:00:34.33,0:00:36.47,Padrao,,0,0,0,,Pouco mais de dois anos antes,
+Dialogue: 0,0:00:36.47,0:00:37.97,Padrao,,0,0,0,,o mesmo frade pregava
+Dialogue: 0,0:00:37.97,0:00:39.51,Padrao,,0,0,0,,numa igreja do Recife
+Dialogue: 0,0:00:39.51,0:00:41.61,Padrao,,0,0,0,,para celebrar o novo imperador,
+Dialogue: 0,0:00:41.61,0:00:43.34,Padrao,,0,0,0,,Dom Pedro Primeiro.
+Dialogue: 0,0:00:43.34,0:00:44.64,Padrao,,0,0,0,,Em pouco tempo,
+Dialogue: 0,0:00:44.64,0:00:46.75,Padrao,,0,0,0,,os dois seriam inimigos.
