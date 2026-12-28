@@ -44,6 +44,54 @@
     "35": {
       "html": "cena-35.html",
       "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 1
+    },
+    "40": {
+      "html": "cena-40.html",
+      "cenas": 1
     }
   },
   "falas": {
@@ -56,10 +104,12 @@
     "23": "fala-23.mp3",
     "24": "fala-24.mp3",
     "38": "fala-38.mp3",
-    "39": "fala-39.mp3"
+    "39": "fala-39.mp3",
+    "14": "fala-14.mp3"
   },
   "creditos": [
     "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), mapa Carte du Paraguay (1756), ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional), estátua de Raposo Tavares, de Luigi Brizzolara, e Partida da Monção, de José Ferraz de Almeida Júnior (1897)",
-    "Mapas: Natural Earth (domínio público)"
+    "Mapas: Natural Earth (domínio público)",
+    "Cenas sem imagem da época: recriações feitas com IA, em estilo de pintura e gravura do século 17"
   ]
 }
