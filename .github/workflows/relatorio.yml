@@ -65,6 +65,15 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ github.event.inputs.video }}
         run: npx tsx scripts/origens-imagens.ts "${ARGS#*:}"
+      - if: startsWith(github.event.inputs.video, 'achar-originais:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ARGS: ${{ github.event.inputs.video }}
+        run: |
+          pip install -q opencv-python-headless==4.10.0.84 "numpy<2.3"
+          npx tsx scripts/dados-originais.ts "${ARGS#*:}" /tmp/previa.mp4 /tmp/dados.json
+          python3 scripts/achar_originais.py /tmp/previa.mp4 /tmp/dados.json
       - if: startsWith(github.event.inputs.video, 'adiar:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

@@ -49,6 +49,20 @@ if (modo === "cenas") {
   console.log(`na frente da fila (só as cenas que mudaram${numero === "shorts" ? " e a música dos Shorts" : ""}):`, v.titulo);
   process.exit(0);
 }
+// modo "remontar": a pasta de trabalho se perdeu; o vídeo volta com as mesmas imagens (templates/originais) e a mesma narração
+// (histórico do ElevenLabs). ":gravar" deixa gravar de novo as falas que não estiverem lá. A prévia aprovada fica guardada para comparar.
+if (modo === "remontar") {
+  const balde = db.storage.from("previas"), base = `${v.canal_id}/${v.id}`;
+  const { data: lista } = await balde.list(v.canal_id, { search: `${v.id}-aprovada.mp4` });
+  if (!lista?.length) {
+    const { error } = await balde.copy(`${base}.mp4`, `${base}-aprovada.mp4`);
+    if (error) throw new Error(`cópia da prévia: ${error.message}`);
+  }
+  await db.from("videos").update({ metadados: { ...((v.metadados ?? {}) as object), em_conferencia: true, remontar: numero === "gravar" ? "gravar" : "igual" } }).eq("id", v.id);
+  if (!(await refazerAnimacoes(v.id, db, false, 0, true))) throw new Error(`status ${v.status}: só refaço vídeo pronto e não enviado`);
+  console.log(`na frente da fila (remontar igual, estava ${v.status}):`, v.titulo);
+  process.exit(0);
+}
 if (v.status !== "aguardando_ok" || v.youtube_video_id) throw new Error(`status ${v.status}${v.youtube_video_id ? " (já no YouTube)" : ""}: só produzo de novo vídeo pronto e não enviado`);
 // modo "imagens": refaz a pesquisa de imagens reais e guarda animações do Opus, título, capas e Shorts. Só entra na fila
 // em 3 h (ou na próxima rodada manual, que adianta), para não cair numa rodada antiga do worker que esteja em andamento.

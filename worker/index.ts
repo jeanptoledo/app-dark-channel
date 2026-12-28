@@ -21,7 +21,7 @@ import { escolherClima } from "../src/lib/core/trilha";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
-import { lerCuradoria } from "../src/lib/core/curadoria";
+import { lerCuradoria, lerOriginais } from "../src/lib/core/curadoria";
 import { lerDesenhos, moverCenas } from "../src/lib/core/desenhos";
 import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
@@ -30,6 +30,8 @@ import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
 import { criarProvedores } from "../src/lib/provedores";
+import { baixarGravacao, chaveDaFala, historicoElevenLabs } from "../src/lib/provedores/historico-voz";
+import { saltoDeVoz, type Voz } from "../src/lib/provedores/voz";
 import { llmAnthropic } from "../src/lib/provedores/llm";
 
 const executarArquivo = promisify(execFile);
@@ -316,7 +318,7 @@ async function tarefaProducao(t: Tarefa) {
   // Cenas que trocaram de lugar no roteiro: imagens e narração da pasta acompanham.
   const ordem = antigos.ordem_das_cenas as number[] | undefined;
   if (ordem && (await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)) && (await moverCenas(pasta, ordem))) console.log("  imagens e narração mudaram de lugar com as cenas");
-  const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
+  const refazerImagens = soAnimacoes && !antigos.remontar && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
   const cofre = `${canal.id}/${v.id}-voz.tar.gz`;
@@ -325,6 +327,14 @@ async function tarefaProducao(t: Tarefa) {
     if (voltaram) console.log(`  narração recuperada da cópia: ${voltaram} cenas`);
   }
   const curadoria = await lerCuradoria(v.id);
+  // Vídeo pronto que perdeu a pasta de trabalho: volta com as mesmas imagens e a mesma narração, sem nada de novo.
+  const remontar = antigos.remontar as "igual" | "gravar" | undefined;
+  const originais = remontar ? await lerOriginais(v.id) : undefined;
+  if (remontar) {
+    if (!originais) throw new Error("remontagem: falta templates/originais deste vídeo");
+    const voltaram = await falasDoHistorico(v.roteiro as Roteiro, pasta, tp, provs.voz, new Set(Object.keys(desenhos?.falas ?? {}).map(Number)), remontar === "gravar");
+    console.log(`  narração trazida do histórico do ElevenLabs: ${voltaram} cenas`);
+  }
   // Cenas com o texto corrigido (scripts/corrigir-cenas.ts): só o áudio delas é gravado de novo.
   const cenas = (v.roteiro as Roteiro).cenas;
   const regravar = Array.isArray(antigos.regravar) ? (antigos.regravar as number[]) : [];
@@ -353,9 +363,11 @@ async function tarefaProducao(t: Tarefa) {
   // Remontagem: os textos que o vídeo já tem são os que valem, então a IA não é chamada para escrevê-los de novo.
   const textos = MetadadosSchema.safeParse(antigos), corte = textos.success ? textos.data.descricao.indexOf("\n\nCapítulos:\n") : -1;
   const metadadosProntos = soAnimacoes && textos.success && corte > 0 ? { ...textos.data, descricao: textos.data.descricao.slice(0, corte) } : undefined;
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, originais, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
-  if (r && soAnimacoes) {
+  // Remontagem igual: título, descrição, créditos e capítulos são os aprovados.
+  if (r && remontar) for (const k of ["titulo", "descricao", "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+  if (r && soAnimacoes && !remontar) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
     for (const k of ["titulo", ...(refazerImagens || curadoria || desenhos || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length || desenhos ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
     // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
@@ -429,6 +441,11 @@ async function tarefaProducao(t: Tarefa) {
     const mudou = (x: InfoShort) => regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]);
     const chaveDoShort = (x: InfoShort) => path.join(pasta, "shorts", `short-${x.n}.chave`);
     const comImagens: InfoShort[] = [];
+    // Na remontagem igual, os Shorts prontos continuam valendo.
+    if (remontar) {
+      await fs.mkdir(path.join(pasta, "shorts"), { recursive: true });
+      for (const x of shorts.filter((x) => !x.animado && !semPrevia.has(x.n))) await fs.writeFile(chaveDoShort(x), await assinaturaDoShort(v.roteiro as Roteiro, pasta, x));
+    }
     for (const x of shorts.filter((x) => r && !x.animado && !x.youtube_id && (curadoria || mudou(x) || semPrevia.has(x.n)))) {
       if (semPrevia.has(x.n) || (await fs.readFile(chaveDoShort(x), "utf8").catch(() => "")) !== (await assinaturaDoShort(v.roteiro as Roteiro, pasta, x))) comImagens.push(x);
     }
@@ -482,13 +499,13 @@ async function tarefaProducao(t: Tarefa) {
   const emConferencia = !!(antigos as { em_conferencia?: boolean }).em_conferencia;
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
+    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, remontar: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { ...(remontar ? {} : { fontes: r.fontes }), animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
   const minutos = Math.round((r?.duracaoTotal ?? Number(v.duracao_seg ?? 0)) / 60);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
-  if (r) try {
+  if (r && !remontar) try {
     const lista = await yt.listarPlaylists(await yt.accessToken(segredo.youtube_refresh_token));
     const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
     if (esc.custo) await registrarCustos(canal.id, v.id, [esc.custo]);
@@ -612,6 +629,43 @@ async function recuperarVoz(cofre: string, pasta: string, r: Roteiro, voz: strin
   }
 }
 
+/**
+ * Falas que faltam na pasta e que o ElevenLabs ainda guarda no histórico: baixa a mesma gravação (não gasta crédito) e mede o tempo
+ * das palavras. Se alguma não estiver lá, só segue com `podeGravar`, para o vídeo aprovado não mudar de voz sem ninguém saber.
+ */
+async function falasDoHistorico(r: Roteiro, pasta: string, tp: Template, voz: Voz, prontas: Set<number>, podeGravar: boolean) {
+  await fs.mkdir(pasta, { recursive: true });
+  const nomes = new Set(await fs.readdir(pasta));
+  const faltam = r.cenas.map((_, i) => i).filter((i) => !nomes.has(nomeDaFala(i)) && !prontas.has(i + 1));
+  if (!faltam.length) return 0;
+  let n = 0;
+  const sem: number[] = [];
+  try {
+    const guardadas = await historicoElevenLabs();
+    for (const i of faltam) {
+      const f = path.join(pasta, nomeDaFala(i));
+      const tomadas = guardadas.filter((x) => x.chave === chaveDaFala(r.cenas[i].narracao, tp.voz.pronuncias)).slice(0, 4);
+      if (!tomadas.length) { sem.push(i + 1); continue; }
+      // Mais de uma gravação da mesma fala: o app tinha ficado com a mais regular.
+      let melhor = Infinity;
+      for (const t of tomadas) {
+        await fs.writeFile(`${f}.tomada`, await baixarGravacao(t.id));
+        const salto = tomadas.length > 1 ? await saltoDeVoz(`${f}.tomada`) : 0;
+        if (salto < melhor) { melhor = salto; await fs.rename(`${f}.tomada`, f); }
+        await fs.rm(`${f}.tomada`, { force: true });
+      }
+      if (tomadas.length > 1) console.log(`  cena ${i + 1}: ${tomadas.length} gravações no histórico`);
+      await voz.alinhar?.(f, r.cenas[i].narracao);
+      n++;
+    }
+  } catch (e) {
+    if (!podeGravar) throw e;
+    console.warn("  histórico de voz:", e instanceof Error ? e.message.slice(0, 200) : e);
+  }
+  if (sem.length && !podeGravar) throw new Error(`remontagem: falas ${sem.join(", ")} não estão no histórico de voz`);
+  return n;
+}
+
 /** Envia o final.mp4 ao YouTube (privado), põe na playlist do tema e define a capa. Devolve o id do vídeo. */
 async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, arquivo: string, meta: Metadados, capa: string | null, custos: Custo[], acesso: string) {
   const ytId = await yt.enviarVideo(acesso, arquivo, {
@@ -728,7 +782,7 @@ async function tarefaPublicar(t: Tarefa) {
     if (!(await fs.stat(arquivo).then(() => true, () => false))) {
       if (!(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length))) {
         // As imagens aprovadas se perderam: não envia uma versão que ninguém viu. Refaz e volta a esperar o OK (a data fica).
-        await db.from("videos").update({ status: "produzindo", metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, refazer_imagens: true, manter_htmls: true } }).eq("id", v.id);
+        await db.from("videos").update({ status: "produzindo", metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, manter_htmls: true, ...((await lerOriginais(v.id)) ? { remontar: "igual" } : { refazer_imagens: true }) } }).eq("id", v.id);
         await db.from("tarefas").insert({ tipo: "producao", canal_id: t.canal_id, video_id: v.id, executar_apos: "2000-01-01T00:00:00Z" });
         return "as imagens aprovadas se perderam do cache: vídeo refeito, à espera de novo OK";
       }
@@ -985,7 +1039,7 @@ async function limparTrabalhosAntigos() {
  * 24/12: narrações e imagens de todos os vídeos se perderam). O vídeo montado é o que pesa e se refaz igual com o que fica,
  * então só guardam o final.mp4 os vídeos que estreiam primeiro, até o limite.
  */
-const LIMITE_PASTA = 5 * 1024 ** 3;
+const LIMITE_PASTA = 4.5 * 1024 ** 3;
 async function tamanho(p: string): Promise<number> {
   const info = await fs.lstat(p).catch(() => null);
   if (!info?.isDirectory()) return info?.size ?? 0;

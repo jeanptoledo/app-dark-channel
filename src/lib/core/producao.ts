@@ -1,6 +1,6 @@
 import { caberDescricao, comCreditos } from "./descricao";
 import { aplicarFalas, type Desenhos } from "./desenhos";
-import { aplicarCuradoria, type Curadoria } from "./curadoria";
+import { aplicarCuradoria, aplicarOriginais, type Curadoria, type Originais } from "./curadoria";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -76,7 +76,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; desenhos?: Desenhos; /** Título, abertura da descrição, tags e capa que o vídeo já tem. */ metadados?: Metadados } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; /** Remontagem de um vídeo aprovado: a imagem que cada cena tinha. */ originais?: Originais; desenhos?: Desenhos; /** Título, abertura da descrição, tags e capa que o vídeo já tem. */ metadados?: Metadados } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -169,6 +169,7 @@ export async function produzirVideo(
     progresso("Imagens reais escolhidas para o vídeo", 0);
     console.log(`  imagens curadas: ${await aplicarCuradoria(opcoes.curadoria, pasta, n)} cenas`);
   }
+  if (opcoes.originais) console.log(`  imagens originais trazidas de volta: ${await aplicarOriginais(opcoes.originais, pasta, n)}`);
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
     // Imagem real escolhida pela pesquisa do tema: entra no lugar da imagem de IA (ou de uma cena ainda vazia).
