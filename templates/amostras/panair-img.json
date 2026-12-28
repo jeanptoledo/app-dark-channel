@@ -1,0 +1,113 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "panair-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1957, aircraft engine workshop: mechanics in overalls service a large radial piston engine on a stand in a hangar. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Early 1960s, coffee warehouse in Santos: a businessman in dark suit seen from behind walks between high stacks of coffee sacks with two workers. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Early 1960s television studio in São Paulo: a cameraman behind a big studio camera films a singer on stage, studio lights. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Morning of February 1965, airline counter in an airport hall in Rio de Janeiro: clerks in uniform talk with worried faces while passengers with suitcases wait. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1965, government office in Rio de Janeiro: an air force officer in uniform, seen from behind, signs a paper at a wooden desk while an aide waits. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1965, a row of propeller airliners stands idle on the apron with chocks at the wheels and no passengers, two mechanics sitting on a baggage cart. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1960s, a flying boat Catalina moored at a small Amazon riverside town, villagers with bags waiting on the wooden pier. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1965, stone steps and tall columns of a courthouse in Rio de Janeiro, three men in dark suits with briefcases climbing the stairs. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1965, a lawyer in dark suit hands a thick folder of papers to a court clerk over a wooden counter in an old courthouse in Rio de Janeiro. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-41",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1960s, port of Santos: cranes load coffee sacks on a cargo ship, trucks lined up on the quay. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-43",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1965, empty airport apron at night with a single airliner under lamp posts, a guard walking alone. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-45",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1960s, court archive: a judge in black robe leafs through big stacks of tied case files on a long table. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-53",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1969, former airline employees, men and women in suits and old flight uniforms, stand together in front of a closed hangar. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-55",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1969, a group of businessmen in dark suits around a meeting table with documents and a small model of an airliner. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-60",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An archive table with a stack of old newspapers and stamped documents, a hand in a suit sleeve puts down a rubber stamp. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-61",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A courtroom in Rio de Janeiro seen from the public benches: a judge at the high bench reads a decision, elderly people in the audience embrace. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-63",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "February 1965, an abandoned airline check-in counter at night: a flight attendant hat left on the counter beside a silent telephone. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-64",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "February 1965, night: a jet airliner takes off over the bay of Rio de Janeiro, a small group of passengers watches through the airport window. No text, no letters, no signs.",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  }
+ ]
+}

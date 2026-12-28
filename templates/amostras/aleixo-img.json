@@ -1,0 +1,215 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "aleixo-6",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Port of Lisbon around 1500: a young Portuguese sailor with a cloth bundle on his shoulder, seen from behind, looks at caravels moored at the quay. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-8",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Three Spanish caravels sail along an unknown green coast of South America searching for a passage, 1516, sailors pointing from the bow. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Beach camp at dusk on the island of Santa Catarina, 1516: a few bearded European castaways in torn shirts sit by a fire listening to an old Guarani storyteller who points inland, Guarani Indigenous people with straight black hair in a fringe, wearing simple cotton cloth and feather headbands around. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin and a Guarani man in cotton cloth paddle a dugout canoe together in a calm lagoon surrounded by Atlantic forest, 1520, thatched huts on the shore. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin kneels on a beach in front of a Guarani elder in cotton cloth who draws a winding path in the sand with a stick. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Early morning departure, 1524: Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin and four European companions walk at the head of a long column of Guarani Indigenous people with straight black hair in a fringe, wearing simple cotton cloth and feather headbands carrying baskets, leaving a coastal village. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Antique map of South America from the sixteenth century showing coast, large rivers and the Andes mountains drawn in perspective, one red dotted path from the southern Atlantic coast to the mountains, no writing. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A narrow ancient sunken footpath covered with low grass runs straight through Atlantic forest, two Guarani walkers in cotton cloth with baskets far ahead. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bird's-eye view of a network of narrow footpaths crossing forests, rivers and hills of southern South America linking small round Indigenous villages. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1525, high Andean plain: Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin and Guarani companions in cotton cloth meet two Inca messengers in woven checkered tunics and headbands, mountains behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A very large camp at dusk in a forest clearing, sixteenth century: many Guarani Indigenous people with straight black hair in a fringe, wearing simple cotton cloth and feather headbands and a few bearded Europeans around cooking fires, fish drying on wooden racks. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two Guarani men in cotton cloth take wild honeycomb from a hollow tree trunk with smoke while a woman gathers forest fruit into a woven basket. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin sits tired on a fallen trunk looking into an empty woven basket, behind him weary Guarani walkers in cotton cloth rest under trees. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "The column of a European castaway and Guarani warriors in cotton cloth stops at dawn before a small Inca stone fort on a bare Andean ridge, seen from behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Guarani warriors with bows and a few bearded Europeans advance towards a stone Inca frontier fort on a hill, Inca soldiers in checkered tunics with round shields and slings on the walls, no blood. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "The conical reddish mountain of Potosí under a big sky seen from far across the bare Andean plateau, small group of walkers in the foreground looking at it, 1525. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-43",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Guarani men in cotton cloth and a bearded European load silver plates, cups and small gold ornaments into woven bags at the door of an Andean stone house, sixteenth century. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-50",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Asunción, 1540s: a Spanish governor in black velvet and morion helmet on horseback, seen from behind, rides into a palisaded village of thatched houses with a mestizo boy walking beside him. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-51",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A mestizo young man in white shirt tells his story to a chronicler in black doublet with white ruff who writes with a quill at a wooden table, colonial Paraguay, candle light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-56",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Jesuit mission in Paraguay, seventeenth century: stone church with a wide square, two priests in black cassocks and rows of Guarani people in long white cotton tunics. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-57",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A worn ancient footpath through tall golden grass winds towards distant forested hills, a single bearded European with a staff walking on it, seen from behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-58",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A family group of Indigenous people of long ago in simple cotton cloth opens a trail through grassland, treading the earth in single file, children among them, morning light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-61",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Exchange at a crossing of trails: Guarani people in cotton cloth and Andean traders with llamas trade baskets of maize seeds, coloured feathers, stones and small copper pieces. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-62",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Guarani families in cotton cloth with children and baskets migrate in single file across green hills at sunset looking for new lands. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-64",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Guarani families in cotton cloth stand on a beach at dawn watching the sun rise over the calm Atlantic ocean, a shaman with a feather headdress raises a rattle. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-65",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Pilgrims in cotton cloth climb a mountain path towards a shining golden valley among the Andes with rays of light. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-66",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dream-like vision told by a shaman by the fire: shining silver and golden plates, crowns and birds appear in the smoke above listening Guarani people in cotton cloth. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-67",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two old men sit facing each other on woven mats exchanging knowledge: a Guarani elder with feather headband shows seeds, an Andean elder in checkered tunic shows a quipu of knotted cords. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-68",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An eighteenth century Jesuit with white hair and black cassock writes a thick book with a quill in a mission library in South America, candle light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-69",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of bare feet of walkers pressing down tall green grass into a visible trail, morning dew, hems of cotton cloth. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-70",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A great radiant sun above a path that goes from the ocean to high mountains, small walkers in cotton cloth on it. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-78",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Mouth of the Itapocu river in Santa Catarina in colonial times: calm water, sandbank, dugout canoes and a Guarani guide in cotton cloth pointing upstream, Atlantic forest hills behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-81",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Present-day volunteers in hats and working clothes clear an old forest trail with hoes and put up a plain wooden post, Atlantic forest, morning light, watercolour feeling. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-83",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Many generations of Indigenous walkers in cotton cloth in single file along one path from the ocean on the left to snowy mountains on the right. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo-84",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Aleixo Garcia, a bearded Portuguese castaway in a worn linen shirt and leather jerkin stands alone at dusk on an ancient footpath, looking down at the trodden ground at his feet, wide landscape. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

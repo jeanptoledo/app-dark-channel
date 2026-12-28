@@ -1,6 +1,6 @@
 import { caberDescricao, comCreditos } from "./descricao";
 import { aplicarFalas, type Desenhos } from "./desenhos";
-import { aplicarCuradoria, type Curadoria } from "./curadoria";
+import { aplicarCuradoria, aplicarOriginais, type Curadoria, type Originais } from "./curadoria";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -10,11 +10,22 @@ import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAc
 import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
+import { FALA_ALTA, volumeDaFala } from "../provedores/voz";
 import type { Emocao } from "./climas";
 import { juntarCurtos, comporTrilha, escolherClima } from "./trilha";
-import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
+import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, extrairQuadro, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
+
+/** Guarda um quadro do desenho para cada cena que ele cobre: os Shorts com imagens usam esses quadros (ver `imagemDoShort`). */
+async function quadrosDoDesenho(arquivo: string, duracoes: number[], primeira: number, pasta: string) {
+  let antes = 0;
+  for (const [j, d] of duracoes.entries()) {
+    const destino = path.join(pasta, `cena-${String(primeira + j).padStart(3, "0")}.quadro.jpg`);
+    await extrairQuadro(arquivo, antes + d * 0.75, destino);
+    antes += d;
+  }
+}
 
 export type ResultadoProducao = {
   video: string;
@@ -65,7 +76,7 @@ export async function produzirVideo(
   pasta: string,
   progresso: (msg: string, pct?: number) => void = () => {},
   /** htmls: animações sob medida já aprovadas (guardadas no vídeo); com elas, não pede novas ao Opus. */
-  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; desenhos?: Desenhos; /** Título, abertura da descrição, tags e capa que o vídeo já tem. */ metadados?: Metadados } = {},
+  opcoes: { htmls?: Record<number, { html: string; ideia: string; chave?: string }>; /** "repor": só redesenha as guardadas que mudaram (correção pontual não ganha animação nova). */ pedirNovas?: boolean | "repor"; emocoes?: { texto: string; lista: Emocao[] }; curadoria?: Curadoria; /** Remontagem de um vídeo aprovado: a imagem que cada cena tinha. */ originais?: Originais; desenhos?: Desenhos; /** Título, abertura da descrição, tags e capa que o vídeo já tem. */ metadados?: Metadados } = {},
 ): Promise<ResultadoProducao> {
   await fs.mkdir(pasta, { recursive: true });
   const { largura, altura } = dimensoes(t);
@@ -142,7 +153,7 @@ export async function produzirVideo(
       await fs.writeFile(arquivoDirecao, JSON.stringify(direcao));
     }
   }
-  const descricaoIA = (d: string) => (direcao ? `${direcao.estilo_ingles.trim()}. Scene: ${d}` : d);
+  const descricaoIA = (d: string) => (direcao ? (t.visual.modelo.includes("/flux-2-") ? `${d.trim().replace(/\.$/, "")}. ${direcao.estilo_ingles.trim()}` : `${direcao.estilo_ingles.trim()}. Scene: ${d}`) : d);
   const juiz = juizDeImagens(t, p.llm, roteiro.titulo, (c) => custos.push(c));
   const passoImg = faixa(0, 25, "Imagens");
   const imagemVizinha = async (i: number) => {
@@ -158,6 +169,7 @@ export async function produzirVideo(
     progresso("Imagens reais escolhidas para o vídeo", 0);
     console.log(`  imagens curadas: ${await aplicarCuradoria(opcoes.curadoria, pasta, n)} cenas`);
   }
+  if (opcoes.originais) console.log(`  imagens originais trazidas de volta: ${await aplicarOriginais(opcoes.originais, pasta, n)}`);
   const imagens = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.jpg`);
     // Imagem real escolhida pela pesquisa do tema: entra no lugar da imagem de IA (ou de uma cena ainda vazia).
@@ -213,13 +225,38 @@ export async function produzirVideo(
 
   const { desenhos } = opcoes;
   if (desenhos) await aplicarFalas(desenhos, pasta);
+  // Quadros de uma montagem anterior, em cenas que não têm mais desenho.
+  const desenhada = new Set([...Array.from({ length: desenhos?.abertura?.cenas ?? 0 }, (_, i) => i), ...Object.entries(desenhos?.cenas ?? {}).flatMap(([c, d]) => Array.from({ length: d.cenas }, (_, j) => Number(c) - 1 + j))]);
+  for (const f of await fs.readdir(pasta)) if (f.endsWith(".quadro.jpg") && !desenhada.has(Number(f.slice(5, 8)))) await fs.rm(path.join(pasta, f), { force: true });
   const passoVoz = faixa(25, 55, "Narração");
+  const gravadasAgora: number[] = [];
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
-    if (!(await existe(f))) custos.push(await p.voz.sintetizar(cena.narracao, f));
+    if (!(await existe(f))) {
+      custos.push(await p.voz.sintetizar(cena.narracao, f));
+      gravadasAgora.push(i);
+    }
     passoVoz();
     return f;
   });
+  // Uma fala inteira pode sair mais alta e mais grave que as outras: compara com as vizinhas e grava de novo a que destoa.
+  if (gravadasAgora.length) {
+    const volumes = await Promise.all(audios.map(volumeDaFala));
+    const normal = [...volumes].sort((a, b) => a - b)[Math.floor(volumes.length / 2)];
+    for (const i of gravadasAgora) {
+      for (let n = 0; n < 2 && normal && volumes[i] > FALA_ALTA * normal; n++) {
+        const outra = `${audios[i]}.nova.mp3`;
+        custos.push(await p.voz.sintetizar(roteiro.cenas[i].narracao, outra));
+        const v = await volumeDaFala(outra);
+        console.warn(`cena ${i + 1}: fala destoa das outras (${(volumes[i] / normal).toFixed(2)}), gravada de novo: ${(v / normal).toFixed(2)}`);
+        if (v < volumes[i]) {
+          volumes[i] = v;
+          for (const x of ["", ".tempos.json"]) await fs.copyFile(`${outra}${x}`, `${audios[i]}${x}`).catch(() => undefined);
+        }
+        for (const x of ["", ".tempos.json"]) await fs.rm(`${outra}${x}`, { force: true });
+      }
+    }
+  }
   // Capítulos: respiro antes de cada um (para a vinheta e o título na tela) e lista na introdução.
   const inicioCap = roteiro.cenas
     .map((c, i) => ({ i, titulo: (c.capitulo ?? "").trim() }))
@@ -335,7 +372,8 @@ export async function produzirVideo(
       for (let j = i + 1; j < i + k; j++) cobertas.add(j);
     });
   }
-  const animacoes = new Map<number, { arquivo: string; segundos: number }>();
+  /** `marca`: conteúdo do vídeo da animação (entra na assinatura da cena). `desenhar`: refaz o vídeo, se a limpeza da pasta o tirou. */
+  const animacoes = new Map<number, { arquivo: string; segundos: number; marca: string; desenhar: () => Promise<void> }>();
   // As principais (mais longas) o Opus desenha sob medida. O HTML fica guardado no vídeo (metadados), para que uma
   // remontagem use exatamente a mesma animação aprovada, sem pedir outra.
   // Só vale a guardada se a animação planejada na cena for a mesma (roteiro reescrito = animações novas).
@@ -380,7 +418,7 @@ export async function produzirVideo(
       const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: doRepositorio.has(i) ? resumo(propria!.html) : (propria?.html.length ?? 0) });
       try {
         if (!propria && roteiro.cenas[i].animacao?.tipo === "ilustracao") throw new Error("sem o desenho do Opus: fica a imagem da cena");
-        if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
+        const desenhar = async () => {
           let html: string | undefined;
           if (propria) {
             html = propria.html;
@@ -395,9 +433,19 @@ export async function produzirVideo(
             sobMedida.delete(i);
             await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
           }
+        };
+        const mesma = (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) === assinatura;
+        // O vídeo da animação pesa muito: a limpeza da pasta pode tirá-lo e deixar só a marca. A cena montada continua valendo.
+        let marca = mesma ? await fs.readFile(`${f}.marca`, "utf8").catch(() => "") : "";
+        if (!mesma || !(await existe(f) || marca)) {
+          await fs.rm(`${f}.marca`, { force: true });
+          await desenhar();
           await fs.writeFile(`${f}.json`, assinatura);
+          marca = "";
         }
-        animacoes.set(i, { arquivo: f, segundos });
+        if (!marca) await fs.writeFile(`${f}.marca`, (marca = resumo(await fs.readFile(f))));
+        animacoes.set(i, { arquivo: f, segundos, marca, desenhar });
+        if (doRepositorio.has(i) && (await existe(f))) await quadrosDoDesenho(f, duracoes.slice(i, i + k), i, pasta);
         for (let j = i; j < i + k; j++) animados.delete(j);
       } catch (e) {
         console.warn(`animação da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);
@@ -460,10 +508,10 @@ export async function produzirVideo(
     }
     const tem = (x: string) => fs.stat(x).then(() => true, () => false);
     const parada = await tem(`${img}.parada`);
-    const origem = animacao?.arquivo ?? animado ?? img;
+    const origem = animado ?? img;
     const chave = resumo(
       JSON.stringify({
-        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), segundos: segundos.toFixed(4),
+        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: animacao?.marca ?? resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), ...((await tem(`${img}.recriacao`)) && !(await tem(`${img}.acervo`)) ? { recriacao: true } : {}), segundos: segundos.toFixed(4),
         largura, altura, i: i % 4, movimento: parada ? "nenhum" : t.visual.movimento, letreiro: letreiros.get(i), linha: linhas.get(i), ficha: fichas.get(i), acabamento, legenda: textoLegenda,
         ...(final ? { final } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
       }),
@@ -471,6 +519,7 @@ export async function produzirVideo(
     chaves[i] = chave;
     if (!(await existe(f)) || (await fs.readFile(`${f}.chave`, "utf8").catch(() => "")) !== chave) {
       await fs.rm(`${f}.chave`, { force: true });
+      if (animacao && !(await existe(animacao.arquivo))) await animacao.desenhar();
       if (animacao) await clipeDeVideo(animacao.arquivo, segundos, f, largura, altura, letreiros.get(i), undefined, undefined, undefined, legenda, final);
       else if (animado) await clipeDeVideo(animado, segundos, f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);
       else await clipeDaCena(img, segundos, f, largura, altura, i, parada ? "nenhum" : t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);
@@ -535,7 +584,7 @@ export async function produzirVideo(
   }
 
   progresso("Título, descrição e capa", 92);
-  const m = await gerarMetadados(t, p.llm, roteiro, duracoes, opcoes.metadados);
+  const m = await gerarMetadados(t, p.llm, roteiro, duracoes, opcoes.metadados, desenhos?.segredo);
   if (m.custo) custos.push(m.custo);
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
   const creditos = [...new Set([...(desenhos?.creditos ?? []), ...(await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => ""))))].filter(Boolean))];

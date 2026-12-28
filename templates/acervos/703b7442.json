@@ -1,0 +1,46 @@
+{
+ "imagens": [
+  {
+   "nome": "forte-aldeia",
+   "url": "commons:Forte Príncipe da Beira.jpg",
+   "credito": "Forte Príncipe da Beira, por Israelvalejr (2021), CC BY-SA 4.0, via Wikimedia Commons",
+   "usos": [
+    {
+     "cena": 31,
+     "recorte": [
+      0,
+      0.02,
+      0.72,
+      0.54
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "forte-portao",
+   "url": "commons:Frente do Real Forte Príncipe da Beira,.jpg",
+   "credito": "Frente do Real Forte Príncipe da Beira, por Ubeatan Gomes dos Reis (2018), CC BY-SA 4.0, via Wikimedia Commons",
+   "usos": [
+    {
+     "cena": 32,
+     "recorte": [
+      0,
+      0.05,
+      1,
+      0.75
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "batista",
+   "url": "https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20210208154318952-0134:S0003598X20002082:S0003598X20002082_fig4.png",
+   "credito": "Foto de D. Gurgel (geoglifo Severino Batista, Acre), Antiquity 2021, CC BY 4.0, https://doi.org/10.15184/aqy.2020.208",
+   "usos": [
+    {
+     "cena": 39
+    }
+   ]
+  }
+ ]
+}

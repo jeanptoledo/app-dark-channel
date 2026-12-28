@@ -1,0 +1,14 @@
+{
+ "imagens": [
+  {
+   "nome": "lope-ia-10",
+   "url": "arquivo:templates/acervos/img/lope-ia-10.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 10
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "falas": [
+  "O prédio da Praça Ramos continuou de pé. Recebeu o Extra Mappin. Depois, as Casas Bahia.",
+  "Em dois mil e vinte e três, o prédio foi vendido por setenta e um milhões e meio de reais. O comprador não era uma loja.",
+  "Era o Sesc. O plano é criar ali o Sesc Galeria, com cultura, esporte e lazer. A previsão divulgada em dois mil e vinte e seis é abrir por partes e entregar tudo em dois mil e trinta.",
+  "Em mil novecentos e treze, o Mappin abriu a porta para a elite. Mais de cem anos depois, a loja que nasceu para poucos pode virar um lugar de todos."
+ ],
+ "imagens": [
+  {
+   "nome": "map-cha-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Tea room of an elegant department store in 1913, small round tables with white cloths and porcelain cups, ladies in large hats with feathers and long pale dresses talking, a waiter seen from behind with a tray, tall windows and potted palms",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-cha-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Tea room of an elegant department store in 1913, small round tables with white cloths and porcelain cups, ladies in large hats with feathers and long pale dresses talking, a waiter seen from behind with a tray, tall windows and potted palms",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-incendio-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night fire in a four-storey stone commercial building at the corner of a wide city square in 1922, thick smoke and flames coming out of the upper windows, silhouettes of firemen with a horse-drawn steam pump and hoses in front, wet cobblestones shining, nobody hurt",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-incendio-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night fire in a four-storey stone commercial building at the corner of a wide city square in 1922, thick smoke and flames coming out of the upper windows, silhouettes of firemen with a horse-drawn steam pump and hoses in front, wet cobblestones shining, nobody hurt",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-fila-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Long queue of working class people in 1922 in front of a large department store entrance with awnings, men in caps and simple jackets, women with headscarves and baskets, children barefoot, seen from the opposite sidewalk, tram rails on the street",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-fila-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Long queue of working class people in 1922 in front of a large department store entrance with awnings, men in caps and simple jackets, women with headscarves and baskets, children barefoot, seen from the opposite sidewalk, tram rails on the street",
+   "estilo": "Authentic black and white photograph from 1910s to 1920s Sao Paulo, silver gelatin print slightly warm, soft lens, fine scratches, natural grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-mae-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Inside a crowded department store in Brazil at Christmas in 1973, a small child seen from behind holding the hand of the mother in a patterned dress in front of an open elevator with a brass grille, shelves of dolls and toy cars, paper garlands and coloured lights on the ceiling",
+   "estilo": "Authentic amateur colour photograph from the early 1970s on Kodak film, faded warm colours, soft focus, visible grain. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "map-mae-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Inside a crowded department store in Brazil at Christmas in 1973, a small child seen from behind holding the hand of the mother in a patterned dress in front of an open elevator with a brass grille, shelves of dolls and toy cars, paper garlands and coloured lights on the ceiling",
+   "estilo": "Authentic amateur colour photograph from the early 1970s on Kodak film, faded warm colours, soft focus, visible grain. No text, no letters, no signature, no frame."
+  }
+ ]
+}

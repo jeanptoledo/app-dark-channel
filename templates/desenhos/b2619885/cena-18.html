@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 18: emboscada, em estilo de gravura.
+pintura({img:'ia-18.webp',de:[980,330,1.2],para:[760,520,1.35],linhas:[['Emboscadas',.55]],efeitos:(t,S)=>{const s=ss(.45*S,.6*S,t);c.save();c.strokeStyle='#1C1814';c.lineWidth=3;for(let k=0;k<16;k++){const p=((t*.85+k*.137)%1),x=lig(1230+k*14,560+k*30,p),y=lig(90+(k%5)*26,640+(k%4)*26,p);c.globalAlpha=s*.8*Math.sin(PI*p);c.beginPath();c.moveTo(x,y);c.lineTo(x+34,y-28);c.stroke()}c.restore()}});
+</script>

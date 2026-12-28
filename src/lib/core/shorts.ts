@@ -46,25 +46,40 @@ const LARG = 1080;
 const ALT = 1920;
 const nome = (i: number) => String(i).padStart(3, "0");
 
-/** O Haiku escolhe trechos de cenas seguidas que funcionam sozinhos como Shorts (20 a 58 s). */
-export async function planejarShorts(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[]) {
+/** Imagem da cena no Short: a escolhida à mão, senão o quadro do desenho do vídeo longo, senão a imagem da cena. */
+async function imagemDoShort(pasta: string, i: number) {
+  const base = path.join(pasta, `cena-${nome(i)}`);
+  const origem = await fs.readFile(`${base}.jpg.acervo`, "utf8").catch(() => "");
+  if (origem.startsWith("curada:")) return `${base}.jpg`;
+  const temQuadro = await fs.stat(`${base}.quadro.jpg`).then((x) => x.size > 0, () => false);
+  return temQuadro ? `${base}.quadro.jpg` : `${base}.jpg`;
+}
+
+/**
+ * O Haiku escolhe trechos de cenas seguidas que funcionam sozinhos como Shorts (20 a 58 s).
+ * `segredo`: cena (a partir de 1) em que a resposta do vídeo começa; as cenas dela em diante nem entram na lista.
+ */
+export async function planejarShorts(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[], segredo?: number) {
+  const cenas = segredo ? roteiro.cenas.slice(0, segredo - 1) : roteiro.cenas;
   const prompt = `Escolha ${t.shorts.quantidade} trechos deste vídeo para virar YouTube Shorts verticais (de ${MIN} a ${MAX} segundos cada).
 Cada trecho é uma sequência de cenas SEGUIDAS e precisa funcionar sozinho, para quem nunca viu o vídeo:
 - a primeira frase já prende (um fato surpreendente, uma pergunta, um mistério), sem depender do que veio antes;
-- conta um momento completo e termina com curiosidade ou revelação forte;
+- conta um momento completo e termina com curiosidade ou com um fato forte;
+- NUNCA use o trecho que responde à pergunta central do vídeo nem o que mostra a revelação do final, e não os entregue no gancho,
+  no título ou na descrição: o Short existe para a pessoa querer ver a resposta no vídeo completo;
 - nada da introdução que lista os capítulos ("Neste vídeo vamos contar...") nem da chamada final do canal;
 - prefira os momentos mais surpreendentes e variados; os trechos não podem se sobrepor.
 Some as durações para ficar entre ${MIN} e ${MAX} s. Gancho e título devem ser honestos: nada de prometer o que o trecho não mostra.
 
 Título do vídeo: ${roteiro.titulo}
-${roteiro.cenas.map((c, i) => `[${i + 1}] (${duracoes[i].toFixed(1)} s) ${c.narracao}`).join("\n")}`;
+${cenas.map((c, i) => `[${i + 1}] (${duracoes[i].toFixed(1)} s) ${c.narracao}`).join("\n")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: `Você edita Shorts para o canal de YouTube "${t.nome}" (${t.idioma}).`, prompt, schema: PlanoSchema, maxTokens: 8000 });
 
   const usados = new Set<number>();
   const planos: Omit<InfoShort, "n">[] = [];
   for (const s of dados.shorts) {
     let a = Math.max(0, s.cena_inicio - 1);
-    let b = Math.min(roteiro.cenas.length - 1, Math.max(a, s.cena_fim - 1));
+    let b = Math.min(cenas.length - 1, Math.max(a, s.cena_fim - 1));
     const soma = () => duracoes.slice(a, b + 1).reduce((x, y) => x + y, 0);
     while (soma() > MAX && b > a) b--;
     while (soma() > MAX && a < b) a++;
@@ -83,17 +98,17 @@ ${roteiro.cenas.map((c, i) => `[${i + 1}] (${duracoes[i].toFixed(1)} s) ${c.narr
  * Os primeiros `shorts.animados` são animados do começo ao fim pelo Opus (se falhar, ficam com as imagens).
  * `prontos`: Shorts já escolhidos, para refazer com o mesmo trecho, título e gancho.
  */
-export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pasta: string, progresso: (m: string) => void, prontos?: InfoShort[], voz?: Voz) {
+export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pasta: string, progresso: (m: string) => void, prontos?: InfoShort[], voz?: Voz, segredo?: number) {
   const custos: Custo[] = [];
   const n = roteiro.cenas.length;
   const audios = roteiro.cenas.map((_, i) => path.join(pasta, `cena-${nome(i)}.mp3`));
-  const imagens = roteiro.cenas.map((_, i) => path.join(pasta, `cena-${nome(i)}.jpg`));
+  const imagens = await Promise.all(roteiro.cenas.map((_, i) => imagemDoShort(pasta, i)));
   const duracoes = await Promise.all(audios.map((a) => duracao(a).catch(() => 0)));
   if (!n || duracoes.some((d) => d <= 0)) return { shorts: [] as InfoShort[], arquivos: [] as string[], custos };
 
   let planos: (Omit<InfoShort, "n"> & { n?: number })[] = prontos ?? [];
   if (!prontos) {
-    const p = await planejarShorts(t, llm, roteiro, duracoes);
+    const p = await planejarShorts(t, llm, roteiro, duracoes, segredo);
     planos = p.planos;
     custos.push(p.custo);
   }
@@ -165,7 +180,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       .replace(/(Style: Padrao,[^\n]*\n)/, `$1Style: Topo,DejaVu Sans,66,&H004AB8E0,&H004AB8E0,&H64000000,&H64000000,-1,0,0,0,100,100,0,0,3,14,0,8,70,70,230,1\n`)
       .trimEnd() +
       `\nDialogue: 1,${tempo(0)},${tempo(total)},Topo,,0,0,0,,${limpar(plano.gancho)}` +
-      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5${animado ? "\\pos(540,1450)" : ""}\\fs58}Vídeo completo no canal\n`;
+      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5\\pos(540,1450)\\fs58}Vídeo completo no canal\n`;
     await fs.writeFile(legendas, ass);
 
     const musica = await musicaDoShort(t, roteiro, pasta, total);
@@ -181,7 +196,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
 /** Tudo o que entra num Short com imagens (trecho, textos, imagens e narração): igual ao guardado, não precisa montar de novo. */
 export async function assinaturaDoShort(roteiro: Roteiro, pasta: string, s: InfoShort) {
   const h = createHash("sha1").update(JSON.stringify({ v: 1, cenas: s.cenas, gancho: s.gancho, ...(s.abertura ? { abertura: s.abertura.frase } : {}), textos: roteiro.cenas.slice(s.cenas[0], s.cenas[1] + 1).map((c) => c.narracao) }));
-  for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of ["jpg", "mp3"]) h.update(await fs.readFile(path.join(pasta, `cena-${nome(i)}.${x}`)).catch(() => Buffer.alloc(0)));
+  for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of [await imagemDoShort(pasta, i), path.join(pasta, `cena-${nome(i)}.mp3`)]) h.update(await fs.readFile(x).catch(() => Buffer.alloc(0)));
   return h.digest("hex");
 }
 

@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "pe-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Late nineteenth century oil painting, still life: a brown paper parcel tied with rough twine has just been opened on a dark wooden table, the paper folded back like petals, and inside there is a heap of dark reddish soil, plain earth with small clods and grains, warm oil lamp light from the left, dark background. No text, no letters, no signature, no frame.",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Late nineteenth century oil painting seen from directly above: twenty small separate heaps of soil in different natural colours, brick red, ochre, dark brown, black, pale sand, purple brown, arranged in neat rows on a dark wooden table, warm lamp light. No text, no letters, no signature, no frame.",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-27b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Late nineteenth century oil painting, close view: the hands of a man in a black mourning coat lifting one single brown paper parcel tied with twine out of an open wooden drawer in a dim Paris hotel bedroom, one candle on the chest of drawers, only one parcel, face not visible. No text, no letters, no signature, no frame.",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-35b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Black and white press photograph from 1921: a large dreadnought battleship with two funnels and big twin gun turrets steaming into Guanabara bay in Rio de Janeiro, Sugarloaf mountain in the background, small boats around, light smoke, slightly grainy. No text, no letters, no signature, no frame.",
+   "estilo": "Authentic black and white press photograph from 1921 in Rio de Janeiro, glass plate negative, soft contrast, slight scratches. No text, no letters, no signature, no frame."
+  }
+ ]
+}

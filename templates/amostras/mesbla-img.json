@@ -1,0 +1,113 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "me-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Busy shopping street in a Brazilian state capital in the 1950s, a modern department store with large glass windows and awnings, women in full skirts and men in light linen suits and hats walking, tram and rounded cars",
+   "estilo": "Authentic black and white press photograph from the early 1950s in Rio de Janeiro, silver gelatin print, soft contrast, fine grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Opening day of a large department store in Rio de Janeiro in 1952, elegant crowd in linen suits, hats and full skirts enters through wide glass doors, shop assistants in dark uniforms line up at both sides, seen from inside looking to the street",
+   "estilo": "Authentic black and white press photograph from the early 1950s in Rio de Janeiro, silver gelatin print, soft contrast, fine grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Immense floor of a department store in the 1980s seen from a high mezzanine, endless rows of clothes racks, refrigerators, televisions and furniture, escalators, many small customers",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Showroom of a department store in the 1970s with a small white propeller airplane, a wooden motor boat and a family car side by side, glass counter with trays full of buttons in the foreground, a salesman in a tie",
+   "estilo": "Authentic amateur colour photograph from the 1970s on Kodak film, faded warm colours, soft focus, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Brazilian family seen from behind rides an escalator up into a bright department store in the 1970s, father, mother in patterned dress and two children pointing at the toys above",
+   "estilo": "Authentic amateur colour photograph from the 1970s on Kodak film, faded warm colours, soft focus, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two worried managers in shirts and ties in 1981 stand in the middle of a wide and almost empty department store floor, unsold clothes racks, a salesman leaning on the counter",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Workers renovate a department store in the middle of the 1980s, new bright shelves, ladder and paint cans, three saleswomen in new matching uniforms try on their blazers in front of a mirror, a television camera on a tripod beside them",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Huge dark warehouse in 1989 filled to the ceiling with cardboard boxes, refrigerators and wrapped furniture, one small man in shirt sleeves with a clipboard stands in the narrow corridor seen from behind",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Supermarket aisle in Brazil in 1989, a young clerk with a label gun changes the price stickers on cans while a housewife with an almost empty basket watches worried, other customers hurry to fill their carts",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Smoky boardroom in 1989 seen from above, a very long wooden table with about forty men in dark suits, papers and ashtrays everywhere, some argue with raised hands",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Long row of open and empty metal employee lockers in a dim corridor in 1994, one forgotten uniform jacket on a hanger, a single worker walking away at the end",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bright new hypermarket full of families with loaded shopping carts in Brazil in 1995, high ceiling with white lamps, mountains of products in the central aisle",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Lawyers with thick stacks of paper files climb the stone stairs of a court building in Rio de Janeiro in 1995, seen from behind",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Interior of a big department store in 1997 at closing time, half of the ceiling lights are off, nearly empty shelves, one old saleswoman folds a shirt alone",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Empty loading dock of a department store in 1998, closed truck doors, a manager in shirt and tie sits on a wooden crate with unpaid bills in his hands, bare metal shelves behind",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two metal rolling shutters of large stores are pulled down at the same time in July 1999 by two employees seen from behind, a few people on the sidewalk watch in silence, late afternoon",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Last customers with shopping bags leave an old department store in Rio de Janeiro at dusk in August 1999, saleswomen hug each other at the glass doors, the shop windows behind are being switched off",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Inside of a big empty old building under renovation today, bare concrete columns, metal scaffolding, stopped construction, dust in the light from tall windows, nobody",
+   "estilo": "Authentic documentary colour photograph, natural light, realistic, wide lens. No text, no letters, no signs, no signature, no frame."
+  }
+ ]
+}

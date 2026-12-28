@@ -1,0 +1,78 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      32.68,
+      34.08
+    ]
+  },
+  "cenas": {
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 2
+    },
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 2
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 3
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 3
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 2
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 3
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 3
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "14": "cena-14.mp3",
+    "15": "cena-15.mp3",
+    "16": "cena-16.mp3",
+    "17": "cena-17.mp3",
+    "22": "cena-22.mp3",
+    "23": "cena-23.mp3",
+    "24": "cena-24.mp3",
+    "25": "cena-25.mp3",
+    "26": "cena-26.mp3",
+    "27": "cena-27.mp3",
+    "28": "cena-28.mp3",
+    "29": "cena-29.mp3",
+    "31": "cena-31.mp3",
+    "32": "cena-32.mp3",
+    "33": "cena-33.mp3",
+    "34": "cena-34.mp3",
+    "36": "cena-36.mp3",
+    "37": "cena-37.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Igreja de Nossa Senhora do Terço (Recife), por Krexber (2024), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "200 anos do Senado Federal, Constituição de 1824, por Agência Senado, CC BY 2.0, via Wikimedia Commons, com cor alterada",
+    "Forte das Cinco Pontas, por Ridiculopathy (2024), CC0, via Wikimedia Commons, com cor alterada e forca desenhada",
+    "Domínio público, via Wikimedia Commons: estudo para Frei Caneca (Antônio Parreiras, c. 1918), retrato de Frei Caneca (século 19), Juramento da Regência Trina (Manuel de Araújo Porto-Alegre, 1831), Francisco de Lima e Silva (Sébastien Auguste Sisson, 1861), Dom Pedro I (Simplício Rodrigues de Sá) e projeto de bandeira da Confederação do Equador (1824)"
+  ],
+  "segredo": 36
+}

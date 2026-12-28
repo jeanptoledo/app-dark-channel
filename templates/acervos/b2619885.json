@@ -49,6 +49,126 @@
           "cena": 39
         }
       ]
+    },
+    {
+      "nome": "raposo-ia-09",
+      "url": "arquivo:templates/acervos/img/raposo-ia-09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-10",
+      "url": "arquivo:templates/acervos/img/raposo-ia-10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-11",
+      "url": "arquivo:templates/acervos/img/raposo-ia-11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-14",
+      "url": "arquivo:templates/acervos/img/raposo-ia-14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-17",
+      "url": "arquivo:templates/acervos/img/raposo-ia-17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-18",
+      "url": "arquivo:templates/acervos/img/raposo-ia-18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-19",
+      "url": "arquivo:templates/acervos/img/raposo-ia-19.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-20",
+      "url": "arquivo:templates/acervos/img/raposo-ia-20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-21",
+      "url": "arquivo:templates/acervos/img/raposo-ia-21.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-27",
+      "url": "arquivo:templates/acervos/img/raposo-ia-27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-36",
+      "url": "arquivo:templates/acervos/img/raposo-ia-36.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "raposo-ia-40",
+      "url": "arquivo:templates/acervos/img/raposo-ia-40.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 40
+        }
+      ]
     }
   ]
 }

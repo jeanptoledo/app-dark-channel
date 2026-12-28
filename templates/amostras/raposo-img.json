@@ -1,0 +1,41 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "r09-c",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
+  },
+  {
+   "nome": "r14-c",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
+  },
+  {
+   "nome": "r09-d",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
+  },
+  {
+   "nome": "r14-d",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
+  },
+  {
+   "nome": "r09-e",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
+  },
+  {
+   "nome": "r14-e",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
+  }
+ ]
+}

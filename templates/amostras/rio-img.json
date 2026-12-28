@@ -1,0 +1,53 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "rio-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon jungle camp, 1914: a feverish man in khaki expedition clothes lies in a hammock under a mosquito net between trees, a doctor in a pith helmet kneels beside him. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon, 1914: eight Brazilian canoemen in rolled-up trousers and shirts haul a heavy dugout canoe over logs laid on a jungle portage path beside river rapids. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon river rapids, 1914: an empty overturned dugout canoe swept between rocks in white water, two men on the bank in the distance looking. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon, 1914: rubber tappers in straw hats and expedition men in khaki paddle two long dugout canoes down a wide calm river, dense forest on both banks. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon, 1914: a young Brazilian army officer in khaki uniform and peaked cap stands on a river bank beside tents and stacked supply crates waiting, moored canoes, seen from the side. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-41",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Amazon river, 1927: a British explorer in pith helmet sits in the bow of a long canoe with paddlers, seen from behind, heading into rapids between forest walls. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-45",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Aerial view of a dark winding Amazon tributary through unbroken rainforest, a brown cleared patch of land at one side. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "rio-47",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro museum archive, 1910s: an open expedition journal with blank pages, a compass, a magnifying glass and a pith helmet on a wooden table by a window. No text, no letters.",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame."
+  }
+ ]
+}

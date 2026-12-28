@@ -124,11 +124,15 @@ window.quadro=t=>{
 
   if (a.tipo === "linha_do_tempo") {
     const ev = a.eventos.slice(0, 6);
+    // Até 4 marcos cabem todos acima da linha; com mais, alternam. Largos o bastante para o texto não descer até a legenda.
+    const alterna = ev.length > 4;
+    const espaco = (largura / S - 280) / ev.length;
+    const larg = Math.min(500, alterna ? 2 * espaco - 50 : espaco - 40);
     return `<!doctype html><html><head><meta charset="utf-8">${comum}
 <style>
  #t{position:absolute;left:0;right:0;top:${80 * S}px;text-align:center;color:${c.papel};font-size:${54 * S}px;letter-spacing:.03em}
  #linha{position:absolute;left:${140 * S}px;top:${560 * S}px;height:${5 * S}px;background:${c.destaque};width:0}
- .ev{position:absolute;width:${300 * S}px;margin-left:${-150 * S}px;text-align:center;color:${c.papel};opacity:0}
+ .ev{position:absolute;width:${larg * S}px;margin-left:${(-larg / 2) * S}px;text-align:center;color:${c.papel};opacity:0}
  .ano{font-size:${64 * S}px;color:${c.destaque};font-weight:bold}
  .txt{font-size:${32 * S}px;line-height:1.25;margin-top:${10 * S}px}
  .dot{position:absolute;width:${26 * S}px;height:${26 * S}px;border-radius:50%;background:${c.destaque};border:${5 * S}px solid ${c.papel};margin:${-15 * S}px 0 0 ${-15 * S}px;top:${562 * S}px;transform:scale(0)}
@@ -138,7 +142,7 @@ window.quadro=t=>{
 ${ev
   .map((e, i) => {
     const x = 140 * S + ((largura - 280 * S) * (i + 0.5)) / ev.length;
-    const acima = i % 2 === 0;
+    const acima = !alterna || i % 2 === 0;
     return `<div class="dot" id="d${i}" style="left:${x}px"></div><div class="ev" id="e${i}" style="left:${x}px;${acima ? `bottom:${altura - 520 * S}px` : `top:${610 * S}px`}">${acima ? "" : `<div class="ano">${esc(e.ano)}</div>`}<div class="txt">${esc(e.texto)}</div>${acima ? `<div class="ano">${esc(e.ano)}</div>` : ""}</div>`;
   })
   .join("")}

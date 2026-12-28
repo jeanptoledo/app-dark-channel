@@ -1,0 +1,125 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fer-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An Indigenous village of long thatched huts on the bank of the Tietê river near colonial São Paulo, 1665: a great many Indigenous men, women and children in simple cotton clothes sit and stand in the clearing under the watch of a few bandeirantes in wide-brimmed hats and quilted leather coats, subdued sad mood. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Riverside landing in colonial Brazil, seventeenth century, grey dawn, seen from a distance: a long line of Indigenous people in simple cotton clothes walks with bowed heads away from dugout canoes, escorted by two bandeirantes, sombre and dignified, no violence shown. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Colonial Espírito Santo, 1611: an old Portuguese explorer in a worn leather doublet opens a small wooden box of rough green crystals on a table before two astonished officials in black clothes with white collars, candle light. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A broad winding river valley between low rounded hills in the interior of Brazil, seventeenth century, seen from above, tiny travellers with walking staffs on the bank, scrubland and gallery forest. No text, no letters.",
+   "estilo": "Copper engraving from the seventeenth century, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bahia, 1671: in a whitewashed governor's office, the Portuguese governor-general with a long dark wig, black coat and lace collar dictates a letter to a scribe with a quill at a wooden table, tall window with view of a colonial harbour. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two seventeenth century men talk across a wooden table in colonial Brazil: a governor in black coat with lace collar and an old grey-bearded bandeirante in leather coat holding his wide-brimmed hat, both pointing at a rough map of the backlands. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bandeirantes and Indigenous workers in simple cotton clothes planting maize and cassava in a forest clearing in the interior of Brazil, 1673, a thatched open shed storing baskets of corn beside the field. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Village of São Paulo, July 1674, misty morning: a large expedition gets ready to leave, Indigenous porters in cotton clothes lifting baskets with head straps, bandeirantes in wide hats and quilted leather coats, whitewashed adobe houses and a small church behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of an old grey-bearded bandeirante in a leather coat writing a letter with a quill by candle light at a rough wooden table in a colonial adobe house, 1674, his hat and sword beside him. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night camp in the Brazilian backlands, 1674: a young man in a simple cotton shirt sits apart from the group by a small fire, looking towards older bandeirantes gathered around another fire in the distance. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Antique hand-drawn map of a mountain range and rivers in the interior of Brazil with two diverging dotted trails crossing the hills, small trees and mountains drawn in perspective, no writing. No text, no letters.",
+   "estilo": "Copper engraving from the seventeenth century, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Fork of a trail in the Brazilian forest, 1678: a small group of bandeirantes with bundles and two priests in black cassocks walks away to the left while a tired old bandeirante leaning on a staff watches them go. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A noblewoman of colonial São Paulo in a dark seventeenth century dress and shawl hands over sacks, tools and a small chest to two Indigenous messengers in cotton clothes at the door of a whitewashed adobe house. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two bandeirantes in wide hats and an Indigenous guide pan for gold with wooden bowls in the shallow water of a wide river in Minas Gerais, seventeenth century, low hills behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night in a bandeirante camp of thatched huts: a few men lean together whispering around a single lantern inside a hut, seen through the open doorway from the dark outside. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk over a silent bandeirante camp in the backlands of Brazil: an old grey-bearded man stands alone with bowed head and hat in his hands, his back to a group of men, stormy sky. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-50",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A seventeenth century table seen from above by candle light: an open old book, a folded letter with a red wax seal, a brass compass and three small rough green crystals on dark cloth. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-52",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "In a colonial room in Brazil, 1670s, three men in lace cuffs and leather sleeves around a table with a rough map, a lump of silver ore, a green crystal and a sealed letter, oil lamp light. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-54",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A single tall steep mountain shining with rays of light above a vast forest in the interior of Brazil, tiny bandeirantes in the foreground pointing at it in wonder. No text, no letters.",
+   "estilo": "Copper engraving from the seventeenth century, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer-60",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Still life: a small worn leather pouch, open, with a few rough dark green crystals spilling out onto an old wooden table, a folded parchment beside it, soft light from the left. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

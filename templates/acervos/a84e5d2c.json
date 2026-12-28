@@ -1,0 +1,214 @@
+{
+  "imagens": [
+    {
+      "nome": "joao-ia-06",
+      "url": "arquivo:templates/acervos/img/joao-ia-06.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-09",
+      "url": "arquivo:templates/acervos/img/joao-ia-09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-10",
+      "url": "arquivo:templates/acervos/img/joao-ia-10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-11",
+      "url": "arquivo:templates/acervos/img/joao-ia-11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-12",
+      "url": "arquivo:templates/acervos/img/joao-ia-12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-14",
+      "url": "arquivo:templates/acervos/img/joao-ia-14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-15",
+      "url": "arquivo:templates/acervos/img/joao-ia-15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-16",
+      "url": "arquivo:templates/acervos/img/joao-ia-16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-17",
+      "url": "arquivo:templates/acervos/img/joao-ia-17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-18",
+      "url": "arquivo:templates/acervos/img/joao-ia-18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-19",
+      "url": "arquivo:templates/acervos/img/joao-ia-19.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-20",
+      "url": "arquivo:templates/acervos/img/joao-ia-20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-21",
+      "url": "arquivo:templates/acervos/img/joao-ia-21.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-22",
+      "url": "arquivo:templates/acervos/img/joao-ia-22.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-23",
+      "url": "arquivo:templates/acervos/img/joao-ia-23.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-24",
+      "url": "arquivo:templates/acervos/img/joao-ia-24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-33",
+      "url": "arquivo:templates/acervos/img/joao-ia-33.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-40",
+      "url": "arquivo:templates/acervos/img/joao-ia-40.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-25",
+      "url": "arquivo:templates/acervos/img/joao-ia-25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-29",
+      "url": "arquivo:templates/acervos/img/joao-ia-29.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-37",
+      "url": "arquivo:templates/acervos/img/joao-ia-37.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "me-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Supermarket aisle in Brazil in the late 1980s, a store clerk seen from behind puts new price stickers on food cans on the shelf with a hand label gun, two shoppers with carts look at the shelf",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-17b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Supermarket aisle in Brazil in the late 1980s, a store clerk seen from behind puts new price stickers on food cans on the shelf with a hand label gun, two shoppers with carts look at the shelf",
+   "estilo": "Authentic colour photograph from the 1980s in Brazil, 35 mm film with direct flash, slightly green shadows, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Empty loading dock of a department store in the late 1990s, large closed metal doors, one man in white shirt and tie seen in profile sits alone on a wooden crate reading a sheet of paper, bare metal shelves behind him",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  },
+  {
+   "nome": "me-30b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Empty loading dock of a department store in the late 1990s, large closed metal doors, one man in white shirt and tie seen in profile sits alone on a wooden crate reading a sheet of paper, bare metal shelves behind him",
+   "estilo": "Authentic colour newspaper photograph from the 1990s in Brazil, 35 mm film, muted colours, available light, visible grain. No text, no letters, no signs, no signature, no frame."
+  }
+ ]
+}

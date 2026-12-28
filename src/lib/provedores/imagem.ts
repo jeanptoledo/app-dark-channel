@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { neuronsFluxSchnell, PRECOS } from "../core/precos";
+import { neuronsFlux2, neuronsFluxSchnell, PRECOS } from "../core/precos";
 import { executar } from "../core/processo";
 import type { Template } from "../core/template";
 import type { Custo } from "../core/tipos";
@@ -15,6 +15,9 @@ export type Candidata = { titulo: string; descricao: string; categorias: string;
 export type Juiz = (candidatas: Candidata[]) => Promise<number>;
 export type OpcoesImagem = { juiz?: Juiz };
 
+/** Tamanho e passos do FLUX.2: 16:9 com lados múltiplos de 16. */
+const FLUX2 = { largura: 1536, altura: 864, passos: 25 };
+
 /** Junta a descrição da cena (que pode começar com a direção de arte do vídeo) com o estilo fixo do canal. */
 export function promptCompleto(t: Template, cena: string) {
   const negativo = t.visual.negativo ? ` Avoid: ${t.visual.negativo}.` : "";
@@ -28,18 +31,24 @@ export function promptCompleto(t: Template, cena: string) {
 export function imagemCloudflare(t: Template, conta = process.env.CLOUDFLARE_ACCOUNT_ID, token = process.env.CLOUDFLARE_API_TOKEN): Imagem {
   if (!conta || !token) throw new Error("Faltam CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN.");
   const passos = 4; // FLUX schnell foi feito para 4 passos; mais passos gastam a cota grátis sem ganho visível
+  const flux2 = t.visual.modelo.includes("/flux-2-");
   return {
     async gerar(prompt, destino) {
+      const texto = promptCompleto(t, prompt).slice(0, 2000);
+      const form = new FormData();
+      // FLUX.2: só aceita formulário e já desenha deitado (o schnell só faz quadrado, que a montagem recorta).
+      if (flux2) for (const [k, v] of Object.entries({ prompt: texto, width: String(FLUX2.largura), height: String(FLUX2.altura), ...(t.visual.modelo.endsWith("-dev") ? { steps: String(FLUX2.passos) } : {}) })) form.append(k, v);
       const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${conta}/ai/run/${t.visual.modelo}`, {
         method: "POST",
-        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-        body: JSON.stringify({ prompt: promptCompleto(t, prompt).slice(0, 2000), steps: passos }),
+        headers: { authorization: `Bearer ${token}`, ...(flux2 ? {} : { "content-type": "application/json" }) },
+        body: flux2 ? form : JSON.stringify({ prompt: texto, steps: passos }),
       });
       const corpo = (await r.json().catch(() => null)) as { success?: boolean; result?: { image?: string }; errors?: unknown } | null;
       if (!r.ok || !corpo?.result?.image) throw new Error(`Cloudflare ${r.status}: ${JSON.stringify(corpo?.errors ?? corpo).slice(0, 300)}`);
       await fs.writeFile(destino, Buffer.from(corpo.result.image, "base64"));
+      if (flux2) await fs.writeFile(`${destino}.recriacao`, t.visual.modelo);
       // Custo só acima da franquia diária grátis; aqui registramos o valor cheio para saber quanto custaria.
-      const neurons = neuronsFluxSchnell(1024, 1024, passos);
+      const neurons = flux2 ? neuronsFlux2(t.visual.modelo, FLUX2.largura, FLUX2.altura, FLUX2.passos) : neuronsFluxSchnell(1024, 1024, passos);
       const usd = (neurons / 1000) * PRECOS.cloudflare.porMilNeurons;
       return { provedor: "cloudflare", item: t.visual.modelo, usd, quantidade: neurons, unidade: "neurons" };
     },

@@ -1,0 +1,31 @@
+# Mostra o que pesa na pasta de trabalho do worker e guarda uma cópia de reserva das narrações e imagens (sem vídeos montados).
+name: pasta
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pasta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache/restore@v4
+        with:
+          path: saida
+          key: trabalho-${{ github.run_id }}
+          restore-keys: trabalho-
+          fail-on-cache-miss: false
+      - run: npx tsx scripts/pasta-trabalho.ts
+      - uses: actions/cache/save@v4
+        with:
+          path: reserva
+          key: reserva-${{ github.run_id }}

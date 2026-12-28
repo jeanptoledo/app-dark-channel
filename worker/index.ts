@@ -6,8 +6,11 @@
  */
 import { caberDescricao } from "../src/lib/core/descricao";
 import { corrigirRoteiro, revisarOrtografia, textosDoRoteiro } from "../src/lib/core/ortografia";
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { promisify } from "node:util";
 import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
@@ -18,7 +21,7 @@ import { escolherClima } from "../src/lib/core/trilha";
 import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
-import { lerCuradoria } from "../src/lib/core/curadoria";
+import { lerCuradoria, lerOriginais } from "../src/lib/core/curadoria";
 import { lerDesenhos, moverCenas } from "../src/lib/core/desenhos";
 import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
@@ -27,8 +30,11 @@ import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
 import { criarProvedores } from "../src/lib/provedores";
+import { baixarGravacao, chaveDaFala, historicoElevenLabs } from "../src/lib/provedores/historico-voz";
+import { saltoDeVoz, type Voz } from "../src/lib/provedores/voz";
 import { llmAnthropic } from "../src/lib/provedores/llm";
 
+const executarArquivo = promisify(execFile);
 const db = supabaseServico();
 const UMA_VEZ = process.argv.includes("--uma-vez");
 // Nenhuma chamada externa pode ficar pendurada para sempre (uma API que não responde travava a rodada inteira):
@@ -312,10 +318,23 @@ async function tarefaProducao(t: Tarefa) {
   // Cenas que trocaram de lugar no roteiro: imagens e narração da pasta acompanham.
   const ordem = antigos.ordem_das_cenas as number[] | undefined;
   if (ordem && (await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)) && (await moverCenas(pasta, ordem))) console.log("  imagens e narração mudaram de lugar com as cenas");
-  const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
+  const refazerImagens = soAnimacoes && !antigos.remontar && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
+  const cofre = `${canal.id}/${v.id}-voz.tar.gz`;
+  if (antigos.do_zero !== true) {
+    const voltaram = await recuperarVoz(cofre, pasta, v.roteiro as Roteiro, v.voz).catch((e) => (console.warn("  cópia da narração:", e instanceof Error ? e.message.slice(0, 200) : e), 0));
+    if (voltaram) console.log(`  narração recuperada da cópia: ${voltaram} cenas`);
+  }
   const curadoria = await lerCuradoria(v.id);
+  // Vídeo pronto que perdeu a pasta de trabalho: volta com as mesmas imagens e a mesma narração, sem nada de novo.
+  const remontar = antigos.remontar as "igual" | "gravar" | undefined;
+  const originais = remontar ? await lerOriginais(v.id) : undefined;
+  if (remontar) {
+    if (!originais) throw new Error("remontagem: falta templates/originais deste vídeo");
+    const voltaram = await falasDoHistorico(v.roteiro as Roteiro, pasta, tp, provs.voz, new Set(Object.keys(desenhos?.falas ?? {}).map(Number)), remontar === "gravar");
+    console.log(`  narração trazida do histórico do ElevenLabs: ${voltaram} cenas`);
+  }
   // Cenas com o texto corrigido (scripts/corrigir-cenas.ts): só o áudio delas é gravado de novo.
   const cenas = (v.roteiro as Roteiro).cenas;
   const regravar = Array.isArray(antigos.regravar) ? (antigos.regravar as number[]) : [];
@@ -344,9 +363,11 @@ async function tarefaProducao(t: Tarefa) {
   // Remontagem: os textos que o vídeo já tem são os que valem, então a IA não é chamada para escrevê-los de novo.
   const textos = MetadadosSchema.safeParse(antigos), corte = textos.success ? textos.data.descricao.indexOf("\n\nCapítulos:\n") : -1;
   const metadadosProntos = soAnimacoes && textos.success && corte > 0 ? { ...textos.data, descricao: textos.data.descricao.slice(0, corte) } : undefined;
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, originais, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
-  if (r && soAnimacoes) {
+  // Remontagem igual: título, descrição, créditos e capítulos são os aprovados.
+  if (r && remontar) for (const k of ["titulo", "descricao", "tags", "texto_capa", "prompt_capa", "capitulos"]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+  if (r && soAnimacoes && !remontar) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
     for (const k of ["titulo", ...(refazerImagens || curadoria || desenhos || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length || desenhos ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
     // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
@@ -420,6 +441,11 @@ async function tarefaProducao(t: Tarefa) {
     const mudou = (x: InfoShort) => regravar.some((i) => i >= x.cenas[0] && i <= x.cenas[1]);
     const chaveDoShort = (x: InfoShort) => path.join(pasta, "shorts", `short-${x.n}.chave`);
     const comImagens: InfoShort[] = [];
+    // Na remontagem igual, os Shorts prontos continuam valendo.
+    if (remontar) {
+      await fs.mkdir(path.join(pasta, "shorts"), { recursive: true });
+      for (const x of shorts.filter((x) => !x.animado && !semPrevia.has(x.n))) await fs.writeFile(chaveDoShort(x), await assinaturaDoShort(v.roteiro as Roteiro, pasta, x));
+    }
     for (const x of shorts.filter((x) => r && !x.animado && !x.youtube_id && (curadoria || mudou(x) || semPrevia.has(x.n)))) {
       if (semPrevia.has(x.n) || (await fs.readFile(chaveDoShort(x), "utf8").catch(() => "")) !== (await assinaturaDoShort(v.roteiro as Roteiro, pasta, x))) comImagens.push(x);
     }
@@ -456,7 +482,7 @@ async function tarefaProducao(t: Tarefa) {
   else if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
     try {
       progresso("Cortando os Shorts", 97);
-      const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97));
+      const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), undefined, undefined, desenhos?.segredo);
       custos.push(...s.custos);
       await garantirBucketPrevias();
       for (const [k, arq] of s.arquivos.entries()) {
@@ -473,13 +499,13 @@ async function tarefaProducao(t: Tarefa) {
   const emConferencia = !!(antigos as { em_conferencia?: boolean }).em_conferencia;
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
+    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, remontar: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { ...(remontar ? {} : { fontes: r.fontes }), animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
   const minutos = Math.round((r?.duracaoTotal ?? Number(v.duracao_seg ?? 0)) / 60);
   // Playlist escolhida já agora (leitura barata da API), para a agenda do app não pôr a mesma playlist em dias seguidos.
-  if (r) try {
+  if (r && !remontar) try {
     const lista = await yt.listarPlaylists(await yt.accessToken(segredo.youtube_refresh_token));
     const esc = await escolherPlaylist(tp, criarProvedores(tp).llm, meta.titulo, meta.descricao.slice(0, 600), lista.map((p) => p.titulo));
     if (esc.custo) await registrarCustos(canal.id, v.id, [esc.custo]);
@@ -490,6 +516,7 @@ async function tarefaProducao(t: Tarefa) {
   } catch (e) {
     console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
   }
+  if (!v.youtube_video_id) await guardarVoz(cofre, pasta, v.roteiro as Roteiro, v.voz).catch((e) => console.warn("  cópia da narração:", e instanceof Error ? e.message.slice(0, 200) : e));
   // Guarda imagens, narração, cenas montadas (uma correção refaz só as que mudarem) e o final.mp4, que sobe ao YouTube depois do OK.
   await limparPesados(pasta, "sobras");
 
@@ -537,9 +564,10 @@ async function temNarracao(pasta: string, cenas: number) {
 /**
  * Apaga o que é pesado e se refaz (montagem); fica o que custa dinheiro (imagens, narração, clipes de IA).
  * "sobras": só os arquivos de passagem. "final": também o final.mp4, se as cenas montadas estão guardadas (juntá-las leva
- * menos de 1 minuto). "tudo": também as cenas montadas.
+ * menos de 1 minuto). "animacoes": os vídeos das animações, que são o que mais pesa (8 dos 9,7 GB em 28/12); fica a marca de
+ * cada um, e as cenas montadas continuam valendo. "tudo": também as cenas montadas.
  */
-async function limparPesados(pasta: string, nivel: "sobras" | "final" | "tudo") {
+async function limparPesados(pasta: string, nivel: "sobras" | "final" | "animacoes" | "tudo") {
   const nomes = await fs.readdir(pasta).catch(() => [] as string[]);
   const temCenas = nomes.some((n) => /^clipe-\d+\.mp4\.chave$/.test(n));
   for (const n of nomes) {
@@ -549,6 +577,93 @@ async function limparPesados(pasta: string, nivel: "sobras" | "final" | "tudo") 
       (/^clipe-\d+\./.test(n) && nivel === "tudo");
     if (sai) await fs.rm(path.join(pasta, n), { force: true });
   }
+  if (nivel !== "animacoes" && nivel !== "tudo") return;
+  for (const n of nomes.filter((x) => /^animacao-\d+\.mp4$/.test(x))) {
+    const f = path.join(pasta, n);
+    if (!nomes.includes(`${n}.marca`)) await fs.writeFile(`${f}.marca`, createHash("sha1").update(await fs.readFile(f)).digest("hex"));
+    await fs.rm(f, { force: true });
+  }
+  // Os Shorts prontos estão no bucket "previas", e o envio baixa de lá.
+  for (const n of await fs.readdir(path.join(pasta, "shorts")).catch(() => [] as string[])) if (/^short-.*\.mp4$/.test(n)) await fs.rm(path.join(pasta, "shorts", n), { force: true });
+}
+
+const nomeDaFala = (i: number) => `cena-${String(i).padStart(3, "0")}.mp3`;
+const textosDaVoz = (r: Roteiro, voz: string | null) => r.cenas.map((c) => createHash("sha1").update(`${voz ?? ""}|${c.narracao}`).digest("hex"));
+
+/** Cópia da narração (o que custa voz) fora da pasta de trabalho: em 24/12 o cache se perdeu e tudo foi gravado de novo. */
+async function guardarVoz(cofre: string, pasta: string, r: Roteiro, voz: string | null) {
+  if (!(await temNarracao(pasta, r.cenas.length))) return;
+  await fs.writeFile(path.join(pasta, "voz.json"), JSON.stringify(textosDaVoz(r, voz)));
+  const nomes = new Set(await fs.readdir(pasta));
+  const arquivos = r.cenas.flatMap((_, i) => [nomeDaFala(i), `${nomeDaFala(i)}.tempos.json`]).filter((n) => nomes.has(n));
+  const tar = path.join(pasta, "voz.tar.gz");
+  await executarArquivo("tar", ["-czf", tar, "-C", pasta, "voz.json", ...arquivos]);
+  const { error } = await db.storage.from("previas").upload(cofre, await fs.readFile(tar), { contentType: "application/gzip", upsert: true });
+  await fs.rm(tar, { force: true });
+  if (error) throw new Error(error.message);
+}
+
+/** Traz da cópia só as falas que faltam na pasta e cujo texto (e voz) é o mesmo. Devolve quantas voltaram. */
+async function recuperarVoz(cofre: string, pasta: string, r: Roteiro, voz: string | null) {
+  await fs.mkdir(pasta, { recursive: true });
+  const nomes = new Set(await fs.readdir(pasta));
+  const faltam = r.cenas.map((_, i) => i).filter((i) => !nomes.has(nomeDaFala(i)));
+  if (!faltam.length) return 0;
+  const { data } = await db.storage.from("previas").download(cofre);
+  if (!data) return 0;
+  const tmp = await fs.mkdtemp(path.join(pasta, "voz-"));
+  try {
+    await fs.writeFile(path.join(tmp, "voz.tar.gz"), Buffer.from(await data.arrayBuffer()));
+    await executarArquivo("tar", ["-xzf", path.join(tmp, "voz.tar.gz"), "-C", tmp]);
+    const guardados = JSON.parse(await fs.readFile(path.join(tmp, "voz.json"), "utf8")) as string[];
+    const certos = textosDaVoz(r, voz);
+    let n = 0;
+    for (const i of faltam) {
+      if (guardados[i] !== certos[i]) continue;
+      for (const f of [`${nomeDaFala(i)}.tempos.json`, nomeDaFala(i)]) await fs.copyFile(path.join(tmp, f), path.join(pasta, f)).catch(() => {});
+      n++;
+    }
+    return n;
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Falas que faltam na pasta e que o ElevenLabs ainda guarda no histórico: baixa a mesma gravação (não gasta crédito) e mede o tempo
+ * das palavras. Se alguma não estiver lá, só segue com `podeGravar`, para o vídeo aprovado não mudar de voz sem ninguém saber.
+ */
+async function falasDoHistorico(r: Roteiro, pasta: string, tp: Template, voz: Voz, prontas: Set<number>, podeGravar: boolean) {
+  await fs.mkdir(pasta, { recursive: true });
+  const nomes = new Set(await fs.readdir(pasta));
+  const faltam = r.cenas.map((_, i) => i).filter((i) => !nomes.has(nomeDaFala(i)) && !prontas.has(i + 1));
+  if (!faltam.length) return 0;
+  let n = 0;
+  const sem: number[] = [];
+  try {
+    const guardadas = await historicoElevenLabs();
+    for (const i of faltam) {
+      const f = path.join(pasta, nomeDaFala(i));
+      const tomadas = guardadas.filter((x) => x.chave === chaveDaFala(r.cenas[i].narracao, tp.voz.pronuncias)).slice(0, 4);
+      if (!tomadas.length) { sem.push(i + 1); continue; }
+      // Mais de uma gravação da mesma fala: o app tinha ficado com a mais regular.
+      let melhor = Infinity;
+      for (const t of tomadas) {
+        await fs.writeFile(`${f}.tomada`, await baixarGravacao(t.id));
+        const salto = tomadas.length > 1 ? await saltoDeVoz(`${f}.tomada`) : 0;
+        if (salto < melhor) { melhor = salto; await fs.rename(`${f}.tomada`, f); }
+        await fs.rm(`${f}.tomada`, { force: true });
+      }
+      if (tomadas.length > 1) console.log(`  cena ${i + 1}: ${tomadas.length} gravações no histórico`);
+      await voz.alinhar?.(f, r.cenas[i].narracao);
+      n++;
+    }
+  } catch (e) {
+    if (!podeGravar) throw e;
+    console.warn("  histórico de voz:", e instanceof Error ? e.message.slice(0, 200) : e);
+  }
+  if (sem.length && !podeGravar) throw new Error(`remontagem: falas ${sem.join(", ")} não estão no histórico de voz`);
+  return n;
 }
 
 /** Envia o final.mp4 ao YouTube (privado), põe na playlist do tema e define a capa. Devolve o id do vídeo. */
@@ -667,7 +782,7 @@ async function tarefaPublicar(t: Tarefa) {
     if (!(await fs.stat(arquivo).then(() => true, () => false))) {
       if (!(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length))) {
         // As imagens aprovadas se perderam: não envia uma versão que ninguém viu. Refaz e volta a esperar o OK (a data fica).
-        await db.from("videos").update({ status: "produzindo", metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, refazer_imagens: true, manter_htmls: true } }).eq("id", v.id);
+        await db.from("videos").update({ status: "produzindo", metadados: { ...((v.metadados ?? {}) as object), so_animacoes: true, manter_htmls: true, ...((await lerOriginais(v.id)) ? { remontar: "igual" } : { refazer_imagens: true }) } }).eq("id", v.id);
         await db.from("tarefas").insert({ tipo: "producao", canal_id: t.canal_id, video_id: v.id, executar_apos: "2000-01-01T00:00:00Z" });
         return "as imagens aprovadas se perderam do cache: vídeo refeito, à espera de novo OK";
       }
@@ -690,7 +805,7 @@ async function tarefaPublicar(t: Tarefa) {
     v.youtube_video_id = await enviarAoYoutube(canal.id, canal.template, v.id, arquivo, v.metadados as Metadados, capa, custos, acesso);
     await registrarCustos(canal.id, v.id, custos);
     await limparPesados(pasta, "tudo");
-    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`]);
+    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`, `${canal.id}/${v.id}-voz.tar.gz`]);
     await db.from("videos").update({ progresso: null }).eq("id", v.id);
   }
 
@@ -924,7 +1039,7 @@ async function limparTrabalhosAntigos() {
  * 24/12: narrações e imagens de todos os vídeos se perderam). O vídeo montado é o que pesa e se refaz igual com o que fica,
  * então só guardam o final.mp4 os vídeos que estreiam primeiro, até o limite.
  */
-const LIMITE_PASTA = 4 * 1024 ** 3;
+const LIMITE_PASTA = 4.5 * 1024 ** 3;
 async function tamanho(p: string): Promise<number> {
   const info = await fs.lstat(p).catch(() => null);
   if (!info?.isDirectory()) return info?.size ?? 0;
@@ -944,7 +1059,14 @@ async function caberNoCache() {
   const mexido = new Map(await Promise.all(ids.map(async (id) => [id, (await fs.stat(path.join(PASTA, id))).mtimeMs] as const)));
   const guardar = (id: string) => (aprovado.has(id) ? 2 : quando.get(id) !== Infinity && Date.now() - (mexido.get(id) ?? 0) < 3 * 3600_000 ? 1 : 0);
   ids.sort((a, b) => guardar(a) - guardar(b) || (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0);
-  for (const nivel of ["final", "tudo"] as const) {
+  // O que já está no YouTube não será remontado: sai toda a montagem, mesmo com espaço de sobra.
+  const enviado = new Set((data ?? []).filter((v) => v.youtube_video_id).map((v) => v.id as string));
+  for (const id of ids.filter((x) => enviado.has(x))) {
+    const cheio = await tamanho(path.join(PASTA, id));
+    await limparPesados(path.join(PASTA, id), "tudo");
+    total -= cheio - (await tamanho(path.join(PASTA, id)));
+  }
+  for (const nivel of ["final", "animacoes", "tudo"] as const) {
     for (const id of ids) {
       if (total <= LIMITE_PASTA) break;
       const p = path.join(PASTA, id);
@@ -952,12 +1074,29 @@ async function caberNoCache() {
       await limparPesados(p, nivel);
       const saiu = cheio - (await tamanho(p));
       total -= saiu;
-      if (saiu) console.log(`  ${id.slice(0, 8)}: saiu ${(saiu / 1024 ** 3).toFixed(2)} GB (${nivel === "final" ? "vídeo final, cenas guardadas" : "montagem inteira"})`);
+      if (saiu) console.log(`  ${id.slice(0, 8)}: saiu ${(saiu / 1024 ** 3).toFixed(2)} GB (${{ final: "vídeo final, cenas guardadas", animacoes: "vídeos das animações", tudo: "montagem inteira" }[nivel]})`);
     }
   }
   const gb = (x: number) => (x / 1024 ** 3).toFixed(1);
   console.log(`Pasta de trabalho: ${gb(antes)} GB${total < antes ? `, reduzida para ${gb(total)} GB` : ""} (${ids.length} vídeos)`);
-  if (total > 8 * 1024 ** 3) await avisar(`Atenção: a pasta de trabalho está com ${gb(total)} GB, perto do limite de 10 GB do cache.`);
+  if (total > 8 * 1024 ** 3) await avisar(`Atenção: a pasta de trabalho está com ${gb(total)} GB, perto do limite de 10 GB do cache, mesmo depois da limpeza automática. Avise o Claude.`);
+}
+
+/** Vídeos ainda não enviados cuja narração só existe na pasta de trabalho ganham a cópia. */
+async function guardarVozes() {
+  const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
+  if (!ids.length) return;
+  const { data } = await db.from("videos").select("id, canal_id, roteiro, voz, metadados").in("id", ids).is("youtube_video_id", null).not("roteiro", "is", null);
+  for (const v of data ?? []) {
+    // Texto trocado e ainda não gravado: a voz da pasta não é a deste roteiro.
+    const m = (v.metadados ?? {}) as { do_zero?: boolean; regravar?: number[]; ordem_das_cenas?: number[] };
+    if (m.do_zero || m.regravar?.length || m.ordem_das_cenas) continue;
+    const nome = `${v.id}-voz.tar.gz`;
+    const { data: lista, error } = await db.storage.from("previas").list(v.canal_id, { search: nome });
+    if (error || lista?.some((x) => x.name === nome) || !(await temNarracao(path.join(PASTA, v.id), (v.roteiro as Roteiro).cenas.length))) continue;
+    await guardarVoz(`${v.canal_id}/${nome}`, path.join(PASTA, v.id), v.roteiro as Roteiro, v.voz);
+    console.log(`  ${v.id.slice(0, 8)}: narração copiada para fora da pasta`);
+  }
 }
 
 /** Dispara outra execução do workflow (o GITHUB_TOKEN pode disparar workflow_dispatch). */
@@ -974,7 +1113,10 @@ async function chamarNovaRodada() {
 }
 
 async function principal() {
+  // Só leva as narrações da pasta para o armazenamento (workflow "reserva"); não mexe na fila.
+  if (process.argv.includes("--guardar-vozes")) return guardarVozes();
   await limparTrabalhosAntigos();
+  await guardarVozes().catch((e) => console.warn("cópia das narrações:", e instanceof Error ? e.message.slice(0, 200) : e));
   await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
   // Status certo no app: vídeo agendado cuja estreia já passou está no ar.
@@ -1015,6 +1157,8 @@ async function principal() {
     const tarefa = (data as Tarefa[] | null)?.[0];
     if (tarefa) {
       await executar(tarefa);
+      // Depois de cada tarefa, e não só no fim: se a rodada for interrompida, a pasta que se salva já cabe no cache.
+      if (process.env.GITHUB_ACTIONS === "true") await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
       continue;
     }
     if (UMA_VEZ) break;
@@ -1024,7 +1168,11 @@ async function principal() {
   console.log("Fila vazia, saindo.");
 }
 
-principal().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Sai na hora: uma conexão esquecida aberta prendeu a rodada (e a fila inteira) por meia hora em 28/12.
+principal().then(
+  () => process.exit(0),
+  (e) => {
+    console.error(e);
+    process.exit(1);
+  },
+);

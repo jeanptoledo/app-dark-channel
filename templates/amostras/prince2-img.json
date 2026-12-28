@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "prince2-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1861, a British consul with side whiskers in dark frock coat writes a letter with a goose quill at a plain wooden desk lit by a single candle in a brass candlestick, night, window with moored sailing ships in a small southern Brazilian port. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince2-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night of June 1862 on a forest road near Rio de Janeiro: a Brazilian guard with rifle and shako stops three British gentlemen in top hats beside a horse-drawn stagecoach with two horses in harness and large wooden wheels, driver on the box holding the reins, lantern light. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black lines and cross-hatching on old cream paper, light sepia wash, fills the whole sheet. No text, no letters, no caption, no signature, no frame."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "maua-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Brazilian wet plate photograph of the 1850s, sepia albumen print, soft focus edges, fine grain, fills the whole frame. No text, no letters, no frame, no flags.",
+   "prompt": "Navy yard of Rio de Janeiro, 1850s: a dark two-masted schooner with furled sails moored at the stone quay, sailors of the Imperial navy in dark blue jackets climbing the gangway, bare masts without any flag, sombre mood. No flags, no text."
+  }
+ ]
+}

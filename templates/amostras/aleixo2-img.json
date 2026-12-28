@@ -1,0 +1,53 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "aleixo2-6",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Harbour of Lisbon around 1500 with caravels at the quay: a sailor in a brown cloak walks towards the ships carrying a cloth bundle, seen from behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Antique bird's-eye drawing of the interior of South America: Atlantic coast with a small bay in the foreground, great rivers in the middle, a long chain of snowy mountains on the horizon, a red dotted line running from the bay to the mountains. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two adult Guarani men in cotton tunics collect wild honeycomb from a hollow tree, a large woven basket filled with forest fruits on the ground, Atlantic forest. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-51",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Colonial Paraguay, sixteenth century: a man in white shirt tells a story to an old chronicler in black doublet with white ruff, who writes with a quill at a wooden table by candle light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-62",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A long line of Guarani adults in long cotton tunics with baskets on their backs walks across green hills at sunset, seen from far away. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-65",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Small travellers with walking staffs climb a mountain path towards a shining valley among the snowy Andes with rays of light. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a sixteenth century travel book in the manner of Theodor de Bry, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-67",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sixteenth century, inside a thatched hut: a Guarani elder with a feather headband shows seeds in his open hand to an Inca elder wearing a sleeveless woven tunic with geometric squares and a gold headband, who holds a quipu of knotted cords. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "aleixo2-69",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A visible trail of flattened green grass crosses a meadow with tall grass on both sides, morning dew, distant walkers with baskets. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Victor Meirelles and Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

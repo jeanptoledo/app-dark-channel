@@ -1,0 +1,35 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "sob-07",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A total solar eclipse high in the sky as recorded on an old astronomical glass plate: the black disc of the Moon covering the Sun, a bright pearly corona around it, and about ten small sharp stars scattered in the dark sky around the eclipse. Nothing else, no landscape. No text, no letters.",
+   "estilo": "Authentic black and white documentary photograph from 1919, glass plate negative, soft focus edges, slight scratches and dust, sepia tone, natural light. No text, no letters, no signature, no frame, no border."
+  },
+  {
+   "nome": "sob-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Drought in the backlands of Ceará, Brazil, 1919: a line of donkeys carrying wooden water barrels walks along a dusty unpaved street of low whitewashed adobe houses with clay tile roofs, a poor migrant family with bundles on their heads walks beside them, harsh sun, leafless dry thorn bushes in the distance. No text, no letters.",
+   "estilo": "Authentic black and white documentary photograph from 1919, glass plate negative, soft focus edges, slight scratches and dust, sepia tone, natural light. No text, no letters, no signature, no frame, no border."
+  },
+  {
+   "nome": "sob-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A 1910s open touring automobile with spoked wheels raises dust on the unpaved main street of a small town in the backlands of Ceará, Brazil, 1919; townspeople in white cotton clothes and straw hats and barefoot children stand along low colonial whitewashed houses watching it in amazement. No text, no letters.",
+   "estilo": "Authentic black and white documentary photograph from 1919, glass plate negative, soft focus edges, slight scratches and dust, sepia tone, natural light. No text, no letters, no signature, no frame, no border."
+  },
+  {
+   "nome": "sob-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Interior of a humble adobe house in the backlands of Ceará, Brazil, 1919: a row of large round unglazed terracotta water jars standing on a wooden rack in the cool shade, one covered with a small plate, a barefoot woman in a long cotton skirt pours water from one clay jar with a ladle, a shaft of sunlight from the door. Earthenware pots only, no metal basin. No text, no letters.",
+   "estilo": "Authentic black and white documentary photograph from 1919, glass plate negative, soft focus edges, slight scratches and dust, sepia tone, natural light. No text, no letters, no signature, no frame, no border."
+  },
+  {
+   "nome": "sob-39",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night in the dry backlands of Ceará, Brazil: a brilliant meteor crosses a starry sky above a flat caatinga landscape with tall mandacaru columnar cacti and leafless low thorn shrubs, one man in a leather hat seen from behind looking up. No trees with flat crowns, no acacias. No text, no letters.",
+   "estilo": "Authentic black and white documentary photograph from 1919, glass plate negative, soft focus edges, slight scratches and dust, sepia tone, natural light. No text, no letters, no signature, no frame, no border."
+  }
+ ]
+}

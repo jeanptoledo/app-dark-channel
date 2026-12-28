@@ -1,0 +1,14 @@
+{
+ "imagens": [
+  {
+   "nome": "maua-ia-14",
+   "url": "arquivo:templates/acervos/img/maua-ia-14.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 14
+    }
+   ]
+  }
+ ]
+}

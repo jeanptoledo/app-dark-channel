@@ -1,0 +1,33 @@
+# Leva para o armazenamento do app as narrações da cópia de reserva (workflow "pasta"), quando a pasta de trabalho se perde.
+name: reserva
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reserva:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache/restore@v4
+        with:
+          path: reserva
+          key: reserva-${{ github.run_id }}
+          restore-keys: reserva-
+          fail-on-cache-miss: true
+      - run: npx tsx worker/index.ts --guardar-vozes
+        env:
+          PASTA_TRABALHO: reserva
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

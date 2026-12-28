@@ -1,0 +1,11 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "rio2-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Authentic looking black and white expedition photograph of 1914, gelatin silver print, soft contrast, slight fading, fine grain, fills the whole frame. No text, no letters, no frame.",
+   "prompt": "Black and white photograph, 1914: a dugout canoe turned upside down against dark rocks in white water rapids, jungle river, two small figures of men in shirts standing on the rocky bank. No text, no letters."
+  }
+ ]
+}

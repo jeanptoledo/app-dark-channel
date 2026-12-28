@@ -1,0 +1,71 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "prince-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Windswept empty beach of southern Brazil, June 1861: a British consul in a dark frock coat and top hat, seen from behind, stands with hat in hand before a row of ten simple wooden crosses on the dunes, a rural officer in poncho beside him. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1861, a British consul with side whiskers in dark frock coat writes a letter with a pen at a wooden desk by oil lamp light, window with moored sailing ships in a small southern Brazilian port. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk in the southern Brazilian pampas, 1861: neighbours in ponchos and wide hats carry barrels and bundles of cloth into a small thatched adobe ranch house by lantern light, looking over their shoulders. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night of June 1862 on the road of Tijuca, Rio de Janeiro: a Brazilian guard with rifle and shako stops three British gentlemen in civilian coats and top hats beside a heavy two-storey horse-drawn omnibus, palm trees, lantern light. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black lines and cross-hatching on old cream paper, light sepia wash, fills the whole sheet. No text, no letters, no caption, no signature, no frame."
+  },
+  {
+   "nome": "prince-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1862, inside a small police guardhouse near Rio de Janeiro: Brazilian soldiers push three British gentlemen in dishevelled civilian coats towards a wooden cell door, lantern on the wall. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black lines and cross-hatching on old cream paper, light sepia wash, fills the whole sheet. No text, no letters, no caption, no signature, no frame."
+  },
+  {
+   "nome": "prince-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1862, the great cabin of a British warship anchored off Rio de Janeiro: an old admiral with white side whiskers in dark blue uniform with gold epaulettes writes a letter at his table, stern windows with the Sugarloaf mountain. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1862, British legation in Rio de Janeiro: a diplomat in frock coat with side whiskers hides a letter under his hand on the desk while a Brazilian government official in black coat waits standing, tropical garden through the window. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black lines and cross-hatching on old cream paper, light sepia wash, fills the whole sheet. No text, no letters, no caption, no signature, no frame."
+  },
+  {
+   "nome": "prince-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1862, a British diplomat in a dark frock coat seen from behind stands at a tall window looking at British steam warships in the bay of Rio de Janeiro, Sugarloaf mountain in the distance. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-40",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1863, a palace room in Brussels: the hand of an elderly king in dark uniform with gold cuffs signs a parchment with ribbon and red wax seal, two ministers in black coats standing by the table. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "prince-43",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "The House of Commons in London, 1863: a member of parliament in frock coat stands speaking with raised arm between crowded benches of men with top hats and side whiskers, gothic panelling. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black lines and cross-hatching on old cream paper, light sepia wash, fills the whole sheet. No text, no letters, no caption, no signature, no frame."
+  },
+  {
+   "nome": "prince-50",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Empty beach at dawn in southern Brazil, 1861: a sailor's dark blue wool cap and an open wooden sea chest lie on wet sand near dune grass, a wrecked three-masted ship far away in the surf. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian academic painters such as Victor Meirelles and Emil Bauch, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

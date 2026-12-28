@@ -1,0 +1,47 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      32.81,
+      34.21
+    ]
+  },
+  "cenas": {
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 3
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 3
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 3
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "15": "cena-15.mp3",
+    "16": "cena-16.mp3",
+    "17": "cena-17.mp3",
+    "30": "cena-30.mp3",
+    "31": "cena-31.mp3",
+    "32": "cena-32.mp3",
+    "35": "cena-35.mp3",
+    "36": "cena-36.mp3",
+    "37": "cena-37.mp3"
+  },
+  "creditos": [
+    "Monumento Barão de Mauá, por WapJst (2016), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Domínio público, via Wikimedia Commons: Banco Mauá em Montevidéu (Galli & Cia., 1875), carta do Banco Mauá (10/5/1875), Maria Joaquina de Sousa (c. 1861), Barão de Mauá (Sébastien Auguste Sisson, c. 1854) e Visconde de Mauá idoso (autor desconhecido)",
+    "Cenas marcadas como recriação: feitas com IA ou desenhadas, no estilo da época"
+  ],
+  "segredo": 28
+}
