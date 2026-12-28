@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// Os cativos chegam às terras paulistas ao anoitecer: silhuetas em fila à frente do casario de Pallière; as vozes vão com eles.
+const S=window.SEGUNDOS||6,I=imagens({ceu:'sp-ceu.webp',terra:'sp-terra.webp'});
+const GENTE=[[0,1,0],[150,.94,1],[285,1.02,0],[430,.96,1],[570,1,0],[715,.93,1]];
+function andante(x,y,s,t,f,cabelo){c.save();c.translate(x,y+4*Math.abs(Math.sin(t*2.6+f))*-1);c.scale(s,s);c.fillStyle='#160E08';c.strokeStyle='#160E08';c.lineCap='round';c.lineJoin='round';
+ const p=Math.sin(t*2.6+f)*26;c.lineWidth=25;c.beginPath();c.moveTo(-4,-150);c.quadraticCurveTo(p*.6,-75,p,0);c.moveTo(4,-150);c.quadraticCurveTo(-p*.4,-75,-p,0);c.stroke();
+ // manto até o joelho, cabeça baixa
+ c.beginPath();c.moveTo(-30,-292);c.quadraticCurveTo(4,-318,34,-288);c.quadraticCurveTo(54,-200,44,-92);c.lineTo(-46,-92);c.quadraticCurveTo(-54,-210,-30,-292);c.fill();
+ c.beginPath();c.ellipse(22,-338,27,33,.35,0,7);c.fill();if(cabelo){c.beginPath();c.moveTo(4,-368);c.quadraticCurveTo(-34,-330,-32,-250);c.lineTo(6,-268);c.quadraticCurveTo(4,-310,22,-330);c.fill()}
+ c.lineWidth=17;c.beginPath();c.moveTo(18,-272);c.quadraticCurveTo(34,-224,66,-212);c.stroke();
+ c.strokeStyle='#D9A94E';c.globalAlpha=.5;c.lineWidth=3;c.beginPath();c.moveTo(-32,-290);c.quadraticCurveTo(-55,-210,-46,-96);c.stroke();c.restore()}
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S,z=1.3+.06*u;
+ camera(1.12+.03*u,980,560,()=>c.drawImage(I.ceu,-40,-60,2000,840));camera(z,1080+30*u,580,()=>c.drawImage(I.terra,0,0));
+ c.save();c.globalCompositeOperation='multiply';c.fillStyle='#8C7468';c.fillRect(0,0,L,A);c.restore();brilho(1500,360,900,BRASA,.3);
+ // chão da frente
+ const g=c.createLinearGradient(0,700,0,1080);g.addColorStop(0,'#24160C');g.addColorStop(1,'#120B06');c.fillStyle=g;c.beginPath();c.moveTo(0,820);c.bezierCurveTo(500,760,1200,800,1920,745);c.lineTo(1920,1080);c.lineTo(0,1080);c.closePath();c.fill();
+ const X=lig(250,520,u),chao=x=>820-70*(x/1920)+6;
+ // a corda que liga a fila
+ c.save();c.strokeStyle='#C9A468';c.lineWidth=5;c.beginPath();GENTE.forEach(([dx,s],i)=>{const x=X+dx+66*s,y=chao(x)-212*s;if(i){const [ax,as]=GENTE[i-1],px=X+ax+66*as,py=chao(px)-212*as;c.moveTo(px,py);c.quadraticCurveTo((px+x)/2,(py+y)/2+34,x,y)}});c.stroke();c.restore();
+ GENTE.forEach(([dx,s,cab],i)=>{const x=X+dx;voz(x+24*s,chao(x)-385*s,190,t,ss(.05+i*.05,.25+i*.05,u)*(1-.35*u),i*1.3,'#EDB24A');andante(x,chao(x),s,t,i*1.9,cab)});
+ poeira(t,'#F0D9A0',18,.3);vinheta();credito(t,'Ao fundo, São Paulo, por Pallière, 1821',ss(.05,.12,u))};
+</script>

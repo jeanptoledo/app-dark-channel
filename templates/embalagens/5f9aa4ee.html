@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../desenhos/comum/misto.js"></script><script src="../desenhos/5f9aa4ee/cobra.js"></script><script>
+// Fundo da capa: a foto real de 1944 (artilheiro da FEB com a frase escrita na granada), sem mexer em rosto nem texto.
+const I=imagens({so:'../desenhos/5f9aa4ee/soldado.webp'});
+window.quadro=()=>{inicio();c.imageSmoothingQuality='high';c.fillStyle='#0D0B07';c.fillRect(0,0,L,A);const w=1240,sw=1288;
+ c.filter='brightness(1.28) contrast(1.06)';c.drawImage(I.so,0,258,sw,sw*1080/w,0,0,w,1080);c.filter='none';tinge('#F2DCAE',.5);
+ const g=c.createLinearGradient(w-330,0,w+2,0);g.addColorStop(0,'rgba(13,11,7,0)');g.addColorStop(1,'#0D0B07');c.fillStyle=g;c.fillRect(w-330,0,334,A);c.fillStyle='#0D0B07';c.fillRect(w,0,L-w,A)};
+</script>

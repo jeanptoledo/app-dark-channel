@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="saci.js"></script><script>
+// Voo sobre as ruínas de São Miguel: sombras de nuvens, pássaros embaixo e o redemoinho cruzando o gramado.
+const S=window.SEGUNDOS||7,I=imagens({f:'missoes-aerea.webp'});
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S;c.save();c.translate(960,540);c.rotate(lig(-.03,.025,u));c.scale(lig(1.12,1.34,suave(0,1,u)),lig(1.12,1.34,suave(0,1,u)));c.translate(-lig(980,930,u),-lig(640,600,u));c.drawImage(I.f,0,0);
+ redemoinho(lig(1500,1010,u),lig(700,900,u),190,130,t,1,'#7A5C34');
+ c.save();c.globalCompositeOperation='multiply';for(let k=0;k<3;k++){const x=lig(-500,1700,(u*.55+k*.37)%1.1),y=260+k*370;const g=c.createRadialGradient(x,y,0,x,y,430);g.addColorStop(0,'rgba(95,105,120,.62)');g.addColorStop(.6,'rgba(150,158,165,.32)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x-430,y-430,860,860)}c.restore();
+ passaros(t,380,380,.55,'#F6F1E4');c.restore();
+ c.save();c.globalCompositeOperation='multiply';c.globalAlpha=.5;c.fillStyle='#F0D7A8';c.fillRect(0,0,L,A);c.restore();vinheta();
+ const a=ss(2.6,3.1,t);const g=c.createLinearGradient(0,0,900,0);g.addColorStop(0,`rgba(20,14,8,${.78*a})`);g.addColorStop(1,'rgba(20,14,8,0)');c.fillStyle=g;c.fillRect(0,690,900,150);escrita('Região das Missões',92,760,58,CLARO,a);escrita('Rio Grande do Sul',92,814,36,'#E9C982',a,'left','DejaVu Serif','italic');
+ credito(t,'São Miguel das Missões · foto: Fernando Gomes',ss(.2,.7,t))};
+</script>

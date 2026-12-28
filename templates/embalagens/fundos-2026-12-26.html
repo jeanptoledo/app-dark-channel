@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../desenhos/comum/misto.js"></script><script src="../desenhos/comum/cenario.js"></script><script src="../desenhos/0841a83d/prince.js"></script><script>
+// Fundos das capas dos vídeos de 27/12 a 1/1: o assunto do vídeo na metade esquerda (a direita fica para o texto).
+const D='../desenhos/',I=imagens({ac:D+'2ab5d06b/atlantica.webp',fl:D+'18aab790/florence.webp',ra:D+'b2619885/estatua.webp',mi:D+'554058e4/serra2.webp',fe:D+'8fb6fee5/parreiras.webp',tu:D+'8fb6fee5/turmalina.webp',pr:D+'0841a83d/praia.webp'});
+const foto=(i,x,y,z,X=560,Y=540)=>{c.save();c.translate(X,Y);c.scale(z,z);c.translate(-x,-y);c.imageSmoothingQuality='high';c.drawImage(i,0,0);c.restore()};
+const luzes=f=>{c.save();c.globalCompositeOperation='screen';f();c.restore()};
+const CAPAS={
+ '2ab5d06b':()=>{c.filter='contrast(1.1) brightness(.72) saturate(1.15)';foto(I.ac,440,380,1.42,600,540);c.filter='none';tinge('#E0B070',.45);const pt=([x,y])=>[(x-440)*1.42+600,(y-380)*1.42+540];
+  const R=curva([...Array(16)].map((_,k)=>pt([296+165*Math.cos(k*PI/8),587+90*Math.sin(k*PI/8)]))),Q=[[472,86],[912,122],[786,334],[286,272],[472,86]].map(pt);for(let k=0;k<2;k++){luz(R,1,1,k?5:9);luz(Q,1,.8,k?4:7)}},
+ '18aab790':()=>{c.fillStyle='#8f8f8c';c.fillRect(0,0,L,A);c.filter='contrast(1.12)';foto(I.fl,450,520,1.5);c.filter='none';tinge('#D8A25A',.75);luzes(()=>brilho(560,330,620,'#FFCF80',.22));vinheta()},
+ 'b2619885':()=>{c.fillStyle='#3a1610';c.fillRect(0,0,L,A);c.filter='contrast(1.15)';foto(I.ra,640,560,1.25);c.filter='none';tinge('#F0B870',.4);luzes(()=>brilho(600,300,520,'#FFD890',.18));vinheta()},
+ '554058e4':()=>{const z=1.5,X=1010,Y=600,pt=([x,y])=>[(x-X)*z+560,(y-Y)*z+600];c.filter='contrast(1.15) brightness(.9)';foto(I.mi,X,Y,z,560,600);c.filter='none';tinge('#E09040',.8);tinge('#4A3040',.4);
+  // o ouro nasce por trás da serra: contorno medido na foto
+  const C=[[600,483],[680,498],[760,505],[840,509],[880,510],[920,499],[960,486],[1000,475],[1040,456],[1080,435],[1120,417],[1160,403],[1200,408],[1240,428],[1280,447],[1320,468],[1360,487],[1400,505],[1480,524],[1560,531]].map(pt),q=pt([1165,430]);atras(C,q[0],q[1],760,1,1);luz(curva(C,false),1,.5,4);vinheta()},
+ '8fb6fee5':()=>{c.filter='contrast(1.02) brightness(1.05)';foto(I.fe,345,205,2.6,560,533);c.filter='none'},
+ '0841a83d':()=>{c.drawImage(I.pr,0,-40);tinge('#E0A058',.55);tinge('#4A5A70',.25);luzes(()=>{brilho(560,470,720,'#FFB860',.6);brilho(560,470,300,'#FFE8B8',.5)});c.save();c.globalAlpha=.3;c.translate(0,1770);c.scale(1,-1);barca(560,880,1060,-.1,0,'#120C08','#CFC5AB');c.restore();barca(560,850,1060,.1,0,'#120C08','#E0D2B0');for(let k=0;k<3;k++){const x=250+k*210;c.save();c.translate(x,1030+(k%2)*10);c.fillStyle='#1A120C';c.beginPath();c.ellipse(0,0,85,26,0,PI,0);c.fill();c.fillRect(-7,-140,14,130);c.fillRect(-42,-108,84,13);c.restore()}chuva(3.3,120,.5);vinheta()}};
+window.quadro=id=>{c.setTransform(1,0,0,1,0,0);c.fillStyle='#000';c.fillRect(0,0,L,A);CAPAS[id]()};
+</script>

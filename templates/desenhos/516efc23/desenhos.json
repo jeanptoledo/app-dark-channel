@@ -1,0 +1,85 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      39.15,
+      40.48
+    ]
+  },
+  "cenas": {
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "42": {
+      "html": "cena-42.html",
+      "cenas": 1
+    },
+    "46": {
+      "html": "cena-46.html",
+      "cenas": 1
+    },
+    "62": {
+      "html": "cena-62.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 1
+    },
+    "51": {
+      "html": "cena-51.html",
+      "cenas": 1
+    },
+    "52": {
+      "html": "cena-52.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "6": "cena-6.flac",
+    "8": "cena-8.mp3",
+    "9": "cena-9.mp3",
+    "10": "cena-10.mp3",
+    "11": "cena-11.mp3",
+    "12": "cena-12.mp3",
+    "14": "cena-14.mp3",
+    "17": "cena-17.mp3",
+    "18": "cena-18.mp3",
+    "26": "cena-26.mp3",
+    "29": "cena-29.mp3",
+    "30": "cena-30.mp3",
+    "31": "cena-31.mp3",
+    "32": "cena-32.mp3",
+    "34": "cena-34.mp3",
+    "39": "cena-39.mp3",
+    "42": "cena-42.mp3",
+    "46": "cena-46.mp3",
+    "48": "cena-48.mp3",
+    "49": "cena-49.mp3",
+    "50": "cena-50.mp3",
+    "54": "cena-54.mp3",
+    "57": "cena-57.flac",
+    "59": "cena-59.mp3",
+    "62": "cena-62.mp3",
+    "64": "cena-64.mp3",
+    "65": "cena-65.flac",
+    "67": "cena-67.mp3"
+  },
+  "creditos": [
+    "Domínio público, via Wikimedia Commons: aviões da Panair no Galeão (1969); entrada do Aeroporto do Galeão (Correio da Manhã); chegada do Constellation da Panair (Agência Nacional, 1946)",
+    "Swissair, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Zurich-Kloten_Airport,_Douglas_DC-7C,_PP-PDO_of_Panair_do_Brasil.jpg",
+    "Pedro Aragão, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Boeing_707-345C,_Varig_JP14891.jpg"
+  ]
+}

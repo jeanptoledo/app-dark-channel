@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="florence.js"></script><script>
+// Oito horas de sol sobre a vista de Le Gras: a luz cruza os telhados e o relógio anda.
+const S=window.SEGUNDOS||7,I=imagens({p:'legras.webp'});fonte();
+window.quadro=t=>{inicio();const u=t/S,g=suave(.06*S,.86*S,t);camera(lig(1.04,1.16,u),960,lig(640,610,u),()=>c.drawImage(I.p,0,0));tinge('#E3C994',.7);
+ c.save();c.globalCompositeOperation='multiply';const x=lig(-500,2300,g),q=c.createLinearGradient(x-900,0,x+900,420);q.addColorStop(0,'rgba(60,48,60,.85)');q.addColorStop(.42,'rgba(255,255,255,0)');q.addColorStop(.58,'rgba(255,255,255,0)');q.addColorStop(1,'rgba(60,48,60,.85)');c.fillStyle=q;c.fillRect(0,0,L,A);c.restore();
+ const X=lig(140,1780,g),Y=330-210*Math.sin(PI*g);brilho(X,Y,330,'#FFD98A',.75);brilho(X,Y,70,'#FFF6DC',1);
+ c.save();c.translate(1660,690);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=36;c.fillStyle='#F1E8D2';c.beginPath();c.arc(0,0,138,0,7);c.fill();c.shadowColor='transparent';c.strokeStyle='#3B2616';c.lineWidth=11;c.stroke();for(let k=0;k<12;k++){c.save();c.rotate(k*PI/6);c.fillStyle=TINTA;c.fillRect(-3,-122,6,k%3?14:25);c.restore()}
+ const h=8*g;c.save();c.globalAlpha=.36;c.fillStyle=BRASA;c.beginPath();c.moveTo(0,0);c.arc(0,0,106,-PI/2+8*PI/6,-PI/2+(8+h)*PI/6);c.closePath();c.fill();c.restore();c.strokeStyle=TINTA;c.lineCap='round';c.lineWidth=11;c.save();c.rotate((8+h)*PI/6);c.beginPath();c.moveTo(0,10);c.lineTo(0,-64);c.stroke();c.restore();c.lineWidth=6;c.save();c.rotate(h*2*PI);c.beginPath();c.moveTo(0,14);c.lineTo(0,-100);c.stroke();c.restore();c.fillStyle=SANGUE;c.beginPath();c.arc(0,0,10,0,7);c.fill();c.restore();
+ const n=Math.max(1,Math.round(h));escrita(n+(n>1?' horas':' hora'),1480,734,90,CLARO,ss(.06*S,.14*S,t),'right');escrita('de luz, no mínimo',1480,790,40,CLARO,ss(.8*S,.88*S,t),'right');
+ credito(t,'Vista da janela em Le Gras, por Nicéphore Niépce',ss(.2,.7,t));vinheta()};
+</script>

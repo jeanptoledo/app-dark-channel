@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// Dois lados: o ouro achado no rio Vermelho e a serra que ninguém confirmou.
+const S=window.SEGUNDOS||8,I=imagens({a:'cora.webp',b:'serra2.webp'});
+window.quadro=t=>{inicio();const u=t/S,q=suave(.36,.52,u),M=lig(1990,900,q);c.fillStyle='#0C0D14';c.fillRect(0,0,L,A);
+ c.save();c.beginPath();c.moveTo(0,0);c.lineTo(M+60,0);c.lineTo(M-60,A);c.lineTo(0,A);c.clip();const z=1.22*lig(1,1.07,u),dx=lig(0,-430,q);c.drawImage(I.a,dx-(z-1.2)*800,-150,1600*z,1066*z);tinge('#D98F54',.75);tinge('#2A2A4A',.5);
+ // luz de ouro correndo onde passa o rio, junto da mureta da ponte
+ c.save();c.globalCompositeOperation='screen';for(let k=0;k<150;k++){const v=(caso(k)+t*.09*(1+caso(k+4)))%1,x=v*2100-90,y=905+caso(k+8)*70+14*Math.sin(v*9+t*1.4);c.globalAlpha=.9*Math.abs(Math.sin(t*2.4+k));c.fillStyle=k%3?'#FFD36B':'#FFF1C0';c.beginPath();c.arc(x,y,1.5+caso(k+5)*2.8,0,7);c.fill()}brilho(500+300*Math.sin(t*.6),940,520,'#FFB43A',.4);c.restore();c.restore();
+ if(q>0){c.save();c.beginPath();c.moveTo(M+60,0);c.lineTo(1920,0);c.lineTo(1920,A);c.lineTo(M-60,A);c.clip();const w=1.15*lig(1,1.06,u);c.drawImage(I.b,960-1167*w+480,-120,1600*w,1200*w);tinge('#8A8FA8',.8);tinge('#1A1C30',.6);nevoa(t,520,.8,'200,205,215',7,26);nevoa(t+20,700,.6,'190,196,208',7,18);const l=1440+260*Math.sin(t*1.1);c.save();c.globalCompositeOperation='screen';brilho(l,430,300,'#DDE6F2',.25);c.restore();c.restore();c.save();c.strokeStyle=OURO;c.lineWidth=6;c.globalAlpha=q;c.beginPath();c.moveTo(M+60,0);c.lineTo(M-60,A);c.stroke();c.restore()}
+ topo(.85);baixo(.6);escrita('rio Vermelho',84,180,76,'#FFD98A',ss(.12,.19,u));escrita('ouro achado',90,250,50,CLARO,ss(.18,.25,u));const b=ss(.5,.57,u);escrita('Serra dos Martírios',1010,180,76,CLARO,b);escrita('nunca confirmada',1016,250,50,'#C9D2E0',ss(.68,.75,u));
+ credito(t,q<.5?'Cidade de Goiás, hoje':'Cidade de Goiás e Serra das Andorinhas (PA), hoje',ss(.2,.7,t));vinheta()};fonte();
+</script>

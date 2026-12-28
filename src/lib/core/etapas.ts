@@ -111,6 +111,9 @@ export async function avaliarPautas(
 - Historiador: existem fontes confiáveis (Wikipedia, livros, artigos, acervos) para contar sem inventar? Em origens de ditados
   e mitos populares, a versão popular costuma não ter prova: a pauta só é íntegra se o vídeo puder comparar a versão popular
   com o que os documentos e os especialistas dizem. Nota "integridade" de 0 a 10 (abaixo de 6 = arriscado demais).
+- Pergunta (vale nas notas "views" e "integridade"): a pergunta central tem resposta concreta nas fontes (fato, nome, data ou número)?
+  Pergunta que termina em "ninguém sabe" é fraca: perde pontos, e o parecer deve sugerir outra pergunta que as fontes respondam.
+  A história permite sentir algo (curiosidade, medo, alívio, vitória, tristeza)?
 - Roteirista: o MATERIAL DE PESQUISA que o app achou (listado em cada pauta) sustenta um vídeo de ${t.formato.duracao_minutos} minutos
   com fatos novos a cada cena? Considere só artigos que são de fato sobre o assunto (ignore homônimos e temas vizinhos).
   Um vídeo deste tamanho precisa de uns ${minimo} caracteres de material relevante; com menos, o roteiro enche linguiça,
@@ -383,9 +386,12 @@ Retenção (gancho, história que prende e recompensa):
 - Gancho: abra com UMA promessa clara, a pergunta central do vídeo, tirada do fato mais intrigante do material.
 - História que prende: conte como uma narrativa, com personagem, objetivo, obstáculo e virada. Cada capítulo abre uma
   pergunta menor e a responde ao longo dele, deixando outra no ar para o próximo (ciclos abertos). Evite listar fatos soltos.
-- Recompensa: guarde a revelação mais forte do material para o último capítulo e responda ali, com clareza, a pergunta
-  do gancho (ou mostre honestamente por que ela continua sem resposta, com o que se sabe de concreto). Nunca prometa no
-  gancho o que o material não entrega.
+- Emoção: cada capítulo faz o público sentir algo (curiosidade, medo, tensão, alívio, alegria, vitória, tristeza), sempre por
+  fatos e cenas do material. Nunca invente fato, fala ou pensamento para emocionar.
+- Recompensa: escolha para o gancho uma pergunta que o material responde com algo concreto (fato, nome, data ou número) e
+  responda com clareza no último capítulo. Nunca prometa no gancho o que o material não entrega.
+- Fator uau: depois da resposta, diga por que a história importa e feche com o fato real mais surpreendente do material,
+  que não apareceu antes no vídeo (de preferência algo que o público pode ver hoje). Só então vem a chamada final.
 
 Ritmo: frases curtas e cenas curtas, sempre avançando a história. Datas: só as essenciais, no máximo uma por cena;
 no resto prefira referências relativas ("dez anos depois", "naquele inverno"). A linha do tempo na tela mostra o ano.
@@ -439,8 +445,10 @@ ${pauta}
 - "capitulos": de 4 a 6, em ordem que faça a curiosidade crescer. A ordem dos fatos tem de ser clara para quem só ouve; um salto no
   tempo só vale se ajudar o suspense. Cada capítulo abre uma pergunta, usa fatos concretos do material e termina numa virada.
 - Primeiro capítulo: abre pelo conflito, com no máximo 1 cena de biografia ou contexto.
-- "final": guarde a revelação mais forte para cá e responda a promessa com clareza: primeiro a resposta mais provável e a prova mais
-  forte, depois o que continua em dúvida.
+- "final": responda a promessa com clareza e com a prova mais forte, diga por que a história importa e termine no fator uau: o fato real
+  mais surpreendente do material, guardado sem aparecer antes. As dúvidas ficam antes da resposta, nunca no fim.
+- A pergunta do gancho precisa ter resposta concreta no material (fato, nome, data ou número). Se a pergunta da pauta não tem, troque-a.
+- Emoção: diga em cada capítulo o que o público deve sentir (curiosidade, medo, tensão, alívio, vitória, tristeza), sem inventar fato.
 - "duracao_minutos": entre ${Math.ceil(alvo * 0.6)} e ${alvo}. Conte os fatos bons que o material tem: cada cena de ${t.formato.segundos_por_cena} segundos precisa de um fato novo.
   Pouco material = vídeo mais curto, sem enrolação.
 - Use só fatos do material. Quando as fontes discordam, mostre a contradição: ela é parte da história.
@@ -453,7 +461,8 @@ ${pauta}
 Notas de 0 a 10, exigentes (7 = pronto para escrever; 9 = excelente):
 - "gancho": prende em 20 segundos com uma promessa clara e honesta, que o material cumpre?
 - "ordem": os capítulos avançam sem repetir, a cronologia fica clara e cada um deixa uma pergunta no ar?
-- "final": entrega a recompensa e responde a promessa, com o fato mais forte?
+- "final": responde a promessa com algo concreto, mostra por que a história importa e fecha com um fato surpreendente ainda não contado?
+  Pergunta que o material não responde deixa "gancho" e "final" abaixo de 7.
 - "fatos": datas, nomes e causas batem com o material? A duração pedida cabe nos fatos que existem?
 Em "melhorias", diga exatamente o que trocar (qual fato abre, o que muda de lugar, como termina), citando fatos do material.
 "aprovado": true quando nenhuma nota fica abaixo de 7 e não há erro de fato.
@@ -557,7 +566,9 @@ Membros (avalie todos, nesta ordem):
    Lacunas viraram perguntas ao ouvinte em vez de suposições? Falta algum fato forte do material que enriqueceria a história?
 2. "Roteirista de retenção": o gancho prende nos primeiros 20 segundos com uma promessa clara? O ritmo avança sem barriga?
    É uma narrativa (personagem, objetivo, obstáculo, virada) e não uma lista de fatos? Cada capítulo abre e fecha uma pergunta
-   e deixa outra no ar? O último capítulo entrega a recompensa, respondendo com clareza a pergunta do gancho? O final deixa
+   e deixa outra no ar? O último capítulo entrega a recompensa, respondendo com algo concreto a pergunta do gancho? A história
+   desperta emoção (curiosidade, medo, alívio, vitória, tristeza) por fatos, sem inventar? Há um fator uau no fim, um fato real
+   surpreendente que não apareceu antes? Se faltar resposta concreta ou fator uau, a nota deste membro fica abaixo de 7. O final deixa
    vontade de ver outro vídeo? A chamada final soa natural?
 3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
    entre cenas e capítulos, introdução em uma frase, nada de frases proibidas, datas e números fáceis de acompanhar.
@@ -786,7 +797,8 @@ export function capitulosComTempo(roteiro: Roteiro, duracoes: number[]) {
   return lista;
 }
 
-export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[]): Promise<{ metadados: Metadados; custo: Custo }> {
+/** prontos: textos que o vídeo já tem (remontagem); com eles, só capítulos e fontes são refeitos e a IA não é chamada. */
+export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[], prontos?: Metadados): Promise<{ metadados: Metadados; custo?: Custo }> {
   const capitulos = capitulosComTempo(roteiro, duracoes);
   // O YouTube só mostra capítulos com pelo menos 3 marcas, a primeira em 0:00 e cada uma com 10 s ou mais.
   const capitulosValidos = capitulos.length >= 3 && capitulos.every((c, i) => i === 0 || c.inicio - capitulos[i - 1].inicio >= 10);
@@ -821,7 +833,7 @@ Tags: 8 a 15, específicas do caso.
 
 Roteiro:
 ${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
-  const { dados, custo } = await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
+  const { dados, custo } = prontos ? { dados: prontos, custo: undefined } : await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
   const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
   const descricao = [dados.descricao.trim(), blocoCapitulos, fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");
   const tags = [...new Set([...dados.tags, ...t.seo.tags_fixas])].slice(0, 30);

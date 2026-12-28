@@ -4,6 +4,7 @@
  *   npm run worker            → fica rodando e olha a fila a cada 20 s
  *   npm run worker:uma-vez    → esvazia a fila e sai (para rodar agendado)
  */
+import { caberDescricao } from "../src/lib/core/descricao";
 import { corrigirRoteiro, revisarOrtografia, textosDoRoteiro } from "../src/lib/core/ortografia";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -18,8 +19,10 @@ import { produzirVideo } from "../src/lib/core/producao";
 import { validarTemplate, type Template } from "../src/lib/core/template";
 import { gerarPrevia } from "../src/lib/core/render";
 import { lerCuradoria } from "../src/lib/core/curadoria";
+import { lerDesenhos, moverCenas } from "../src/lib/core/desenhos";
 import { assinaturaDoShort, produzirShorts, trocarMusicaDoShort, type InfoShort } from "../src/lib/core/shorts";
 import type { Checagem, Custo, Metadados, Roteiro } from "../src/lib/core/tipos";
+import { MetadadosSchema } from "../src/lib/core/tipos";
 import { aprovarIdeia, aprovarRoteiro, pedirPautas } from "../src/lib/fluxo";
 import { avisar, escaparHtml as h, linkPainel } from "../src/lib/integracoes/telegram";
 import * as yt from "../src/lib/integracoes/youtube";
@@ -284,7 +287,11 @@ async function tarefaProducao(t: Tarefa) {
 
   const { data: segredo } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
   if (!segredo?.youtube_refresh_token) throw new Error("Canal sem YouTube conectado. Conecte em Painel > Canais.");
-  await conferirCanalYoutube(tp, segredo.youtube_refresh_token);
+  // Montar não depende do YouTube: se a conexão venceu, o vídeo fica pronto e o envio confere o canal de novo.
+  await conferirCanalYoutube(tp, segredo.youtube_refresh_token).catch((e) => {
+    if (!/Google OAuth:/.test(String(e))) throw e;
+    console.warn("conexão do YouTube vencida; montando assim mesmo");
+  });
 
   const pasta = path.join(PASTA, v.id);
   const progresso = medidorDeProgresso(v.id);
@@ -292,8 +299,19 @@ async function tarefaProducao(t: Tarefa) {
   const htmlsGuardados = (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida;
   // "Só animações" (refazer apenas as animações de um vídeo aprovado): imagens, título, descrição e capas ficam como estão.
   const antigos = (v.metadados ?? {}) as Record<string, unknown>;
+  // Roteiro trocado inteiro (scripts/roteiro-do-arquivo.ts): voz e imagens guardadas são do texto antigo. Só na primeira tentativa.
+  if (antigos.do_zero === true) {
+    await fs.rm(pasta, { recursive: true, force: true });
+    const { error } = await db.from("videos").update({ metadados: { ...antigos, do_zero: undefined } }).eq("id", v.id);
+    if (error) throw new Error(error.message);
+    console.log("  roteiro novo: a pasta de trabalho antiga saiu");
+  }
   const soAnimacoes = antigos.so_animacoes === true;
   // Se as imagens se perderam do cache, a pesquisa de imagens reais roda de novo (sem ela, tudo viraria desenho de IA).
+  const desenhos = await lerDesenhos(v.id);
+  // Cenas que trocaram de lugar no roteiro: imagens e narração da pasta acompanham.
+  const ordem = antigos.ordem_das_cenas as number[] | undefined;
+  if (ordem && (await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)) && (await moverCenas(pasta, ordem))) console.log("  imagens e narração mudaram de lugar com as cenas");
   const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
@@ -323,15 +341,18 @@ async function tarefaProducao(t: Tarefa) {
       console.warn("  plano de abertura e revelação falhou (segue o roteiro):", e instanceof Error ? e.message.slice(0, 200) : e);
     }
   }
-  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined });
+  // Remontagem: os textos que o vídeo já tem são os que valem, então a IA não é chamada para escrevê-los de novo.
+  const textos = MetadadosSchema.safeParse(antigos), corte = textos.success ? textos.data.descricao.indexOf("\n\nCapítulos:\n") : -1;
+  const metadadosProntos = soAnimacoes && textos.success && corte > 0 ? { ...textos.data, descricao: textos.data.descricao.slice(0, corte) } : undefined;
+  const r = longoFica ? null : await produzirVideo(tp, v.roteiro as Roteiro, soAnimacoes && !refazerImagens ? { ...provs, acervo: undefined } : provs, pasta, progresso, { htmls: tocaAnimacao || (soAnimacoes && antigos.manter_htmls !== true) ? undefined : htmlsGuardados, pedirNovas: antigos.manter_htmls === true && !tocaAnimacao ? "repor" : undefined, curadoria, desenhos, emocoes: antigos.emocoes as { texto: string; lista: Emocao[] } | undefined, metadados: metadadosProntos });
   const custos: Custo[] = [...custosPlano, ...(r?.custos ?? [])];
   if (r && soAnimacoes) {
     // Com imagens novas a descrição também é nova: os créditos das fotos ficam nela.
-    for (const k of ["titulo", ...(refazerImagens || curadoria || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
+    for (const k of ["titulo", ...(refazerImagens || curadoria || desenhos || regravar.length ? [] : ["descricao"]), "tags", "texto_capa", "prompt_capa", ...(regravar.length || desenhos ? [] : ["capitulos"])]) if (antigos[k] !== undefined) (r.metadados as Record<string, unknown>)[k] = antigos[k];
     // O texto de abertura (escrito à mão ou revisado) continua; só capítulos, fontes e créditos vêm da versão nova.
     const marca = "\n\nCapítulos:\n";
     const [velha, nova] = [String(antigos.descricao ?? ""), r.metadados.descricao];
-    if (velha.includes(marca) && nova.includes(marca)) r.metadados.descricao = (velha.slice(0, velha.indexOf(marca)) + nova.slice(nova.indexOf(marca))).slice(0, 4990);
+    if (velha.includes(marca) && nova.includes(marca)) r.metadados.descricao = caberDescricao(velha.slice(0, velha.indexOf(marca)) + nova.slice(nova.indexOf(marca)));
   }
 
   const capaCaminho = `${canal.id}/${v.id}.jpg`;
@@ -448,9 +469,11 @@ async function tarefaProducao(t: Tarefa) {
     }
   }
 
+  // Remontagem que ainda vai ser conferida: só pede o OK depois de reproduzir:ID:liberar, para ninguém aprovar uma versão que ainda muda.
+  const emConferencia = !!(antigos as { em_conferencia?: boolean }).em_conferencia;
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), status: "aguardando_ok", progresso: null })
+    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
@@ -482,6 +505,7 @@ async function tarefaProducao(t: Tarefa) {
     );
     return;
   }
+  if (emConferencia) return;
   await avisar(
     `<b>Vídeo pronto para assistir:</b> ${h(meta.titulo)}\n${minutos} min, custo total ${usd(total)}.\n` +
       `${temPrevia ? "A prévia está no painel." : "A prévia não subiu; veja no painel."}${shorts.length ? ` ${shorts.length} Shorts prontos também.` : ""} Ele só vai ao YouTube quando você aprovar.`,
@@ -569,6 +593,53 @@ async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, a
 }
 
 // ---------------------------------------------------------------- 8. Publicação depois do OK
+/**
+ * Remonta o vídeo aprovado igual à prévia, com as mesmas peças da produção (desenhos com imagens reais, falas gravadas e
+ * imagens escolhidas a dedo). Sem acervo: na hora de enviar não há pesquisa nova de imagens.
+ */
+async function remontarAprovado(canal: { template: Template }, v: { id: string; roteiro: unknown; metadados: unknown; voz: string | null; clipes: unknown }, pasta: string, progresso: (msg: string, pct?: number) => void) {
+  const m = (v.metadados ?? {}) as { trilha?: Template["visual"]["trilha"]; final_segundos?: number; animacoes_sob_medida?: Record<number, { html: string; ideia: string }>; emocoes?: { texto: string; lista: Emocao[] } };
+  // Trilha e final também são os da versão aprovada (os vídeos de antes de 25/12/2026 não têm essa marca).
+  const { trilha = "antiga", final_segundos = 0 } = m;
+  const aprovado = { ...canal.template, visual: { ...canal.template.visual, trilha, final_segundos } };
+  return produzirVideo(aprovado, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes as never), acervo: undefined }, pasta, progresso, {
+    htmls: m.animacoes_sob_medida,
+    pedirNovas: false,
+    curadoria: await lerCuradoria(v.id),
+    desenhos: await lerDesenhos(v.id),
+    emocoes: m.emocoes,
+    // Os textos do vídeo já estão prontos: a IA não é chamada para escrevê-los de novo.
+    metadados: MetadadosSchema.safeParse(v.metadados).data,
+  });
+}
+
+/** O final.mp4 tem a mesma assinatura da prévia que o dono viu? */
+async function igualAoAprovado(pasta: string) {
+  const ler = (f: string) => fs.readFile(path.join(pasta, f), "utf8").catch(() => "");
+  const [previa, final] = await Promise.all([ler("previa.chave"), ler("final.mp4.chave")]);
+  return !!previa && previa === final;
+}
+
+/** Ensaio do envio (entrada "conferir" do worker): remonta os aprovados e diz se saem iguais à prévia. Não envia nada. */
+async function conferirAprovados(prefixos: string[]) {
+  const { data } = await db.from("videos").select("id, canal_id, status, youtube_video_id, roteiro, metadados, voz, clipes, publicar_em").in("status", ["publicando", "agendado", "publicado", "aguardando_ok"]).order("publicar_em");
+  // "todos" são os aprovados que ainda vão subir; os outros só entram pelo id.
+  for (const v of (data ?? []).filter((x) => (prefixos.includes("todos") && x.status === "publicando" && !x.youtube_video_id) || prefixos.some((p) => x.id.startsWith(p)))) {
+    const pasta = path.join(PASTA, v.id);
+    try {
+      if (!(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length))) {
+        console.log(`CONFERE ${v.id.slice(0, 8)}: faltam imagens no cache`);
+        continue;
+      }
+      const guardado = await fs.stat(path.join(pasta, "final.mp4")).then(() => true, () => false);
+      const r = await remontarAprovado(await carregarCanal(v.canal_id), v, pasta, () => {});
+      console.log(`CONFERE ${v.id.slice(0, 8)}: ${(await igualAoAprovado(pasta)) ? "igual à prévia aprovada" : "DIFERENTE da prévia aprovada"} (${r.duracaoTotal.toFixed(1)} s, final ${guardado ? "guardado" : "remontado"}, cenas montadas agora: ${r.refeitas.length})`);
+    } catch (e) {
+      console.log(`CONFERE ${v.id.slice(0, 8)}: erro: ${e instanceof Error ? e.message.slice(0, 200) : e}`);
+    }
+  }
+}
+
 async function tarefaPublicar(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const { data: v } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
@@ -601,14 +672,11 @@ async function tarefaPublicar(t: Tarefa) {
         return "as imagens aprovadas se perderam do cache: vídeo refeito, à espera de novo OK";
       }
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
-      // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
-      // Trilha e final também são os da versão aprovada (os vídeos de antes de 25/12/2026 não têm essa marca).
-      const { trilha = "antiga", final_segundos = 0 } = (v.metadados ?? {}) as { trilha?: Template["visual"]["trilha"]; final_segundos?: number };
-      const aprovado = { ...canal.template, visual: { ...canal.template.visual, trilha, final_segundos } };
-      const r = await produzirVideo(aprovado, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false, emocoes: (v.metadados as { emocoes?: { texto: string; lista: Emocao[] } } | null)?.emocoes });
+      const r = await remontarAprovado(canal, v, pasta, progresso);
       arquivo = r.video;
       custos.push(...r.custos);
     }
+    if (!(await igualAoAprovado(pasta))) throw new Error("O arquivo montado não é igual à versão aprovada (a prévia do painel). Nada foi enviado ao YouTube.");
     progresso("Enviando ao YouTube", 95);
     let capa: string | null = null;
     if (v.capa_caminho) {
@@ -685,7 +753,9 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
   const shorts = meta?.shorts ?? [];
-  if (!meta || !shorts.some((s) => !s.youtube_id)) return;
+  // Já no YouTube, mas sem data: a estreia foi suspensa para refazer só o vídeo longo (scripts/trocar-longo.ts).
+  const suspenso = (s: InfoShort) => !!s.youtube_id && !s.publicar_em;
+  if (!meta || !shorts.some((s) => !s.youtube_id || suspenso(s))) return;
   const tp = canal.template;
   const pasta = path.join(PASTA, videoId, "shorts");
   await fs.mkdir(pasta, { recursive: true });
@@ -696,29 +766,34 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
   for (const { short: s, dias } of ordemDosShorts(shorts)) {
-    if (s.youtube_id) continue;
+    if (s.youtube_id && !suspenso(s)) continue;
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
-    let arquivo = path.join(pasta, `short-${s.n}.mp4`);
-    if (!(await fs.stat(arquivo).then(() => true, () => false))) {
-      const { data: blob } = await db.storage.from("previas").download(caminho);
-      if (!blob) {
-        console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
-        perdidos.push(s.n);
-        continue;
-      }
-      arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
-      await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
-    }
     // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
     const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, tp.shorts.horarios, ocupados);
-    const id = await yt.enviarVideo(acesso, arquivo, {
+    const dados: yt.DadosUpload = {
       titulo: s.titulo.slice(0, 95),
       descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
       tags: meta.tags,
       categoria: tp.seo.categoria_youtube,
       idioma: tp.idioma,
       sintetico: tp.qualidade.conteudo_sintetico,
-    });
+    };
+    let id = s.youtube_id;
+    if (id) await yt.atualizarDados(acesso, id, dados); // a descrição passa a apontar para o vídeo longo novo
+    else {
+      let arquivo = path.join(pasta, `short-${s.n}.mp4`);
+      if (!(await fs.stat(arquivo).then(() => true, () => false))) {
+        const { data: blob } = await db.storage.from("previas").download(caminho);
+        if (!blob) {
+          console.warn(`Short ${s.n}: arquivo não encontrado, pulando`);
+          perdidos.push(s.n);
+          continue;
+        }
+        arquivo = path.join(pasta, `short-${s.n}-baixado.mp4`);
+        await fs.writeFile(arquivo, Buffer.from(await blob.arrayBuffer()));
+      }
+      id = await yt.enviarVideo(acesso, arquivo, dados);
+    }
     await yt.publicar(acesso, id, quando, tp.qualidade.conteudo_sintetico);
     s.youtube_id = id;
     s.publicar_em = (quando ?? new Date()).toISOString();
@@ -773,6 +848,18 @@ async function executar(t: Tarefa) {
         await db.from("videos").update({ progresso: { etapa: "Pausado: acabou o crédito da API da Anthropic (Claude). Continua sozinho depois da recarga", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
       }
       await avisar("Acabou o crédito da API da Anthropic (Claude). Recarregue em console.anthropic.com > Billing; o app continua sozinho em até 1 hora.");
+      return;
+    }
+    if (/Google OAuth:.*(expired|revoked|invalid_grant)/i.test(msg)) {
+      // A conexão com o YouTube venceu (a cada 7 dias, com o app do Google em modo de teste): espera a reconexão sem gastar tentativa.
+      await db
+        .from("tarefas")
+        .update({ status: "pendente", tentativas: Math.max(0, t.tentativas - 1), erro: msg.slice(0, 2000), executar_apos: new Date(Date.now() + 1800_000).toISOString(), atualizado_em: new Date().toISOString() })
+        .eq("id", t.id);
+      if (t.video_id) {
+        await db.from("videos").update({ progresso: { etapa: "Vídeo pronto, aguardando: a conexão com o YouTube venceu. Toque em Reconectar YouTube, em Canais", pct: null, inicio: new Date().toISOString() } }).eq("id", t.video_id);
+      }
+      await avisar("A conexão do app com o YouTube venceu. Abra Painel > Canais > Reconectar YouTube; o envio continua sozinho depois.", [[{ texto: "Abrir Canais", url: linkPainel("/painel/canais") }]]);
       return;
     }
     if (/uploadLimitExceeded|exceeded the number of videos/i.test(msg)) {
@@ -908,6 +995,8 @@ async function principal() {
     const { data: soltas } = await db.from("tarefas").update({ travada_ate: new Date().toISOString() }).eq("status", "rodando").select("id");
     if (soltas?.length) console.log(`  ${soltas.length} tarefa(s) de rodada interrompida liberada(s).`);
   }
+  const conferir = process.argv.find((a) => a.startsWith("--conferir="))?.slice("--conferir=".length);
+  if (conferir) await conferirAprovados(conferir.split(",").map((x) => x.trim()).filter(Boolean));
   const inicioRodada = Date.now();
   let ultimaReposicao = 0;
   for (;;) {

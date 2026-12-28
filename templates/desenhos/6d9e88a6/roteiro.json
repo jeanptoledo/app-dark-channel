@@ -1,0 +1,38 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Mil novecentos e dezessete. Um jornal de São Paulo faz aos leitores um pedido estranho: contem o que sabem sobre o Saci."
+    },
+    "2": {
+      "narracao": "E as versões do mito não batem. Numa, ele tem uma perna só. Em outra, é apenas manco de um pé."
+    },
+    "3": {
+      "narracao": "O nome vem do tupi. O gorro vermelho lembra um duende de Portugal. A perna só, um gnomo de uma lenda iorubá."
+    },
+    "4": {
+      "narracao": "Três continentes, um só personagem. Então, de onde vem o Saci?"
+    },
+    "5": {
+      "narracao": "A primeira pista está no Sul do Brasil, longe da redação daquele jornal."
+    },
+    "27": {
+      "narracao": "E era dele o pedido naquele jornal. Em vez de apenas escrever sobre o Saci, Lobato decidiu perguntar."
+    },
+    "34": {
+      "narracao": "Lembra do Saci manco de um pé? Quem registrou essa versão foi Simões Lopes Neto."
+    },
+    "51": {
+      "narracao": "A segunda pista vem de Portugal. É aqui que entra o gorro vermelho: seria herança do trasgo."
+    },
+    "57": {
+      "narracao": "Agora, a influência africana. O gnomo de uma perna só tem nome na lenda iorubá: Aroni."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      35.2,
+      36.57
+    ]
+  },
+  "cenas": {
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    },
+    "40": {
+      "html": "cena-40.html",
+      "cenas": 1
+    },
+    "48": {
+      "html": "cena-48.html",
+      "cenas": 1
+    },
+    "52": {
+      "html": "cena-52.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac"
+  },
+  "creditos": [
+    "Domínio público, via Wikimedia Commons: artilheiro da FEB com a granada (U.S. Army Signal Corps, setembro de 1944); navio Baependy (Lloyd Brasileiro, 1930); embarque do primeiro escalão da FEB (Agência Nacional, Arquivo Nacional, 1944); foto oficial de Getúlio Vargas (Governo do Brasil)",
+    "Distintivo FEB, desenho de Galahad1822, 2023, CC0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ADistintivo_FEB.png",
+    "A cobra com o cachimbo é um desenho próprio do canal, não o emblema original da FEB"
+  ]
+}

@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.81,Padrao,,0,0,0,,Abril de 1914.
+Dialogue: 0,0:00:02.81,0:00:03.98,Padrao,,0,0,0,,No meio da Amazônia,
+Dialogue: 0,0:00:03.98,0:00:06.11,Padrao,,0,0,0,,um ex-presidente dos Estados Unidos
+Dialogue: 0,0:00:06.11,0:00:07.35,Padrao,,0,0,0,,mal consegue andar.
+Dialogue: 0,0:00:07.35,0:00:08.94,Padrao,,0,0,0,,A perna infeccionou,
+Dialogue: 0,0:00:08.94,0:00:10.86,Padrao,,0,0,0,,e a febre não passa.
+Dialogue: 0,0:00:11.46,0:00:13.25,Padrao,,0,0,0,,O grupo já perdeu canoas,
+Dialogue: 0,0:00:13.25,0:00:15.07,Padrao,,0,0,0,,comida e dois homens.
+Dialogue: 0,0:00:15.07,0:00:16.26,Padrao,,0,0,0,,Um se afogou.
+Dialogue: 0,0:00:16.26,0:00:17.65,Padrao,,0,0,0,,O outro foi morto
+Dialogue: 0,0:00:17.65,0:00:19.33,Padrao,,0,0,0,,por um companheiro.
+Dialogue: 0,0:00:19.93,0:00:21.52,Padrao,,0,0,0,,Quem conduz a expedição
+Dialogue: 0,0:00:21.52,0:00:23.06,Padrao,,0,0,0,,é o coronel Rondon.
+Dialogue: 0,0:00:23.06,0:00:24.24,Padrao,,0,0,0,,E nem ele sabe
+Dialogue: 0,0:00:24.24,0:00:25.69,Padrao,,0,0,0,,onde aquele rio termina.
+Dialogue: 0,0:00:25.69,0:00:26.61,Padrao,,0,0,0,,Por isso o chamou
+Dialogue: 0,0:00:26.61,0:00:28.17,Padrao,,0,0,0,,de Rio da Dúvida.
+Dialogue: 0,0:00:28.77,0:00:30.56,Padrao,,0,0,0,,Para onde levava aquele rio,
+Dialogue: 0,0:00:30.56,0:00:32.46,Padrao,,0,0,0,,e quem sairia vivo dele?
+Dialogue: 0,0:00:34.06,0:00:35.90,Padrao,,0,0,0,,Em 1909,
+Dialogue: 0,0:00:35.90,0:00:37.81,Padrao,,0,0,0,,Rondon encontrou a nascente
+Dialogue: 0,0:00:37.81,0:00:39.22,Padrao,,0,0,0,,de um rio que não estava
+Dialogue: 0,0:00:39.22,0:00:40.39,Padrao,,0,0,0,,em nenhum mapa.
+Dialogue: 0,0:00:40.39,0:00:42.23,Padrao,,0,0,0,,Ele viu onde o rio começava.
+Dialogue: 0,0:00:42.23,0:00:44.39,Padrao,,0,0,0,,Não sabia onde terminava.

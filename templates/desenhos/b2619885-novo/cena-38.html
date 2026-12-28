@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script src="sul.js"></script><script src="mapa.js"></script><script>
+// A revelação: o mapa do Brasil, o voo até Rondônia, a linha da divisa que vira rio e a canoa que desce por ela.
+const S=window.SEGUNDOS||22,T=window.MARCAS||{ro:.6,linha:4.2,rio:8.6,mad:10.6,c39:12.2,perd:16.2,pais:18.4};
+window.pronto=()=>Promise.resolve();
+const A0={x:-53,y:-13.6,z:22},B0={x:-64.6,y:-10.75,z:235},C0={x:-64.75,y:-10.7,z:262};
+const TUDO=[...DIV_MAMORE,...DIV_MADEIRA.slice(1)];
+window.quadro=t=>{V=t<T.c39?voa(A0,B0,suave(T.ro,T.ro+3.6,t)):voa(B0,C0,suave(T.c39,S,t));
+ const noite=ss(T.c39-.2,T.c39+1.6,t)*(1-ss(T.pais-.3,T.pais+1.2,t));
+ terra({br:mist('#EFE3C4','#4C4A3A',noite),chao:mist('#D9C7A0','#3A3529',noite),agua:mist('#6F98A0','#86A9B0',noite),mar:mist('#8FA8A2','#2B3634',noite),borda:'#8A6A48',rios:ss(T.rio-3,T.rio-1,t)*.55});
+ const zo=ss(T.ro+2.2,T.ro+3.4,t),d=1-zo;
+ // Brasil e Rondônia
+ rotulo('BRASIL',...P([-51.5,-11]),92,ss(.05,.5,t)*(1-ss(T.ro+.4,T.ro+1.4,t)),'center','#2F4642');
+ // a divisa inteira, de terra e de rio
+ c.save();c.globalAlpha=lig(.5,1,zo)*(1-.6*noite);linha(DIVISA);c.strokeStyle=SANGUE;c.lineWidth=lig(4,7,zo);c.setLineDash([22,14]);c.stroke();c.restore();
+ const cl=noite>.5?CLARO:TINTA;
+ rotulo('BRASIL',1520,470,84,zo,'center',noite>.5?CLARO:'#2F4642');rotulo('Rondônia',1520,540,50,zo,'center',cl,'normal');rotulo('BOLÍVIA',lig(520,500,zo),620,84,zo,'center',noite>.5?CLARO:'#2F4642');
+ // a linha que acende como água
+ const g1=suave(T.rio,T.rio+1.8,t),g2=suave(T.mad,T.mad+1.4,t),w=lig(16,20,noite);
+ rastro(DIV_MAMORE,g1,'#4E93A6',w);rastro(DIV_MADEIRA,g2,'#4E93A6',w);
+ c.save();c.globalCompositeOperation='screen';for(let k=0;k<26;k++){const u=((k/26+t*.035)%1);if(u>(g1*.62+g2*.38))continue;const i=Math.floor(u*(TUDO.length-1)),[X,Y]=P(TUDO[i]);brilho(X,Y,26,'#DDF4F7',.8*Math.abs(Math.sin(t*2+k)))}c.restore();
+ const m1=P(DIV_MAMORE[Math.floor(DIV_MAMORE.length*.42)]),m2=P(DIV_MADEIRA[Math.floor(DIV_MADEIRA.length*.6)]);
+ rotulo('rio Mamoré',m1[0]+44,m1[1]+20,56,ss(T.rio+.3,T.rio+.9,t),'left',noite>.5?'#BFE6EE':'#1F5563');rotulo('rio Madeira',m2[0]+44,m2[1]+6,56,ss(T.mad+.2,T.mad+.8,t),'left',noite>.5?'#BFE6EE':'#1F5563');
+ // eles, 1651
+ const q=ss(T.c39+.3,T.c39+1.2,t);if(q>0){const u=lig(.05,.93,suave(T.c39,S-.4,t));for(let k=3;k>=0;k--){const v=Math.max(0,u-k*.05),n=v*(TUDO.length-1),i=Math.floor(n),a=TUDO[i],b=TUDO[Math.min(TUDO.length-1,i+1)],[X,Y]=P([lig(a[0],b[0],n-i),lig(a[1],b[1],n-i)]);brilho(X,Y-10,96,'#FFC978',.75*q);canoa(X,Y-4,118,t*4+k,4,'#120B06',q,1)}
+  const h=c.createLinearGradient(0,0,0,250);h.addColorStop(0,'rgba(16,10,6,.88)');h.addColorStop(1,'rgba(16,10,6,0)');c.save();c.globalAlpha=q;c.fillStyle=h;c.fillRect(0,0,L,250);c.restore();
+  escrita('A rota que Cortesão deduziu, 1648 a 1651',84,130,58,CLARO,q*(1-ss(T.pais-.2,T.pais+.4,t)));escrita('Hoje: a divisa entre dois países',84,130,64,'#FFD98A',ss(T.pais+.4,T.pais+1,t))}
+ poeira(t,'#FFE0A0',18,.3);credito(t,'Mapa: Natural Earth',ss(.3,.8,t)*(1-ss(T.c39,T.c39+.5,t)));vinheta();escurece(1-ss(0,.3,t))};
+</script>

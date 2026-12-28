@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// Uma clareira pequena abre na mata da foto real, a vala é cavada e a mata fecha de novo (recriação).
+const S=window.SEGUNDOS||8,I=imagens({m:'mata.webp'}),X=400,Y=390;
+const B=curva(Array.from({length:14},(_,k)=>{const a=k*PI/7,d=1+.09*Math.sin(k*2.3)+.06*Math.cos(k*4.1);return[215*d*Math.cos(a),128*d*Math.sin(a)]}));
+const V=curva(Array.from({length:14},(_,k)=>[128*Math.cos(k*PI/7-1.6),70*Math.sin(k*PI/7-1.6)]));
+const trac=(P,n=P.length)=>{c.beginPath();for(let i=0;i<n;i++)i?c.lineTo(...P[i]):c.moveTo(...P[i])};
+// copas da própria foto, recortadas em círculos macios, para a borda e o fechamento
+const COPA=[[120,300],[215,430],[330,150],[520,260],[150,520],[600,130],[260,560],[440,330]].map(([x,y])=>{const e=document.createElement('canvas');e.width=e.height=120;return[e,x,y]});let feito=0;
+const prepara=()=>{if(feito)return;feito=1;for(const [e,x,y] of COPA){const g=e.getContext('2d');g.drawImage(I.m,x-60,y-60,120,120,0,0,120,120);g.globalCompositeOperation='destination-in';const r=g.createRadialGradient(60,60,26,60,60,58);r.addColorStop(0,'#000');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,120,120)}};
+window.quadro=t=>{prepara();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S,ab=suave(.10*S,.34*S,t),fe=suave(.70*S,.95*S,t),z=lig(1.62,1.95,suave(0,.5*S,t));
+ camera(z,lig(620,X+110,suave(0,.5*S,t)),lig(430,Y+25,u),()=>{c.drawImage(I.m,0,0);
+  if(ab>0){c.save();c.translate(X,Y);c.save();c.scale(ab,ab);c.filter='blur(5px)';trac(B);c.fillStyle='#24301C';c.fill();c.filter='none';c.save();c.scale(.93,.9);trac(B);c.fillStyle='#8C7A4C';c.fill();c.clip();for(let k=0;k<260;k++){c.fillStyle=['#7A6A3E','#A08C5A','#6F7A3C','#93824F'][k%4];c.globalAlpha=.5;c.beginPath();c.ellipse((k*83)%430-215,(k*47)%256-128,9+(k%5)*3,3+(k%3)*1.5,0,0,7);c.fill()}c.globalAlpha=1;c.restore();
+   const v=ss(.34*S,.62*S,t),n=V.length-1,arco=()=>{for(let k=0;k<5;k++){const a=Math.round(k*n/5),b=Math.round((k+v)*n/5);c.beginPath();for(let i=a;i<=b;i++)i>a?c.lineTo(...V[i]):c.moveTo(...V[i]);c.stroke()}};if(v>0){c.lineCap='round';c.lineJoin='round';c.translate(0,-3);c.strokeStyle='#C99A5C';c.lineWidth=20;arco();c.translate(0,3);c.strokeStyle='#4A2D18';c.lineWidth=12;arco()}c.restore();
+   // quem cava
+   const p=ss(.32*S,.38*S,t)*(1-ss(.64*S,.7*S,t));for(let k=0;k<5;k++){const q=V[Math.round((k+v)*n/5)%n],b=Math.sin(t*6+k*2);c.save();c.globalAlpha=p;c.translate(q[0]-14,q[1]-4);c.scale(.8,.8);c.strokeStyle=c.fillStyle='#1C1009';c.lineCap='round';c.lineWidth=6;c.beginPath();c.moveTo(0,-24);c.lineTo(-6,0);c.moveTo(0,-24);c.lineTo(7,0);c.stroke();c.lineWidth=10;c.beginPath();c.moveTo(0,-24);c.lineTo(5,-44);c.stroke();c.beginPath();c.arc(8,-56,7,0,7);c.fill();c.lineWidth=4;c.beginPath();c.moveTo(5,-42);c.lineTo(22,-26+9*b);c.lineTo(30,-4+7*b);c.stroke();c.restore()}
+   // copas: rodeiam a clareira e depois a cobrem
+   for(let k=0;k<96;k++){const a=k*2.399,d=Math.sqrt((k+.5)/96),e=COPA[k%8][0],bx=215*d*Math.cos(a),by=128*d*Math.sin(a),s=Math.max(0,Math.min(1,fe*2.2-(1-d)*1.2));if(s>0){const w=120*s*(.72+(k%4)*.09);c.drawImage(e,bx-w/2,by-w/2,w,w)}}
+   for(let k=0;k<30;k++){const a=k*PI/15,w=(74+(k%4)*12)*ab,e=COPA[(k*3)%8][0];c.drawImage(e,228*ab*Math.cos(a)-w/2,138*ab*Math.sin(a)-w/2,w,w)}
+   c.restore()}});
+ tinge('#F3DDB0',.45);const f=c.createLinearGradient(0,0,1000,0);f.addColorStop(0,'rgba(20,14,8,.85)');f.addColorStop(1,'rgba(20,14,8,0)');c.save();c.globalAlpha=ss(.3,.8,t);c.fillStyle=f;c.fillRect(0,56,1000,110);c.restore();
+ escrita('clareiras pequenas e temporárias',84,128,44,CLARO,ss(.3,.8,t));
+ credito(t,'Recriação sobre foto aérea: Acta Amazonica 54(4)',ss(.2,.7,t));vinheta()};
+</script>

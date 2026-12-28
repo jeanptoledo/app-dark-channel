@@ -12,6 +12,9 @@ on:
       cenas:
         description: "Cenas (a partir de 1), separadas por vírgula"
         default: ""
+      falas:
+        description: "Arquivo de templates/amostras com as falas a gravar (gasta crédito de voz)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -34,7 +37,12 @@ jobs:
       - env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           VIDEO: ${{ github.event.inputs.video }}
           SEGUNDOS: ${{ github.event.inputs.segundos }}
           CENAS: ${{ github.event.inputs.cenas }}
-        run: npx tsx scripts/amostra-abertura.ts "$VIDEO" "$SEGUNDOS" "$CENAS"
+          FALAS: ${{ github.event.inputs.falas }}
+        run: npx tsx scripts/amostra-abertura.ts "$VIDEO" "$SEGUNDOS" "$CENAS" "$FALAS"

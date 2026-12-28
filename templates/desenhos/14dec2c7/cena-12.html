@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// Fundação de São Vicente (Calixto, 1900): a câmera entra pela baía e depois desce até o grupo dos Tupi. Só câmera, luz e água.
+const S=window.SEGUNDOS||15,I=imagens({sv:'sao-vicente.webp'});
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+ const p=suave(.12,.5,t/S),q=suave(.55,.88,t/S),z=lig(1.15,1.62,p)+.02*t/S,x=lig(lig(960,1215,p),965,q),y=lig(lig(474,430,p),600,q);
+ const h=540/z,X=Math.max(960/z,Math.min(1920-960/z,x)),Y=Math.max(h,Math.min(949-h,y));
+ camera(z,X,Y,()=>{c.drawImage(I.sv,0,0);
+  // sombras de nuvem no céu e na areia
+  c.save();for(let k=0;k<3;k++){const nx=((k*760+t*24)%2500)-300,g=c.createRadialGradient(nx,150+k*50,0,nx,150+k*50,330);g.addColorStop(0,'rgba(255,246,222,.16)');g.addColorStop(1,'rgba(255,246,222,0)');c.fillStyle=g;c.fillRect(nx-330,0,660,480)}
+  c.globalCompositeOperation='multiply';const sx=-300+t*95,g=c.createRadialGradient(sx,640,0,sx,640,430);g.addColorStop(0,'rgba(120,120,110,.42)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,480,1920,469);c.restore();
+  // brilho na água da baía
+  c.save();c.strokeStyle='#FFFFFF';c.lineCap='round';c.lineWidth=1.7;for(let k=0;k<34;k++){const wx=850+((k*131+t*7)%600),wy=446+(k*17)%34;c.globalAlpha=.5*Math.pow(Math.abs(Math.sin(t*1.5+k*2.1)),2);c.beginPath();c.moveTo(wx,wy);c.lineTo(wx+9+(k%4)*5,wy);c.stroke()}c.restore();
+  c.save();c.translate(500,120);c.scale(.55,.55);passaros(t,0,0,1,'#3C4A4E');c.restore()});
+ c.save();c.globalCompositeOperation='multiply';c.fillStyle='#EBD9B4';c.fillRect(0,0,L,A);c.restore();
+ poeira(t,'#FFF0C8',18,.3);vinheta();credito(t,'Fundação de São Vicente, por Benedito Calixto, 1900',ss(3.2,3.9,t))};
+</script>

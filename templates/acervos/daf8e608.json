@@ -1,0 +1,64 @@
+{
+  "imagens": [
+    {
+      "nome": "cidades-reducoes",
+      "url": "arquivo:templates/acervos/img/cidades-reducoes.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "cidades-cerco",
+      "url": "arquivo:templates/acervos/img/cidades-cerco.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 35
+        }
+      ]
+    },
+    {
+      "nome": "cidades-comando-2",
+      "url": "arquivo:templates/acervos/img/cidades-comando-2.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "cidades-oferta-2",
+      "url": "arquivo:templates/acervos/img/cidades-oferta-2.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    },
+    {
+      "nome": "cidades-ruinas",
+      "url": "arquivo:templates/acervos/img/cidades-ruinas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 49
+        }
+      ]
+    },
+    {
+      "nome": "cidades-mapeadas",
+      "url": "arquivo:templates/acervos/img/cidades-mapeadas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 50
+        }
+      ]
+    }
+  ]
+}

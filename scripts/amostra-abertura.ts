@@ -1,27 +1,42 @@
 /**
  * Material para montar uma amostra de abertura fora do vídeo: o começo da prévia, as imagens limpas das cenas pedidas e o
  * tempo de cada palavra da introdução. Só lê; não muda nada no vídeo. Sai no log em base64 (linhas "ARQ nome base64").
- * Uso: npx tsx scripts/amostra-abertura.ts 14dec2c7 40 2,14,40   (id, segundos do começo, cenas contadas a partir de 1)
+ * Com um arquivo de templates/amostras/, também grava as falas dele com a voz do canal (gasta crédito de voz) e manda o
+ * desenho sob medida da abertura e a narração da 1ª cena, sem guardar nada no banco.
+ * Com segundos = 0, em vez do começo manda só o som do vídeo inteiro (som-0.mp3) e o dos Shorts (som-1.mp3 em diante).
+ * Uso: npx tsx scripts/amostra-abertura.ts 14dec2c7 40 2,14,40 [abertura-tupi]   (id, segundos do começo, cenas a partir de 1)
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { supabaseServico } from "../src/lib/core/banco";
+import type { Template } from "../src/lib/core/template";
+import { criarProvedores } from "../src/lib/provedores";
 
 const db = supabaseServico();
-const [p = "", seg = "40", cenas = ""] = process.argv.slice(2);
-const { data: vs } = await db.from("videos").select("id, canal_id").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+const [p = "", seg = "40", cenas = "", falas = ""] = process.argv.slice(2);
+const { data: vs } = await db.from("videos").select("id, canal_id, voz, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 const { data: blob, error } = await db.storage.from("previas").download(`${v.canal_id}/${v.id}.mp4`);
-if (!blob) throw new Error(error?.message ?? "prévia não encontrada");
+if (!blob) console.log(`SEM PREVIA ${error?.message ?? ""} (vídeo já enviado?)`);
 const ff = (...a: string[]) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a]);
 const enviar = async (nome: string, f: string) => {
   for (const parte of (await fs.readFile(f)).toString("base64").match(/.{1,4000}/g) ?? []) console.log(`ARQ ${nome} ${parte}`);
 };
-await fs.writeFile("/tmp/previa.mp4", Buffer.from(await blob.arrayBuffer()));
-ff("-i", "/tmp/previa.mp4", "-t", seg, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "/tmp/comeco.mp4");
-await enviar("comeco.mp4", "/tmp/comeco.mp4");
+if (seg === "0") {
+  for (const n of [0, 1, 2, 3, 4]) {
+    const { data } = await db.storage.from("previas").download(`${v.canal_id}/${v.id}${n ? `-short-${n}` : ""}.mp4`);
+    if (!data) { console.log(`SEM SOM ${n}`); continue; }
+    await fs.writeFile("/tmp/som.mp4", Buffer.from(await data.arrayBuffer()));
+    ff("-i", "/tmp/som.mp4", "-vn", "-ac", "1", "-ar", "22050", "-b:a", "48k", "/tmp/som.mp3");
+    await enviar(`som-${n}.mp3`, "/tmp/som.mp3");
+  }
+} else if (blob) {
+  await fs.writeFile("/tmp/previa.mp4", Buffer.from(await blob.arrayBuffer()));
+  ff("-i", "/tmp/previa.mp4", "-t", seg, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "/tmp/comeco.mp4");
+  await enviar("comeco.mp4", "/tmp/comeco.mp4");
+}
 
 const pasta = path.join("saida", v.id);
 const nomes = await fs.readdir(pasta).catch(() => [] as string[]);
@@ -35,4 +50,28 @@ for (const c of cenas.split(",").filter(Boolean).map(Number)) {
   if (!nomes.includes(path.basename(f))) { console.log(`SEM IMAGEM ${c}`); continue; }
   ff("-i", f, "-vf", "scale='min(1600,iw)':-2", "-q:v", "4", "/tmp/c.jpg");
   await enviar(`c${c}.jpg`, "/tmp/c.jpg");
+  const som = f.replace(/jpg$/, "mp3");
+  if (!nomes.includes(path.basename(som))) continue;
+  await enviar(`c${c}.mp3`, som);
+  console.log(`TEMPOS c${c} ${(await fs.readFile(`${som}.tempos.json`, "utf8").catch(() => "[]")).replace(/\s+/g, " ")}`);
+}
+
+if (falas) {
+  const { falas: textos } = JSON.parse(await fs.readFile(path.join("templates/amostras", `${path.basename(falas)}.json`), "utf8")) as { falas: string[] };
+  const { data: canal } = await db.from("canais").select("template").eq("id", v.canal_id).single();
+  const { voz } = criarProvedores(canal!.template as Template, v.voz as string | null, false);
+  let usd = 0;
+  for (const [k, texto] of textos.entries()) {
+    const f = `/tmp/fala-${k + 1}.mp3`;
+    const c = await voz.sintetizar(texto, f);
+    usd += c.usd;
+    await enviar(`fala-${k + 1}.mp3`, f);
+    console.log(`TEMPOS fala-${k + 1} ${(await fs.readFile(`${f}.tempos.json`, "utf8")).replace(/\s+/g, " ")}`);
+  }
+  console.log(`CUSTO voz US$ ${usd.toFixed(3)}`);
+  await enviar("cena-1.mp3", path.join(pasta, "cena-000.mp3"));
+  for (const [k, d] of Object.entries((v.metadados as { animacoes_sob_medida?: Record<string, { html: string }> } | null)?.animacoes_sob_medida ?? {})) {
+    await fs.writeFile("/tmp/d.html", d.html);
+    await enviar(`desenho-${Number(k) + 1}.html`, "/tmp/d.html");
+  }
 }

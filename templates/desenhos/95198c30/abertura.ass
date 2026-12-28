@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.98,Padrao,,0,0,0,,Por volta de 1524,
+Dialogue: 0,0:00:02.98,0:00:04.53,Padrao,,0,0,0,,um náufrago português deixa
+Dialogue: 0,0:00:04.53,0:00:06.08,Padrao,,0,0,0,,a costa de Santa Catarina
+Dialogue: 0,0:00:06.08,0:00:07.99,Padrao,,0,0,0,,e caminha para o oeste.
+Dialogue: 0,0:00:07.99,0:00:09.05,Padrao,,0,0,0,,Ele ouviu falar de
+Dialogue: 0,0:00:09.05,0:00:10.86,Padrao,,0,0,0,,uma montanha de prata.
+Dialogue: 0,0:00:11.36,0:00:13.57,Padrao,,0,0,0,,Meses depois, chega à fronteira
+Dialogue: 0,0:00:13.57,0:00:14.57,Padrao,,0,0,0,,do Império Inca,
+Dialogue: 0,0:00:14.57,0:00:16.23,Padrao,,0,0,0,,anos antes de Pizarro.
+Dialogue: 0,0:00:16.23,0:00:18.10,Padrao,,0,0,0,,E manda de volta uma prova:
+Dialogue: 0,0:00:18.10,0:00:20.02,Padrao,,0,0,0,,amostras de metal.
+Dialogue: 0,0:00:20.62,0:00:21.95,Padrao,,0,0,0,,Ele nunca voltou.
+Dialogue: 0,0:00:21.95,0:00:24.73,Padrao,,0,0,0,,Uma carta de 1528 conta
+Dialogue: 0,0:00:24.73,0:00:26.39,Padrao,,0,0,0,,que os homens que foram até lá
+Dialogue: 0,0:00:26.39,0:00:27.60,Padrao,,0,0,0,,morreram no caminho,
+Dialogue: 0,0:00:27.60,0:00:29.42,Padrao,,0,0,0,,por causa do que traziam.
+Dialogue: 0,0:00:30.02,0:00:31.60,Padrao,,0,0,0,,Que caminho levou Aleixo Garcia
+Dialogue: 0,0:00:31.60,0:00:33.52,Padrao,,0,0,0,,até os incas antes de Pizarro?
+Dialogue: 0,0:00:35.12,0:00:36.78,Padrao,,0,0,0,,Tudo começa com um ataque
+Dialogue: 0,0:00:36.78,0:00:37.89,Padrao,,0,0,0,,e um naufrágio.
+Dialogue: 0,0:00:37.89,0:00:39.67,Padrao,,0,0,0,,No início do século 16,
+Dialogue: 0,0:00:39.67,0:00:41.13,Padrao,,0,0,0,,a costa do Sul pertencia
+Dialogue: 0,0:00:41.13,0:00:42.71,Padrao,,0,0,0,,a povos indígenas.

@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script src="sul.js"></script><script src="mapa.js"></script><script src="marcas.js"></script><script>
+// Abertura: as canoas chegam a Gurupá, o mapa diz o nome do rio, a tropa encolhe, a rota inteira e a pergunta; depois, a partida de 1648.
+const I=imagens({gu:'gurupa.webp',fr:'fritz.webp',mo:'moncao.webp'}),M=MARCAS_ABERTURA;
+const RIO=curva([[420,880],[520,890],[580,855],[620,805],[700,822],[770,808],[870,767],[920,778],[980,805],[1100,817],[1200,795],[1320,756],[1430,766],[1510,732],[1560,706],[1640,686]],false);
+const topo=(h=340,a=.85)=>{c.save();const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgba(16,10,6,${a})`);g.addColorStop(.6,`rgba(16,10,6,${a*.7})`);g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,h);c.restore()};
+const CENAS=[
+(t,D)=>{const p=suave(0,D,t),f=ss(M.frase-.2,M.frase+.6,t);c.fillStyle='#17110B';c.fillRect(0,0,L,A);
+  c.save();c.translate(lig(-1000,-60,p),-40);const z=lig(1.62,1.82,p);c.scale(z,z);c.drawImage(I.gu,0,0);onda(I.gu,0,435,1804,116,t,2.6,4);c.restore();
+  tinge('#E8C991',.62);tinge('#3A3226',.22+.3*f);brilho(lig(1500,1050,p),190,900,'#FFD98A',.26);nevoa(t,690,.6);
+  // o rio escuro na frente e as canoas que chegam
+  const g=c.createLinearGradient(0,760,0,1080);g.addColorStop(0,'rgba(22,17,11,0)');g.addColorStop(.35,'rgba(22,17,11,.85)');g.addColorStop(1,'#120D08');c.fillStyle=g;c.fillRect(0,760,L,320);reflexo(t,0,1920,830,1070,60,'#F2D49A',.5,60);
+  for(const [x,y,w,n,d] of [[2050,820,330,5,0],[2620,868,420,6,1.4],[3080,812,280,4,2.7]])canoa(x-(t+1.5)*112*(w/380),y+5*Math.sin(t*1.4+d),w,t*3+d,n,'#0B0805',1,-1);
+  nevoa(t+20,890,.3,'214,200,170',6,40);topo(420,.92);
+  escrita('1651',84,196,140,CLARO,ss(-.2,.25,t)*(1-f));escrita('forte de Gurupá, Pará',90,276,54,CLARO,ss(M.gurupa-.2,M.gurupa+.4,t)*(1-f));
+  escrita('“mais pareciam desenterrados',84,150,66,CLARO,ss(M.frase+.1,M.frase+.7,t));escrita('que vivos”',84,234,66,CLARO,ss(M.frase+.9,M.frase+1.5,t));escrita('padre Antônio Vieira',90,300,40,'#FFD98A',ss(M.frase+1.3,M.frase+1.9,t));
+  poeira(t,'#F0D9A0',18,.3);credito(t,'Gurupá em 1756, por J. A. Schwebel · canoas: recriação',ss(.4,1,t)*(1-f));vinheta();escurece(ss(D-.3,D,t))},
+(t,D)=>{const g=suave(M.amazonas-1.6,D-.3,t),z=lig(1.18,1.34,suave(0,D,t));c.fillStyle='#17110B';c.fillRect(0,0,L,A);
+  const cam=f=>camera(z,lig(980,1090,suave(0,D,t)),790,f);cam(()=>c.drawImage(I.fr,0,0));tinge('#D9B473',.55);tinge('#4A3A28',.42);cam(()=>luz(RIO,g,ss(M.amazonas-1.7,M.amazonas-1.2,t),6));
+  topo(400,.9);escrita('Que rio é este?',84,180,84,CLARO,ss(.3,.9,t)*(1-ss(M.amazonas-.4,M.amazonas,t)));escrita('Era o Amazonas',84,184,100,'#FFD98A',ss(M.amazonas-.1,M.amazonas+.4,t));
+  poeira(t,'#FFE0A0',22,.4);credito(t,'Rio Amazonas, por Samuel Fritz, 1707',ss(.3,.8,t));vinheta();escurece(Math.max(1-ss(0,.3,t),ss(D-.25,D,t)))},
+(t,D)=>{c.fillStyle='#17110B';c.fillRect(0,0,L,A);c.save();c.globalAlpha=.5;camera(1.7,960,620,()=>c.drawImage(I.fr,0,0));c.restore();tinge('#4A3420',.8);
+  c.save();c.translate(960,700);c.scale(1,.25);brilho(0,0,1200,'#E9C587',.95);c.restore();nevoa(t,720,.5,'236,205,150',8,20);
+  // a tropa que enche a tela e vai sumindo até sobrar um punhado
+  const N=78,vivos=lig(N,5,suave(M.restavam-.8,M.restavam+2.2,t));for(let j=0;j<N;j++){const f=j%3,o=(j*47)%N,a=ss(o-1.5,o+1.5,vivos)*ss(j*.02,j*.02+.4,t+.35);if(a<=0)continue;const X=((j*83+t*46+f*31)%2110)-90;pessoa(X,762+f*52,142+f*22+(j%5)*5,t*4+j*1.3,[0,1,3,1,2,1,3][j%7],'#0D0A07',a)}
+  const b=c.createLinearGradient(0,800,0,1080);b.addColorStop(0,'rgba(13,10,7,0)');b.addColorStop(.35,'#0D0A07');c.fillStyle=b;c.fillRect(0,800,L,280);topo(360,.9);
+  const q=ss(M.restavam-.2,M.restavam+.3,t);escrita('mais de 1.200',84,190,116,CLARO,ss(M.eram-.1,M.eram+.4,t)*(1-q));escrita('saíram de São Paulo',90,264,50,CLARO,ss(M.eram+.5,M.eram+1,t)*(1-q));
+  escrita('59 brancos',84,190,116,'#FFD98A',ss(M.restavam+.4,M.restavam+.9,t));escrita('e alguns indígenas',90,264,54,CLARO,ss(M.alguns-.2,M.alguns+.3,t));
+  poeira(t,'#FFE0A0',22,.4);credito(t,'Recriação',ss(.3,.8,t));vinheta();escurece(Math.max(1-ss(0,.3,t),ss(D-.25,D,t)))},
+(t,D)=>{const q=ss(M.como-.3,M.como+.9,t),fim=ss(M.calou,M.calou+.7,t);V=voa({x:-52.5,y:-16,z:36},{x:-57,y:-11.6,z:31},suave(.3,M.como,t));
+  terra({br:mist('#EFE3C4','#4C4A3A',q*.9),chao:mist('#E4D6B4','#3F3A2D',q*.9),mar:mist('#8FA8A2','#2B3634',q*.9),rios:.55*(1-.4*q)});
+  const a=suave(.3,M.serranos+.6,t),b=suave(M.amazonas2-1.2,M.amazonas2+1.6,t),e=suave(M.amazonas2+1.4,M.amazonas2+2.2,t);
+  rastro(R_TERRA,a,'#A33A28',10,1,[4,18]);rastro(R_RIO,b,'#2F7F95',11);rastro(R_FIM,e,'#2F7F95',11);
+  const s=1-q;marco([-46.63,-23.55],'São Paulo',ss(.1,.6,t),{dy:48,cor:q>.5?CLARO:TINTA});rotulo('Paraguai',...P([-57.6,-24.6]),46,ss(M.paraguai-.2,M.paraguai+.3,t)*s,'center');rotulo('terra dos serranos',...P([-64.6,-19.9]),42,ss(M.serranos-.2,M.serranos+.3,t)*s,'center');rotulo('Amazonas',...P([-58.6,-1.0]),50,ss(M.amazonas2-.2,M.amazonas2+.3,t)*s,'center','#1F5563');marco([-48.5,-1.45],'Belém',ss(M.amazonas2+1.8,M.amazonas2+2.3,t),{cor:q>.5?CLARO:TINTA});
+  // o rastro apagado no escuro: eles não tinham mapa nenhum
+  c.save();c.globalAlpha=q*.55;c.fillStyle='#0B0705';c.fillRect(0,0,L,A);c.restore();
+  if(q>0){const n=(R_RIO.length-1)*lig(.25,.6,suave(M.como,D,t)),i=Math.floor(n),[X,Y]=P(R_RIO[i]);brilho(X,Y,130+10*Math.sin(t*5),'#FFC978',.8*q);canoa(X,Y,96,t*4,4,'#0B0705',q,1)}
+  const k=ss(M.dezmil-.2,M.dezmil+.4,t)*(1-q);if(k>0){c.save();c.globalAlpha=k*.9;c.fillStyle='rgba(24,16,10,.82)';c.fillRect(1470,640,420,136);c.restore();escrita('≈ 10.000 km',1496,706,52,'#FFD98A',k);escrita('cálculo de Cortesão',1498,752,32,CLARO,k)}
+  escrita('Como sobreviver sem saber',84,170,78,CLARO,q);escrita('onde está?',84,264,78,'#FFD98A',ss(M.onde-.3,M.onde+.2,t));
+  credito(t,'Rota por Jaime Cortesão, aproximada',ss(.4,.9,t)*(1-q));vinheta();escurece(Math.max(1-ss(0,.3,t),fim))},
+(t,D)=>{const u=t/D,AG=[[1150,505],[1180,480],[1290,480],[1400,500],[1408,535],[1378,590],[1372,650],[1300,705],[1255,755],[1185,790],[1140,775],[1010,770],[1000,700],[1030,660],[985,615],[1045,570],[1040,535],[1120,525]];
+  camera(lig(1.0,1.42,suave(-.1,1.05,u)),lig(960,1130,suave(0,1,u)),lig(560,500,suave(0,1,u)),()=>{c.drawImage(I.mo,0,0);c.save();c.beginPath();AG.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.clip();onda(I.mo,960,478,460,318,t,3.4,4);reflexo(t,1010,1400,500,780,46,'#FFF3D0',.75,24);c.restore()});
+  tinge('#F0D3A0',.35);nevoa(t,300,.35,'240,226,190',6,18);passaros(t,lig(500,700,u),270,.8,'#2A2018');nuvem(lig(-400,1700,u),900,600,.35);topo(380,.86);
+  capitulo('Quem Partiu',t);escrita('maio de 1648',84,238,76,CLARO,ss(.4,.9,t)*(1-ss(M.raposo+2.6,M.raposo+3,t)));escrita('Antônio Raposo Tavares',90,300,46,'#FFD98A',ss(M.raposo,M.raposo+.5,t)*(1-ss(M.raposo+2.6,M.raposo+3,t)));
+  escrita('200 portugueses',84,236,64,CLARO,ss(M.duzentos-.1,M.duzentos+.4,t));escrita('e mais de 1.000 indígenas armados',90,298,46,'#FFD98A',ss(M.mil-.1,M.mil+.4,t));
+  poeira(t,'#FFE9B8',28,.45);credito(t,'Partida da Monção, por Almeida Júnior, 1897',ss(.2,.7,t));vinheta();escurece(1-ss(0,.4,t))}];
+window.quadro=t=>{c.fillStyle='#000';c.fillRect(0,0,L,A);let i=CENAS.length-1;while(i&&t<M.ini[i])i--;CENAS[i](t-M.ini[i],M.ini[i+1]-M.ini[i])};
+</script>

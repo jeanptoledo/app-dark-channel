@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cobra.js"></script><script>
+// Três fichas fechadas e a pergunta: há prova?
+const V=window.VERT,S=window.SEGUNDOS||6;window.quadro=t=>{inicio();const u=t/S;if(V){c.save();c.scale(1,1.78);palco('#4A3A28','#120C07',540,430);c.restore();[[250,760,-.1],[830,760,.1],[540,860,.01]].forEach(([x,y,a])=>ficha(x,y,a,'?',0,0));escrita('?',540,1420,420,'#FFD98A',1,'center');return}
+ palco('#4A3A28','#120C07',960,430);camera(lig(1,1.07,suave(0,1,u)),960,520,()=>{[-1,1,0].forEach((s,i)=>{const a=ss(.04+i*.08,.14+i*.08,u);if(a>0){c.save();c.globalAlpha=a;ficha(960+s*330,lig(420,520,a)+Math.abs(s)*14,s*.08,'?',0,t);c.restore()}})});tinge('#0B0705',0);escrita('três soldados',90,130,66,CLARO,ss(.15,.25,u));escrita('há prova?',90,208,56,'#FFD98A',ss(.66,.76,u));poeira(t,'#F0D9A0',24,.3);credito(t,'recriação',ss(.05,.12,u));baixo(.6,260);vinheta()};fonte();
+</script>

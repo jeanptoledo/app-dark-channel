@@ -1,0 +1,19 @@
+{
+  "shorts": {
+    "1": {
+      "gancho": "A cidade que o mapa chama de destruída",
+      "titulo": "As cidades espanholas que sumiram do Paraná",
+      "descricao": "Um mapa jesuíta de 1732 marca, no meio do atual Paraná, uma vila destruída. Ali ficava Vila Rica, uma das cidades espanholas da região, abandonada em 1632. A história completa está no canal."
+    },
+    "2": {
+      "gancho": "Há uma cidade espanhola sob a mata do Paraná",
+      "titulo": "As ruínas de Vila Rica do Espírito Santo, no Paraná",
+      "descricao": "As ruínas de Vila Rica, às margens do rio Ivaí, foram mapeadas em 1865 e viraram patrimônio em 1948. Hoje ficam dentro de um parque estadual, em Fênix."
+    },
+    "4": {
+      "gancho": "Três meses de cerco a uma cidade espanhola",
+      "titulo": "O cerco dos paulistas a Vila Rica, em 1632",
+      "descricao": "Em 1632, uma bandeira paulista cercou Vila Rica por três meses. O nome mais lembrado é o de Raposo Tavares, mas ainda há dúvidas sobre quem comandava."
+    }
+  }
+}

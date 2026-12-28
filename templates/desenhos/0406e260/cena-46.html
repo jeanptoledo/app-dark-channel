@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="rio.js"></script><script>
+// A margem vazia onde Julio pediu para voltar, com a canoa que se afasta.
+const S=window.SEGUNDOS||12;fonte();
+window.quadro=t=>{inicio();const u=t/S,q=ss(.28,.4,u);
+ const g=c.createLinearGradient(0,0,0,640);g.addColorStop(0,'#26302F');g.addColorStop(1,'#A9A58A');c.fillStyle=g;c.fillRect(0,0,L,A);camera(lig(1,1.12,suave(.25,1,u)),lig(960,1060,u),560,()=>{margem(t*.6,600,'#1C2820','#46544A');const w=c.createLinearGradient(0,600,0,1080);w.addColorStop(0,'#7C8270');w.addColorStop(1,'#1B2623');c.fillStyle=w;c.fillRect(-100,600,2200,560);reflexo(t,40,1880,620,1000,60,'#E6E6D2',.4,70);
+  const f=suave(.05,1,u);canoa(lig(900,330,f),lig(800,636,f),lig(520,110,f),t*2.6,5,'#0D0B08',1-ss(.9,1,u),-1);nevoa(t,640,.55,'214,216,200',8,20);
+  c.fillStyle='#17130B';c.beginPath();c.moveTo(2100,1160);c.lineTo(2100,700);c.quadraticCurveTo(1640,700,1360,800);c.quadraticCurveTo(1180,880,1120,1160);c.fill();
+  // pegadas que param na beira
+  for(let k=0;k<8;k++){const a=ss(.4+k*.035,.44+k*.035,u);if(a<=0)continue;c.save();c.globalAlpha=a*.95;c.translate(1800-k*62,800+k*22+(k%2?18:0));c.rotate(-1.9);c.fillStyle='#4A3D26';c.beginPath();c.ellipse(0,0,9,20,0,0,7);c.ellipse(0,26,7,9,0,0,7);c.fill();c.restore()}
+  folha(1950,520,560,2.8+.03*Math.sin(t),'#0B100A');folha(1960,1010,500,3.5,'#0B100A')});
+ topo(.7,300);const a=1-ss(.3,.36,u);escrita('o rio ia para o Madeira',90,160,64,CLARO,ss(.08,.15,u)*a);escrita('Julio',90,160,84,CLARO,q);escrita('nunca mais foi visto pela expedição',90,238,46,'#FFD98A',ss(.72,.8,u),'left','DejaVu Serif','normal');credito(t,'recriação',ss(.04,.1,u));baixo(.6);vinheta()};
+</script>

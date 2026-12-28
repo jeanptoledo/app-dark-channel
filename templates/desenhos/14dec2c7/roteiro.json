@@ -1,0 +1,63 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    8,
+    9,
+    4,
+    7,
+    10
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Mil oitocentos e cinquenta e três. Perto de Iguape, no litoral paulista, homens velhos ainda lembram palavras de uma língua que se calou."
+    },
+    "2": {
+      "narracao": "Um século e meio antes, ela estava dentro das casas de São Paulo. A língua das famílias, escreveu Antônio Vieira, era a dos índios. O português, os meninos iam aprender na escola."
+    },
+    "3": {
+      "narracao": "Depois, uma lei chamou essa língua de invenção verdadeiramente abominável, e diabólica. Mas a lei mirava as aldeias, não essas casas."
+    },
+    "4": {
+      "narracao": "Então, quem calou a língua de São Paulo?"
+    },
+    "6": {
+      "sem_animacao": true
+    },
+    "7": {
+      "narracao": "Ele governa o Rio de Janeiro, São Paulo e Minas. E, na carta, diz por que precisa desses padres."
+    },
+    "9": {
+      "narracao": "O jesuíta Antônio Vieira tinha apontado o mesmo quatro anos antes, em mil seiscentos e noventa e quatro, ao analisar dúvidas dos moradores da capitania de São Paulo.",
+      "animacao": {
+        "tipo": "ficha",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Antônio Vieira",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "jesuíta; analisou dúvidas dos paulistas em 1694",
+        "cenas_seguidas": 1
+      }
+    },
+    "39": {
+      "narracao": "A lei que chamou essa língua de diabólica é o Diretório dos Índios, do governo do marquês de Pombal."
+    },
+    "40": {
+      "narracao": "É de mil setecentos e cinquenta e sete, e valia para o Norte. No ano seguinte, foi estendida ao resto do Brasil."
+    },
+    "42": {
+      "narracao": "Nas povoações indígenas, a ordem era direta. Nas casas das famílias paulistas, a história foi outra."
+    },
+    "52": {
+      "narracao": "E os homens velhos de Iguape? Quem fala deles é José Inocêncio Alves Alvim, em mil oitocentos e cinquenta e três."
+    },
+    "53": {
+      "narracao": "Segundo esse relato, eles ainda lembravam palavras da língua. Era memória, não prova de conversa diária."
+    }
+  }
+}

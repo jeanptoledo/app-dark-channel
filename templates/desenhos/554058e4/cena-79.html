@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="minas.js"></script><script>
+// A luz procura a serra num mapa antigo de outra região e não acha.
+const S=window.SEGUNDOS||7,I=imagens({p:'chapada.webp'});
+window.quadro=t=>{inicio();const u=t/S,z=lig(1.06,1.2,u);c.fillStyle='#1B120B';c.fillRect(0,0,L,A);camera(z,960,lig(640,560,u),()=>c.drawImage(I.p,0,0));tinge('#8A8478',.55,'saturation');tinge('#D8B47C',.75);
+ const P=curva([[420,420],[760,640],[1120,380],[1420,560],[1160,700],[760,420],[980,520]],false),i=Math.min(P.length-1,Math.floor(suave(0,.86,u)*(P.length-1))),[x,y]=P[i],f=ss(.86,1,u),r=lig(560,300,f);
+ c.save();const m=c.createRadialGradient(x,y,r*.28,x,y,r);m.addColorStop(0,'rgba(12,8,4,0)');m.addColorStop(1,`rgba(12,8,4,${lig(.84,.93,f)})`);c.fillStyle=m;c.fillRect(0,0,L,A);c.restore();c.save();c.globalCompositeOperation='screen';brilho(x,y,420,'#FFD98A',.34*(1-f));c.restore();c.save();c.strokeStyle='#FFE3A6';c.globalAlpha=.55*(1-f);c.lineWidth=3;c.beginPath();c.arc(x,y,190+8*Math.sin(t*3),0,7);c.stroke();c.restore();
+ topo(.85,320);baixo(.6);escrita('a serra existiu?',84,176,86,CLARO,ss(.04,.1,u));escrita('nenhum mapa desta pesquisa a mostra',90,250,52,'#FFD98A',ss(.5,.58,u));
+ poeira(t,'#FFE9B8',22,.45);credito(t,'Chapada das Minas do Mato Grosso, séc. XVIII: outro lugar',ss(.2,.7,t));vinheta()};fonte();
+</script>

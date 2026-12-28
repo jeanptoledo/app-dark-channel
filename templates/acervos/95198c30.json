@@ -1,0 +1,54 @@
+{
+  "imagens": [
+    {
+      "nome": "aleixo-potosi",
+      "url": "arquivo:templates/acervos/img/aleixo-potosi.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "aleixo-inca",
+      "url": "arquivo:templates/acervos/img/aleixo-inca.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "aleixo-prata",
+      "url": "arquivo:templates/acervos/img/aleixo-prata.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 48
+        }
+      ]
+    },
+    {
+      "nome": "aleixo-serra",
+      "url": "commons:Serra do Rio do rastro.jpg",
+      "credito": "Micaela Ronchi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Serra_do_Rio_do_rastro.jpg",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "aleixo-mapa",
+      "url": "arquivo:templates/acervos/img/aleixo-mapa.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 86
+        }
+      ]
+    }
+  ]
+}

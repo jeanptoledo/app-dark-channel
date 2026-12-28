@@ -1,0 +1,44 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      33.5,
+      34.85
+    ]
+  },
+  "cenas": {
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 1
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    },
+    "40": {
+      "html": "cena-40.html",
+      "cenas": 1
+    },
+    "48": {
+      "html": "cena-48.html",
+      "cenas": 1
+    },
+    "71": {
+      "html": "cena-71.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac"
+  },
+  "creditos": [
+    "Praia dos Naufragados, de Andreia Reis, CC BY 2.0, via Wikimedia Commons (animada, sem o farol e as casas de hoje): https://commons.wikimedia.org/wiki/File%3APraia_dos_Naufragados_(5376339078).jpg",
+    "Domínio público ou CC0, via Wikimedia Commons: Cerro de Potosí, na Crónica del Perú, de Cieza de León (1553); mapa-múndi de Sebastião Caboto (1544); Huayna Capac e Pedro de Candia, de Guaman Poma de Ayala (c. 1615); figura inca de camelídeo, Metropolitan Museum of Art"
+  ]
+}

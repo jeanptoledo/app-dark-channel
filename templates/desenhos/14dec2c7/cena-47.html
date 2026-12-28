@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// Rua Direita (Militão, 1862): as vozes que saem das janelas mudam de cor, uma a uma, da língua geral para o português.
+const S=window.SEGUNDOS||21,I=imagens({rd:'rua-direita.webp'}),TUPI='#F0AE3C',PORT='#5FB6C4';
+const JAN=[[60,1.4],[165,.4],[238,2.2],[292,3.1],[352,.9],[430,4.1],[545,1.9],[668,2.8],[757,.2],[822,3.6],[935,1.1],[1015,2.5]],ALT=[352,392,420,440,470,500,560,512,480,452,438,410];
+const ORD=[5,2,8,10,0,6,3,11,7,1,9,4];
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S,z=1.53+.17*suave(0,1,u);
+ camera(z,lig(633,642,u),lig(400,470,suave(0,1,u)),()=>{c.drawImage(I.rd,0,0);
+  // sol e nuvem passando pela rua
+  c.save();c.globalCompositeOperation='multiply';const sx=((t*48)%1900)-320,g=c.createRadialGradient(sx,640,0,sx,640,300);g.addColorStop(0,'rgba(110,95,80,.5)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,250,1266,616);c.restore();
+  brilho(640,250,420,'#FFE9BE',.16+.05*Math.sin(t*.8));
+  JAN.forEach(([x,f],i)=>{const k=ss(.14+ORD[i]*.055,.22+ORD[i]*.055,u),ent=ss(.01+i*.008,.05+i*.008,u);voz(x,ALT[i],i>4&&i<8?120:165,t,ent*(1-.5*Math.sin(PI*k)),f,mist2(TUPI,PORT,k));c.save();c.globalAlpha=ent*.9;brilho(x,ALT[i],26,mist2(TUPI,PORT,k),.75);c.restore()})});
+ // legenda das cores
+ const n=JAN.filter((_,i)=>u>.18+ORD[i]*.055).length,a=ss(.03,.07,u);
+ c.save();c.globalAlpha=a*.78;c.fillStyle='#181009';c.fillRect(66,60,468,150);c.restore();
+ [['língua geral',TUPI,12-n],['português',PORT,n]].forEach(([tx,cor,q],j)=>{const y=112+j*62;c.save();c.globalAlpha=a*(q?1:.45);c.strokeStyle=cor;c.lineWidth=7;c.lineCap='round';c.beginPath();for(let k=0;k<=30;k++){const X=96+k*3.2,Y=y-12+9*Math.sin(k*.55-t*4);k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.restore();escrita(tx,222,y,38,CLARO,a*(q?1:.45))});
+ poeira(t,'#FFF0C8',20,.32);vinheta();credito(t,'Rua Direita, São Paulo, por Militão de Azevedo, 1862',ss(.02,.06,u))};
+function mist2(a,b,k){const p=hexa(a),q=hexa(b);return '#'+p.map((v,i)=>Math.round(lig(v,q[i],k)).toString(16).padStart(2,'0')).join('')}
+</script>

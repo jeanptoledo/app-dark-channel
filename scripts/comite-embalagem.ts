@@ -18,7 +18,7 @@ const { data: canal } = await db.from("canais").select("id, nome, template").lim
 if (!canal) throw new Error("sem canal");
 const tp = validarTemplate(canal.template);
 const { data: s } = await db.from("canais_segredos").select("youtube_refresh_token").eq("canal_id", canal.id).maybeSingle();
-const acesso = s?.youtube_refresh_token ? await accessToken(s.youtube_refresh_token) : null;
+const acesso = s?.youtube_refresh_token ? await accessToken(s.youtube_refresh_token).catch((e) => { console.warn(`sem YouTube: ${e.message}`); return null; }) : null;
 const yt = async (u: string, init: RequestInit = {}) => {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/${u}`, { ...init, headers: { authorization: `Bearer ${acesso}`, "content-type": "application/json" } });
   const txt = await r.text();

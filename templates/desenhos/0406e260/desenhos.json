@@ -1,0 +1,47 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      32.45,
+      33.79
+    ]
+  },
+  "cenas": {
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "46": {
+      "html": "cena-46.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac"
+  },
+  "creditos": [
+    "Sem restrições conhecidas ou domínio público, via Wikimedia Commons: Theodore Roosevelt na canoa e canoas da expedição (American Museum Journal, 1915); Roosevelt e Rondon (Kermit Roosevelt, 1914); refeição da expedição (autor não informado)"
+  ]
+}

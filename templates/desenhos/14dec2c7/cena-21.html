@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// A voz se desfaz e o que sobra vira tinta: a gramática de Anchieta (1595), registro feito por outra pessoa.
+const S=window.SEGUNDOS||7,I=imagens({an:'anchieta.webp'});
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const u=t/S;
+ c.fillStyle='#21170E';c.fillRect(0,0,L,A);hach(0,A,OURO,.05,22);brilho(1330,470,950,BRASA,.26+.03*Math.sin(t*9));
+ const some=ss(.18,.5,u),vai=suave(.36,.68,u);
+ // a voz: linhas que perdem força e se quebram em pontos
+ for(let m=0;m<5;m++){c.save();c.fillStyle=m%2?CLARO:'#EDB24A';for(let k=0;k<260;k++){const v=k/259,quebra=ss(v*.55,v*.55+.35,some*1.15),e=Math.sin(PI*v),r=Math.sin(k*12.9898+m*78.2)*43758.5453,al=r-Math.floor(r);
+   let x=lig(170,1750,v),y=400+(m-2)*20*e+(74*(1-some*.6))*e*Math.sin(2*PI*(3.1*v-t*.9)+m*.9);
+   // os pontos soltos vão para a página
+   const go=quebra*vai;x=lig(x,1010+al*640,go);y=lig(y+quebra*(1-vai)*(al-.5)*150,150+((k*37+m*91)%620),go);
+   c.globalAlpha=ss(0,.06,u)*(1-.55*quebra)*(1-ss(.62,.8,u))*(quebra>.02&&k%3?1-quebra:1);c.beginPath();c.arc(x,y,lig(3.6,2.4,quebra),0,7);c.fill()}c.restore()}
+ // a página
+ const a=ss(.42,.72,u);if(a>0){c.save();c.globalAlpha=a;c.translate(1330,lig(500,470,a));c.rotate(.012);const z=.76+.03*ss(.4,1,u);c.scale(z,z);c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=60;c.shadowOffsetY=22;c.fillStyle='#D8CBB8';c.fillRect(-600,-560,1200,1188);c.shadowColor='transparent';c.drawImage(I.an,-600,-560);c.globalCompositeOperation='multiply';c.fillStyle='#EAD8B2';c.fillRect(-600,-560,1200,1188);c.restore()}
+ const e=ss(.6,.78,u);c.save();c.globalAlpha=e;c.fillStyle='#D9A94E';c.fillRect(110,318,7,232);c.restore();
+ escrita('Gramática da língua',150,372,52,CLARO,e);escrita('mais usada na costa',150,436,52,CLARO,e);escrita('do Brasil, 1595',150,500,52,CLARO,e);escrita('por José de Anchieta, jesuíta',150,546,30,'#D9A94E',ss(.7,.86,u),'left','DejaVu Serif','italic');
+ poeira(t,'#F0D9A0',22,.35);vinheta()};
+</script>

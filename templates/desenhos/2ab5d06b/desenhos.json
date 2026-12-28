@@ -1,0 +1,43 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      37.65,
+      38.65
+    ]
+  },
+  "cenas": {
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "47": {
+      "html": "cena-47.html",
+      "cenas": 1
+    },
+    "54": {
+      "html": "cena-54.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "21": "fala-21.mp3",
+    "22": "fala-22.mp3",
+    "23": "fala-23.mp3",
+    "58": "fala-58.mp3",
+    "85": "fala-85.mp3"
+  },
+  "creditos": [
+    "Geoglifo Severino Batista (Acre), foto de D. Gurgel, Antiquity 2021, CC BY 4.0 (animada): https://doi.org/10.15184/aqy.2020.208",
+    "Geoglifos do Acre vistos do alto e vala vista do chão, fotos de M. Pärssinen, A. Ranzi ou D. Gurgel, Acta Amazonica 54(4), CC BY 4.0 (animadas): https://www.scielo.br/j/aa/a/6mwCFLMkt6SQCmSpnBMRqgR/",
+    "Mapa das estradas antigas, Kalliola, Pärssinen, Ranzi e Barbosa, Latin American Antiquity 2026, CC BY 4.0 (animado): https://www.cambridge.org/core/product/FB035591D0469B106ED0E19FA6A8ED15",
+    "Domínio público, Biblioteca Nacional da França (Gallica), via Wikimedia Commons: mapa do rio Aquiry, de William Chandless, e retrato de Chandless por Lombardi & Co., c. 1880"
+  ]
+}

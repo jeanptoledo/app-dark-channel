@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cobra.js"></script><script>
+// A frase na granada, letra por letra na luz, e os Cobras Fumantes.
+const S=window.SEGUNDOS||12,I=imagens({so:'soldado.webp'});fonte();
+const F=curva([[482,1378],[600,1322],[740,1256],[860,1190],[960,1130],[1020,1086]],false);
+window.quadro=t=>{inicio();const u=t/S,p=suave(0,.72,u),e=suave(.74,.86,u);const z=lig(lig(1.5,1.95,p),1.35,e),X=lig(745,722,e),Y=lig(1200,640,e);foto(I.so,X,Y,z);
+ // a luz percorre a frase; fora dela a foto fica escura
+ const g=ss(.36,.66,u),d=.62*ss(.3,.4,u)*(1-ss(.7,.78,u));if(d>0){const q=F[Math.floor((F.length-1)*g)],x=(q[0]-X)*z+960,y=(q[1]-70-Y)*z+540;c.save();const G=c.createRadialGradient(x,y,60,x,y,520);G.addColorStop(0,'rgba(12,8,4,0)');G.addColorStop(1,`rgba(12,8,4,${d})`);c.fillStyle=G;c.fillRect(0,0,L,A);c.restore();luz(F.map(([a,b])=>[(a-X)*z+960,(b-Y)*z+540]),g,.95*(1-ss(.7,.76,u)),3)}
+ fumaca(1560,700,t,ss(.5,.7,u),620,1.7);grao(t,.12);topo(.7,300);const a=ss(.06,.12,u)*(1-ss(.28,.34,u));escrita('Ewaldo Meyer',90,150,68,CLARO,a);escrita('apontado como autor do desenho',90,222,40,'#FFD98A',a,'left','DejaVu Serif','normal');
+ const k=ss(.84,.9,u);if(k>0){const G=c.createLinearGradient(0,0,0,A);baixo(.85,430);escrita('Cobras Fumantes',960,820,110,CLARO,k,'center')}else baixo(.7,300);
+ credito(t,'artilheiro da FEB, 1944',ss(.04,.09,u));vinheta()};
+</script>

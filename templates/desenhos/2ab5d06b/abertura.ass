@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:02.70,Padrao,,0,0,0,,1866.
+Dialogue: 0,0:00:02.70,0:00:05.00,Padrao,,0,0,0,,O explorador William Chandless passa
+Dialogue: 0,0:00:05.00,0:00:07.78,Padrao,,0,0,0,,pelo rio Aquiry e descreve um fosso.
+Dialogue: 0,0:00:07.78,0:00:10.41,Padrao,,0,0,0,,Os nativos o usavam para festas, não
+Dialogue: 0,0:00:10.41,0:00:11.59,Padrao,,0,0,0,,para defesa.
+Dialogue: 0,0:00:11.70,0:00:14.36,Padrao,,0,0,0,,Mais de um século depois, o olhar do
+Dialogue: 0,0:00:14.36,0:00:17.57,Padrao,,0,0,0,,alto revela no Acre algo muito maior:
+Dialogue: 0,0:00:17.57,0:00:20.22,Padrao,,0,0,0,,círculos e quadrados gigantes, abertos
+Dialogue: 0,0:00:20.22,0:00:22.95,Padrao,,0,0,0,,na terra há cerca de dois mil anos.
+Dialogue: 0,0:00:23.15,0:00:25.60,Padrao,,0,0,0,,Dentro deles, quase nenhum sinal de que
+Dialogue: 0,0:00:25.60,0:00:26.82,Padrao,,0,0,0,,alguém morasse ali.
+Dialogue: 0,0:00:26.82,0:00:29.02,Padrao,,0,0,0,,Os mais antigos não parecem ter
+Dialogue: 0,0:00:29.02,0:00:30.31,Padrao,,0,0,0,,sido fortalezas.
+Dialogue: 0,0:00:30.31,0:00:33.24,Padrao,,0,0,0,,E, no século nono, foram abandonados.
+Dialogue: 0,0:00:33.45,0:00:35.66,Padrao,,0,0,0,,Então, para que alguém abriu círculos
+Dialogue: 0,0:00:35.66,0:00:37.64,Padrao,,0,0,0,,tão grandes no meio da floresta?
+Dialogue: 0,0:00:38.65,0:00:41.23,Padrao,,0,0,0,,Tudo isso fica no Acre, no sudoeste da
+Dialogue: 0,0:00:41.23,0:00:42.37,Padrao,,0,0,0,,Região Norte.
+Dialogue: 0,0:00:42.37,0:00:45.05,Padrao,,0,0,0,,Faz divisa com o Amazonas e Rondônia,
+Dialogue: 0,0:00:45.05,0:00:47.58,Padrao,,0,0,0,,e fronteira com Bolívia e Peru.

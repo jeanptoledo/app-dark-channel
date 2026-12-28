@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script>
+// A partida pelo Tietê: a água corre na pintura de Almeida Júnior; as pessoas do quadro não se mexem.
+const S=window.SEGUNDOS||9,I=imagens({p:'moncao.webp'});
+const AGUA17=[[1150,505],[1180,480],[1290,480],[1400,500],[1408,535],[1378,590],[1372,650],[1300,705],[1255,755],[1185,790],[1140,775],[1010,770],[1000,700],[1030,660],[985,615],[1045,570],[1040,535],[1120,525]];
+window.quadro=t=>{const u=t/S;camera(lig(1.0,1.42,suave(-.1,1.05,u)),lig(960,1130,suave(0,1,u)),lig(560,500,suave(0,1,u)),()=>{c.drawImage(I.p,0,0);c.save();c.beginPath();AGUA17.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.clip();onda(I.p,960,478,460,318,t,3.4,4);reflexo(t,1010,1400,500,780,46,'#FFF3D0',.75,24);c.restore();
+  c.save();c.globalCompositeOperation='screen';brilho(lig(500,1150,u),330,620,'#FFD98A',.2+.05*Math.sin(t*1.5));c.restore()});
+ tinge('#F0D3A0',.35);nevoa(t,300,.35,'240,226,190',6,18);passaros(t,lig(500,700,u),230,.8,'#2A2018');nuvem(lig(-400,1700,u),900,600,.35);
+ c.save();const h=c.createLinearGradient(0,0,0,340);h.addColorStop(0,'rgba(16,10,6,.82)');h.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=h;c.fillRect(0,0,L,340);const b=c.createLinearGradient(0,820,0,1080);b.addColorStop(0,'rgba(16,10,6,0)');b.addColorStop(1,'rgba(16,10,6,.6)');c.fillStyle=b;c.fillRect(0,820,L,260);c.restore();
+ escrita('maio de 1648',84,176,96,CLARO,ss(.04,.1,u));escrita('descida pelo rio Tietê',90,248,50,'#FFD98A',ss(.5,.56,u));
+ poeira(t,'#FFE9B8',28,.45);credito(t,'Partida da Monção, por Almeida Júnior, 1897',ss(.2,.7,t));vinheta()};
+</script>

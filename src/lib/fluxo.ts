@@ -232,7 +232,13 @@ export async function refazer(videoId: string, modo: "roteiro" | "producao", not
  */
 export async function refazerAnimacoes(videoId: string, db = supabaseServico(), soShort = false, redesenhar = 0, soCenas = false) {
   const { data: v } = await db.from("videos").select("id, canal_id, status, youtube_video_id, metadados").eq("id", videoId).maybeSingle();
-  if (!v || v.youtube_video_id || !["aguardando_ok", "publicando"].includes(v.status)) return false;
+  if (!v || v.youtube_video_id) return false;
+  // Montado e ainda em conferência (status "produzindo", sem tarefa na fila) também pode ser refeito.
+  const emConferencia = v.status === "produzindo" && !!(v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia;
+  if (emConferencia) {
+    const { data: fila } = await db.from("tarefas").select("id").eq("video_id", v.id).eq("tipo", "producao").in("status", ["pendente", "rodando"]);
+    if (fila?.length) return false;
+  } else if (!["aguardando_ok", "publicando"].includes(v.status)) return false;
   await db.from("tarefas").delete().eq("video_id", v.id).eq("tipo", "publicar").eq("status", "pendente");
   // redesenhar = número do Short animado que não ficou bom: volta a ser desenhado pelo Opus.
   const shorts = (v.metadados as { shorts?: { n: number; animado?: boolean }[] } | null)?.shorts;

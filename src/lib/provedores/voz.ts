@@ -11,10 +11,13 @@ export interface Voz {
   alinhar?(audio: string, texto: string): Promise<Custo>;
 }
 
+/** Nomes que a voz lê com a sílaba errada, em qualquer canal. Só muda o que é falado: a legenda usa o texto do roteiro. */
+const PRONUNCIAS_GERAIS: Record<string, string> = { Varig: "Várig", Panair: "Panér" };
+
 /** Troca palavras pela grafia que a voz pronuncia certo (ex.: "Tiradentes" → "Tira-dentes"). */
 export function aplicarPronuncias(texto: string, pronuncias: Record<string, string>) {
   let t = texto;
-  for (const [de, para] of Object.entries(pronuncias)) t = t.replaceAll(de, para);
+  for (const [de, para] of Object.entries({ ...PRONUNCIAS_GERAIS, ...pronuncias })) t = t.replaceAll(de, para);
   return t;
 }
 

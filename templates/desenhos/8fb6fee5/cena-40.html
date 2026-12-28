@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="fernao.js"></script><script>
+// A bolsa de couro se abre e mostra pedras verdes, sem brilho.
+const S=window.SEGUNDOS||11,I=imagens({g:'gruta.webp'});
+window.quadro=t=>{inicio();const u=t/S,z=lig(1,1.07,suave(0,1,u));c.fillStyle='#17100A';c.fillRect(0,0,L,A);c.save();c.globalAlpha=.5;c.filter='blur(7px)';c.drawImage(I.g,-60,-260,2040,1360);c.restore();tinge('#8A6A44',.7);
+ c.save();c.translate(960,600);c.scale(z,z);c.translate(-960,-600);
+ const m=c.createLinearGradient(0,640,0,1080);m.addColorStop(0,'#4A3119');m.addColorStop(1,'#1D120A');c.fillStyle=m;c.fillRect(-100,650,2120,600);c.strokeStyle='rgba(20,12,6,.55)';c.lineWidth=3;for(let k=0;k<6;k++){c.beginPath();c.moveTo(-100,690+k*k*13);c.lineTo(2020,690+k*k*13+6*Math.sin(k));c.stroke()}
+ c.save();c.globalCompositeOperation='screen';brilho(960,560,720,'#FFB860',.34+.03*Math.sin(t*5));c.restore();
+ const o=suave(.14,.3,u),W=lig(120,300,o);
+ c.save();c.globalAlpha=.5;c.fillStyle='#0A0603';c.beginPath();c.ellipse(960,852,430,40,0,0,7);c.fill();c.restore();
+ // fundo da boca, pedras e frente da bolsa
+ c.fillStyle='#24140A';c.beginPath();c.ellipse(960,500,W,lig(16,74,o),0,0,7);c.fill();
+ c.save();c.beginPath();c.rect(400,0,1200,2000);c.clip();for(let k=0;k<11;k++){const s=ss(.2+k*.012,.3+k*.012,u),x=960+(caso(k+3)-.5)*W*1.35,y=lig(600,470+caso(k+8)*52,s);pedra(x,y,44+caso(k)*16,k*1.3,k,s,.35)}c.restore();
+ const cu=c.createLinearGradient(600,0,1320,0);cu.addColorStop(0,'#3B2110');cu.addColorStop(.45,'#8A5A2E');cu.addColorStop(1,'#33200F');c.fillStyle=cu;c.beginPath();c.moveTo(960-W,500);c.bezierCurveTo(960-W-130,640,560,850,760,860);c.lineTo(1160,860);c.bezierCurveTo(1360,850,960+W+130,640,960+W,500);c.bezierCurveTo(960+W*.6,500+lig(16,86,o),960-W*.6,500+lig(16,86,o),960-W,500);c.fill();c.strokeStyle='#1D0F06';c.lineWidth=5;c.stroke();
+ c.save();c.strokeStyle='#D9B06A';c.lineWidth=4;c.setLineDash([16,13]);c.beginPath();c.moveTo(960-W*.98-14,540);c.bezierCurveTo(960-W*.6,545+lig(16,86,o),960+W*.6,545+lig(16,86,o),960+W*.98+14,540);c.stroke();c.restore();
+ for(const s of [-1,1]){c.strokeStyle='#5A3719';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(960+s*W*.72,545+o*30);c.bezierCurveTo(960+s*(W+60),640,960+s*(W+20),720,960+s*(W+90+8*Math.sin(t*1.5)),790);c.stroke()}
+ // três pedras rolam para a mesa
+ [[640,846,-1],[1290,850,1],[520,874,-1]].forEach(([x,y,s],k)=>{const q=ss(.36+k*.05,.48+k*.05,u);if(q>0)pedra(lig(960+s*W*.6,x,q),lig(520,y,q*q)-90*Math.sin(q*PI),50,s*q*5+k,k+20,Math.min(1,q*5),.4)});c.restore();
+ topo(.85,340);escrita('pedras verdes',84,176,88,'#8FD6A6',ss(.17,.23,u));escrita('mostradas a dom Rodrigo, enviado da Coroa',90,250,50,CLARO,ss(.52,.6,u));poeira(t,'#FFE0A0',18,.35);credito(t,'recriação',ss(.2,.7,t));baixo(.55);vinheta()};fonte();
+</script>

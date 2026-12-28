@@ -1,0 +1,237 @@
+{
+  "ordem": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "textos": {
+    "1": {
+      "narracao": "Abril de 1914. No meio da Amazônia, um ex-presidente dos Estados Unidos mal consegue andar. A perna infeccionou, e a febre não passa."
+    },
+    "2": {
+      "narracao": "O grupo já perdeu canoas, comida e dois homens. Um se afogou. O outro foi morto por um companheiro."
+    },
+    "3": {
+      "narracao": "Quem conduz a expedição é o coronel Rondon. E nem ele sabe onde aquele rio termina. Por isso o chamou de Rio da Dúvida."
+    },
+    "4": {
+      "narracao": "Para onde levava aquele rio, e quem sairia vivo dele?"
+    },
+    "5": {
+      "narracao": "Em 1909, Rondon encontrou a nascente de um rio que não estava em nenhum mapa. Ele viu onde o rio começava. Não sabia onde terminava."
+    },
+    "6": {
+      "narracao": "Havia três palpites. O rio podia cair logo no Ji-Paraná. Podia correr muito e chegar ao Madeira. Ou, menos provável, ir para o Tapajós.",
+      "animacao": {
+        "tipo": "mapa",
+        "fonte": "",
+        "pontos": [
+          {
+            "ano": "nascente",
+            "lat": -12.3,
+            "lon": -60.4,
+            "nome": "Nascente do Rio da Dúvida"
+          },
+          {
+            "ano": "palpite 1",
+            "lat": -10.2,
+            "lon": -61.95,
+            "nome": "Rio Ji-Paraná"
+          },
+          {
+            "ano": "palpite 2",
+            "lat": -5.15,
+            "lon": -60.35,
+            "nome": "Rio Madeira"
+          },
+          {
+            "ano": "palpite 3",
+            "lat": -8.8,
+            "lon": -58.3,
+            "nome": "Rio Tapajós"
+          }
+        ],
+        "titulo": "Três palpites para o Rio da Dúvida",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "Ninguém sabia para qual rio ele corria: três caminhos possíveis, saindo da mesma nascente",
+        "cenas_seguidas": 2
+      }
+    },
+    "7": {
+      "narracao": "Rondon chegou às cabeceiras numa longa expedição, partindo de Tapirapuã. Ele abria a linha telegráfica pelo noroeste de Mato Grosso. Mas nenhum grupo não indígena conhecido tinha descido aquele rio inteiro."
+    },
+    "13": {
+      "narracao": "Em janeiro de mil novecentos e quatorze, a expedição deixou Cáceres, a última cidade antes do sertão, às margens do rio Paraguai.",
+      "animacao": {
+        "tipo": "mapa",
+        "fonte": "",
+        "pontos": [
+          {
+            "ano": "jan 1914",
+            "lat": -16.07,
+            "lon": -57.68,
+            "nome": "Cáceres"
+          },
+          {
+            "ano": "jan 1914",
+            "lat": -14.85,
+            "lon": -57.77,
+            "nome": "Tapirapuã"
+          },
+          {
+            "ano": "fev 1914",
+            "lat": -13.5,
+            "lon": -59.5,
+            "nome": "Planalto dos Parecis"
+          },
+          {
+            "ano": "27 fev 1914",
+            "lat": -12.3,
+            "lon": -60.4,
+            "nome": "Rio da Dúvida"
+          }
+        ],
+        "titulo": "A marcha até o Rio da Dúvida, 1914",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "",
+        "cenas_seguidas": 3
+      }
+    },
+    "16": {
+      "narracao": "O grupo se dividiu pelo caminho. O padre Zahm voltou. Anthony Fiala desceu outro rio, o Papagaio, rumo ao Tapajós. E uma terceira turma seguiu para o Ji-Paraná."
+    },
+    "17": {
+      "narracao": "Na Dúvida entraram vinte e dois homens, em sete canoas: Roosevelt, o filho Kermit, Rondon, o tenente Lyra, o médico Cajazeira, o naturalista Cherrie e dezesseis canoeiros brasileiros."
+    },
+    "21": {
+      "narracao": "Dos vinte e dois que entraram no rio, dezenove saíram. O primeiro a morrer foi Simplício, canoeiro de Kermit. A canoa virou nas corredeiras, e o corpo nunca foi encontrado.",
+      "animacao": {
+        "tipo": "ficha",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "22 homens",
+        "trecho": "",
+        "eventos": [],
+        "destaque": "19 saíram do rio",
+        "cenas_seguidas": 1
+      }
+    },
+    "22": {
+      "narracao": "No início de abril, veio o pior. Julio de Lima, flagrado roubando comida, matou com um tiro Manoel Vicente da Paixão.",
+      "animacao": {
+        "tipo": "linha_do_tempo",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "A descida, de fevereiro a abril de 1914",
+        "trecho": "",
+        "eventos": [
+          {
+            "ano": "27 fev 1914",
+            "texto": "Começa a descida, com 22 homens"
+          },
+          {
+            "ano": "Início de abril",
+            "texto": "Julio mata Paixão e foge para a mata"
+          },
+          {
+            "ano": "Três dias depois",
+            "texto": "Julio pede para voltar; as canoas não param"
+          },
+          {
+            "ano": "15 abr 1914",
+            "texto": "Primeiro sinal de seringueiros"
+          }
+        ],
+        "destaque": "",
+        "cenas_seguidas": 3
+      }
+    },
+    "23": {
+      "narracao": "Julio fugiu para a mata. No terceiro dia, apareceu na margem e pediu para voltar. As canoas não pararam. Mais tarde, Rondon mandou dois homens procurá-lo. Não o encontraram."
+    },
+    "24": {
+      "narracao": "Durante quarenta e oito dias, não viram nenhum outro ser humano. A comida acabava, e quase todos estavam doentes ou feridos."
+    },
+    "25": {
+      "narracao": "Roosevelt tinha machucado a perna numa pedra, tentando salvar uma canoa. A ferida virou abscesso, e o médico precisou abri-la ali mesmo, na beira do rio."
+    },
+    "26": {
+      "narracao": "E eles não estavam sozinhos. Um dia, Lobo, o cachorro de Rondon, correu à frente na mata. Foi morto por duas flechas."
+    },
+    "27": {
+      "narracao": "Rondon não revidou. Atirou para o alto e deixou contas e presentes no lugar, em sinal de paz."
+    },
+    "28": {
+      "narracao": "A região era dos Cinta Larga. Eles acompanharam o grupo e não atacaram as pessoas. Por quê? Uma autora fala em debate dentro do próprio povo e na postura de Rondon. É interpretação."
+    },
+    "29": {
+      "narracao": "Em quinze de abril, enfim, um sinal: as iniciais de um seringueiro numa tábua. Depois, casas. Alguns moradores fugiram, porque ninguém jamais tinha chegado por aquele lado do rio."
+    },
+    "34": {
+      "narracao": "Depois de dois meses, o rio respondeu. Ele não caía no Ji-Paraná nem no Tapajós. Corria para o norte, até o Madeira. Pelas contas da expedição, eram cerca de mil e quinhentos quilômetros."
+    },
+    "35": {
+      "narracao": "A dúvida de Rondon, aberta em mil novecentos e nove, estava resolvida. Um rio desse tamanho não aparecia em nenhum mapa conhecido."
+    },
+    "37": {
+      "narracao": "Sua saúde nunca se recuperou totalmente. Ele morreu menos de cinco anos depois, de uma embolia pulmonar. Há médicos que ligam o problema às sequelas da viagem."
+    },
+    "42": {
+      "narracao": "O rio já tinha outro nome. Ainda durante a descida, Rondon o batizou de Rio Roosevelt. O homenageado preferia manter Rio da Dúvida.",
+      "animacao": {
+        "tipo": "linha_do_tempo",
+        "fonte": "",
+        "pontos": [],
+        "titulo": "Da dúvida à confirmação",
+        "trecho": "",
+        "eventos": [
+          {
+            "ano": "1914",
+            "texto": "Rondon batiza o rio de Rio Roosevelt"
+          },
+          {
+            "ano": "1927",
+            "texto": "Dyott refaz a descida e confirma"
+          },
+          {
+            "ano": "1992",
+            "texto": "Expedição moderna: 33 dias, 20 pessoas"
+          }
+        ],
+        "destaque": "",
+        "cenas_seguidas": 3
+      }
+    },
+    "46": {
+      "narracao": "A grande pergunta foi respondida: o rio ia para o Madeira. O destino de Julio, não. Depois daquele pedido na margem, ninguém da expedição voltou a vê-lo."
+    }
+  },
+  "shorts": {
+    "1": [
+      1,
+      4
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Theodore Roosevelt, Through the Brazilian Wilderness, 1914",
+      "url": "https://www.gutenberg.org/ebooks/11746"
+    },
+    {
+      "titulo": "Theodore Roosevelt e o Rio da Dúvida: o mistério médico (The Philadelphia Inquirer)",
+      "url": "https://www.inquirer.com/philly/health/Medical-Mystery-Theodore-Roosevelt-and-the-River-of-Doubt.html"
+    },
+    {
+      "titulo": "Morte de Theodore Roosevelt (TR Library)",
+      "url": "https://www.trlibrary.com/tr/post-presidency/death"
+    },
+    {
+      "titulo": "The River of Doubt, de Candice Millard (resumo)",
+      "url": "https://www.shortform.com/pdf/the-river-of-doubt-pdf-candice-millard"
+    }
+  ]
+}

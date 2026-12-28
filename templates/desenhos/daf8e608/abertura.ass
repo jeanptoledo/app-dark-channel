@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.71,Padrao,,0,0,0,,Num mapa jesuíta
+Dialogue: 0,0:00:01.71,0:00:03.82,Padrao,,0,0,0,,de 1732,
+Dialogue: 0,0:00:03.82,0:00:05.55,Padrao,,0,0,0,,no meio do atual Paraná,
+Dialogue: 0,0:00:05.55,0:00:08.35,Padrao,,0,0,0,,aparece uma palavra abreviada:
+Dialogue: 0,0:00:08.35,0:00:10.39,Padrao,,0,0,0,,destruída.
+Dialogue: 0,0:00:11.10,0:00:12.95,Padrao,,0,0,0,,Ali ficava Vila Rica,
+Dialogue: 0,0:00:12.95,0:00:14.39,Padrao,,0,0,0,,uma cidade espanhola,
+Dialogue: 0,0:00:14.39,0:00:17.27,Padrao,,0,0,0,,com praça, igreja e ruas retas.
+Dialogue: 0,0:00:17.27,0:00:18.65,Padrao,,0,0,0,,E não era a única.
+Dialogue: 0,0:00:18.65,0:00:20.52,Padrao,,0,0,0,,Às margens do rio Paraná,
+Dialogue: 0,0:00:20.52,0:00:22.41,Padrao,,0,0,0,,havia Ciudad Real.
+Dialogue: 0,0:00:23.01,0:00:25.44,Padrao,,0,0,0,,Em 1632,
+Dialogue: 0,0:00:25.44,0:00:27.76,Padrao,,0,0,0,,as duas foram abandonadas.
+Dialogue: 0,0:00:27.76,0:00:30.69,Padrao,,0,0,0,,Meses antes, 12 mil indígenas
+Dialogue: 0,0:00:30.69,0:00:32.43,Padrao,,0,0,0,,já tinham fugido da região
+Dialogue: 0,0:00:32.43,0:00:33.32,Padrao,,0,0,0,,pelos rios,
+Dialogue: 0,0:00:33.32,0:00:35.38,Padrao,,0,0,0,,em 700 balsas.
+Dialogue: 0,0:00:35.98,0:00:37.07,Padrao,,0,0,0,,Quem tirou do mapa
+Dialogue: 0,0:00:37.07,0:00:38.21,Padrao,,0,0,0,,as cidades espanholas
+Dialogue: 0,0:00:38.21,0:00:39.30,Padrao,,0,0,0,,do Paraná?
+Dialogue: 0,0:00:40.90,0:00:42.82,Padrao,,0,0,0,,O Guairá ficava no limite
+Dialogue: 0,0:00:42.82,0:00:44.77,Padrao,,0,0,0,,entre dois impérios.
+Dialogue: 0,0:00:44.77,0:00:46.34,Padrao,,0,0,0,,No século 16,
+Dialogue: 0,0:00:46.34,0:00:48.67,Padrao,,0,0,0,,a linha do Tratado de Tordesilhas,
+Dialogue: 0,0:00:48.67,0:00:50.01,Padrao,,0,0,0,,que separava as terras
+Dialogue: 0,0:00:50.01,0:00:51.76,Padrao,,0,0,0,,de Espanha e de Portugal,
+Dialogue: 0,0:00:51.76,0:00:54.17,Padrao,,0,0,0,,marcava o leste da região.
+Dialogue: 0,0:00:54.17,0:00:56.59,Padrao,,0,0,0,,Era mata densa, entre os rios
+Dialogue: 0,0:00:56.59,0:00:59.31,Padrao,,0,0,0,,Iguaçu, Paraná e Tietê.
