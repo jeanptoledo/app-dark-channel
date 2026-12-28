@@ -179,6 +179,36 @@
           "cena": 40
         }
       ]
+    },
+    {
+      "nome": "joao-ia-25",
+      "url": "arquivo:templates/acervos/img/joao-ia-25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-29",
+      "url": "arquivo:templates/acervos/img/joao-ia-29.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "joao-ia-37",
+      "url": "arquivo:templates/acervos/img/joao-ia-37.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
     }
   ]
 }
