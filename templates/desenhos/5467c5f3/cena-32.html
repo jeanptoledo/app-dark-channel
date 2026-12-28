@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mappin.js"></script><script>
+// Cena 32: as luzes do prédio se apagam.
+const S=window.SEGUNDOS||3.2,T={"acabou": 1.45},I=imagens({n:'noite.webp'});
+window.quadro=t=>{inicio();const s=t/S,q=ss(T.acabou-.3,T.acabou+.5,t);nafoto2(I.n,960,lig(760,740,s),lig(1.14,1.2,s));tinge('#3A3844',q);tinge('#1A1920',q*.55);escrita('29 de julho de 1999',960,470,70,CLARO,ss(.1,.4,t),'center');escrita('Acabou',960,620,130,'#FFB08A',ss(T.acabou-.1,T.acabou+.3,t),'center');credito(t,'Prédio do antigo Mappin, foto de 2015',ss(.2,.5,t)); grao(t,.08);poeira(t,'#FFE9C8',16,.2);vinheta();escurece(Math.max(1-ss(0,.2,t),ss(S-.3,S,t)))};
+</script>

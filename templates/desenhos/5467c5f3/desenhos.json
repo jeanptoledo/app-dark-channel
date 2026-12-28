@@ -1,0 +1,75 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      38.29,
+      39.69
+    ]
+  },
+  "cenas": {
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 2
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 2
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 2
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 4
+    },
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "7": "cena-7.mp3",
+    "9": "cena-9.mp3",
+    "10": "cena-10.mp3",
+    "12": "cena-12.mp3",
+    "13": "cena-13.mp3",
+    "18": "cena-18.mp3",
+    "19": "cena-19.mp3",
+    "22": "cena-22.mp3",
+    "32": "cena-32.mp3",
+    "34": "cena-34.mp3",
+    "35": "cena-35.mp3",
+    "36": "cena-36.mp3",
+    "37": "cena-37.mp3"
+  },
+  "creditos": [
+    "Praça Ramos de Azevedo, Fortepan, doação de Romák Éva, CC BY-SA 3.0, via Wikimedia Commons, com cor alterada",
+    "Já foi o Mappin (2011) e Mappin 2 (2015), por Eli Kazuyuki Hayasaka, CC BY-SA 2.0, via Wikimedia Commons, com cor alterada",
+    "Antigo Mappin, por Wagner Tamanaha (2005), CC BY-SA 2.0, via Wikimedia Commons, com cor alterada",
+    "Rua 15 de Novembro (1914), enviada por Bianca Bueno, CC BY 2.0, via Wikimedia Commons, com cor alterada",
+    "Praça do Patriarca (1922), enviada por Roberto Castro Campinas, CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Vila Assunção 2, Santo André, por Francesco Rey (2016), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Anita Malfatti, c. 1930, autor desconhecido, domínio público, via Wikimedia Commons",
+    "Cenas marcadas como recriação: feitas com IA ou desenhadas, no estilo da época"
+  ]
+}
