@@ -1168,7 +1168,11 @@ async function principal() {
   console.log("Fila vazia, saindo.");
 }
 
-principal().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Sai na hora: uma conexão esquecida aberta prendeu a rodada (e a fila inteira) por meia hora em 28/12.
+principal().then(
+  () => process.exit(0),
+  (e) => {
+    console.error(e);
+    process.exit(1);
+  },
+);
