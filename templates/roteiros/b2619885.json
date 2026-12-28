@@ -20,7 +20,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "O historiador Jaime Cortesão calcula cerca de dez mil quilômetros. Uma volta por dentro da América do Sul. Como alguém sobrevive a uma viagem dessas sem saber onde está?",
+   "narracao": "De São Paulo ao Paraguai, à terra dos serranos e ao Amazonas. O historiador Jaime Cortesão calcula cerca de dez mil quilômetros. Como alguém sobrevive a uma viagem dessas sem saber onde está?",
    "imagem": "dense forest closing over a river, no path visible",
    "ano": "",
    "capitulo": ""
@@ -32,7 +32,7 @@
    "capitulo": "Quem Partiu"
   },
   {
-   "narracao": "Raposo já era temido. Em mil seiscentos e vinte e oito, atacou missões de jesuítas no atual Paraná. Milhares de indígenas foram levados à força.",
+   "narracao": "Raposo já era temido. Vinte anos antes, tinha atacado missões de jesuítas no atual Paraná. Milhares de indígenas foram levados à força.",
    "imagem": "marble statue of a bandeirante; burned mission village",
    "ano": "1628",
    "capitulo": "Quem Partiu"
@@ -44,7 +44,7 @@
    "capitulo": "Quem Partiu"
   },
   {
-   "narracao": "Desta vez, o objetivo oficial era outro: procurar minas, sobretudo de prata. A volta levaria mais de três anos.",
+   "narracao": "Desta vez, o objetivo oficial era outro: procurar minas, sobretudo de prata. A viagem levaria mais de três anos.",
    "imagem": "sealed royal letter and silver coins on a desk in Lisbon",
    "ano": "",
    "capitulo": "Quem Partiu"
@@ -62,13 +62,13 @@
    "capitulo": "O Ataque"
   },
   {
-   "narracao": "Os missionários reagiram, e um padre morreu.",
+   "narracao": "Os missionários reagiram, e um padre foi morto.",
    "imagem": "empty mission yard, fallen wooden cross, smoke",
    "ano": "",
    "capitulo": "O Ataque"
   },
   {
-   "narracao": "De Assunção partiu um exército. Os paulistas fugiram, mas não para casa. Seguiram para oeste. Foi a escolha que quase matou todos.",
+   "narracao": "De Assunção partiu um exército. Os paulistas fugiram, mas não para casa. Seguiram para oeste. Pela frente, vinha o pior trecho da viagem.",
    "imagem": "soldiers marching out of colonial Asunción; tracks heading west",
    "ano": "",
    "capitulo": "O Ataque"
@@ -98,7 +98,7 @@
    "capitulo": "A Travessia"
   },
   {
-   "narracao": "As duas tropas se juntaram de novo ao pé dos Andes, na terra dos serranos. Ficaram ali seis meses.",
+   "narracao": "As duas tropas se juntaram de novo na terra dos serranos, na direção dos Andes. Ficaram ali seis meses.",
    "imagem": "first ridges of the Andes seen from the plain",
    "ano": "",
    "capitulo": "A Travessia"
@@ -122,7 +122,7 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "O plano era chegar à costa. Mas que rio levaria até lá? E a que distância estava o mar?",
+   "narracao": "Mas que rio levaria até lá? E a que distância estava o mar?",
    "imagem": "leaf floating downstream; blank map",
    "ano": "",
    "capitulo": "A Decisão"
@@ -146,7 +146,7 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Oito dias depois, entraram num rio enorme. Hoje, conhecemos a rota que Cortesão deduziu: rio Grande, Mamoré e Madeira.",
+   "narracao": "Oito dias depois, entraram num rio enorme. Para Cortesão, era o rio Grande, na atual Bolívia. Depois viriam o Mamoré e o Madeira.",
    "imagem": "route glowing on a map of Bolivia and Rondônia",
    "ano": "",
    "capitulo": "A Decisão"
@@ -158,7 +158,7 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Segundo Vieira, foram onze meses inteiros de navegação. E eles continuavam sem saber onde estavam.",
+   "narracao": "Segundo Vieira, foram onze meses inteiros de navegação. E nada dizia a eles que rio era aquele.",
    "imagem": "moon phases passing over a canoe on the river",
    "ano": "",
    "capitulo": "A Decisão"
@@ -182,61 +182,61 @@
    "capitulo": "A Chegada"
   },
   {
-   "narracao": "Raposo voltou a São Paulo. Conta-se que, de tão mudado, a própria família não o reconheceu.",
+   "narracao": "Mas a maioria não chegou ao fim. Dos mais de mil indígenas, restaram alguns. O registro não diz quantos, nem quem eram.",
+   "imagem": "crowd of silhouettes fading into river mist",
+   "ano": "",
+   "capitulo": "A Chegada"
+  },
+  {
+   "narracao": "Raposo voltou a São Paulo. Conta-se que, de tão mudado, a própria família não o reconheceu. Da prata que foi buscar, não há registro.",
    "imagem": "old man at a farmhouse door, face in shadow",
    "ano": "",
    "capitulo": "A Chegada"
   },
   {
-   "narracao": "Então, como eles saíram vivos? Eles não sabiam o caminho. Deixaram que a água mostrasse a saída.",
+   "narracao": "Então, como eles saíram vivos? Pararam de marchar e confiaram no rio.",
    "imagem": "canoe drifting with the current at sunrise",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "A canoa poupou as pernas. E o rio levou os homens até as muralhas de um forte português.",
+   "narracao": "Quando ele sumiu, carregaram as canoas nos ombros até achá-lo. E seguiram a água até aparecer um forte português.",
    "imagem": "three objects: canoe, roots, fort",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Mas quase todos ficaram pelo caminho. Dos mais de mil indígenas, chegaram alguns. O registro não diz quantos, nem quem eram.",
-   "imagem": "crowd of silhouettes fading into river mist",
-   "ano": "",
-   "capitulo": "O Que os Salvou"
-  },
-  {
-   "narracao": "Essa é considerada a primeira volta por dentro do que hoje é o Brasil.",
+   "narracao": "Do Tietê a Belém, essa é considerada a primeira volta por dentro do que hoje é o Brasil.",
    "imagem": "map of Brazil with rivers lit from São Paulo to Belém",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Quase cem anos depois, em mil setecentos e quarenta e dois, Manuel Félix de Lima desceu o Mamoré e o Madeira até Belém. Depois, canoas de comércio passaram a ligar Belém às minas de Mato Grosso.",
+   "narracao": "Em mil setecentos e quarenta e dois, Manuel Félix de Lima desceu o Mamoré e o Madeira até Belém. Depois, canoas de comércio passaram a ligar Belém às minas de Mato Grosso.",
    "imagem": "trading canoes on the Madeira",
    "ano": "1742",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Raposo virou estátua de mármore e nome de rodovia. Mas o lugar mais surpreendente dessa história não está em São Paulo.",
+   "narracao": "Raposo virou estátua de mármore e nome de rodovia. Mas há um pedaço dessa viagem que você pode ver em qualquer mapa do Brasil.",
    "imagem": "statue at Museu Paulista; road sign Rodovia Raposo Tavares",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Abra o mapa do Brasil e olhe para Rondônia. Uma parte da linha que separa o Brasil da Bolívia não foi feita com régua. Ela é um rio.",
+   "narracao": "Olhe para Rondônia. Uma parte da linha que separa o Brasil da Bolívia não foi feita com régua. Ela segue o Mamoré e, depois, o Madeira.",
    "imagem": "map of Brazil, border line of Rondônia turning into a river",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "É o Mamoré, e depois o Madeira. Pela rota de Cortesão, são as mesmas águas que eles desceram perdidos, sem saber o nome. Hoje, é ali que um país termina e outro começa.",
+   "narracao": "Pela rota de Cortesão, são as mesmas águas que eles desceram perdidos, sem saber o nome. Hoje, é ali que um país termina e outro começa.",
    "imagem": "Mamoré river at Guajará-Mirim, canoe drifting along the border line",
    "ano": "hoje",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "E você, teria entrado naquela canoa? Não há registro de que Raposo tenha achado prata. Anos depois, outro paulista, Fernão Dias, foi atrás de pedras verdes. O que ele achou está em outro vídeo aqui do canal.",
+   "narracao": "E você, teria entrado naquela canoa? Anos depois, outro paulista, Fernão Dias, partiu atrás de pedras verdes. O que ele achou é a história do próximo vídeo.",
    "imagem": "green stones in a hand; canoe at the riverbank",
    "ano": "",
    "capitulo": "O Que os Salvou"
