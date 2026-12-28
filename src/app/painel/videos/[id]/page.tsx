@@ -77,6 +77,8 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const canal = v.canais as { nome: string; template: unknown } | null;
   const vozes = canal ? Object.keys(validarTemplate(canal.template).voz.vozes) : [];
   const vozAtual = canal ? nomeDaVoz(validarTemplate(canal.template), v.voz) : (v.voz ?? "padrão");
+  // Roteiro aprovado que ainda não foi gravado: não há vídeo para assistir nem para aprovar.
+  const semVideo = v.status === "aguardando_ok" && !!(meta as { sem_previa?: boolean } | null)?.sem_previa;
   const palavras = roteiro?.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0) ?? 0;
 
   return (
@@ -85,7 +87,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <p className="text-xs text-suave">{canal?.nome}</p>
         <h1 className="text-2xl font-semibold">{meta?.titulo ?? v.titulo}</h1>
         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-suave">
-          <Status status={v.status} />
+          {semVideo ? <span>Vai ser gravado</span> : <Status status={v.status} />}
           {roteiro && <span>Roteiro v{v.versao_roteiro} · {roteiro.cenas.length} cenas · {palavras} palavras</span>}
           <TagVoz nome={vozAtual} vozes={vozes} />
           {v.duracao_seg && <span>{Math.round(v.duracao_seg / 60)} min</span>}
@@ -163,7 +165,13 @@ export default async function Video({ params, searchParams }: { params: Promise<
         </div>
       )}
 
-      {v.status === "aguardando_ok" && !v.youtube_video_id && (
+      {semVideo && (
+        <div className="cartao border-alerta">
+          <p className="text-sm">O roteiro deste vídeo está aprovado e ele ainda vai ser gravado. A prévia e o botão de aprovar aparecem aqui quando a montagem terminar.</p>
+        </div>
+      )}
+
+      {v.status === "aguardando_ok" && !semVideo && !v.youtube_video_id && (
         <div className="cartao flex flex-col gap-3 border-alerta">
           <p className="text-sm">O vídeo está pronto. Assista à prévia (qualidade reduzida, só para conferir). Ele só vai ao YouTube quando você aprovar.</p>
           {previa ? (
@@ -292,7 +300,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
         </p>
       )}
 
-      {(capa || meta) && (
+      {(capa || meta?.descricao) && (
         <section className="grid gap-4 sm:grid-cols-[320px_1fr]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {capa && (
@@ -320,10 +328,10 @@ export default async function Video({ params, searchParams }: { params: Promise<
               ))}
             </div>
           )}
-          {meta && (
+          {meta?.descricao && (
             <div className="text-sm">
               <p className="mb-2 whitespace-pre-wrap text-suave">{meta.descricao}</p>
-              <p className="text-xs text-suave">Tags: {meta.tags.join(", ")}</p>
+              <p className="text-xs text-suave">Tags: {(meta.tags ?? []).join(", ")}</p>
             </div>
           )}
         </section>

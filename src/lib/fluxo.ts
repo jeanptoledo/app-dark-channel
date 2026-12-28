@@ -72,7 +72,9 @@ export async function pedirNovoRoteiro(videoId: string, nota: string, db = supab
 /** OK final. `quando`: data de publicação escolhida (sem ela, o worker usa o próximo horário livre da agenda). */
 export async function aprovarFinal(videoId: string, db = supabaseServico(), quando?: Date) {
   // Sem data escolhida na aprovação, vale a data já marcada na agenda do app (se houver).
-  const { data: antes } = await db.from("videos").select("publicar_em").eq("id", videoId).maybeSingle();
+  const { data: antes } = await db.from("videos").select("publicar_em, metadados").eq("id", videoId).maybeSingle();
+  // Vídeo criado com roteiro pronto (video-da-pauta.ts) que ainda não foi gravado: não há o que enviar.
+  if ((antes?.metadados as { sem_previa?: boolean } | null)?.sem_previa) return false;
   const marcada = !quando && antes?.publicar_em && new Date(antes.publicar_em) > new Date() ? new Date(antes.publicar_em) : null;
   const data = quando ?? marcada;
   const v = await mudarStatus(db, videoId, "aguardando_ok", "publicando", { publicar_em: data ? data.toISOString() : null });
