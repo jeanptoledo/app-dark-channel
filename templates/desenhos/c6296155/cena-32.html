@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mesbla.js"></script><script>
+// Cena 32: a resposta. A cada motivo, uma letra do letreiro cai.
+const S=window.SEGUNDOS||15,I=imagens({l:'logo.webp'}),CAI=[.36,.46,.57,.67,.93];
+window.quadro=t=>{inicio();const u=t/S;const g=c.createLinearGradient(0,0,0,A);g.addColorStop(0,'#141A30');g.addColorStop(1,'#2C2A3A');c.fillStyle=g;c.fillRect(0,0,L,A);
+ const z=lig(1,1.05,u);c.save();c.translate(960,600);c.scale(z,z);c.translate(-960,-600);const q=c.createLinearGradient(0,330,0,860);q.addColorStop(0,'#B9AE95');q.addColorStop(1,'#7F765F');c.fillStyle=q;c.fillRect(230,330,1460,530);c.strokeStyle='rgba(50,44,34,.35)';c.lineWidth=2;for(let x=230;x<=1690;x+=36){c.beginPath();c.moveTo(x,330);c.lineTo(x,860);c.stroke()}for(let y=330;y<=860;y+=36){c.beginPath();c.moveTo(230,y);c.lineTo(1690,y);c.stroke()}c.fillStyle='#3A3528';c.fillRect(220,316,1480,16);c.fillRect(220,860,1480,16);
+ const vivas=6-CAI.filter(x=>u>x).length;for(const x of [470,960,1450]){c.save();c.globalCompositeOperation='screen';brilho(x,340,440,'#FFD9A0',.1+.07*vivas);c.restore()}
+ const e=.62,X=960-960*e,Y=600-358*e;for(let i=0;i<6;i++){letra(I.l,i,X,Y,e,'#5E563F',0,0,0,.55);const d=(u-(CAI[i]??9))*S;if(d<0){const m=(CAI[i]??9)*S-t<.7?.03*Math.sin(t*34):0;letra(I.l,i,X+5,Y+7,e,'#2A251B',0,0,m,.5);letra(I.l,i,X,Y,e,'#20242C',0,0,m)}else if(d<1.6)letra(I.l,i,X,Y,e,'#20242C',(i%2?60:-60)*d,60*d+900*d*d,(i%2?1:-1)*d*1.3)}
+ c.restore();topo(.92,330);const F=[[.11,.33,'A aposta: preços disparando',''],[.33,.43,'A inflação acabou',''],[.43,.54,'O estoque virou peso',''],[.54,.64,'Os prejuízos apareceram',''],[.64,.76,'A concorrência apertou',''],[.76,1.1,'Última chance:','outra empresa em crise']];
+ escrita('Por que ela caiu',84,140,80,'#FFD98A',ss(.01,.03,u)*(1-ss(.09,.11,u)));for(const [a,b,x,y] of F){const k=ss(a,a+.02,u)*(1-ss(b-.02,b,u));escrita(x,84,140,80,CLARO,k);if(y)escrita(y,90,220,54,'#FFD98A',ss(a+.07,a+.1,u))}
+ credito(t,'Recriação',ss(.2,.7,t));grao(t,.07);poeira(t,'#FFE0A8',22,.3);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.25,S,t)))};
+</script>

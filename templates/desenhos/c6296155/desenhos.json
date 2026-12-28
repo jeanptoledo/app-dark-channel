@@ -1,0 +1,61 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      35.17,
+      36.57
+    ]
+  },
+  "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 2
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 3
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 2
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 4
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "6": "fala-6.mp3",
+    "7": "fala-7.mp3",
+    "8": "fala-8.mp3",
+    "19": "fala-19.mp3",
+    "20": "fala-20.mp3",
+    "21": "fala-21.mp3",
+    "23": "fala-23.mp3",
+    "24": "fala-24.mp3",
+    "34": "fala-34.mp3",
+    "35": "fala-35.mp3",
+    "36": "fala-36.mp3",
+    "37": "fala-37.mp3"
+  },
+  "creditos": [
+    "Prédio da Mesbla em Campinas, por Anderson Carlos Bueno dos Santos (2013), CC BY-SA 2.0, via Wikimedia Commons, com luzes desenhadas",
+    "Campinas, buildings, por Elson Júnior (2011), CC BY 2.0, via Wikimedia Commons",
+    "Domínio público, via Wikimedia Commons: catálogo Mestre et Blatgé (1914, Biblioteca Nacional da França), Rua da Assembleia (Instituto Moreira Salles), marca da Mesbla (1968) e cédula de 1 real (Banco Central do Brasil)"
+  ]
+}

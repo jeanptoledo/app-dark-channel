@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mesbla.js"></script><script>
+// Cena 8: papéis do concurso; MES e BLA se soltam das palavras e viram o letreiro.
+const S=window.SEGUNDOS||8.3,T={"func": 1.16, "isaura": 3.02, "mestre": 5.91, "blatge": 6.58, "mesbla": 7.52},I=imagens({l:'logo.webp'});
+window.quadro=t=>{inicio();palco('#6B4A2A','#160D07',960,480);const f=1-ss(T.mestre-.5,T.mestre-.1,t);
+ for(let k=0;k<26;k++){const u=ss(0,1.1,t-.1-caso(k)*2.2),x=140+caso(k+4)*1640,y=lig(-200,430+caso(k+8)*470,u),g=(caso(k+2)-.5)*1.1+(1-u)*2;c.save();c.globalAlpha=f;c.translate(x,y);c.rotate(g);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillStyle=caso(k)>.5?'#F1E7CD':'#E2D3AF';c.fillRect(-120,-66,240,132);c.shadowColor='transparent';c.fillStyle='rgba(60,40,20,.35)';for(let q=0;q<3;q++)c.fillRect(-90,-34+q*30,[170,140,100][q],7);c.restore()}
+ topo(.85,360);escrita('1939',84,150,110,CLARO,f*ss(.1,.4,t));escrita('concurso entre os funcionários',90,226,50,'#FFD98A',f*ss(T.func-.4,T.func,t));escrita('Isaura, secretária',84,340,64,CLARO,f*ss(T.isaura-.1,T.isaura+.3,t));
+ // palavras
+ const j=suave(T.mesbla-.35,T.mesbla+.25,t),v=1-ss(T.mesbla+.15,T.mesbla+.5,t),F='bold 170px "DejaVu Serif"';c.font=F;const m=c.measureText('MES').width,b=c.measureText('BLA').width;
+ const palavra=(ini,resto,y0,a,x1)=>{if(a<=0)return;c.save();c.globalAlpha=a*v;c.font=F;const w=c.measureText(ini).width,W=w+c.measureText(resto).width,x0=960-W/2;c.fillStyle=mist('#F3EBD6',VERM,ss(.15,.5,t-(ini=='MES'?T.mestre:T.blatge)));c.fillText(ini,lig(x0,x1,j),lig(y0,560,j));c.globalAlpha*=1-ss(T.mesbla-.5,T.mesbla-.15,t);c.fillStyle='#B9A98A';c.fillText(resto,x0+w,y0);c.restore()};
+ palavra('MES','TRE',430,ss(T.mestre-.1,T.mestre+.2,t),960-(m+b)/2);palavra('BLA','TGÉ',680,ss(T.blatge-.1,T.blatge+.2,t),960-(m+b)/2+m);
+ const a=ss(T.mesbla+.1,T.mesbla+.45,t);if(a>0){c.save();c.globalCompositeOperation='screen';brilho(960,520,900,'#FFB070',.4*a);c.restore();const e=lig(.6,.66,ss(T.mesbla,S,t));for(let i=0;i<6;i++)letra(I.l,i,960-960*e,500-358*e,e,'#E2382B',0,0,0,a)}
+ credito(t,t<T.mesbla?'Recriação':'Marca da Mesbla em 1968',ss(.2,.7,t));grao(t,.07);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>
