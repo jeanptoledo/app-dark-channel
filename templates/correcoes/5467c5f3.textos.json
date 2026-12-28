@@ -1,13 +1,15 @@
 {
-  "shorts": {
-    "1": {
-      "descricao": "Em 1999, o Mappin fechou na Praça Ramos de Azevedo após quase 86 anos de história. Os registros mostram a queda, mas não apontam uma causa única."
-    },
-    "2": {
-      "descricao": "Conta-se que, depois de um incêndio no centro de São Paulo, a loja vendeu as mercadorias chamuscadas em liquidação. Segundo a fonte, foi a primeira vez que os mais pobres entraram ali."
-    },
-    "4": {
-      "gancho": "Em 1999, uma loja que todos conheciam fechou"
-    }
+ "shorts": {
+  "4": {
+   "cenas": [
+    17,
+    19
+   ],
+   "descricao": "A televisão chamava e São Paulo ia. Quem foi criança ali talvez se lembre do elevador, dos brinquedos e do Natal do Mappin."
   }
+ },
+ "sem_tags": [
+  "Cosette Alves",
+  "Ricardo Mansur"
+ ]
 }
