@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.37,Padrao,,0,0,0,,Rio de Janeiro,
+Dialogue: 0,0:00:01.37,0:00:02.53,Padrao,,0,0,0,,17 de maio
+Dialogue: 0,0:00:02.53,0:00:04.99,Padrao,,0,0,0,,de 1875.
+Dialogue: 0,0:00:04.99,0:00:06.64,Padrao,,0,0,0,,O banco do Visconde de Mauá
+Dialogue: 0,0:00:06.64,0:00:08.58,Padrao,,0,0,0,,suspende os pagamentos.
+Dialogue: 0,0:00:09.08,0:00:10.22,Padrao,,0,0,0,,Oito anos antes,
+Dialogue: 0,0:00:10.22,0:00:11.88,Padrao,,0,0,0,,os negócios desse homem,
+Dialogue: 0,0:00:11.88,0:00:14.15,Padrao,,0,0,0,,Irineu Evangelista de Sousa,
+Dialogue: 0,0:00:14.15,0:00:16.07,Padrao,,0,0,0,,somavam 115 mil
+Dialogue: 0,0:00:16.07,0:00:17.58,Padrao,,0,0,0,,contos de réis.
+Dialogue: 0,0:00:17.58,0:00:19.52,Padrao,,0,0,0,,O orçamento do Império inteiro
+Dialogue: 0,0:00:19.52,0:00:21.96,Padrao,,0,0,0,,era de 97 mil.
+Dialogue: 0,0:00:22.47,0:00:23.74,Padrao,,0,0,0,,Agora, ele devia
+Dialogue: 0,0:00:23.74,0:00:26.05,Padrao,,0,0,0,,cerca de 98 mil contos.
+Dialogue: 0,0:00:26.05,0:00:27.92,Padrao,,0,0,0,,Tinha três anos para pagar.
+Dialogue: 0,0:00:28.43,0:00:29.47,Padrao,,0,0,0,,O que faz um homem
+Dialogue: 0,0:00:29.47,0:00:30.96,Padrao,,0,0,0,,que perde negócios maiores
+Dialogue: 0,0:00:30.96,0:00:32.86,Padrao,,0,0,0,,que o orçamento do país?
+Dialogue: 0,0:00:34.46,0:00:36.47,Padrao,,0,0,0,,A primeira perda veio cedo.
+Dialogue: 0,0:00:36.47,0:00:38.95,Padrao,,0,0,0,,Irineu nasceu em 1813,
+Dialogue: 0,0:00:38.95,0:00:40.16,Padrao,,0,0,0,,em Arroio Grande,
+Dialogue: 0,0:00:40.16,0:00:41.70,Padrao,,0,0,0,,no sul do Brasil.
+Dialogue: 0,0:00:41.70,0:00:42.62,Padrao,,0,0,0,,O pai foi morto
+Dialogue: 0,0:00:42.62,0:00:44.56,Padrao,,0,0,0,,quando ele ainda era pequeno.
