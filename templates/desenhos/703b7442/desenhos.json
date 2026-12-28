@@ -1,0 +1,79 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      31.55,
+      32.95
+    ]
+  },
+  "cenas": {
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 3
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 4
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 2
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 2
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 3
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "13": "cena-13.mp3",
+    "17": "cena-17.mp3",
+    "18": "cena-18.mp3",
+    "19": "cena-19.mp3",
+    "20": "cena-20.mp3",
+    "23": "cena-23.mp3",
+    "24": "cena-24.mp3",
+    "25": "cena-25.mp3",
+    "26": "cena-26.mp3",
+    "27": "cena-27.mp3",
+    "28": "cena-28.mp3",
+    "29": "cena-29.mp3",
+    "33": "cena-33.mp3",
+    "34": "cena-34.mp3",
+    "35": "cena-35.mp3",
+    "36": "cena-36.mp3",
+    "37": "cena-37.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Forte Príncipe da Beira e Forte Príncipe da Beira e seus detalhes, por Israelvalejr (2021), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada e luzes desenhadas",
+    "Canhão exposto no forte, por Ubeatan Gomes dos Reis (2018), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Domínio público, via Wikimedia Commons: ruínas do forte, de B. Rondon (1929 ou 1930, Arquivo Nacional), e Vale do Guaporé, de Imagens de Rondônia (2021). Mapas: Natural Earth"
+  ]
+}

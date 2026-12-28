@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.33,Padrao,,0,0,0,,6 de julho de 1913.
+Dialogue: 0,0:00:03.33,0:00:05.03,Padrao,,0,0,0,,Na fronteira da Amazônia,
+Dialogue: 0,0:00:05.03,0:00:06.31,Padrao,,0,0,0,,uma comitiva encontra
+Dialogue: 0,0:00:06.31,0:00:07.58,Padrao,,0,0,0,,uma muralha de pedra
+Dialogue: 0,0:00:07.58,0:00:09.37,Padrao,,0,0,0,,tomada pelo mato.
+Dialogue: 0,0:00:09.87,0:00:10.77,Padrao,,0,0,0,,Vista de cima,
+Dialogue: 0,0:00:10.77,0:00:12.86,Padrao,,0,0,0,,parece uma estrela de quatro pontas,
+Dialogue: 0,0:00:12.86,0:00:14.44,Padrao,,0,0,0,,com muros de oito metros.
+Dialogue: 0,0:00:14.44,0:00:15.61,Padrao,,0,0,0,,Está em ruínas.
+Dialogue: 0,0:00:15.61,0:00:17.49,Padrao,,0,0,0,,Portas, janelas e telhas
+Dialogue: 0,0:00:17.49,0:00:18.85,Padrao,,0,0,0,,foram furtadas.
+Dialogue: 0,0:00:19.35,0:00:20.40,Padrao,,0,0,0,,Ela foi feita para
+Dialogue: 0,0:00:20.40,0:00:21.95,Padrao,,0,0,0,,56 canhões.
+Dialogue: 0,0:00:21.95,0:00:23.48,Padrao,,0,0,0,,Mas os primeiros só chegaram
+Dialogue: 0,0:00:23.48,0:00:24.60,Padrao,,0,0,0,,47 anos
+Dialogue: 0,0:00:24.60,0:00:26.29,Padrao,,0,0,0,,depois da obra pronta.
+Dialogue: 0,0:00:26.89,0:00:28.38,Padrao,,0,0,0,,Para que servia uma fortaleza
+Dialogue: 0,0:00:28.38,0:00:29.45,Padrao,,0,0,0,,no meio da selva,
+Dialogue: 0,0:00:29.45,0:00:30.41,Padrao,,0,0,0,,se os canhões dela
+Dialogue: 0,0:00:30.41,0:00:31.60,Padrao,,0,0,0,,não chegavam?
+Dialogue: 0,0:00:33.20,0:00:34.68,Padrao,,0,0,0,,Século XVIII.
+Dialogue: 0,0:00:34.68,0:00:37.06,Padrao,,0,0,0,,De um lado do rio Guaporé, Portugal.
+Dialogue: 0,0:00:37.06,0:00:38.72,Padrao,,0,0,0,,Do outro, a Espanha.
+Dialogue: 0,0:00:38.72,0:00:39.84,Padrao,,0,0,0,,E os dois queriam
+Dialogue: 0,0:00:39.84,0:00:41.12,Padrao,,0,0,0,,a mesma terra.
