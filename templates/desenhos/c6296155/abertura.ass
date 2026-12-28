@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.58,Padrao,,0,0,0,,24 de agosto
+Dialogue: 0,0:00:01.58,0:00:03.45,Padrao,,0,0,0,,de 1999.
+Dialogue: 0,0:00:03.45,0:00:04.25,Padrao,,0,0,0,,Em Niterói,
+Dialogue: 0,0:00:04.25,0:00:05.57,Padrao,,0,0,0,,a última loja da Mesbla
+Dialogue: 0,0:00:05.57,0:00:06.91,Padrao,,0,0,0,,fecha as portas.
+Dialogue: 0,0:00:07.41,0:00:08.85,Padrao,,0,0,0,,Dias antes, o estoque
+Dialogue: 0,0:00:08.85,0:00:10.66,Padrao,,0,0,0,,tinha entrado em promoção.
+Dialogue: 0,0:00:10.66,0:00:12.25,Padrao,,0,0,0,,O dinheiro era para pagar
+Dialogue: 0,0:00:12.25,0:00:13.58,Padrao,,0,0,0,,os salários dos últimos
+Dialogue: 0,0:00:13.58,0:00:16.16,Padrao,,0,0,0,,750 funcionários.
+Dialogue: 0,0:00:16.66,0:00:18.07,Padrao,,0,0,0,,Nos anos 1980,
+Dialogue: 0,0:00:18.07,0:00:19.01,Padrao,,0,0,0,,eles eram cerca de
+Dialogue: 0,0:00:19.01,0:00:20.29,Padrao,,0,0,0,,28 mil.
+Dialogue: 0,0:00:20.29,0:00:22.47,Padrao,,0,0,0,,Em 1986,
+Dialogue: 0,0:00:22.47,0:00:23.63,Padrao,,0,0,0,,a revista Exame
+Dialogue: 0,0:00:23.63,0:00:24.70,Padrao,,0,0,0,,escolheu a Mesbla
+Dialogue: 0,0:00:24.70,0:00:26.28,Padrao,,0,0,0,,como empresa do ano.
+Dialogue: 0,0:00:26.28,0:00:27.29,Padrao,,0,0,0,,Quem comandava
+Dialogue: 0,0:00:27.29,0:00:28.84,Padrao,,0,0,0,,era André de Botton,
+Dialogue: 0,0:00:28.84,0:00:30.94,Padrao,,0,0,0,,chamado de rei do varejo.
+Dialogue: 0,0:00:31.44,0:00:32.86,Padrao,,0,0,0,,Como uma gigante dessas
+Dialogue: 0,0:00:32.86,0:00:33.99,Padrao,,0,0,0,,desaparece em apenas
+Dialogue: 0,0:00:33.99,0:00:35.22,Padrao,,0,0,0,,13 anos?
+Dialogue: 0,0:00:36.82,0:00:37.67,Padrao,,0,0,0,,Rio de Janeiro,
+Dialogue: 0,0:00:37.67,0:00:39.23,Padrao,,0,0,0,,1912.
+Dialogue: 0,0:00:39.23,0:00:40.62,Padrao,,0,0,0,,Na rua da Assembleia,
+Dialogue: 0,0:00:40.62,0:00:41.35,Padrao,,0,0,0,,abre a filial
+Dialogue: 0,0:00:41.35,0:00:42.64,Padrao,,0,0,0,,de uma firma de Paris,
+Dialogue: 0,0:00:42.64,0:00:44.34,Padrao,,0,0,0,,a Mestre e Blatgé.
+Dialogue: 0,0:00:44.34,0:00:45.51,Padrao,,0,0,0,,Ela vendia máquinas
+Dialogue: 0,0:00:45.51,0:00:46.83,Padrao,,0,0,0,,e equipamentos.

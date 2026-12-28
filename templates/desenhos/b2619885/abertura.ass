@@ -10,23 +10,34 @@ Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.30,0:00:04.40,Padrao,,0,0,0,,Por volta de 1651, uma tropa sai
-Dialogue: 0,0:00:04.40,0:00:06.39,Padrao,,0,0,0,,da floresta diante da fortaleza
-Dialogue: 0,0:00:06.39,0:00:07.89,Padrao,,0,0,0,,de Gurupá, no Pará.
-Dialogue: 0,0:00:07.89,0:00:11.38,Padrao,,0,0,0,,Restam 59 brancos e alguns indígenas.
-Dialogue: 0,0:00:11.95,0:00:14.38,Padrao,,0,0,0,,Três anos antes, eles tinham partido
-Dialogue: 0,0:00:14.38,0:00:15.84,Padrao,,0,0,0,,de São Paulo, com mais
-Dialogue: 0,0:00:15.84,0:00:17.12,Padrao,,0,0,0,,de mil indígenas.
-Dialogue: 0,0:00:17.12,0:00:19.30,Padrao,,0,0,0,,Foram mais de dez mil quilômetros
-Dialogue: 0,0:00:19.30,0:00:20.71,Padrao,,0,0,0,,de rios e sertão.
-Dialogue: 0,0:00:21.20,0:00:23.78,Padrao,,0,0,0,,À frente vinha Antônio Raposo Tavares.
-Dialogue: 0,0:00:23.78,0:00:26.01,Padrao,,0,0,0,,Oficialmente, procurava prata.
-Dialogue: 0,0:00:26.01,0:00:27.53,Padrao,,0,0,0,,Mas grande parte da missão
-Dialogue: 0,0:00:27.53,0:00:28.56,Padrao,,0,0,0,,era secreta.
-Dialogue: 0,0:00:29.00,0:00:30.77,Padrao,,0,0,0,,Então, o que ele foi buscar do outro
-Dialogue: 0,0:00:30.77,0:00:32.14,Padrao,,0,0,0,,lado do continente?
-Dialogue: 0,0:00:33.70,0:00:35.88,Padrao,,0,0,0,,A história começa muito antes
-Dialogue: 0,0:00:35.88,0:00:36.68,Padrao,,0,0,0,,da viagem.
-Dialogue: 0,0:00:36.68,0:00:41.26,Padrao,,0,0,0,,Raposo Tavares nasceu em 1598, em São
-Dialogue: 0,0:00:41.26,0:00:43.25,Padrao,,0,0,0,,Miguel do Pinheiro, em Portugal,
-Dialogue: 0,0:00:43.25,0:00:48.08,Padrao,,0,0,0,,e chegou ao Brasil em 1618, com o pai.
+Dialogue: 0,0:00:00.25,0:00:02.52,Padrao,,0,0,0,,Em 1651,
+Dialogue: 0,0:00:02.52,0:00:04.53,Padrao,,0,0,0,,no Pará, canoas improvisadas
+Dialogue: 0,0:00:04.53,0:00:06.84,Padrao,,0,0,0,,chegam ao forte de Gurupá.
+Dialogue: 0,0:00:06.84,0:00:08.73,Padrao,,0,0,0,,Os homens dentro delas,
+Dialogue: 0,0:00:08.73,0:00:10.76,Padrao,,0,0,0,,escreveu o padre Antônio Vieira,
+Dialogue: 0,0:00:10.76,0:00:12.79,Padrao,,0,0,0,,mais pareciam desenterrados
+Dialogue: 0,0:00:12.79,0:00:13.97,Padrao,,0,0,0,,que vivos.
+Dialogue: 0,0:00:14.47,0:00:16.20,Padrao,,0,0,0,,Segundo os relatos da época,
+Dialogue: 0,0:00:16.20,0:00:17.56,Padrao,,0,0,0,,só ali eles souberam
+Dialogue: 0,0:00:17.56,0:00:18.77,Padrao,,0,0,0,,em que rio estavam.
+Dialogue: 0,0:00:18.77,0:00:20.11,Padrao,,0,0,0,,Era o Amazonas.
+Dialogue: 0,0:00:20.71,0:00:21.93,Padrao,,0,0,0,,Três anos antes,
+Dialogue: 0,0:00:21.93,0:00:23.54,Padrao,,0,0,0,,tinham saído de São Paulo.
+Dialogue: 0,0:00:23.54,0:00:25.74,Padrao,,0,0,0,,Eram mais de 1.200.
+Dialogue: 0,0:00:25.74,0:00:27.00,Padrao,,0,0,0,,Agora, restavam
+Dialogue: 0,0:00:27.00,0:00:28.74,Padrao,,0,0,0,,59 brancos
+Dialogue: 0,0:00:28.74,0:00:30.67,Padrao,,0,0,0,,e alguns indígenas.
+Dialogue: 0,0:00:31.17,0:00:32.96,Padrao,,0,0,0,,De São Paulo ao Paraguai,
+Dialogue: 0,0:00:32.96,0:00:34.51,Padrao,,0,0,0,,à terra dos serranos
+Dialogue: 0,0:00:34.51,0:00:35.89,Padrao,,0,0,0,,e ao Amazonas.
+Dialogue: 0,0:00:35.89,0:00:38.43,Padrao,,0,0,0,,O historiador Jaime Cortesão
+Dialogue: 0,0:00:38.43,0:00:41.30,Padrao,,0,0,0,,calcula cerca de 10 mil quilômetros.
+Dialogue: 0,0:00:41.30,0:00:42.84,Padrao,,0,0,0,,Como alguém sobrevive
+Dialogue: 0,0:00:42.84,0:00:44.39,Padrao,,0,0,0,,a uma viagem dessas
+Dialogue: 0,0:00:44.39,0:00:46.19,Padrao,,0,0,0,,sem saber onde está?
+Dialogue: 0,0:00:47.79,0:00:50.34,Padrao,,0,0,0,,Maio de 1648.
+Dialogue: 0,0:00:50.34,0:00:51.97,Padrao,,0,0,0,,Antônio Raposo Tavares
+Dialogue: 0,0:00:51.97,0:00:53.42,Padrao,,0,0,0,,desce o rio Tietê.
+Dialogue: 0,0:00:53.42,0:00:54.45,Padrao,,0,0,0,,Segundo Vieira,
+Dialogue: 0,0:00:54.45,0:00:56.04,Padrao,,0,0,0,,com 200 portugueses
+Dialogue: 0,0:00:56.04,0:00:58.59,Padrao,,0,0,0,,e mais de mil indígenas armados.

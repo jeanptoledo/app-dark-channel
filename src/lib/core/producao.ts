@@ -330,7 +330,7 @@ export async function produzirVideo(
       if (!a || cobertas.has(i)) return;
       if (a.tipo === "ficha") return void fichas.set(i, { titulo: a.titulo, linha: a.destaque });
       let k = 1;
-      while (k < Math.min(3, a.cenas_seguidas ?? 1) && i + k < n && !letreiros.has(i + k) && !roteiro.cenas[i + k].animacao) k++;
+      while (k < Math.min(3, a.cenas_seguidas ?? 1) && i + k < n && !letreiros.has(i + k) && !roteiro.cenas[i + k].animacao && !desenhos?.cenas[String(i + k + 1)]) k++;
       longas.push({ i, k, segundos: duracoes.slice(i, i + k).reduce((x, y) => x + y, 0) });
       for (let j = i + 1; j < i + k; j++) cobertas.add(j);
     });

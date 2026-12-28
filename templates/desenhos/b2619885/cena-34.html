@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script>
+// Cena 34: canoas nos ombros e, por fim, o forte português.
+const S=window.SEGUNDOS||8,I=imagens({f:'forte.webp'});
+const topo=(h=340)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(16,10,6,.88)');g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,h)};
+window.quadro=t=>{const u=t/S,m=.56;if(u<m){const g=c.createLinearGradient(0,0,0,720);g.addColorStop(0,'#4A3442');g.addColorStop(1,'#E9A766');c.fillStyle=g;c.fillRect(0,0,L,A);brilho(1450,500,640,'#FFE2A6',.6);c.fillStyle='#FBE8BE';c.beginPath();c.arc(1450,500,58,0,7);c.fill();
+  c.fillStyle='#0F0B07';const ch=x=>820+18*Math.sin(x*.004+2);c.beginPath();c.moveTo(-10,1090);for(let x=-10;x<=1940;x+=20)c.lineTo(x,ch(x));c.lineTo(1940,1090);c.fill();
+  for(const x0 of [420,-420,1180]){const X=x0+t*70;for(let k=0;k<6;k++)pessoa(X+k*92,ch(X+k*92)+14,214,t*3.6+k*.9,[1,0,1,1,1,0][k],'#0F0B07',1);const cx=X+232,cy=ch(cx)-200+4*Math.sin(t*3.6);c.save();c.translate(cx,cy);c.rotate(.012*Math.sin(t*1.8));c.fillStyle='#0F0B07';const W=690;c.beginPath();c.moveTo(-W/2,-26);c.quadraticCurveTo(-W*.3,-6,0,-6);c.quadraticCurveTo(W*.3,-6,W/2,-30);c.quadraticCurveTo(W*.38,40,W*.2,42);c.lineTo(-W*.22,42);c.quadraticCurveTo(-W*.4,40,-W/2,-26);c.fill();c.restore()}
+  nevoa(t,820,.3,'240,200,150',7,30);topo();escrita('O rio sumiu:',84,140,64,CLARO,ss(.04,.1,u));escrita('canoas nos ombros',84,228,78,'#FFD98A',ss(.16,.23,u))}
+ else{const s=ss(m,1,u),z=lig(1.12,1.3,s),k=Math.max(1920/I.f.width,1080/I.f.height);c.save();c.translate(960,540);c.scale(z*k,z*k);c.translate(-I.f.width/2,-I.f.height/2);c.imageSmoothingQuality='high';c.drawImage(I.f,0,0);c.restore();tinge('#E8C48A',.7);
+  const g=c.createLinearGradient(0,720,0,1080);g.addColorStop(0,'rgba(16,10,6,0)');g.addColorStop(.45,'rgba(16,10,6,.92)');g.addColorStop(1,'#100A06');c.fillStyle=g;c.fillRect(0,720,L,360);reflexo(t,0,1920,880,1070,50,'#FFE0A8',.6,60);for(let q=0;q<3;q++)canoa(420+q*420+(t-S*m)*70,880+q%2*50,330,t*3+q,5,'#070403',1,1);
+  topo();escrita('até um forte português',84,150,78,CLARO,ss(m+.2,m+.28,u))}
+ poeira(t,'#FFE9B8',20,.35);credito(t,u<m?'Recriação':'Forte de Gurupá, 1929-1930, Arquivo Nacional · canoas: recriação',ss(.3,.8,t));vinheta();const e=S*m;escurece(Math.max(1-ss(0,.3,t),ss(e-.2,e,t)*(1-ss(e,e+.2,t)),ss(S-.25,S,t)))};
+</script>

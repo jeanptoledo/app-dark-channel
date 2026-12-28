@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script src="sul.js"></script><script src="mapa.js"></script><script>
+// Cena 13: a planície do Chaco, com os paiaguás no rio e os guaicurus em terra. Começa com o cartão do capítulo.
+const S=window.SEGUNDOS||12;window.pronto=()=>Promise.resolve();
+const RP=curva([[-57.7,-19.2],[-57.9,-20.4],[-57.95,-21.6],[-57.5,-22.8],[-57.35,-24],[-57.6,-25.3]],false);
+const topo=(h=340)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(16,10,6,.88)');g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,h)};
+window.quadro=t=>{const u=t/S,k=suave(.05,.95,u);V=voa({x:-57,y:-20,z:58},{x:-59,y:-22.2,z:112},k);terra({br:'#D9C08C',chao:'#CDB27C',rios:.6});
+ const a=ss(.3,.4,u);c.save();c.globalCompositeOperation='multiply';c.globalAlpha=a;const [x,y]=P([-60.6,-21.9]);const g=c.createRadialGradient(x,y,60,x,y,640);g.addColorStop(0,'#C98A4E');g.addColorStop(1,'#fff');c.fillStyle=g;c.fillRect(0,0,L,A);c.restore();
+ rastro(RP,suave(.05,.35,u),'#2F7F95',16);rotulo('CHACO',x,y+10,120,a,'center','#6B3A1E');
+ const b=ss(.56,.62,u);for(let j=0;j<4;j++){const i=Math.floor(((j*.21+t*.035)%1)*(RP.length-1)),[X,Y]=P(RP[i]);brilho(X,Y,70,'#FFC978',.6*b);canoa(X,Y,100,t*4+j,4,'#120B06',b,1)}const [px,py]=P([-57.2,-21.2]);rotulo('paiaguás',px+40,py,56,b,'left',SANGUE);rotulo('pela água',px+40,py+58,42,b,'left',TINTA,'normal');
+ const d=ss(.8,.86,u);for(let j=0;j<7;j++){const X=x-330+j*92+30*Math.sin(t*.5),Y=y+190+(j%2)*26;pessoa(X,Y,118,t*4+j,1,'#120B06',d)}rotulo('guaicurus',x,y+290,56,d,'center',SANGUE);
+ tinge('#F0D3A0',.25);poeira(t,'#FFE0A0',20,.3);credito(t,'Mapa: Natural Earth',ss(.3,.36,u));vinheta();escurece(Math.max(1-ss(0,.3,t),ss(S-.25,S,t)))};
+</script>

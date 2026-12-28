@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mesbla.js"></script><script>
+// Cenas 34 a 37: o relógio falha, volta a acender, 191 janelas se acendem e o prédio esgota em 24 horas.
+const S=window.SEGUNDOS||26.6,T={"predio": 0.37, "falhou": 5.12, "c35": 5.75, "conserto": 7.7, "acender": 10.14, "c36": 10.89, "venda": 14.35, "dividido": 14.84, "aptos": 16.76, "quanto": 17.89, "umdia": 20.46, "c37": 21.05, "fechar": 22.69, "esgotou": 24.5, "vinte": 25.16};window.pronto=async()=>{};
+const pisca=(t,a,b)=>t<a?0:t>b?1:(Math.sin((t-a)*31)+Math.sin((t-a)*47)>.2?1:.15);
+window.quadro=t=>{inicio();const luz=t<T.falhou-.2?1:t<T.acender-.2?1-pisca(t,T.falhou-.2,T.falhou+.6):pisca(t,T.acender-.2,T.acender+.5);
+ const hora=t<T.falhou?t*.35+1.2:t<T.conserto?T.falhou*.35+1.2:lig(T.falhou*.35+1.2,2*PI*2,suave(T.conserto,T.acender,t))+(t>T.acender?(t-T.acender)*.35:0);
+ const ab=suave(T.c36-.2,T.c36+2.2,t),z=lig(lig(1.75,2.1,Math.min(1,t/T.c36)),1,ab),X=lig(1010,960,ab),Y=lig(330,540,ab),acesas=191*suave(T.dividido-.3,T.aptos+.4,t),dia=ss(T.c37-.3,T.c37+1.6,t);
+ camera(z,X,Y,()=>predio(t,{luz:luz,hora:hora,acesas:acesas,dia:dia*.85}));
+ const g=c.createLinearGradient(0,0,980,0);g.addColorStop(0,'rgba(8,10,20,.86)');g.addColorStop(1,'rgba(8,10,20,0)');c.fillStyle=g;c.fillRect(0,0,980,A);
+ const j=(a,b)=>ss(a-.1,a+.3,t)*(1-ss(b-.35,b-.1,t));
+ escrita('O prédio ficou',84,170,70,CLARO,j(T.predio,T.c35));escrita('O relógio falhou',84,260,56,'#FFD98A',j(T.falhou-.4,T.c35));
+ escrita('2021',84,190,120,CLARO,j(T.c35+.3,T.c36));escrita('voltou a acender',90,270,54,'#FFD98A',j(T.acender-.3,T.c36));
+ escrita('Abril de 2025: à venda',84,150,54,CLARO,j(T.venda,T.c37));escrita(String(Math.round(acesas)),84,330,150,'#FFD98A',j(T.dividido,T.c37));escrita('apartamentos',90,396,52,CLARO,j(T.dividido+.3,T.c37));
+ escrita('Tudo vendido em',84,540,52,CLARO,j(T.quanto+.4,T.c37));escrita('1 dia',84,680,140,'#FFD98A',j(T.umdia,T.c37));
+ escrita('26 anos',84,250,130,CLARO,j(T.c37+.2,99));escrita('depois de fechar',90,320,50,CLARO,j(T.fechar-.2,99));escrita('24 horas',84,540,130,'#FFD98A',j(T.vinte,99));escrita('para esgotar',90,610,50,CLARO,j(T.esgotou,99));
+ credito(t,'Recriação do prédio da rua do Passeio',ss(.2,.7,t));grao(t,.06);poeira(t,'#FFE0A8',18,.25);vinheta();escurece(Math.max(1-ss(0,.3,t),ss(S-.25,S,t)))};
+</script>

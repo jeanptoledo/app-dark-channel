@@ -357,7 +357,10 @@ export async function montarFinal(op: { video: string; narracao: string; destino
 }
 
 /** Capa 1280x720: imagem escurecida embaixo + texto grande com contorno. */
-export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; corDestaque: string };
+export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; corDestaque: string; /** Maior letra permitida (padrão 128). */ tamanhoMax?: number };
+
+/** Altura da letra maiúscula em relação ao tamanho da fonte. */
+const ALTURA_MAIUSCULA = 0.86;
 
 /** Quebra o texto da capa em até 3 linhas: a última palavra (a da curiosidade) sozinha embaixo, em destaque. */
 export function linhasDaCapa(texto: string) {
@@ -383,15 +386,17 @@ export async function montarCapa(imagem: string, texto: string, destino: string,
   const fonte = estilo?.fonte ? path.resolve(estilo.fonte) : await arquivoFonte();
   const linhas = linhasDaCapa(texto);
   const maior = Math.max(...linhas.map((l) => l.length), 1);
-  const tamanho = Math.max(64, Math.min(128, Math.floor(640 / (maior * 0.5))));
+  const tamanho = Math.max(64, Math.min(estilo?.tamanhoMax ?? 128, Math.floor(640 / (maior * 0.5))));
   const altLinha = Math.round(tamanho * 1.15);
   const topo = Math.round((720 - linhas.length * altLinha) / 2) - 10;
+  // As linhas se apoiam na base das letras: medir pelo topo empurrava para baixo a linha com acento (É, Ã).
+  const base = Math.round(tamanho * ALTURA_MAIUSCULA);
   const textos = await Promise.all(
     linhas.map(async (l, i) => {
       const f = `${destino}.linha${i}.txt`;
       await fs.writeFile(f, l);
       const cor = i === linhas.length - 1 && linhas.length > 1 ? (estilo?.corDestaque ?? "0xE0B84A") : (estilo?.corTexto ?? "white");
-      return `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha}`;
+      return `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha + base}-ascent`;
     }),
   );
   const fundo = "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[f]";

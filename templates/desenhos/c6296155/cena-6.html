@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mesbla.js"></script><script>
+// Cenas 6 e 7: páginas do catálogo da matriz, de 1914; no fim, o nome francês no alto da página.
+const S=window.SEGUNDOS||12.9,T={"ano": 2.59, "louis": 4.91, "assume": 5.86, "c7": 7.37, "sep": 9.5, "nome": 11.85},I=imagens({a:'cat5.webp',b:'cat4.webp'});
+const quadroDe=(t,img,X,Y,z)=>{naFoto(X,Y,z,()=>{c.imageSmoothingQuality='high';c.drawImage(img,0,0)});tinge('#E9C690',.55)};
+window.quadro=t=>{inicio();c.fillStyle='#1A120A';c.fillRect(0,0,L,A);const v=t<T.c7;
+ if(v){const s=suave(0,T.c7,t);quadroDe(t,I.a,lig(560,760,s),lig(420,2080,s),1.02)}else{const s=suave(T.c7,T.nome+.6,t);quadroDe(t,I.b,lig(900,1060,s),lig(1500,330,s),lig(1.02,1.75,s))}
+ if(!v){const a=ss(T.nome,T.nome+.5,t);if(a>0){c.save();c.globalAlpha=a;c.strokeStyle=VERM;c.lineWidth=7;c.beginPath();c.ellipse(990,112,275,48,0,-PI/2,-PI/2+2*PI*a);c.stroke();c.restore()}}
+ const g=c.createLinearGradient(0,0,1150,0);g.addColorStop(0,'rgba(18,12,6,.94)');g.addColorStop(.55,'rgba(18,12,6,.8)');g.addColorStop(1,'rgba(18,12,6,0)');c.fillStyle=g;c.fillRect(0,0,1150,A);
+ if(v){escrita('1916',84,330,130,CLARO,ss(T.ano-.2,T.ano+.2,t));escrita('Louis La Saigne',84,440,68,'#FFD98A',ss(T.louis-.1,T.louis+.3,t));escrita('assume a filial',90,506,46,CLARO,ss(T.assume-.1,T.assume+.3,t))}
+ else{escrita('1924',84,330,130,CLARO,ss(T.c7+.2,T.c7+.6,t));escrita('empresa separada',84,430,58,'#FFD98A',ss(T.sep-.1,T.sep+.3,t));escrita('mas com nome francês',84,520,50,CLARO,ss(T.nome-.1,T.nome+.3,t))}
+ grao(t,.06);poeira(t,'#FFE0A8',18,.3);if(v||t<T.nome)credito(t,'Catálogo da matriz, Paris, 1914, Biblioteca Nacional da França',ss(.2,.7,t));vinheta();escurece(Math.max(1-ss(0,.25,t),ss(T.c7-.2,T.c7,t)*(1-ss(T.c7,T.c7+.2,t)),ss(S-.2,S,t)))};
+</script>

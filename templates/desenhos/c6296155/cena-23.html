@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="mesbla.js"></script><script>
+// Cenas 23 e 24: a cédula de um real, a inflação de junho e julho de 1994 e o depósito que virou problema.
+const S=window.SEGUNDOS||13.8,T={"plano": 4.37, "real": 4.72, "junho": 5.62, "quarenta": 7.13, "menos": 10.34, "c24": 11.52, "mesbla": 13.66, "cheios": 14.95, "virou": 15.37},I=imagens({r:'real.webp',l:'logo.webp'});const pc=n=>n.toFixed(2).replace('.',',')+'%';
+function plano(t){palco('#3F4A34','#0E1009',960,470);const v=suave(.1,T.real+.2,t),r=suave(T.junho-.7,T.junho-.1,t),w=lig(1080,560,r),x=lig(960,390,r),y=lig(560,620,r);
+ c.save();c.translate(x,y);c.scale(Math.max(.03,Math.abs(Math.cos((1-v)*PI*1.5))),1);c.rotate(-.04);c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=50;c.shadowOffsetY=20;c.imageSmoothingQuality='high';c.drawImage(I.r,-w/2,-w*272/600/2,w,w*272/600);c.restore();
+ const B=880,barra=(x,val,h,k,rot,cor)=>{const a=ss(0,.2,k);if(a<=0)return;const q=suave(0,.9,k);c.save();c.globalAlpha=a;const g=c.createLinearGradient(0,B-h,0,B);g.addColorStop(0,cor);g.addColorStop(1,mist(cor,'#14100A',.5));c.fillStyle=g;c.fillRect(x-120,B-h*q,240,h*q);c.restore();texto(pc(val*q),x,B-h*q-26,64,CLARO,a);texto(rot,x,B+48,36,'#CFC5AB',a)};
+ const e=ss(T.junho-.2,T.junho+.2,t);if(e>0){c.save();c.globalAlpha=e;c.fillStyle='#CFC5AB';c.fillRect(860,B,900,4);c.restore()}
+ barra(1080,47.43,560,t-T.quarenta+.3,'junho de 1994','#C4261C');barra(1540,6.84,81,t-T.menos+.3,'julho de 1994','#7FA77A');
+ topo(.85,330);escrita('Plano Real',84,140,96,CLARO,ss(T.plano-.1,T.plano+.3,t));escrita('inflação de um mês para o outro',90,212,44,'#FFD98A',ss(T.junho-.1,T.junho+.4,t));credito(t,t<T.junho?'Cédula de 1994, Banco Central do Brasil':'IPCA, IBGE',ss(.2,.7,t))}
+function parado(t,u){const g=c.createLinearGradient(0,0,0,A);g.addColorStop(0,'#1A1714');g.addColorStop(1,'#3A2E20');c.fillStyle=g;c.fillRect(0,0,L,A);const s=ss(T.mesbla-.1,T.mesbla+.6,t),z=lig(1.12,1,u/(S-T.c24));
+ c.save();c.translate(960,1080);c.scale(z,z);c.translate(-960,-1080);for(let i=0;i<66;i++)caixa(I.l,20+(i%11)*171,A-(Math.floor(i/11)+1)*138,171,138,i);c.restore();
+ tinge('#FFD9A0',.35*(1-s));tinge('#4C5470',.85*s);for(let k=0;k<5;k++){const x=210+k*375;etiqueta(x,470+(k%2)*120,.62,.12*Math.sin(t*2+k)*(1-ss(T.mesbla,T.cheios+.4,t)),()=>{texto('PREÇO',0,96,46,'#7A6243',1);texto('PAROU',0,220,82,VERM,ss(T.cheios-.2+k*.07,T.cheios+.1+k*.07,t))})}
+ topo(.92,380);escrita('Para as famílias, alívio',84,140,72,CLARO,ss(.2,.5,u)*(1-ss(T.mesbla-.4,T.mesbla-.1,t)));escrita('Para a Mesbla, um depósito cheio',84,136,66,CLARO,ss(T.mesbla-.1,T.mesbla+.3,t));escrita('de mercadoria que não valorizava mais',90,210,46,'#FFD98A',ss(T.virou-.1,T.virou+.3,t));credito(t,'Recriação')}
+window.quadro=t=>{inicio();t<T.c24?plano(t):parado(t,t-T.c24);grao(t,.07);poeira(t,'#FFE0A8',18,.28);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(T.c24-.2,T.c24,t)*(1-ss(T.c24,T.c24+.2,t)),ss(S-.2,S,t)))};
+</script>

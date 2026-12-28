@@ -1,8 +1,10 @@
 /**
  * O comitê avalia um roteiro novo (templates/roteiros/<id8>.json) e, com o mesmo material, o que está no banco. Confere também
  * os fatos do novo. Não grava nada. Uso: npx tsx scripts/comite-roteiro.ts b2619885[:novo]
+ * Pauta que ainda não virou vídeo: roteiro em templates/roteiros/AAAA-MM-DD.json (o dia dela) e npx tsx scripts/comite-roteiro.ts AAAA-MM-DD:novo
  */
 import fs from "node:fs/promises";
+import { parse } from "yaml";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarRoteiro, checarRoteiro } from "../src/lib/core/etapas";
 import { pesquisarAmpla } from "../src/lib/core/pesquisa";
@@ -14,15 +16,31 @@ const FORMATO = `FORMATO ATUAL DO CANAL, aprovado pelo dono (vale mais que a reg
 são uma abertura narrada de uns 35 segundos que termina numa pergunta e 1 segundo de silêncio. Não há lista de capítulos.\n\n`;
 
 const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
-if (!/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo");
+const pauta = /^\d{4}-\d{2}-\d{2}$/.test(p) && modo === "novo";
+if (!pauta && !/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo, ou AAAA-MM-DD:novo para uma pauta");
 const { material: apurado, ...novo } = JSON.parse(await fs.readFile(`templates/roteiros/${p}.json`, "utf8")) as Roteiro & { material: string };
 const db = supabaseServico();
-const { data: vs } = await db.from("videos").select("titulo, roteiro, ideias(termos_de_busca), canais(template)").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
-const v = vs?.[0];
-if (!v?.roteiro) throw new Error("vídeo não encontrado");
-const t = validarTemplate((v.canais as unknown as { template: unknown }).template);
-const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { termos_de_busca: string[] } | null;
-const base = await pesquisarAmpla(ideia?.termos_de_busca?.length ? ideia.termos_de_busca : [v.titulo], t.idioma.split("-")[0]);
+/** Canal e buscas: do vídeo no banco ou, se ele ainda não existe, do arquivo de pautas. */
+async function origem() {
+  if (pauta) {
+    for (const f of (await fs.readdir("templates/pautas")).filter((x) => x.endsWith(".yaml"))) {
+      const a = parse(await fs.readFile(`templates/pautas/${f}`, "utf8")) as { canal: string; pautas?: { dia?: string; titulo: string; termos_de_busca: string[] }[] };
+      const x = a.pautas?.find((y) => y.dia === p);
+      if (!x) continue;
+      const { data } = await db.from("canais").select("template").eq("template_slug", a.canal).single();
+      return { template: data?.template as unknown, buscas: x.termos_de_busca, atual: null };
+    }
+    throw new Error(`nenhuma pauta em ${p}`);
+  }
+  const { data: vs } = await db.from("videos").select("titulo, roteiro, ideias(termos_de_busca), canais(template)").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+  const v = vs?.[0];
+  if (!v?.roteiro) throw new Error("vídeo não encontrado");
+  const ideia = (Array.isArray(v.ideias) ? v.ideias[0] : v.ideias) as { termos_de_busca: string[] } | null;
+  return { template: (v.canais as unknown as { template: unknown }).template, buscas: ideia?.termos_de_busca?.length ? ideia.termos_de_busca : [v.titulo as string], atual: v.roteiro as Roteiro };
+}
+const o = await origem();
+const t = validarTemplate(o.template);
+const base = await pesquisarAmpla(o.buscas, t.idioma.split("-")[0]);
 const blocos = [FORMATO, `${apurado}\n\n`, ...(base.blocos ?? [base.texto])];
 const material = { fontes: [...novo.fontes, ...base.fontes], texto: blocos.join(""), blocos };
 const llm = llmAnthropic();
@@ -35,7 +53,7 @@ const avaliar = async (nome: string, r: Roteiro) => {
 };
 const [a, b, c] = await Promise.all([
   avaliar("novo", novo),
-  modo === "novo" ? "" : avaliar("atual", v.roteiro as Roteiro),
+  modo === "novo" || !o.atual ? "" : avaliar("atual", o.atual),
   checarRoteiro(t, llm, novo, material).then((r) => { usd += r.custo.usd; return JSON.stringify(r); }),
 ]);
 console.log([a, b, `COM FATOS ${c}`, `COM CUSTO US$ ${usd.toFixed(3)}`].filter(Boolean).join("\n"));

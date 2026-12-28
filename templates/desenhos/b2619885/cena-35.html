@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="raposo.js"></script><script src="sul.js"></script><script src="mapa.js"></script><script>
+// Cena 35: a volta inteira no mapa.
+const S=window.SEGUNDOS||7;window.pronto=()=>Promise.resolve();
+const topo=(h=340)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(16,10,6,.88)');g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,h)};
+window.quadro=t=>{const u=t/S;V=voa({x:-59,y:-14.5,z:31},{x:-61,y:-13.2,z:28},u);terra({rios:.4});const a=suave(.02,.25,u),b=suave(.22,.5,u),e=suave(.48,.58,u);rastro(R_TERRA,a,'#A33A28',12,1,[4,20]);rastro(R_RIO,b,'#2F7F95',13);rastro(R_FIM,e,'#2F7F95',13);
+ marco([-46.63,-23.55],'São Paulo',ss(0,.06,u),{dy:48});marco([-48.5,-1.45],'Belém',ss(.52,.6,u));
+ if(u>.6){const T=[...R_TERRA,...R_RIO,...R_FIM],n=Math.floor(((u-.6)/.4)*(T.length-1)),[X,Y]=P(T[Math.min(n,T.length-1)]);c.save();c.globalCompositeOperation='screen';brilho(X,Y,120,'#FFD98A',.9);c.restore()}
+ c.save();const g=c.createLinearGradient(0,0,820,0);g.addColorStop(0,'rgba(16,10,6,.88)');g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,820,A);c.restore();
+ escrita('A primeira volta',84,430,66,CLARO,ss(.45,.52,u));escrita('por dentro do',84,512,66,CLARO,ss(.55,.62,u));escrita('atual Brasil',84,600,72,'#FFD98A',ss(.7,.78,u));
+ poeira(t,'#FFE0A0',18,.3);credito(t,'Rota por Jaime Cortesão, aproximada',ss(.3,.8,t));vinheta();escurece(Math.max(1-ss(0,.3,t),ss(S-.25,S,t)))};
+</script>

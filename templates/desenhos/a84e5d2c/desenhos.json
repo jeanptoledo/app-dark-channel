@@ -1,0 +1,58 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      41.45,
+      42.86
+    ]
+  },
+  "cenas": {
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 2
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 3
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 3
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 2
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 2
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "7": "cena-7.mp3",
+    "8": "cena-8.mp3",
+    "26": "cena-26.mp3",
+    "27": "cena-27.mp3",
+    "28": "cena-28.mp3",
+    "30": "cena-30.mp3",
+    "31": "cena-31.mp3",
+    "32": "cena-32.mp3",
+    "34": "cena-34.mp3",
+    "35": "cena-35.mp3",
+    "38": "cena-38.mp3",
+    "39": "cena-39.mp3"
+  },
+  "creditos": [
+    "Hermits Peak LVNWR, por JerryFriedman (2009), CC BY-SA 3.0, via Wikimedia Commons, com cor alterada e fogo desenhado",
+    "A gruta de João Maria, por Gabriela.twardowski (2016), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Cruzes na Floresta Nacional de Ipanema, por PedroJoséCarvalho (2025), CC BY 4.0, via Wikimedia Commons",
+    "Domínio público, via Wikimedia Commons: João Maria de Agostini (1867, autor desconhecido) e João Maria de Jesus (Herculano Fonseca, 1898). Mapas: Natural Earth"
+  ]
+}
