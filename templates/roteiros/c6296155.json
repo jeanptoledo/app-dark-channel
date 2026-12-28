@@ -14,13 +14,13 @@
       "capitulo": ""
     },
     {
-      "narracao": "Nos anos oitenta, eles eram cerca de vinte e oito mil. A loja vendia de botões a aviões. Em mil novecentos e oitenta e seis, a revista Exame a escolheu a empresa do ano. Quem comandava era André de Botton, chamado de rei do varejo.",
+      "narracao": "Nos anos oitenta, eles eram cerca de vinte e oito mil. Em mil novecentos e oitenta e seis, a revista Exame a escolheu a empresa do ano. Quem comandava era André de Botton, chamado de rei do varejo.",
       "imagem": "grand multi-floor 1980s department store full of customers, a motorboat on display",
       "ano": "1986",
       "capitulo": ""
     },
     {
-      "narracao": "Como a empresa do ano desaparece em apenas treze anos?",
+      "narracao": "Como uma gigante dessas desaparece em apenas treze anos?",
       "imagem": "tall art deco clock tower at dusk in Rio de Janeiro",
       "ano": "1999",
       "capitulo": ""
@@ -38,7 +38,7 @@
       "capitulo": "A Filial Esquecida"
     },
     {
-      "narracao": "Oito anos depois, a filial virou uma empresa separada. Faltava um nome que fosse dela.",
+      "narracao": "Oito anos depois, a filial virou uma empresa separada. Mas ainda carregava o nome francês.",
       "imagem": "blank shop sign above a 1920s storefront",
       "ano": "1924",
       "capitulo": "A Filial Esquecida"
@@ -50,7 +50,7 @@
       "capitulo": "A Filial Esquecida"
     },
     {
-      "narracao": "O nome criado por uma secretária iria parar nas principais capitais do Brasil.",
+      "narracao": "O nome criado num concurso iria parar em fachadas pelo Brasil. Nos anos cinquenta, a empresa já tinha lojas nas principais capitais.",
       "imagem": "map of Brazil with lights turning on in state capitals",
       "ano": "",
       "capitulo": "A Filial Esquecida"
@@ -62,13 +62,13 @@
       "capitulo": "De Botão a Avião"
     },
     {
-      "narracao": "Três décadas depois, eram cento e oitenta pontos de venda. As lojas grandes tinham três mil metros quadrados ou mais.",
+      "narracao": "Três décadas depois, eram cento e oitenta pontos de venda. As lojas grandes quase nunca tinham menos de três mil metros quadrados.",
       "imagem": "wide cutaway view of a huge multi-floor department store",
       "ano": "Anos 1980",
       "capitulo": "De Botão a Avião"
     },
     {
-      "narracao": "Havia roupa, brinquedo, carro, lancha e avião. Os funcionários brincavam: a Mesbla só não vendia caixão.",
+      "narracao": "Vendia de botões a aviões, passando por carros e lanchas. Os funcionários brincavam: a Mesbla só não vendia caixão.",
       "imagem": "toy cars, dresses, a speedboat and a small airplane side by side in a showroom",
       "ano": "",
       "capitulo": "De Botão a Avião"
@@ -80,20 +80,20 @@
       "capitulo": "De Botão a Avião"
     },
     {
-      "narracao": "Mas o primeiro susto veio cedo. Em mil novecentos e oitenta e um, a Mesbla caiu do primeiro para o terceiro lugar no varejo do país.",
+      "narracao": "Mas veio um susto. Em mil novecentos e oitenta e um, a Mesbla caiu do primeiro para o terceiro lugar no varejo do país.",
       "imagem": "a tall bar in a chart made of shopping boxes sinking below two others",
       "ano": "1981",
       "capitulo": "De Botão a Avião"
     },
     {
-      "narracao": "Ela reagiu. Reformou lojas, trocou uniformes e foi para a televisão. Cinco anos depois, era a empresa do ano.",
+      "narracao": "Ela reagiu. Reformou lojas, trocou uniformes e foi para a televisão. Cinco anos depois, veio o prêmio da Exame.",
       "imagem": "1980s store being renovated, new mannequins and television set in a window",
       "ano": "1986",
       "capitulo": "De Botão a Avião"
     },
     {
-      "narracao": "Parecia salva. Só que a decisão mais perigosa ainda não tinha sido tomada.",
-      "imagem": "long boardroom table with empty chairs, harsh light",
+      "narracao": "Parecia salva. Mas, três anos depois, a diretoria faria uma aposta com os depósitos cheios.",
+      "imagem": "half-open warehouse door revealing stacked crates",
       "ano": "",
       "capitulo": "A Aposta"
     },
@@ -104,7 +104,7 @@
       "capitulo": "A Aposta"
     },
     {
-      "narracao": "Na Mesbla, quarenta diretores dividiam as decisões. E a diretoria concluiu que o pior ainda viria: uma hiperinflação.",
+      "narracao": "Na Mesbla, quarenta diretores dividiam as decisões. E a diretoria temeu que a hiperinflação piorasse ainda mais.",
       "imagem": "many identical suits around a smoke-filled meeting room, seen from above",
       "ano": "",
       "capitulo": "A Aposta"
@@ -116,26 +116,32 @@
       "capitulo": "A Aposta"
     },
     {
-      "narracao": "Havia um risco. Para sustentar tudo aquilo, a empresa passou a depender da sua financeira.",
+      "narracao": "Havia um risco. Para sustentar tudo aquilo, a empresa passou a depender da própria financeira, o seu braço de crédito.",
       "imagem": "pile of crates balanced on a thin stack of banknotes",
       "ano": "",
       "capitulo": "A Aposta"
     },
     {
-      "narracao": "A aposta só dava certo de um jeito: com os preços subindo.",
+      "narracao": "A aposta só dava certo de um jeito: com as etiquetas de preço subindo. E, por alguns anos, elas continuaram subindo.",
       "imagem": "price tag spinning upward like an odometer",
       "ano": "",
       "capitulo": "A Aposta"
     },
     {
-      "narracao": "Em mil novecentos e noventa e quatro, chegou o Plano Real. E os preços pararam de disparar.",
+      "narracao": "Mesmo assim, a gigante já encolhia. Em mil novecentos e noventa e quatro, restavam cerca de quatro mil e quinhentos funcionários.",
+      "imagem": "long row of empty employee lockers",
+      "ano": "1994",
+      "capitulo": "A Aposta"
+    },
+    {
+      "narracao": "Naquele mesmo ano, chegou o Plano Real. E os preços pararam de disparar.",
       "imagem": "hands holding the first Real banknotes, calm street market, 1994",
       "ano": "1994",
       "capitulo": "O Dia em que a Inflação Parou"
     },
     {
-      "narracao": "Para as famílias, foi um alívio. Para a Mesbla, foi o fim do esconderijo.",
-      "imagem": "relieved shoppers in daylight; behind them a dark shop window",
+      "narracao": "Para as famílias, foi um alívio. Para a Mesbla, os depósitos cheios viraram um problema.",
+      "imagem": "relieved shoppers in daylight; behind them a warehouse still packed with crates",
       "ano": "",
       "capitulo": "O Dia em que a Inflação Parou"
     },
@@ -146,15 +152,9 @@
       "capitulo": "O Dia em que a Inflação Parou"
     },
     {
-      "narracao": "Naquele ano, dos vinte e oito mil funcionários, restavam quatro mil e quinhentos.",
-      "imagem": "long row of empty employee lockers",
-      "ano": "1994",
-      "capitulo": "O Dia em que a Inflação Parou"
-    },
-    {
-      "narracao": "Em agosto de mil novecentos e noventa e cinco, a Mesbla pediu concordata: mais prazo para pagar o que devia.",
+      "narracao": "A Mesbla recorreu à Justiça e pediu concordata: mais prazo para pagar o que devia.",
       "imagem": "legal document and rubber stamp on a wooden desk",
-      "ano": "1995",
+      "ano": "",
       "capitulo": "O Dia em que a Inflação Parou"
     },
     {
@@ -170,13 +170,13 @@
       "capitulo": "A Última Chance"
     },
     {
-      "narracao": "O plano era juntar as duas redes e recuperar as duas. Por um momento, houve esperança.",
+      "narracao": "O plano era juntar as duas redes e recuperar as duas.",
       "imagem": "two store signs being connected by a glowing thread",
       "ano": "",
       "capitulo": "A Última Chance"
     },
     {
-      "narracao": "Mas eram duas empresas sem fôlego. Os fornecedores não recebiam em dia. E o aluguel dos shoppings também atrasou.",
+      "narracao": "Mas eram duas empresas sem fôlego. Os fornecedores não recebiam em dia. E os shoppings ameaçavam despejar as lojas.",
       "imagem": "unpaid bills on a counter, empty loading dock",
       "ano": "",
       "capitulo": "A Última Chance"
@@ -188,31 +188,31 @@
       "capitulo": "A Última Chance"
     },
     {
-      "narracao": "Agora dá para responder. A Mesbla apostou que os preços iriam disparar, e a inflação acabou. O estoque virou peso, a dívida cresceu, e a última chance era se unir a outra empresa quebrando.",
+      "narracao": "Agora dá para responder. A Mesbla apostou que os preços iriam disparar, e a inflação acabou. O estoque virou peso, os prejuízos apareceram e a concorrência apertou. A última chance foi se unir a outra empresa em crise.",
       "imagem": "crates crumbling into dust as a rising price line goes flat",
       "ano": "",
       "capitulo": "A Última Chance"
     },
     {
-      "narracao": "Na sexta-feira, treze de agosto, a loja da rua do Passeio abriu pela última vez. Onze dias depois, fechou a de Niterói.",
+      "narracao": "Na sexta-feira, treze de agosto, a loja da rua do Passeio abriu pela última vez. O endereço mais famoso da Mesbla apagava as vitrines.",
       "imagem": "last customers leaving an art deco department store at dusk, seen from behind",
       "ano": "1999",
       "capitulo": "O Relógio Ficou"
     },
     {
-      "narracao": "Mas o prédio continuou lá, com o relógio no alto da torre. Um dia, a luz do relógio também falhou.",
+      "narracao": "Mas o prédio continuou lá, com o relógio no alto da torre. Um dia, o relógio também falhou.",
       "imagem": "dark art deco clock tower against the night sky",
       "ano": "",
       "capitulo": "O Relógio Ficou"
     },
     {
-      "narracao": "Em dois mil e vinte e um, trocaram as lâmpadas. O relógio da Mesbla voltou a acender.",
+      "narracao": "Em dois mil e vinte e um, veio o conserto. O relógio da Mesbla voltou a acender.",
       "imagem": "art deco clock face lighting up over downtown Rio at night",
       "ano": "2021",
       "capitulo": "O Relógio Ficou"
     },
     {
-      "narracao": "E em abril de dois mil e vinte e cinco, puseram o prédio à venda, em pedaços: cento e noventa e um apartamentos. Quanto tempo levou para vender tudo? Um dia.",
+      "narracao": "E em abril de dois mil e vinte e cinco, o prédio foi posto à venda, dividido em cento e noventa e um apartamentos. Quanto tempo levou para vender tudo? Um dia.",
       "imagem": "art deco building facade with windows lighting up one by one",
       "ano": "2025",
       "capitulo": "O Relógio Ficou"
@@ -224,7 +224,7 @@
       "capitulo": "O Relógio Ficou"
     },
     {
-      "narracao": "A obra parou em dois mil e vinte e seis e mudou de construtora. Até a última notícia que encontramos, de outubro, os compradores ainda esperavam as chaves.",
+      "narracao": "A obra parou no caminho. Em outubro de dois mil e vinte e seis, a entrega ainda não tinha data.",
       "imagem": "scaffolding on an art deco tower, idle construction site",
       "ano": "2026",
       "capitulo": "O Relógio Ficou"
@@ -270,5 +270,5 @@
       "url": "https://www.terra.com.br/amp/story/economia/do-auge-a-falencia-a-trajetoria-da-mesbla-simbolo-de-uma-era-no-varejo-brasileiro,7846f22cdefa3b32df127db3c84785bavn3ukcej.html"
     }
   ],
-  "material": "APURAÇÃO PRÓPRIA (28/12/2026). Pergunta na cena 4, resposta na cena 32, final uau nas cenas 36 e 37.\n- Wikipédia, com notas do Jornal do Commercio de agosto de 1999: despejos em 3/8; promoção do estoque para pagar os salários dos 750 funcionários; loja-sede fechada na sexta-feira 13/8. Sem nota específica: última loja em Niterói em 24/8; queda do 1º para o 3º lugar em 1981; reforma, uniformes e televisão; estoques de 1989 e dependência da financeira; quarenta diretores; 4.500 funcionários em 1994; dívida acima de R$ 1 bilhão; compra por Mansur em 1997, nove meses depois do Mappin; falência em julho de 1999; atrasos com fornecedores e ameaças de despejo; André de Botton, \"rei do varejo\".\n- Diário do Rio, 2020: 1912, rua da Assembleia; La Saigne em 1916; empresa autônoma em 1924; nome de 1939 sugerido por Isaura em concurso interno; primeira loja de departamentos em 1952, na rua do Passeio; 180 pontos de venda e 28 mil funcionários nos anos 1980; a piada do caixão.\n- Além da Poupança, 2014: capa da Exame como empresa do ano em 1986; aposta na hiperinflação em 1989, desfeita pelo Plano Real; concordata pedida em 1995. Curioso Mercado, 2026: concordata em agosto de 1995.\n- Terra: ir à Mesbla era passeio de família; estoques, Plano Real, concorrência estrangeira e dívida acima de R$ 1 bilhão.\n- Diário do Rio, 2021: relógio com defeito, consertado e aceso de novo. Diário do Rio, 30/4/2025: 191 unidades vendidas em 24 horas. Tempo Real RJ, 13/10/2026: obra parada desde abril, construtora nova, sem data de entrega.\nDIVERGÊNCIA: a Wikipédia e o Terra datam a concordata de 1997; duas outras fontes dizem 1995. Nenhuma é documento da época.\nNÃO CONFERIDO em documento da época: a capa da Exame de 1986, os estoques de 1989 e os números de funcionários.\nCUIDADO: Ricardo Mansur é pessoa viva. O texto não fala de prisão, fuga nem condenação, porque nada disso responde à pergunta.\nCONFERIR ANTES DE GRAVAR: situação da obra do prédio."
+  "material": "APURAÇÃO PRÓPRIA (28/12/2026). Pergunta na cena 4, resposta na cena 32, final uau nas cenas 36 e 37. Comitê em 28/12: 7,5 contra 5 do roteiro antigo; esta versão já inclui as críticas aceitas.\n- Wikipédia, com notas do Jornal do Commercio de agosto de 1999: despejos em 3/8; promoção do estoque para pagar os salários dos 750 funcionários; loja-sede fechada na sexta-feira 13/8. Sem nota específica: última loja em Niterói em 24/8; queda do 1º para o 3º lugar em 1981; reforma, uniformes e televisão; estoques de 1989 e dependência da financeira; quarenta diretores; 4.500 funcionários em 1994; dívida acima de R$ 1 bilhão; compra por Mansur em 1997, nove meses depois do Mappin; falência em julho de 1999; atrasos com fornecedores e ameaças de despejo; André de Botton, \"rei do varejo\".\n- Diário do Rio, 2020: 1912, rua da Assembleia; La Saigne em 1916; empresa autônoma em 1924; nome de 1939 sugerido por Isaura em concurso interno; primeira loja de departamentos em 1952, na rua do Passeio; 180 pontos de venda e 28 mil funcionários nos anos 1980; a piada do caixão.\n- Além da Poupança, 2014: capa da Exame como empresa do ano em 1986; aposta na hiperinflação em 1989, desfeita pelo Plano Real; concordata pedida em 1995. Curioso Mercado, 2026: concordata em agosto de 1995.\n- Terra: ir à Mesbla era passeio de família; estoques, Plano Real, concorrência estrangeira e dívida acima de R$ 1 bilhão.\n- Diário do Rio, 2021: relógio com defeito, consertado e aceso de novo. Diário do Rio, 30/4/2025: 191 unidades vendidas em 24 horas. Tempo Real RJ, 13/10/2026: obra parada desde abril, construtora nova, sem data de entrega.\nDIVERGÊNCIA: a Wikipédia e o Terra datam a concordata de 1997; duas outras fontes dizem 1995. Nenhuma é documento da época, por isso a narração não diz o ano.\n- Diário do Rio, 30/4/2025, e Tempo Real RJ: residencial de 191 apartamentos.\n- Panair: suspensão em 10/2/1965 e falência em 15/2/1965, como no nosso vídeo de 5/1.\nNÃO CONFERIDO em documento da época: a capa da Exame de 1986, os estoques de 1989 e os números de funcionários.\nCUIDADO: Ricardo Mansur é pessoa viva. O texto não fala de prisão, fuga nem condenação, porque nada disso responde à pergunta.\nCONFERIR ANTES DE GRAVAR: situação da obra do prédio."
 }
