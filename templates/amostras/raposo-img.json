@@ -2,124 +2,40 @@
  "falas": [],
  "imagens": [
   {
-   "nome": "r09-a",
+   "nome": "r09-c",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Bird's-eye view of a wide savanna where one long marching column of tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters splits into two columns that walk apart in opposite directions, leaving a fork of footprints on the ground",
-   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame."
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
   },
   {
-   "nome": "r09-b",
+   "nome": "r14-c",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Bird's-eye view of a wide savanna where one long marching column of tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters splits into two columns that walk apart in opposite directions, leaving a fork of footprints on the ground",
-   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame."
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
   },
   {
-   "nome": "r11-a",
+   "nome": "r09-d",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Morning after an attack in a Jesuit mission village: empty dirt square, a tall wooden cross broken and fallen on the ground, a black priest's hat lying beside it, thin smoke rising from thatched houses, the plain adobe church with its door open, nobody in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
   },
   {
-   "nome": "r11-b",
+   "nome": "r14-d",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Morning after an attack in a Jesuit mission village: empty dirt square, a tall wooden cross broken and fallen on the ground, a black priest's hat lying beside it, thin smoke rising from thatched houses, the plain adobe church with its door open, nobody in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
   },
   {
-   "nome": "r14-a",
+   "nome": "r09-e",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Three exhausted Portuguese colonial frontiersmen of the 1640s in worn padded cotton jackets, wide-brimmed felt hats and bare feet resting on an endless dry cracked plain of the South American Chaco, one of them turns an empty water gourd upside down and nothing comes out, abandoned bundles and a musket on the ground, tall columnar cactus and bare leafless quebracho trees, a few vultures circling in a clean pale sky with no clouds",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry: fine cross-hatched lines, sepia ink on aged cream paper with light foxing, full bleed. No text, no letters, no frame.",
+   "prompt": "High bird's-eye view of a wild South American plain with clumps of tall slender palm trees and patches of low forest: a long column of tiny marching men with muskets and bundles arrives from the bottom, and at a fork it divides into two separate columns, one going away to the upper left and the other to the upper right"
   },
   {
-   "nome": "r14-b",
+   "nome": "r14-e",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Three exhausted Portuguese colonial frontiersmen of the 1640s in worn padded cotton jackets, wide-brimmed felt hats and bare feet resting on an endless dry cracked plain of the South American Chaco, one of them turns an empty water gourd upside down and nothing comes out, abandoned bundles and a musket on the ground, tall columnar cactus and bare leafless quebracho trees, a few vultures circling in a clean pale sky with no clouds",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r17-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "A poor camp of small palm-leaf shelters at the foot of the first green ridges of the Andes, distant snowy peaks beyond, tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters around small fires, mist in the valley",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r17-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "A poor camp of small palm-leaf shelters at the foot of the first green ridges of the Andes, distant snowy peaks beyond, tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters around small fires, mist in the valley",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r19-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "A handful of tired men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters around a small campfire on top of a bare hill at dusk, seen from behind, looking at an immense dark forest that reaches the horizon with several pale rivers winding in different directions",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r19-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "A handful of tired men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters around a small campfire on top of a bare hill at dusk, seen from behind, looking at an immense dark forest that reaches the horizon with several pale rivers winding in different directions",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r20-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "On a riverbank in the forest, tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters carve long dugout canoes out of enormous felled tree trunks with axes and adzes, wood chips on the ground, two finished canoes at the water's edge, smoke from a fire used to open the wood",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r20-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "On a riverbank in the forest, tiny men of the 1640s in worn padded cotton armour, wide-brimmed felt hats and bare feet, carrying long muskets, together with Indigenous archers and porters carve long dugout canoes out of enormous felled tree trunks with axes and adzes, wood chips on the ground, two finished canoes at the water's edge, smoke from a fire used to open the wood",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r21-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Bird's-eye view of an unknown brown river that divides into three arms through endless rainforest, two tiny dugout canoes stopped at the exact point where the waters part, no sea in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r21-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Bird's-eye view of an unknown brown river that divides into three arms through endless rainforest, two tiny dugout canoes stopped at the exact point where the waters part, no sea in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r27-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Night on an immense calm river between dark walls of rainforest, three tiny dugout canoes with rowing men drifting in line, full moon and its long reflection on the water",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r27-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Night on an immense calm river between dark walls of rainforest, three tiny dugout canoes with rowing men drifting in line, full moon and its long reflection on the water",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r36-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Trading voyage of the 1700s on an Amazon river: large cargo canoes with palm-leaf canopies loaded with barrels and bales, tiny barefoot rowers, men on shore hauling one canoe with ropes past white rapids and black rocks",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r36-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Trading voyage of the 1700s on an Amazon river: large cargo canoes with palm-leaf canopies loaded with barrels and bales, tiny barefoot rowers, men on shore hauling one canoe with ropes past white rapids and black rocks",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r40-a",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "An empty dugout canoe pulled up on a sandy riverbank at sunrise, a leather pouch open on the sand in the foreground with rough green stones spilling out, wide river and forest behind, nobody in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
-  },
-  {
-   "nome": "r40-b",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "An empty dugout canoe pulled up on a sandy riverbank at sunrise, a leather pouch open on the sand in the foreground with rough green stones spilling out, wide river and forest behind, nobody in sight",
-   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame."
+   "estilo": "Oil painting made in the 1600s by a Dutch artist traveling in colonial South America, in the manner of Frans Post: small human figures inside a vast, carefully observed landscape, thin glazes, fine craquelure, aged yellowed varnish, muted earthy greens and browns under a pale sky. No text, no signature, no frame.",
+   "prompt": "A long scattered line of exhausted Portuguese colonial soldiers of the 1640s seen from behind and far away, stumbling across an endless white cracked salt plain, wearing padded cotton armour, wide-brimmed hats and bare feet; in the foreground an empty overturned water gourd, a dropped long matchlock musket and an abandoned iron helmet on the cracked ground, a few columnar cactus, hard sun, pale sky with two vultures"
   }
  ]
 }
