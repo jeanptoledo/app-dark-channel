@@ -1,5 +1,5 @@
 {
-  "titulo": "Mauá: perdeu uma fortuna maior que a do Império e pagou a todos",
+  "titulo": "Mauá: ele quebrou, vendeu quase tudo e pagou a todos",
   "cenas": [
     {
       "narracao": "Rio de Janeiro, dezessete de maio de mil oitocentos e setenta e cinco. O banco do Visconde de Mauá suspende os pagamentos.",
@@ -8,7 +8,7 @@
       "capitulo": ""
     },
     {
-      "narracao": "Oito anos antes, os negócios de Irineu Evangelista de Sousa somavam cento e quinze mil contos de réis. O orçamento do Império inteiro era de noventa e sete mil.",
+      "narracao": "Oito anos antes, os negócios desse homem, Irineu Evangelista de Sousa, somavam cento e quinze mil contos de réis. O orçamento do Império inteiro era de noventa e sete mil.",
       "imagem": "balance scale with ledger books outweighing the imperial crown of Brazil",
       "ano": "1867",
       "capitulo": ""
@@ -20,7 +20,7 @@
       "capitulo": ""
     },
     {
-      "narracao": "O que faz um homem que perde uma fortuna maior que a de um governo?",
+      "narracao": "O que faz um homem que perde negócios maiores que o orçamento do país?",
       "imagem": "elderly bearded 19th century gentleman seen from behind at a window",
       "ano": "",
       "capitulo": ""
@@ -74,13 +74,13 @@
       "capitulo": "Ferro e Fogo"
     },
     {
-      "narracao": "Um deles tem uma história que mancha essa lista. O Serpente, de mil oitocentos e quarenta e nove, foi encomendado por um traficante de escravizados.",
+      "narracao": "Um deles tem uma história que mancha essa lista. O Serpente, de mil oitocentos e quarenta e nove, era um navio negreiro. Fez uma viagem de tráfico à África. Depois, foi vendido à Marinha.",
       "imagem": "dark ship silhouette on a grey sea, somber mood, no people",
       "ano": "1849",
       "capitulo": "Ferro e Fogo"
     },
     {
-      "narracao": "Mauá é lembrado como opositor da escravidão. Os registros guardam as duas coisas.",
+      "narracao": "Mauá é lembrado como opositor da escravidão. Mas esse navio também faz parte da história dele.",
       "imagem": "two old documents side by side, one half in shadow",
       "ano": "",
       "capitulo": "Ferro e Fogo"
@@ -92,7 +92,7 @@
       "capitulo": "Ferro e Fogo"
     },
     {
-      "narracao": "Um mês depois, veio o dia mais feliz. Diante do imperador, um trem saiu do porto de Mauá. Era a primeira ferrovia do Brasil.",
+      "narracao": "Um mês depois, veio outra estreia. Diante do imperador, um trem saiu do porto de Mauá. Era a primeira ferrovia do Brasil.",
       "imagem": "1854 opening of a small steam railway, imperial party, flags",
       "ano": "1854",
       "capitulo": "Ferro e Fogo"
@@ -104,7 +104,7 @@
       "capitulo": "Ferro e Fogo"
     },
     {
-      "narracao": "Depois vieram bancos no Brasil, no Uruguai e na Argentina. Em mil oitocentos e sessenta, ele controlava dezessete empresas, em seis países.",
+      "narracao": "Depois vieram bancos no Rio, em Montevidéu e em Buenos Aires. Em mil oitocentos e sessenta, ele controlava dezessete empresas, em seis países.",
       "imagem": "19th century map with banks lighting up in Rio, Montevideo, Buenos Aires, London",
       "ano": "1860",
       "capitulo": "Maior que o Orçamento"
@@ -116,37 +116,31 @@
       "capitulo": "Maior que o Orçamento"
     },
     {
-      "narracao": "Mas o império dele já rachava. Um incêndio tinha destruído quase todo o estaleiro. Ele ergueu tudo de novo.",
+      "narracao": "Mas já havia rachaduras. Em mil oitocentos e cinquenta e sete, um incêndio destruiu quase todas as oficinas do estaleiro. Ele reconstruiu.",
       "imagem": "shipyard on fire at night reflected in the bay",
       "ano": "1857",
       "capitulo": "Maior que o Orçamento"
     },
     {
-      "narracao": "Uma lei deixou os navios estrangeiros entrarem sem imposto. O estaleiro perdeu as encomendas.",
+      "narracao": "Em mil oitocentos e sessenta, uma lei liberou do imposto os navios feitos no exterior. Ficou difícil competir.",
       "imagem": "foreign steamships entering the harbor past an idle shipyard",
       "ano": "1860",
       "capitulo": "Maior que o Orçamento"
     },
     {
-      "narracao": "Em mil oitocentos e sessenta e quatro, uma crise derrubou bancos no Rio. Para ter dinheiro em caixa, Mauá foi vendendo negócios aos estrangeiros.",
+      "narracao": "Em mil oitocentos e sessenta e quatro, uma crise derrubou bancos no Rio. Para ter dinheiro em caixa, Mauá foi vendendo negócios. Ganhava tempo. Mas até quando?",
       "imagem": "crowd rushing to a bank door, 1864 Rio",
       "ano": "1864",
       "capitulo": "Maior que o Orçamento"
     },
     {
-      "narracao": "Até que, em mil oitocentos e setenta e cinco, a corrida chegou ao banco dele, no Uruguai. Faltou dinheiro no caixa. Ele pediu socorro, e a ajuda foi negada.",
+      "narracao": "Até que, em mil oitocentos e setenta e cinco, a corrida chegou ao banco dele, no Uruguai. Faltou dinheiro no caixa. Ele pediu um empréstimo ao Banco do Brasil. O pedido foi negado.",
       "imagem": "run on a bank in 1870s Montevideo, clerk before an empty safe",
       "ano": "1875",
       "capitulo": "Três Anos para Pagar"
     },
     {
-      "narracao": "A Justiça deu três anos. Era vender, cobrar e pagar.",
-      "imagem": "calendar pages and stacks of receipts on a desk",
-      "ano": "1875",
-      "capitulo": "Três Anos para Pagar"
-    },
-    {
-      "narracao": "Ele pagou a maior parte. Mas o prazo acabou, e ainda faltava. Pediu mais tempo. Não conseguiu.",
+      "narracao": "Vieram os três anos de prazo. Ele vendeu, cobrou e pagou a maior parte. Mas ainda faltava. Pediu mais tempo. Não conseguiu.",
       "imagem": "last grains falling in an hourglass beside a stack of unpaid notes",
       "ano": "1878",
       "capitulo": "Três Anos para Pagar"
@@ -158,7 +152,7 @@
       "capitulo": "Três Anos para Pagar"
     },
     {
-      "narracao": "Ele respondeu com um livro, dirigido a quem ele devia. Escreveu que aquilo não era um desabafo. Era um gemido.",
+      "narracao": "Aos credores, respondeu com um livro. Aquilo, escreveu, não era um desabafo. Era um gemido.",
       "imagem": "hand writing with a quill by candlelight, thick manuscript",
       "ano": "1878",
       "capitulo": "Tudo à Venda"
@@ -176,13 +170,13 @@
       "capitulo": "Tudo à Venda"
     },
     {
-      "narracao": "Um estudo publicado pela Universidade de São Paulo diz que a lei nem o obrigava a pagar tudo com o próprio patrimônio. Ele pagou.",
+      "narracao": "E há um detalhe, segundo um artigo da Revista USP. A lei não o obrigava a usar o próprio patrimônio. Ele usou.",
       "imagem": "old law book closed beside coins being counted out",
       "ano": "",
       "capitulo": "Tudo à Venda"
     },
     {
-      "narracao": "Foram seis anos assim. Até que não sobrou nenhuma dívida.",
+      "narracao": "A última dívida foi paga seis anos depois da falência.",
       "imagem": "long list of names in a ledger, the last one being crossed out",
       "ano": "1884",
       "capitulo": "Tudo à Venda"
@@ -194,8 +188,8 @@
       "capitulo": "Tudo à Venda"
     },
     {
-      "narracao": "Essa é a resposta. Ele perdeu a fortuna, vendeu o que tinha e pagou a todos.",
-      "imagem": "empty desk with a closed ledger, morning light",
+      "narracao": "Essa é a resposta. Ele não salvou o império que construiu. Vendeu o que tinha e pagou a todos.",
+      "imagem": "dignified portrait of an elderly 19th century businessman with white beard",
       "ano": "",
       "capitulo": "Tudo à Venda"
     },
@@ -212,7 +206,7 @@
       "capitulo": "O Último Trem"
     },
     {
-      "narracao": "O corpo precisava descer a serra até o Rio. E foi de trem.",
+      "narracao": "Conta-se que o corpo dele foi levado para o Rio de trem.",
       "imagem": "steam train in fog descending a mountain railway",
       "ano": "1889",
       "capitulo": "O Último Trem"
@@ -224,7 +218,7 @@
       "capitulo": "O Último Trem"
     },
     {
-      "narracao": "Naquele livro aos credores, ele deixou uma frase: o infortúnio não é um crime. Morreu sem a fortuna. E sem as dívidas.",
+      "narracao": "Naquele livro aos credores, ele deixou uma frase: o infortúnio não é um crime. Mauá perdeu os bancos, os navios e as ferrovias. Mas morreu sem dever a ninguém.",
       "imagem": "quill resting on a handwritten page, candle going out",
       "ano": "",
       "capitulo": "O Último Trem"
@@ -270,5 +264,5 @@
       "url": "https://aenfer.com.br/visconde-de-maua/"
     }
   ],
-  "material": "APURAÇÃO PRÓPRIA (28/12/2026). Pergunta na cena 4, resposta na cena 33, final uau nas cenas 36 a 38.\n- Exposição aos credores (texto de Mauá, com notas): pagamentos suspensos em 17/5/1875; moratória de três anos em 21/6/1875; falência em 25/6/1878; \"não é um desabafo, é um gemido que esta exposição encerra\"; \"persisto em acreditar que o infortúnio não é um crime\".\n- Cadernos EBAPE.BR: 115 mil contos de ativos por volta de 1867, contra 97 mil do orçamento do Império; dois terços da dívida pagos na moratória; renegociação do resto não atendida.\n- Associação Comercial do RJ: 61 mil de 98 mil contos pagos no prazo; todos os bens leiloados, inclusive roupas e objetos domésticos; amigos compraram peças e devolveram; dívidas quitadas com a liquidação; reabilitação em 1884, quando chorou, com a esposa May ao lado.\n- Revista USP: pagou todas as dívidas; usou patrimônio próprio, embora a lei não o obrigasse; os sócios receberam de volta.\n- SciELO, 2005: licença de comerciante cassada na falência; \"havia pago todos os credores\"; recuperou o título.\n- Grabois: corrida aos bancos no Uruguai em 1875; pedido de empréstimo negado pelo Banco do Brasil; casa e objetos pessoais vendidos; último débito pago seis anos depois da falência.\n- AENFER: carta de reabilitação após quitar as dívidas; corretor, sobretudo de café, em Petrópolis; morte em 21/10/1889.\n- Wikipédia, que cita Mirador, Barsa e Caldeira: infância, Carruthers (fica com a empresa em 1839), Inglaterra em 1840, estaleiro em 1846, 72 navios em cerca de onze anos, incêndio de 1857 e reconstrução, isenção para navios estrangeiros em 1860, crise de 1864, ferrovia de 30/4/1854, corpo levado ao Rio pela ferrovia que ele construiu.\n- Roteiro anterior do canal, com base na Wikipédia: jornada das 7h às 22h, mais de mil operários, o navio Serpente (1849, encomenda de Manuel Pinto da Fonseca), lampiões em março de 1854, dezessete empresas em seis países em 1860, New York Times em 1871.\n- Panair: suspensão em 10/2/1965 e falência em 15/2/1965, como no nosso vídeo de 5/1.\nDIVERGÊNCIAS: parte paga na moratória (cerca de 60%, dois terços ou 75%): o texto diz \"a maior parte\". Reabilitação em 30/1 ou 26/11 de 1884: o texto diz só o ano. Morte do pai em 1818 ou 1819, com versões diferentes: o texto não diz o ano nem a causa. Situação ao morrer: a Revista USP diz que morreu rico; o eduCAPES, que ficou modesto; a AENFER, estável. O texto diz só que perdeu a fortuna empresarial e pagou as dívidas.\nNÃO CONFERIDO em documento da época: a viagem do corpo de trem (só a Wikipédia e o eduCAPES citam trem, com sentidos diferentes)."
+  "material": "APURAÇÃO PRÓPRIA (28/12/2026). Pergunta na cena 4, resposta na cena 32, final uau nas cenas 35 a 37. Comitê em 28/12: 7,6; esta versão já inclui as críticas aceitas.\n- Exposição aos credores (texto de Mauá, com notas): pagamentos suspensos em 17/5/1875; moratória de três anos em 21/6/1875; falência em 25/6/1878; \"não é um desabafo, é um gemido que esta exposição encerra\"; \"persisto em acreditar que o infortúnio não é um crime\".\n- Cadernos EBAPE.BR: 115 mil contos de ativos por volta de 1867, contra 97 mil do orçamento do Império; dois terços da dívida pagos na moratória; renegociação do resto não atendida.\n- Associação Comercial do RJ: 61 mil de 98 mil contos pagos no prazo; pediu mais prazo e não conseguiu; todos os bens leiloados, inclusive roupas e objetos domésticos; amigos compraram peças e devolveram; dívidas quitadas com a liquidação; reabilitação em 1884, quando chorou, com a esposa May ao lado.\n- Revista USP: pagou todas as dívidas; usou patrimônio próprio, embora a lei não o obrigasse; os sócios receberam de volta.\n- SciELO, 2005: licença de comerciante cassada na falência; \"havia pago todos os credores\"; recuperou o título.\n- Grabois: corrida aos bancos no Uruguai em 1875; pedido de empréstimo negado pelo Banco do Brasil; casa e objetos pessoais vendidos; último débito pago seis anos depois da falência.\n- AENFER: carta de reabilitação após quitar as dívidas; corretor, sobretudo de café, em Petrópolis; morte em 21/10/1889.\n- Wikipédia, que cita Mirador, Barsa e Caldeira: infância, Carruthers (fica com a empresa em 1839), Inglaterra em 1840, estaleiro em 1846, 72 navios em cerca de onze anos, incêndio de 1857 e reconstrução, isenção para navios estrangeiros em 1860, apontada como causa da ruína do estaleiro, crise de 1864, ferrovia de 30/4/1854, corpo levado ao Rio pela ferrovia que ele construiu.\n- Roteiro anterior do canal, com base na Wikipédia: jornada das 7h às 22h, mais de mil operários, o navio Serpente (1849, encomenda de Manuel Pinto da Fonseca), lampiões em março de 1854, dezessete empresas em seis países em 1860, New York Times em 1871.\n- Panair: suspensão em 10/2/1965 e falência em 15/2/1965, como no nosso vídeo de 5/1.\nDIVERGÊNCIAS: parte paga na moratória (cerca de 60%, dois terços ou 75%): o texto diz \"a maior parte\". Reabilitação em 30/1 ou 26/11 de 1884: o texto diz só o ano. Morte do pai em 1818 ou 1819, com versões diferentes: o texto não diz o ano nem a causa. Situação ao morrer: a Revista USP diz que morreu rico; o eduCAPES, que ficou modesto; a AENFER, estável. O texto diz só que perdeu a fortuna empresarial e pagou as dívidas.\nNÃO CONFERIDO em documento da época: a viagem do corpo de trem (só a Wikipédia e o eduCAPES citam trem, com sentidos diferentes)."
 }
