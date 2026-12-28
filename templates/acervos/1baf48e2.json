@@ -1,0 +1,54 @@
+{
+ "imagens": [
+  {
+   "nome": "sobral-ia-07",
+   "url": "arquivo:templates/acervos/img/sobral-ia-07.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 7
+    }
+   ]
+  },
+  {
+   "nome": "sobral-ia-14",
+   "url": "arquivo:templates/acervos/img/sobral-ia-14.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 14
+    }
+   ]
+  },
+  {
+   "nome": "sobral-ia-15",
+   "url": "arquivo:templates/acervos/img/sobral-ia-15.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 15
+    }
+   ]
+  },
+  {
+   "nome": "sobral-ia-17",
+   "url": "arquivo:templates/acervos/img/sobral-ia-17.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 17
+    }
+   ]
+  },
+  {
+   "nome": "sobral-ia-39",
+   "url": "arquivo:templates/acervos/img/sobral-ia-39.jpg",
+   "credito": "",
+   "usos": [
+    {
+     "cena": 39
+    }
+   ]
+  }
+ ]
+}
