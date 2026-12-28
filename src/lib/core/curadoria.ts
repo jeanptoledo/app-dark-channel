@@ -26,10 +26,18 @@ export async function lerCuradoria(videoId: string): Promise<Curadoria | undefin
 
 const UA = { "user-agent": "DarkStudioBot/1.0 (https://github.com/jeanptoledo/app-dark-channel) node-fetch" };
 
+/** "openverse:fonte:id" (como fica em .acervo) → endereço da imagem. */
+async function enderecoOpenverse(origem: string) {
+  const r = await fetch(`https://api.openverse.org/v1/images/${origem.split(":").pop()}/`, { headers: UA, signal: AbortSignal.timeout(60_000) });
+  const { url } = r.ok ? ((await r.json()) as { url?: string }) : {};
+  if (!url) throw new Error(`openverse ${r.status}`);
+  return url;
+}
+
 async function baixar(url: string, destino: string) {
   if (await fs.stat(destino).then((s) => s.size > 0, () => false)) return;
   if (url.startsWith("arquivo:")) return void (await fs.copyFile(url.slice(8), destino));
-  const u = url.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(url.slice(8))}?width=2560` : url;
+  const u = url.startsWith("openverse:") ? await enderecoOpenverse(url) : url.startsWith("commons:") ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(url.slice(8))}?width=2560` : url;
   for (let n = 0; n < 4; n++) {
     const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(60_000) }).catch(() => null);
     if (r?.ok) return void (await fs.writeFile(destino, Buffer.from(await r.arrayBuffer())));
@@ -41,7 +49,7 @@ async function baixar(url: string, destino: string) {
 
 /**
  * De onde veio a imagem de cada cena de um vídeo já aprovado (templates/originais/<8 primeiros do id>.json), para remontar igual
- * quando a pasta de trabalho se perde: "commons:Arquivo.jpg", "arquivo:caminho", ou "coberta" (a cena é um desenho e a imagem não aparece).
+ * quando a pasta de trabalho se perde: "commons:Arquivo.jpg", "openverse:fonte:id", "arquivo:caminho", ou "coberta" (a cena é um desenho e a imagem não aparece).
  */
 const OriginaisSchema = z.object({ cenas: z.record(z.string(), z.string()) });
 export type Originais = z.infer<typeof OriginaisSchema>;
@@ -65,8 +73,8 @@ export async function aplicarOriginais(o: Originais, pasta: string, cenas: numbe
     await baixar(origem, `${f}.orig`);
     await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", `${f}.orig`, "-frames:v", "1", "-vf", "format=yuvj420p", "-q:v", "2", f]);
     await fs.rm(`${f}.orig`, { force: true });
-    if (origem.startsWith("commons:")) {
-      await fs.writeFile(`${f}.acervo`, `File:${origem.slice(8)}`);
+    if (/^(commons|openverse):/.test(origem)) {
+      await fs.writeFile(`${f}.acervo`, origem.replace(/^commons:/, "File:"));
       await fs.writeFile(`${f}.juiz`, "aprovada");
     } else await fs.writeFile(`${f}.recriacao`, "original");
     trazidas++;
