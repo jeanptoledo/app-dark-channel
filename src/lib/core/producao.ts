@@ -224,8 +224,9 @@ export async function produzirVideo(
 
   const { desenhos } = opcoes;
   if (desenhos) await aplicarFalas(desenhos, pasta);
-  // Quadros de uma montagem anterior: os desenhos podem ter mudado de cena.
-  for (const f of await fs.readdir(pasta)) if (f.endsWith(".quadro.jpg")) await fs.rm(path.join(pasta, f), { force: true });
+  // Quadros de uma montagem anterior, em cenas que não têm mais desenho.
+  const desenhada = new Set([...Array.from({ length: desenhos?.abertura?.cenas ?? 0 }, (_, i) => i), ...Object.entries(desenhos?.cenas ?? {}).flatMap(([c, d]) => Array.from({ length: d.cenas }, (_, j) => Number(c) - 1 + j))]);
+  for (const f of await fs.readdir(pasta)) if (f.endsWith(".quadro.jpg") && !desenhada.has(Number(f.slice(5, 8)))) await fs.rm(path.join(pasta, f), { force: true });
   const passoVoz = faixa(25, 55, "Narração");
   const gravadasAgora: number[] = [];
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
@@ -370,7 +371,8 @@ export async function produzirVideo(
       for (let j = i + 1; j < i + k; j++) cobertas.add(j);
     });
   }
-  const animacoes = new Map<number, { arquivo: string; segundos: number }>();
+  /** `marca`: conteúdo do vídeo da animação (entra na assinatura da cena). `desenhar`: refaz o vídeo, se a limpeza da pasta o tirou. */
+  const animacoes = new Map<number, { arquivo: string; segundos: number; marca: string; desenhar: () => Promise<void> }>();
   // As principais (mais longas) o Opus desenha sob medida. O HTML fica guardado no vídeo (metadados), para que uma
   // remontagem use exatamente a mesma animação aprovada, sem pedir outra.
   // Só vale a guardada se a animação planejada na cena for a mesma (roteiro reescrito = animações novas).
@@ -415,7 +417,7 @@ export async function produzirVideo(
       const assinatura = JSON.stringify({ a: roteiro.cenas[i].animacao, segundos: segundos.toFixed(3), direcao, html: doRepositorio.has(i) ? resumo(propria!.html) : (propria?.html.length ?? 0) });
       try {
         if (!propria && roteiro.cenas[i].animacao?.tipo === "ilustracao") throw new Error("sem o desenho do Opus: fica a imagem da cena");
-        if (!(await existe(f)) || (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) !== assinatura) {
+        const desenhar = async () => {
           let html: string | undefined;
           if (propria) {
             html = propria.html;
@@ -430,10 +432,19 @@ export async function produzirVideo(
             sobMedida.delete(i);
             await renderizarAnimacao(roteiro.cenas[i].animacao!, segundos, f, largura, altura, direcao);
           }
+        };
+        const mesma = (await fs.readFile(`${f}.json`, "utf8").catch(() => "")) === assinatura;
+        // O vídeo da animação pesa muito: a limpeza da pasta pode tirá-lo e deixar só a marca. A cena montada continua valendo.
+        let marca = mesma ? await fs.readFile(`${f}.marca`, "utf8").catch(() => "") : "";
+        if (!mesma || !(await existe(f) || marca)) {
+          await fs.rm(`${f}.marca`, { force: true });
+          await desenhar();
           await fs.writeFile(`${f}.json`, assinatura);
+          marca = "";
         }
-        animacoes.set(i, { arquivo: f, segundos });
-        if (doRepositorio.has(i)) await quadrosDoDesenho(f, duracoes.slice(i, i + k), i, pasta);
+        if (!marca) await fs.writeFile(`${f}.marca`, (marca = resumo(await fs.readFile(f))));
+        animacoes.set(i, { arquivo: f, segundos, marca, desenhar });
+        if (doRepositorio.has(i) && (await existe(f))) await quadrosDoDesenho(f, duracoes.slice(i, i + k), i, pasta);
         for (let j = i; j < i + k; j++) animados.delete(j);
       } catch (e) {
         console.warn(`animação da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);
@@ -496,10 +507,10 @@ export async function produzirVideo(
     }
     const tem = (x: string) => fs.stat(x).then(() => true, () => false);
     const parada = await tem(`${img}.parada`);
-    const origem = animacao?.arquivo ?? animado ?? img;
+    const origem = animado ?? img;
     const chave = resumo(
       JSON.stringify({
-        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), ...((await tem(`${img}.recriacao`)) && !(await tem(`${img}.acervo`)) ? { recriacao: true } : {}), segundos: segundos.toFixed(4),
+        v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: animacao?.marca ?? resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), ...((await tem(`${img}.recriacao`)) && !(await tem(`${img}.acervo`)) ? { recriacao: true } : {}), segundos: segundos.toFixed(4),
         largura, altura, i: i % 4, movimento: parada ? "nenhum" : t.visual.movimento, letreiro: letreiros.get(i), linha: linhas.get(i), ficha: fichas.get(i), acabamento, legenda: textoLegenda,
         ...(final ? { final } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
       }),
@@ -507,6 +518,7 @@ export async function produzirVideo(
     chaves[i] = chave;
     if (!(await existe(f)) || (await fs.readFile(`${f}.chave`, "utf8").catch(() => "")) !== chave) {
       await fs.rm(`${f}.chave`, { force: true });
+      if (animacao && !(await existe(animacao.arquivo))) await animacao.desenhar();
       if (animacao) await clipeDeVideo(animacao.arquivo, segundos, f, largura, altura, letreiros.get(i), undefined, undefined, undefined, legenda, final);
       else if (animado) await clipeDeVideo(animado, segundos, f, largura, altura, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);
       else await clipeDaCena(img, segundos, f, largura, altura, i, parada ? "nenhum" : t.visual.movimento, letreiros.get(i), linhas.get(i), acabamento, fichas.get(i), legenda, final);

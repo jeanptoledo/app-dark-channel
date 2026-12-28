@@ -6,8 +6,11 @@
  */
 import { caberDescricao } from "../src/lib/core/descricao";
 import { corrigirRoteiro, revisarOrtografia, textosDoRoteiro } from "../src/lib/core/ortografia";
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { promisify } from "node:util";
 import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
@@ -29,6 +32,7 @@ import * as yt from "../src/lib/integracoes/youtube";
 import { criarProvedores } from "../src/lib/provedores";
 import { llmAnthropic } from "../src/lib/provedores/llm";
 
+const executarArquivo = promisify(execFile);
 const db = supabaseServico();
 const UMA_VEZ = process.argv.includes("--uma-vez");
 // Nenhuma chamada externa pode ficar pendurada para sempre (uma API que não responde travava a rodada inteira):
@@ -315,6 +319,11 @@ async function tarefaProducao(t: Tarefa) {
   const refazerImagens = soAnimacoes && (antigos.refazer_imagens === true || !(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length)));
   if (refazerImagens) console.log("  imagens refeitas com a pesquisa de acervos (título, capas e Shorts ficam)");
   const provs = criarProvedores(tp, v.voz, v.clipes);
+  const cofre = `${canal.id}/${v.id}-voz.tar.gz`;
+  if (antigos.do_zero !== true) {
+    const voltaram = await recuperarVoz(cofre, pasta, v.roteiro as Roteiro, v.voz).catch((e) => (console.warn("  cópia da narração:", e instanceof Error ? e.message.slice(0, 200) : e), 0));
+    if (voltaram) console.log(`  narração recuperada da cópia: ${voltaram} cenas`);
+  }
   const curadoria = await lerCuradoria(v.id);
   // Cenas com o texto corrigido (scripts/corrigir-cenas.ts): só o áudio delas é gravado de novo.
   const cenas = (v.roteiro as Roteiro).cenas;
@@ -490,6 +499,7 @@ async function tarefaProducao(t: Tarefa) {
   } catch (e) {
     console.warn("playlist:", e instanceof Error ? e.message.slice(0, 150) : e);
   }
+  if (!v.youtube_video_id) await guardarVoz(cofre, pasta, v.roteiro as Roteiro, v.voz).catch((e) => console.warn("  cópia da narração:", e instanceof Error ? e.message.slice(0, 200) : e));
   // Guarda imagens, narração, cenas montadas (uma correção refaz só as que mudarem) e o final.mp4, que sobe ao YouTube depois do OK.
   await limparPesados(pasta, "sobras");
 
@@ -537,9 +547,10 @@ async function temNarracao(pasta: string, cenas: number) {
 /**
  * Apaga o que é pesado e se refaz (montagem); fica o que custa dinheiro (imagens, narração, clipes de IA).
  * "sobras": só os arquivos de passagem. "final": também o final.mp4, se as cenas montadas estão guardadas (juntá-las leva
- * menos de 1 minuto). "tudo": também as cenas montadas.
+ * menos de 1 minuto). "animacoes": os vídeos das animações, que são o que mais pesa (8 dos 9,7 GB em 28/12); fica a marca de
+ * cada um, e as cenas montadas continuam valendo. "tudo": também as cenas montadas.
  */
-async function limparPesados(pasta: string, nivel: "sobras" | "final" | "tudo") {
+async function limparPesados(pasta: string, nivel: "sobras" | "final" | "animacoes" | "tudo") {
   const nomes = await fs.readdir(pasta).catch(() => [] as string[]);
   const temCenas = nomes.some((n) => /^clipe-\d+\.mp4\.chave$/.test(n));
   for (const n of nomes) {
@@ -548,6 +559,56 @@ async function limparPesados(pasta: string, nivel: "sobras" | "final" | "tudo") 
       (/^final\.mp4/.test(n) && (nivel === "tudo" || (nivel === "final" && temCenas))) ||
       (/^clipe-\d+\./.test(n) && nivel === "tudo");
     if (sai) await fs.rm(path.join(pasta, n), { force: true });
+  }
+  if (nivel !== "animacoes" && nivel !== "tudo") return;
+  for (const n of nomes.filter((x) => /^animacao-\d+\.mp4$/.test(x))) {
+    const f = path.join(pasta, n);
+    if (!nomes.includes(`${n}.marca`)) await fs.writeFile(`${f}.marca`, createHash("sha1").update(await fs.readFile(f)).digest("hex"));
+    await fs.rm(f, { force: true });
+  }
+  // Os Shorts prontos estão no bucket "previas", e o envio baixa de lá.
+  for (const n of await fs.readdir(path.join(pasta, "shorts")).catch(() => [] as string[])) if (/^short-.*\.mp4$/.test(n)) await fs.rm(path.join(pasta, "shorts", n), { force: true });
+}
+
+const nomeDaFala = (i: number) => `cena-${String(i).padStart(3, "0")}.mp3`;
+const textosDaVoz = (r: Roteiro, voz: string | null) => r.cenas.map((c) => createHash("sha1").update(`${voz ?? ""}|${c.narracao}`).digest("hex"));
+
+/** Cópia da narração (o que custa voz) fora da pasta de trabalho: em 24/12 o cache se perdeu e tudo foi gravado de novo. */
+async function guardarVoz(cofre: string, pasta: string, r: Roteiro, voz: string | null) {
+  if (!(await temNarracao(pasta, r.cenas.length))) return;
+  await fs.writeFile(path.join(pasta, "voz.json"), JSON.stringify(textosDaVoz(r, voz)));
+  const nomes = new Set(await fs.readdir(pasta));
+  const arquivos = r.cenas.flatMap((_, i) => [nomeDaFala(i), `${nomeDaFala(i)}.tempos.json`]).filter((n) => nomes.has(n));
+  const tar = path.join(pasta, "voz.tar.gz");
+  await executarArquivo("tar", ["-czf", tar, "-C", pasta, "voz.json", ...arquivos]);
+  const { error } = await db.storage.from("previas").upload(cofre, await fs.readFile(tar), { contentType: "application/gzip", upsert: true });
+  await fs.rm(tar, { force: true });
+  if (error) throw new Error(error.message);
+}
+
+/** Traz da cópia só as falas que faltam na pasta e cujo texto (e voz) é o mesmo. Devolve quantas voltaram. */
+async function recuperarVoz(cofre: string, pasta: string, r: Roteiro, voz: string | null) {
+  await fs.mkdir(pasta, { recursive: true });
+  const nomes = new Set(await fs.readdir(pasta));
+  const faltam = r.cenas.map((_, i) => i).filter((i) => !nomes.has(nomeDaFala(i)));
+  if (!faltam.length) return 0;
+  const { data } = await db.storage.from("previas").download(cofre);
+  if (!data) return 0;
+  const tmp = await fs.mkdtemp(path.join(pasta, "voz-"));
+  try {
+    await fs.writeFile(path.join(tmp, "voz.tar.gz"), Buffer.from(await data.arrayBuffer()));
+    await executarArquivo("tar", ["-xzf", path.join(tmp, "voz.tar.gz"), "-C", tmp]);
+    const guardados = JSON.parse(await fs.readFile(path.join(tmp, "voz.json"), "utf8")) as string[];
+    const certos = textosDaVoz(r, voz);
+    let n = 0;
+    for (const i of faltam) {
+      if (guardados[i] !== certos[i]) continue;
+      for (const f of [`${nomeDaFala(i)}.tempos.json`, nomeDaFala(i)]) await fs.copyFile(path.join(tmp, f), path.join(pasta, f)).catch(() => {});
+      n++;
+    }
+    return n;
+  } finally {
+    await fs.rm(tmp, { recursive: true, force: true });
   }
 }
 
@@ -690,7 +751,7 @@ async function tarefaPublicar(t: Tarefa) {
     v.youtube_video_id = await enviarAoYoutube(canal.id, canal.template, v.id, arquivo, v.metadados as Metadados, capa, custos, acesso);
     await registrarCustos(canal.id, v.id, custos);
     await limparPesados(pasta, "tudo");
-    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`]);
+    await db.storage.from("previas").remove([`${canal.id}/${v.id}.mp4`, `${canal.id}/${v.id}-antes.mp4`, `${canal.id}/${v.id}-voz.tar.gz`]);
     await db.from("videos").update({ progresso: null }).eq("id", v.id);
   }
 
@@ -924,7 +985,7 @@ async function limparTrabalhosAntigos() {
  * 24/12: narrações e imagens de todos os vídeos se perderam). O vídeo montado é o que pesa e se refaz igual com o que fica,
  * então só guardam o final.mp4 os vídeos que estreiam primeiro, até o limite.
  */
-const LIMITE_PASTA = 4 * 1024 ** 3;
+const LIMITE_PASTA = 5 * 1024 ** 3;
 async function tamanho(p: string): Promise<number> {
   const info = await fs.lstat(p).catch(() => null);
   if (!info?.isDirectory()) return info?.size ?? 0;
@@ -944,7 +1005,14 @@ async function caberNoCache() {
   const mexido = new Map(await Promise.all(ids.map(async (id) => [id, (await fs.stat(path.join(PASTA, id))).mtimeMs] as const)));
   const guardar = (id: string) => (aprovado.has(id) ? 2 : quando.get(id) !== Infinity && Date.now() - (mexido.get(id) ?? 0) < 3 * 3600_000 ? 1 : 0);
   ids.sort((a, b) => guardar(a) - guardar(b) || (quando.get(b) ?? Infinity) - (quando.get(a) ?? Infinity) || 0);
-  for (const nivel of ["final", "tudo"] as const) {
+  // O que já está no YouTube não será remontado: sai toda a montagem, mesmo com espaço de sobra.
+  const enviado = new Set((data ?? []).filter((v) => v.youtube_video_id).map((v) => v.id as string));
+  for (const id of ids.filter((x) => enviado.has(x))) {
+    const cheio = await tamanho(path.join(PASTA, id));
+    await limparPesados(path.join(PASTA, id), "tudo");
+    total -= cheio - (await tamanho(path.join(PASTA, id)));
+  }
+  for (const nivel of ["final", "animacoes", "tudo"] as const) {
     for (const id of ids) {
       if (total <= LIMITE_PASTA) break;
       const p = path.join(PASTA, id);
@@ -952,12 +1020,29 @@ async function caberNoCache() {
       await limparPesados(p, nivel);
       const saiu = cheio - (await tamanho(p));
       total -= saiu;
-      if (saiu) console.log(`  ${id.slice(0, 8)}: saiu ${(saiu / 1024 ** 3).toFixed(2)} GB (${nivel === "final" ? "vídeo final, cenas guardadas" : "montagem inteira"})`);
+      if (saiu) console.log(`  ${id.slice(0, 8)}: saiu ${(saiu / 1024 ** 3).toFixed(2)} GB (${{ final: "vídeo final, cenas guardadas", animacoes: "vídeos das animações", tudo: "montagem inteira" }[nivel]})`);
     }
   }
   const gb = (x: number) => (x / 1024 ** 3).toFixed(1);
   console.log(`Pasta de trabalho: ${gb(antes)} GB${total < antes ? `, reduzida para ${gb(total)} GB` : ""} (${ids.length} vídeos)`);
-  if (total > 8 * 1024 ** 3) await avisar(`Atenção: a pasta de trabalho está com ${gb(total)} GB, perto do limite de 10 GB do cache.`);
+  if (total > 8 * 1024 ** 3) await avisar(`Atenção: a pasta de trabalho está com ${gb(total)} GB, perto do limite de 10 GB do cache, mesmo depois da limpeza automática. Avise o Claude.`);
+}
+
+/** Vídeos ainda não enviados cuja narração só existe na pasta de trabalho ganham a cópia. */
+async function guardarVozes() {
+  const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
+  if (!ids.length) return;
+  const { data } = await db.from("videos").select("id, canal_id, roteiro, voz, metadados").in("id", ids).is("youtube_video_id", null).not("roteiro", "is", null);
+  for (const v of data ?? []) {
+    // Texto trocado e ainda não gravado: a voz da pasta não é a deste roteiro.
+    const m = (v.metadados ?? {}) as { do_zero?: boolean; regravar?: number[]; ordem_das_cenas?: number[] };
+    if (m.do_zero || m.regravar?.length || m.ordem_das_cenas) continue;
+    const nome = `${v.id}-voz.tar.gz`;
+    const { data: lista, error } = await db.storage.from("previas").list(v.canal_id, { search: nome });
+    if (error || lista?.some((x) => x.name === nome) || !(await temNarracao(path.join(PASTA, v.id), (v.roteiro as Roteiro).cenas.length))) continue;
+    await guardarVoz(`${v.canal_id}/${nome}`, path.join(PASTA, v.id), v.roteiro as Roteiro, v.voz);
+    console.log(`  ${v.id.slice(0, 8)}: narração copiada para fora da pasta`);
+  }
 }
 
 /** Dispara outra execução do workflow (o GITHUB_TOKEN pode disparar workflow_dispatch). */
@@ -975,6 +1060,7 @@ async function chamarNovaRodada() {
 
 async function principal() {
   await limparTrabalhosAntigos();
+  await guardarVozes().catch((e) => console.warn("cópia das narrações:", e instanceof Error ? e.message.slice(0, 200) : e));
   await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
   console.log(`Worker iniciado (${UMA_VEZ ? "uma vez" : "contínuo"}). Pasta de trabalho: ${PASTA}`);
   // Status certo no app: vídeo agendado cuja estreia já passou está no ar.
@@ -1015,6 +1101,8 @@ async function principal() {
     const tarefa = (data as Tarefa[] | null)?.[0];
     if (tarefa) {
       await executar(tarefa);
+      // Depois de cada tarefa, e não só no fim: se a rodada for interrompida, a pasta que se salva já cabe no cache.
+      if (process.env.GITHUB_ACTIONS === "true") await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
       continue;
     }
     if (UMA_VEZ) break;

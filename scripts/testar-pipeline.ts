@@ -101,6 +101,15 @@ if (!rf || rf.conferencias !== 2 || rf.correcoes.map((c) => c.aplicada).join(","
 console.log(`Comitê: notas ${comite.ciclos.map((c) => c.nota).join(" → ")}, ${comite.imagens} imagem real recomendada`);
 const r = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, (m) => console.log(`- ${m}`));
 console.log(`OK: ${r.video} (${r.duracaoTotal.toFixed(1)} s) e ${r.capa}`);
+// A limpeza da pasta tira os vídeos das animações: a remontagem reaproveita as cenas e, sem elas, redesenha com a mesma assinatura.
+const chaveDoFinal = await fs.readFile(`${r.video}.chave`, "utf8");
+for (const sem of [/^animacao-\d+\.mp4$/, /^(animacao-\d+\.mp4|clipe-\d+\..*|final\.mp4.*)$/]) {
+  for (const f of await fs.readdir(pasta)) if (sem.test(f)) await fs.rm(path.join(pasta, f));
+  const de_novo = await produzirVideo(t, roteiro, { llm, voz: vozTeste(), imagem: imagemTeste() }, pasta, () => {}, { pedirNovas: false });
+  if ((await fs.readFile(`${r.video}.chave`, "utf8")) !== chaveDoFinal) throw new Error("Remontagem depois da limpeza saiu com outra assinatura");
+  if (sem.test("final.mp4") ? de_novo.finalIgual : !de_novo.finalIgual) throw new Error("Remontagem depois da limpeza não reaproveitou o que devia");
+}
+console.log("Remontagem depois da limpeza: mesma assinatura");
 console.log(`Título: ${r.metadados.titulo}`);
 
 const sh = await produzirShorts(t, llm, roteiro, pasta, (m) => console.log(`- ${m}`));
