@@ -1,0 +1,35 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "cobra-9",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "July 1942, a German naval staff room: officers in dark navy uniforms, seen from behind, bend over a large nautical chart of the coast of South America with small ship models and dividers, desk lamp. No text, no letters.",
+   "estilo": "Authentic looking black and white press photograph of the early 1940s, silver gelatin print, soft contrast, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "cobra-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Brazil, August 1942: a family and neighbours gather around a large wooden valve radio in a simple living room listening to the news with worried faces. No text, no letters.",
+   "estilo": "Authentic looking black and white press photograph of the early 1940s, silver gelatin print, soft contrast, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "cobra-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro, August 1942: a big street demonstration of men in light suits and hats and women in 1940s dresses with raised fists in front of old office buildings, blank banners, smoke of a small bonfire in the distance. No text, no letters.",
+   "estilo": "Authentic looking black and white press photograph of the early 1940s, silver gelatin print, soft contrast, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "cobra-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Brazil, 1942: a long line of young men in simple shirts and hats waits outside an army barracks gate, a soldier with a clipboard at a small table. No text, no letters.",
+   "estilo": "Authentic looking black and white press photograph of the early 1940s, silver gelatin print, soft contrast, fine grain, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "cobra-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Brazil, early 1940s: farm workers with straw hats and hoes stand in a coffee plantation looking at a passing column of three old army trucks on a dirt road. No text, no letters.",
+   "estilo": "Authentic looking black and white press photograph of the early 1940s, silver gelatin print, soft contrast, fine grain, fills the whole frame. No text, no letters, no frame."
+  }
+ ]
+}
