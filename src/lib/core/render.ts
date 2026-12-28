@@ -180,6 +180,11 @@ function filtroFinal(segundos: number, final: number) {
   return `eq=brightness='-0.18*${k}':saturation='1-0.4*${k}':eval=frame,fade=t=out:st=${(segundos - 1.2).toFixed(2)}:d=1.1`;
 }
 
+/** Um quadro do vídeo, em imagem. */
+export async function extrairQuadro(video: string, segundo: number, destino: string) {
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-ss", segundo.toFixed(3), "-i", video, "-frames:v", "1", "-q:v", "2", destino]);
+}
+
 export async function clipeDaCena(imagem: string, segundos: number, destino: string, largura: number, altura: number, indice: number, movimento: "zoom-lento" | "nenhum", letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string, final = 0) {
   const quadros = Math.max(1, Math.round(segundos * FPS));
   // Imagem muito diferente de 16:9 (retrato, documento, panorama): mostra inteira sobre um fundo desfocado dela mesma,
@@ -187,7 +192,7 @@ export async function clipeDaCena(imagem: string, segundos: number, destino: str
   const dim = await tamanhoImagem(imagem);
   const proporcao = dim ? dim.w / dim.h : largura / altura;
   const doAcervo = await fs.stat(`${imagem}.acervo`).then(() => true, () => false);
-  const encaixar = proporcao < 0.95 || proporcao > 2.3 || (doAcervo && proporcao < 1.3) || (altura > largura && doAcervo);
+  const encaixar = proporcao < 0.95 || proporcao > 2.3 || (doAcervo && proporcao < 1.3) || (altura > largura && (doAcervo || imagem.endsWith(".quadro.jpg")));
   const L2 = largura * 2;
   const A2 = altura * 2;
   const base = encaixar

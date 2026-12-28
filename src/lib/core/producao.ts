@@ -13,9 +13,19 @@ import { ACERVOS_VERSAO } from "../provedores/imagem";
 import { FALA_ALTA, volumeDaFala } from "../provedores/voz";
 import type { Emocao } from "./climas";
 import { juntarCurtos, comporTrilha, escolherClima } from "./trilha";
-import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
+import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, extrairQuadro, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
 import { dimensoes, type Template } from "./template";
 import type { Custo, Metadados, Roteiro } from "./tipos";
+
+/** Guarda um quadro do desenho para cada cena que ele cobre: os Shorts com imagens usam esses quadros (ver `imagemDoShort`). */
+async function quadrosDoDesenho(arquivo: string, duracoes: number[], primeira: number, pasta: string) {
+  let antes = 0;
+  for (const [j, d] of duracoes.entries()) {
+    const destino = path.join(pasta, `cena-${String(primeira + j).padStart(3, "0")}.quadro.jpg`);
+    await extrairQuadro(arquivo, antes + d * 0.75, destino);
+    antes += d;
+  }
+}
 
 export type ResultadoProducao = {
   video: string;
@@ -214,6 +224,8 @@ export async function produzirVideo(
 
   const { desenhos } = opcoes;
   if (desenhos) await aplicarFalas(desenhos, pasta);
+  // Quadros de uma montagem anterior: os desenhos podem ter mudado de cena.
+  for (const f of await fs.readdir(pasta)) if (f.endsWith(".quadro.jpg")) await fs.rm(path.join(pasta, f), { force: true });
   const passoVoz = faixa(25, 55, "Narração");
   const gravadasAgora: number[] = [];
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
@@ -421,6 +433,7 @@ export async function produzirVideo(
           await fs.writeFile(`${f}.json`, assinatura);
         }
         animacoes.set(i, { arquivo: f, segundos });
+        if (doRepositorio.has(i)) await quadrosDoDesenho(f, duracoes.slice(i, i + k), i, pasta);
         for (let j = i; j < i + k; j++) animados.delete(j);
       } catch (e) {
         console.warn(`animação da cena ${i + 1} falhou:`, e instanceof Error ? e.message.slice(0, 200) : e);

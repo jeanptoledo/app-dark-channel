@@ -46,6 +46,15 @@ const LARG = 1080;
 const ALT = 1920;
 const nome = (i: number) => String(i).padStart(3, "0");
 
+/** Imagem da cena no Short: a escolhida à mão, senão o quadro do desenho do vídeo longo, senão a imagem da cena. */
+async function imagemDoShort(pasta: string, i: number) {
+  const base = path.join(pasta, `cena-${nome(i)}`);
+  const origem = await fs.readFile(`${base}.jpg.acervo`, "utf8").catch(() => "");
+  if (origem.startsWith("curada:")) return `${base}.jpg`;
+  const temQuadro = await fs.stat(`${base}.quadro.jpg`).then((x) => x.size > 0, () => false);
+  return temQuadro ? `${base}.quadro.jpg` : `${base}.jpg`;
+}
+
 /**
  * O Haiku escolhe trechos de cenas seguidas que funcionam sozinhos como Shorts (20 a 58 s).
  * `segredo`: cena (a partir de 1) em que a resposta do vídeo começa; as cenas dela em diante nem entram na lista.
@@ -93,7 +102,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
   const custos: Custo[] = [];
   const n = roteiro.cenas.length;
   const audios = roteiro.cenas.map((_, i) => path.join(pasta, `cena-${nome(i)}.mp3`));
-  const imagens = roteiro.cenas.map((_, i) => path.join(pasta, `cena-${nome(i)}.jpg`));
+  const imagens = await Promise.all(roteiro.cenas.map((_, i) => imagemDoShort(pasta, i)));
   const duracoes = await Promise.all(audios.map((a) => duracao(a).catch(() => 0)));
   if (!n || duracoes.some((d) => d <= 0)) return { shorts: [] as InfoShort[], arquivos: [] as string[], custos };
 
@@ -187,7 +196,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
 /** Tudo o que entra num Short com imagens (trecho, textos, imagens e narração): igual ao guardado, não precisa montar de novo. */
 export async function assinaturaDoShort(roteiro: Roteiro, pasta: string, s: InfoShort) {
   const h = createHash("sha1").update(JSON.stringify({ v: 1, cenas: s.cenas, gancho: s.gancho, ...(s.abertura ? { abertura: s.abertura.frase } : {}), textos: roteiro.cenas.slice(s.cenas[0], s.cenas[1] + 1).map((c) => c.narracao) }));
-  for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of ["jpg", "mp3"]) h.update(await fs.readFile(path.join(pasta, `cena-${nome(i)}.${x}`)).catch(() => Buffer.alloc(0)));
+  for (let i = s.cenas[0]; i <= s.cenas[1]; i++) for (const x of [await imagemDoShort(pasta, i), path.join(pasta, `cena-${nome(i)}.mp3`)]) h.update(await fs.readFile(x).catch(() => Buffer.alloc(0)));
   return h.digest("hex");
 }
 
