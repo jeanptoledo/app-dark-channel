@@ -376,6 +376,7 @@ jobs:
           ARGS: ${{ github.event.inputs.video }}
         run: |
           which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          if [[ "$ARGS" == *:som* ]]; then A="${ARGS#quadros-short:}"; npx tsx scripts/ouvir-trecho.ts "${A/:som/}"; exit; fi
           npx tsx scripts/quadros-short.ts "${ARGS#quadros-short:}"
       - if: startsWith(github.event.inputs.video, 'trocar-longo:')
         env:
