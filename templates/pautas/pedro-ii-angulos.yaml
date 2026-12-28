@@ -1,0 +1,21 @@
+# Só para comparar ângulos no comitê de pautas; não cadastra nada.
+canal: brasil-enigmatico
+tema: Enigmas do Brasil Império e da Primeira República
+so_cadastrar: true
+pautas:
+- titulo: O que Dom Pedro II realmente comia? Os cardápios que ele guardou
+  pergunta_central: O que os cardápios e relatos da época mostram sobre a mesa de Dom Pedro II, e a fama da canja é fato ou lenda?
+  resumo: A mesa do imperador contada pelos cardápios guardados na Biblioteca Nacional e por relatos de quem conviveu com ele. A canja aparece em cardápios de 1887 e 1889. O que é documento e o que é anedota.
+  termos_de_busca: [Dom Pedro II canja, Pedro II do Brasil, Culinária do Brasil Império, Baile da Ilha Fiscal]
+- titulo: 'O último baile do Império: Dom Pedro II saiu sem jantar e seis dias depois perdeu tudo'
+  pergunta_central: O que aconteceu entre o baile da Ilha Fiscal, em 9 de novembro de 1889, e a madrugada do dia 17, quando Dom Pedro II foi mandado para o exílio?
+  resumo: O cardápio real do baile sobreviveu, e o imperador foi embora sem jantar. Seis dias depois veio a República, e oito dias depois ele estava num navio. No exílio perdeu a imperatriz, escreveu no diário que só desejava sossego no Brasil e morreu num hotel de Paris em 1891.
+  termos_de_busca: [Baile da Ilha Fiscal, Pedro II do Brasil, Proclamação da República do Brasil, Exílio da família imperial brasileira]
+- titulo: 'O pacote lacrado de Dom Pedro II: o que ele guardou até morrer no exílio'
+  pergunta_central: O que havia no pacote lacrado encontrado no quarto de hotel onde Dom Pedro II morreu, em Paris, em 1891?
+  resumo: Do último baile do Império, de onde ele saiu sem jantar, ao quarto do Hotel Bedford. Um pacote com bilhete pedia que a terra de seu país fosse posta no caixão se ele morresse longe da pátria. O caminho passa pelo golpe, pelo navio Alagoas, pela morte da imperatriz e pelo diário do exílio.
+  termos_de_busca: [Pedro II do Brasil, Baile da Ilha Fiscal, Proclamação da República do Brasil, Exílio da família imperial brasileira]
+- titulo: 'Frei Caneca: o condenado que nenhum carrasco quis enforcar'
+  pergunta_central: O que aconteceu em 13 de janeiro de 1825 para o Império não conseguir enforcar Frei Caneca?
+  resumo: Os carrascos se recusaram a enforcar o frade, e a certidão da execução registrou a desobediência. Ele foi fuzilado. O general que comandou a execução virou regente seis anos depois.
+  termos_de_busca: [Frei Caneca, Confederação do Equador, Francisco de Lima e Silva]
