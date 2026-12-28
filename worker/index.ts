@@ -299,6 +299,13 @@ async function tarefaProducao(t: Tarefa) {
   const htmlsGuardados = (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida;
   // "Só animações" (refazer apenas as animações de um vídeo aprovado): imagens, título, descrição e capas ficam como estão.
   const antigos = (v.metadados ?? {}) as Record<string, unknown>;
+  // Roteiro trocado inteiro (scripts/roteiro-do-arquivo.ts): voz e imagens guardadas são do texto antigo. Só na primeira tentativa.
+  if (antigos.do_zero === true) {
+    await fs.rm(pasta, { recursive: true, force: true });
+    const { error } = await db.from("videos").update({ metadados: { ...antigos, do_zero: undefined } }).eq("id", v.id);
+    if (error) throw new Error(error.message);
+    console.log("  roteiro novo: a pasta de trabalho antiga saiu");
+  }
   const soAnimacoes = antigos.so_animacoes === true;
   // Se as imagens se perderam do cache, a pesquisa de imagens reais roda de novo (sem ela, tudo viraria desenho de IA).
   const desenhos = await lerDesenhos(v.id);
@@ -463,10 +470,10 @@ async function tarefaProducao(t: Tarefa) {
   }
 
   // Remontagem que ainda vai ser conferida: só pede o OK depois de reproduzir:ID:liberar, para ninguém aprovar uma versão que ainda muda.
-  const emConferencia = soAnimacoes && !!(antigos as { em_conferencia?: boolean }).em_conferencia;
+  const emConferencia = !!(antigos as { em_conferencia?: boolean }).em_conferencia;
   await db
     .from("videos")
-    .update({ metadados: { ...(soAnimacoes ? antigos : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
+    .update({ metadados: { ...(soAnimacoes ? antigos : emConferencia ? { em_conferencia: true } : {}), ...r?.metadados, so_animacoes: undefined, so_short: undefined, refazer_imagens: undefined, manter_htmls: undefined, musica_shorts: undefined, regravar: undefined, shorts, ...(r ? { fontes: r.fontes, animacoes_sob_medida: r.animacoesSobMedida, trilha: tp.visual.trilha, final_segundos: tp.visual.final_segundos, emocoes: r.emocoes } : {}), ...(versaoAnterior ? { versao_anterior_youtube: versaoAnterior } : {}) }, capa_caminho: capaCaminho, ...(r ? { duracao_seg: Math.round(r.duracaoTotal) } : {}), ...(emConferencia ? { status: "produzindo", progresso: { etapa: "Montado: em conferência antes do seu OK", pct: null, inicio: new Date().toISOString() } } : { status: "aguardando_ok", progresso: null }) })
     .eq("id", v.id);
   await registrarCustos(canal.id, v.id, custos);
   const meta = (r?.metadados ?? antigos) as Metadados;
