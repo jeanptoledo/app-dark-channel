@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fer-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A noblewoman of colonial São Paulo in a dark seventeenth century dress and lace collar hands a small chest to two Tupi Indigenous men of the Brazilian forest with straight black hair cut in a fringe, copper skin, plain cotton tunics, sacks and iron tools on the ground, at the door of a whitewashed adobe house. No text, no letters."
+  },
+  {
+   "nome": "fer-52",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Brazil, 1670s, dim colonial room at night: three bearded seventeenth century gentlemen in dark doublets with wide lace collars, long hair, lean over a table with a rough map, a lump of silver ore, one green crystal and a sealed letter, lit by an oil lamp. No text, no letters."
+  }
+ ]
+}
