@@ -1059,6 +1059,8 @@ async function chamarNovaRodada() {
 }
 
 async function principal() {
+  // Só leva as narrações da pasta para o armazenamento (workflow "reserva"); não mexe na fila.
+  if (process.argv.includes("--guardar-vozes")) return guardarVozes();
   await limparTrabalhosAntigos();
   await guardarVozes().catch((e) => console.warn("cópia das narrações:", e instanceof Error ? e.message.slice(0, 200) : e));
   await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
