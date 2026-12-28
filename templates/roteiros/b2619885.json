@@ -20,13 +20,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Foram cerca de dez mil quilômetros. Como alguém sobrevive a uma viagem dessas sem saber onde está?",
+   "narracao": "O historiador Jaime Cortesão calcula cerca de dez mil quilômetros. Uma volta por dentro da América do Sul. Como alguém sobrevive a uma viagem dessas sem saber onde está?",
    "imagem": "dense forest closing over a river, no path visible",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Quem comandava era Antônio Raposo Tavares. Em mil seiscentos e vinte e oito, ele tinha atacado aldeias de jesuítas no atual Paraná. Milhares de indígenas foram levados à força.",
+   "narracao": "Maio de mil seiscentos e quarenta e oito. Antônio Raposo Tavares desce o rio Tietê. Segundo Vieira, com duzentos portugueses e mais de mil indígenas armados.",
+   "imagem": "convoy of canoes leaving a river port, painting Partida da Monção",
+   "ano": "1648",
+   "capitulo": "Quem Partiu"
+  },
+  {
+   "narracao": "Raposo já era temido. Em mil seiscentos e vinte e oito, atacou missões de jesuítas no atual Paraná. Milhares de indígenas foram levados à força.",
    "imagem": "marble statue of a bandeirante; burned mission village",
    "ano": "1628",
    "capitulo": "Quem Partiu"
@@ -38,15 +44,9 @@
    "capitulo": "Quem Partiu"
   },
   {
-   "narracao": "Raposo mudou de alvo. A nova expedição tinha um objetivo oficial: procurar minas, sobretudo de prata.",
+   "narracao": "Desta vez, o objetivo oficial era outro: procurar minas, sobretudo de prata. A volta levaria mais de três anos.",
    "imagem": "sealed royal letter and silver coins on a desk in Lisbon",
    "ano": "",
-   "capitulo": "Quem Partiu"
-  },
-  {
-   "narracao": "Em maio de mil seiscentos e quarenta e oito, ela desceu o Tietê. Segundo Vieira, eram duzentos portugueses e mais de mil indígenas armados. Nenhum deles imaginava por onde ia sair.",
-   "imagem": "convoy of canoes leaving a river port, painting Partida da Monção",
-   "ano": "1648",
    "capitulo": "Quem Partiu"
   },
   {
@@ -92,13 +92,13 @@
    "capitulo": "A Travessia"
   },
   {
-   "narracao": "Para os doentes, escreveu Vieira, raízes e frutas eram o maior regalo. Era o melhor que havia para comer.",
+   "narracao": "Para os doentes, escreveu Vieira, raízes e frutas eram o maior regalo.",
    "imagem": "hands holding wild roots and fruit",
    "ano": "",
    "capitulo": "A Travessia"
   },
   {
-   "narracao": "As duas tropas se juntaram de novo perto dos Andes, na terra dos serranos. Ficaram ali seis meses.",
+   "narracao": "As duas tropas se juntaram de novo ao pé dos Andes, na terra dos serranos. Ficaram ali seis meses.",
    "imagem": "first ridges of the Andes seen from the plain",
    "ano": "",
    "capitulo": "A Travessia"
@@ -110,7 +110,7 @@
    "capitulo": "A Travessia"
   },
   {
-   "narracao": "Atrás deles estavam o Chaco, os inimigos e a peste. Voltar a pé podia ser a morte. Então, por onde sair?",
+   "narracao": "Para trás, ficavam o Chaco, os inimigos e a peste. Então, por onde sair?",
    "imagem": "old map with a tiny campfire far from São Paulo",
    "ano": "",
    "capitulo": "A Travessia"
@@ -122,7 +122,7 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "A ideia era simples: rio corre para o mar. Só não sabiam qual rio, nem a que distância estava o mar.",
+   "narracao": "O plano era chegar à costa. Mas que rio levaria até lá? E a que distância estava o mar?",
    "imagem": "leaf floating downstream; blank map",
    "ano": "",
    "capitulo": "A Decisão"
@@ -146,13 +146,13 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Oito dias depois, entraram num rio enorme. Hoje, pela rota que o historiador Jaime Cortesão deduziu, sabemos os nomes: rio Grande, Mamoré e Madeira.",
+   "narracao": "Oito dias depois, entraram num rio enorme. Hoje, conhecemos a rota que Cortesão deduziu: rio Grande, Mamoré e Madeira.",
    "imagem": "route glowing on a map of Bolivia and Rondônia",
    "ano": "",
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Eles não sabiam nenhum. No Madeira, ainda havia as cachoeiras no caminho.",
+   "narracao": "E o Madeira ainda guardava um longo trecho de cachoeiras.",
    "imagem": "Madeira river rapids, old photograph",
    "ano": "",
    "capitulo": "A Decisão"
@@ -164,19 +164,19 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Já eram três anos e dois meses de viagem quando, na margem, apareceu um forte. E os soldados falavam português.",
+   "narracao": "Já eram três anos e dois meses de viagem quando, na margem, apareceu um forte. Era português.",
    "imagem": "fort of Gurupá, 1756 prospect",
    "ano": "1651",
    "capitulo": "A Chegada"
   },
   {
-   "narracao": "Era Gurupá, no Pará. Ali veio a notícia: vocês desceram o Amazonas.",
+   "narracao": "Os soldados deram a notícia. Aquele era Gurupá, no Pará. E o rio sem nome era o Amazonas. Dali, seguiram para Belém.",
    "imagem": "Samuel Fritz map of the Amazon, 1707",
    "ano": "",
    "capitulo": "A Chegada"
   },
   {
-   "narracao": "Em mil seiscentos e cinquenta e três, em Belém, o padre Antônio Vieira ouviu sobreviventes. Chamou a viagem de uma das mais notáveis já feitas no mundo. E contou também o ataque à missão.",
+   "narracao": "Em mil seiscentos e cinquenta e três, em Belém, o padre Antônio Vieira ouviu sobreviventes. Chamou a viagem de uma das mais notáveis já feitas no mundo.",
    "imagem": "portrait of Father António Vieira writing",
    "ano": "1653",
    "capitulo": "A Chegada"
@@ -188,43 +188,55 @@
    "capitulo": "A Chegada"
   },
   {
-   "narracao": "Então, como saíram vivos? Eles não acharam o caminho. Pararam de procurar e seguiram a água.",
+   "narracao": "Então, como eles saíram vivos? Eles não sabiam o caminho. Deixaram que a água mostrasse a saída.",
    "imagem": "canoe drifting with the current at sunrise",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "A canoa poupou as pernas. O rio fez o resto. E, por sorte, ele passava por um forte português.",
+   "narracao": "A canoa poupou as pernas. E o rio levou os homens até as muralhas de um forte português.",
    "imagem": "three objects: canoe, roots, fort",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Mas essa é só metade da resposta. Pereira viu morrer a maior parte dos companheiros. Dos mais de mil indígenas, chegaram alguns. O registro não diz quantos, nem quem eram.",
+   "narracao": "Mas quase todos ficaram pelo caminho. Dos mais de mil indígenas, chegaram alguns. O registro não diz quantos, nem quem eram.",
    "imagem": "crowd of silhouettes fading into river mist",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Por que essa viagem importa? É considerada a primeira volta por dentro do que hoje é o Brasil. Ela mostrou que os rios ligavam São Paulo à Amazônia.",
+   "narracao": "Essa é considerada a primeira volta por dentro do que hoje é o Brasil.",
    "imagem": "map of Brazil with rivers lit from São Paulo to Belém",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Quase cem anos depois, em mil setecentos e quarenta e dois, Manuel Félix de Lima desceu o Guaporé, o Mamoré e o Madeira até Belém. Aquelas águas viraram caminho.",
+   "narracao": "Quase cem anos depois, em mil setecentos e quarenta e dois, Manuel Félix de Lima desceu o Mamoré e o Madeira até Belém. Depois, canoas de comércio passaram a ligar Belém às minas de Mato Grosso.",
    "imagem": "trading canoes on the Madeira",
    "ano": "1742",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Hoje, Raposo Tavares é estátua de mármore no Museu Paulista e nome de rodovia. Os indígenas que foram com ele ficaram sem nome.",
+   "narracao": "Raposo virou estátua de mármore e nome de rodovia. Mas o lugar mais surpreendente dessa história não está em São Paulo.",
    "imagem": "statue at Museu Paulista; road sign Rodovia Raposo Tavares",
    "ano": "",
    "capitulo": "O Que os Salvou"
   },
   {
-   "narracao": "Raposo voltou sem a prata. Anos depois, outro paulista, Fernão Dias, foi atrás de pedras verdes no sertão. O que ele achou está em outro vídeo aqui do canal. E você, teria entrado naquela canoa?",
+   "narracao": "Abra o mapa do Brasil e olhe para Rondônia. Uma parte da linha que separa o Brasil da Bolívia não foi feita com régua. Ela é um rio.",
+   "imagem": "map of Brazil, border line of Rondônia turning into a river",
+   "ano": "",
+   "capitulo": "O Que os Salvou"
+  },
+  {
+   "narracao": "É o Mamoré, e depois o Madeira. Pela rota de Cortesão, são as mesmas águas que eles desceram perdidos, sem saber o nome. Hoje, é ali que um país termina e outro começa.",
+   "imagem": "Mamoré river at Guajará-Mirim, canoe drifting along the border line",
+   "ano": "hoje",
+   "capitulo": "O Que os Salvou"
+  },
+  {
+   "narracao": "E você, teria entrado naquela canoa? Não há registro de que Raposo tenha achado prata. Anos depois, outro paulista, Fernão Dias, foi atrás de pedras verdes. O que ele achou está em outro vídeo aqui do canal.",
    "imagem": "green stones in a hand; canoe at the riverbank",
    "ano": "",
    "capitulo": "O Que os Salvou"
@@ -248,5 +260,5 @@
    "url": "https://revistagalo.com.br/edi%C3%A7%C3%B5es/edi%C3%A7%C3%A3o-005/06-mon%C3%A7%C3%B5es/galo-ed5-75-88.pdf"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (lida nos trabalhos acadêmicos citados):\n- Pacheco Neto (UFMS, 2010), citando Monteiro (Negros da terra) e a carta de Vieira de 1654: sobreviventes chegaram em 1651; \"os que restavam mais pareciam desenterrados que vivos\"; andaram três anos e dois meses sem saber onde estavam; só souberam que tinham descido o Amazonas quando as embarcações improvisadas chegaram ao posto militar de Gurupá, onde soldados lhes contaram; Vieira: \"uma das mais notáveis que até hoje se tem feito no mundo\". Cortesão estima cerca de 10.000 km, talvez mais de 12.000. Franco, Taunay e Magalhães contam que a família não reconheceu Raposo na volta.\n- Cortesão (Revista de História 45, USP, 1961): Vieira escreveu no começo de 1654, com depoimentos ouvidos em Belém em outubro de 1653. Partida pelo Tietê em maio de 1648, \"200 portugueses e mais de 1.000 índios de armas\". Duas tropas: Raposo Tavares e Antônio Pereira [de Azevedo]. Ataque de Pereira à redução de Mboymboy em 2/11/1648. Travessia do Chaco, ataques dos paiaguás por água e guaicurus a cavalo; \"a peste foi tal que nenhum deles ficou que não adoecesse mortalmente\"; \"as raízes e frutos das árvores eram o maior regalo dos enfermos\"; requerimento de Pereira ao rei: \"viu morrer a maior parte de seus companheiros à fome e à sede\". Ciladas na região dos serranos. \"Lançadas as canoas à água, ao terceiro dia se lhes sumiu o rio entre uns juncais\"; exploradores acharam o rio a três dias de marcha; canoas levadas \"à pura força de braços e de ombros\"; \"aos oito dias de viagem deram na madre do rio\"; \"gastaram onze meses inteiros na navegação\". Rota deduzida: rio Grande (Guapaí), Mamoré, Madeira, Amazonas, Belém. Cortesão duvida da parada em Gurupá e confirma Belém.\n- Carvalho Franco: missionários reagiram ao ataque, um padre foi morto, a tropa fugiu; exército partiu de Assunção; as tropas se reuniram e ficaram seis meses nos serranos; \"resolveram assim fabricar canoas e demandar as costas do Brasil\"; chegaram a Gurupá em 1651; Raposo voltou com 59 brancos e alguns índios.\n- 1641: guaranis armados venceram os paulistas em M'Bororé, no rio Uruguai. 1647: Raposo em Portugal; objetivo oficial da expedição: minas, sobretudo de prata.\n- 1742: Manuel Félix de Lima desceu Guaporé, Mamoré e Madeira até Belém (Revista Galo).\n- Estátua de mármore de Raposo Tavares no Museu Paulista, de Luigi Brizzolara (c. 1920).\n- Mais de Carvalho Franco, resumindo a carta de Vieira: Antônio Pereira atacou uma redução em território paraguaio, capturou o padre superior e os índios; os missionários reagiram, um padre foi morto e a tropa fugiu; nos serranos ficaram seis meses tentando atrair os índios, que armavam emboscadas. A carta de Vieira narra esse ataque à missão.\n- Os brancos e o total de partida somam mais de 1.200 (200 portugueses e mais de 1.000 indígenas, Vieira). Chegaram 59 brancos e \"alguns índios\".\n- O rio Madeira tem um longo trecho de cachoeiras acima da atual Porto Velho; Cortesão lembra que José Gonçalves da Fonseca subiu as cachoeiras do Madeira cerca de um século depois.\n- Revista Galo: a viagem de Félix de Lima em 1742 mostrou \"a viabilidade da navegação entre os rios Guaporé, Mamoré, Madeira e Amazonas\"; depois a rota passou a ter viagens regulares (monções do norte), ligando Belém às minas de Mato Grosso (Synesio Goes Filho, FUNAG).\n- 1628: Raposo na bandeira ao Guayrá, no atual Paraná (reduções jesuíticas destruídas, milhares de cativos). Fernão Dias partiu em 1674 em busca de esmeraldas; o vídeo sobre ele estreia no canal um dia depois deste.\n- Não há registro de prata encontrada pela expedição nas fontes lidas.\n- A dúvida de Cortesão sobre Gurupá fica na descrição do vídeo; o dono pediu que a narração não acumule dúvidas.\n"
+ "material": "APURAÇÃO PRÓPRIA (lida nos trabalhos acadêmicos citados):\n- Pacheco Neto (UFMS, 2010), citando Monteiro (Negros da terra) e a carta de Vieira de 1654: sobreviventes chegaram em 1651; \"os que restavam mais pareciam desenterrados que vivos\"; andaram três anos e dois meses sem saber onde estavam; só souberam que tinham descido o Amazonas quando as embarcações improvisadas chegaram ao posto militar de Gurupá, onde soldados lhes contaram; Vieira: \"uma das mais notáveis que até hoje se tem feito no mundo\". Cortesão estima cerca de 10.000 km, talvez mais de 12.000. Franco, Taunay e Magalhães contam que a família não reconheceu Raposo na volta.\n- Cortesão (Revista de História 45, USP, 1961): Vieira escreveu no começo de 1654, com depoimentos ouvidos em Belém em outubro de 1653. Partida pelo Tietê em maio de 1648, \"200 portugueses e mais de 1.000 índios de armas\". Duas tropas: Raposo Tavares e Antônio Pereira [de Azevedo]. Ataque de Pereira à redução de Mboymboy em 2/11/1648. Travessia do Chaco, ataques dos paiaguás por água e guaicurus a cavalo; \"a peste foi tal que nenhum deles ficou que não adoecesse mortalmente\"; \"as raízes e frutos das árvores eram o maior regalo dos enfermos\"; requerimento de Pereira ao rei: \"viu morrer a maior parte de seus companheiros à fome e à sede\". Ciladas na região dos serranos. \"Lançadas as canoas à água, ao terceiro dia se lhes sumiu o rio entre uns juncais\"; exploradores acharam o rio a três dias de marcha; canoas levadas \"à pura força de braços e de ombros\"; \"aos oito dias de viagem deram na madre do rio\"; \"gastaram onze meses inteiros na navegação\". Rota deduzida: rio Grande (Guapaí), Mamoré, Madeira, Amazonas, Belém. Cortesão duvida da parada em Gurupá e confirma Belém.\n- Carvalho Franco: missionários reagiram ao ataque, um padre foi morto, a tropa fugiu; exército partiu de Assunção; as tropas se reuniram e ficaram seis meses nos serranos; \"resolveram assim fabricar canoas e demandar as costas do Brasil\"; chegaram a Gurupá em 1651; Raposo voltou com 59 brancos e alguns índios.\n- 1641: guaranis armados venceram os paulistas em M'Bororé, no rio Uruguai. 1647: Raposo em Portugal; objetivo oficial da expedição: minas, sobretudo de prata.\n- 1742: Manuel Félix de Lima desceu Guaporé, Mamoré e Madeira até Belém (Revista Galo).\n- Estátua de mármore de Raposo Tavares no Museu Paulista, de Luigi Brizzolara (c. 1920).\n- Mais de Carvalho Franco, resumindo a carta de Vieira: Antônio Pereira atacou uma redução em território paraguaio, capturou o padre superior e os índios; os missionários reagiram, um padre foi morto e a tropa fugiu; nos serranos ficaram seis meses tentando atrair os índios, que armavam emboscadas. A carta de Vieira narra esse ataque à missão.\n- Os brancos e o total de partida somam mais de 1.200 (200 portugueses e mais de 1.000 indígenas, Vieira). Chegaram 59 brancos e \"alguns índios\".\n- O rio Madeira tem um longo trecho de cachoeiras acima da atual Porto Velho; Cortesão lembra que José Gonçalves da Fonseca subiu as cachoeiras do Madeira cerca de um século depois.\n- Revista Galo: a viagem de Félix de Lima em 1742 mostrou \"a viabilidade da navegação entre os rios Guaporé, Mamoré, Madeira e Amazonas\"; depois a rota passou a ter viagens regulares (monções do norte), ligando Belém às minas de Mato Grosso (Synesio Goes Filho, FUNAG).\n- 1628: Raposo na bandeira ao Guayrá, no atual Paraná (reduções jesuíticas destruídas, milhares de cativos). Fernão Dias partiu em 1674 em busca de esmeraldas; o vídeo sobre ele estreia no canal um dia depois deste.\n- Não há registro de prata encontrada pela expedição nas fontes lidas.\n- A dúvida de Cortesão sobre Gurupá fica na descrição do vídeo; o dono pediu que a narração não acumule dúvidas.\n\n- FRONTEIRA (geografia de hoje): em Rondônia, trechos dos rios Mamoré (da foz do Guaporé até o Beni) e Madeira (do Beni até a foz do Abunã) são a linha de limite entre Brasil e Bolívia. É a mesma rota de rios que Cortesão deduziu para Raposo (Mamoré e Madeira). O vídeo não diz que Raposo criou a fronteira.\n"
 }
