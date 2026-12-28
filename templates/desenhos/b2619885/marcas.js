@@ -1,0 +1,1 @@
+const MARCAS_ABERTURA={"ini": [0, 14.22, 20.46, 30.92, 47.54, 58.83], "gurupa": 6.08, "frase": 10.76, "amazonas": 4.82, "eram": 3.07, "restavam": 5.97, "alguns": 8.45, "paraguai": 1.31, "serranos": 2.74, "amazonas2": 3.92, "dezmil": 8.69, "como": 10.38, "onde": 14.22, "calou": 15.12, "raposo": 3.24, "duzentos": 7.13, "mil": 8.64};

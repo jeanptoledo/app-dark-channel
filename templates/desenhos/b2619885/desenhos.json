@@ -4,25 +4,25 @@
     "html": "abertura.html",
     "legenda": "abertura.ass",
     "silencio": [
-      32.2,
-      33.4
+      46.14,
+      47.54
     ]
   },
   "cenas": {
-    "12": {
-      "html": "cena-12.html",
-      "cenas": 1
-    },
-    "17": {
-      "html": "cena-17.html",
-      "cenas": 1
-    },
     "22": {
       "html": "cena-22.html",
+      "cenas": 3
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 2
+    },
+    "29": {
+      "html": "cena-29.html",
       "cenas": 1
     },
-    "28": {
-      "html": "cena-28.html",
+    "37": {
+      "html": "cena-37.html",
       "cenas": 1
     }
   },
@@ -32,10 +32,14 @@
     "3": "fala-3.flac",
     "4": "fala-4.flac",
     "5": "fala-5.flac",
-    "28": "fala-28.mp3"
+    "22": "fala-22.mp3",
+    "23": "fala-23.mp3",
+    "24": "fala-24.mp3",
+    "38": "fala-38.mp3",
+    "39": "fala-39.mp3"
   },
   "creditos": [
-    "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), estátua de Raposo Tavares, de Luigi Brizzolara, Partida da Monção, de José Ferraz de Almeida Júnior (1897), Carte du Paraguay (1756) e ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional)",
-    "Foz do Peperi, de Dalton Scavassa, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3AFoz_do_Peperi.jpg"
+    "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional), estátua de Raposo Tavares, de Luigi Brizzolara, e Partida da Monção, de José Ferraz de Almeida Júnior (1897)",
+    "Mapas: Natural Earth (domínio público)"
   ]
 }

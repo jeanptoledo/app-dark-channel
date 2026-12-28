@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script>
+// A estátua com a luz girando; depois, o mapa que chama a próxima cena.
+const S=window.SEGUNDOS||9,I=imagens({es:'estatua.webp'});
+window.quadro=t=>{const u=t/S,s=suave(0,1,u);c.fillStyle='#140D08';c.fillRect(0,0,L,A);
+ c.save();c.drawImage(I.es,0,40,1300,1290,800,-40,1130,1121);c.globalCompositeOperation='multiply';c.fillStyle='#A98B66';c.fillRect(780,0,1140,A);
+ const lx=lig(1150,1600,s),g=c.createRadialGradient(lx,lig(260,360,s),60,lx,430,880);g.addColorStop(0,'#fff');g.addColorStop(.45,'#9a8468');g.addColorStop(1,'#1d140c');c.fillStyle=g;c.fillRect(780,0,1140,A);c.restore();
+ const d=c.createLinearGradient(780,0,1180,0);d.addColorStop(0,'#140D08');d.addColorStop(1,'rgba(20,13,8,0)');c.fillStyle=d;c.fillRect(780,0,420,A);c.save();c.globalCompositeOperation='screen';brilho(lx,240,620,'#FFD98A',.22);c.restore();
+ escrita('Estátua de mármore',84,300,72,CLARO,ss(.06,.13,u));escrita('Museu Paulista',90,366,48,'#FFD98A',ss(.12,.19,u));escrita('e nome de rodovia',84,470,60,CLARO,ss(.3,.37,u));c.fillStyle=OURO;c.fillRect(88,398,lig(0,560,ss(.1,.25,u)),5);
+ escrita('Há um pedaço da viagem no mapa',84,640,52,'#FFD98A',ss(.6,.68,u));
+ poeira(t,'#FFE0A0',24,.4);credito(t,'Raposo Tavares, por Luigi Brizzolara, Museu Paulista',ss(.2,.7,t));vinheta();escurece(Math.max(1-ss(0,.3,t),ss(S-.3,S,t)))};
+</script>

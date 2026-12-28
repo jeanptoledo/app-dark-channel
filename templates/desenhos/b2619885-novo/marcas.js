@@ -1,1 +1,0 @@
-const MARCAS_ABERTURA={ini:[0,12.2,18.6,28.6,45.6,57],gurupa:4.4,frase:8.4,amazonas:4.6,eram:3.0,restavam:5.2,alguns:8,paraguai:1.6,serranos:2.8,amazonas2:4.4,dezmil:7.5,como:9.8,onde:13.2,calou:15.2,raposo:2.4,duzentos:6.4,mil:7.8};
