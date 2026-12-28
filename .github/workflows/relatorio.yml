@@ -59,6 +59,12 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ARGS: ${{ github.event.inputs.video }}
         run: npx tsx scripts/historico-voz.ts "${ARGS#*:}"
+      - if: startsWith(github.event.inputs.video, 'origens:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ARGS: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/origens-imagens.ts "${ARGS#*:}"
       - if: startsWith(github.event.inputs.video, 'adiar:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
