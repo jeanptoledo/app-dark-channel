@@ -1,6 +1,7 @@
 /**
  * O comitê avalia um roteiro novo (templates/roteiros/<id8>.json) e, com o mesmo material, o que está no banco. Confere também
  * os fatos do novo. Não grava nada. Uso: npx tsx scripts/comite-roteiro.ts b2619885[:novo]
+ * Só o que está no banco (vídeo já montado, sem arquivo novo): npx tsx scripts/comite-roteiro.ts b2619885:atual
  * Pauta que ainda não virou vídeo: roteiro em templates/roteiros/AAAA-MM-DD.json (o dia dela) e npx tsx scripts/comite-roteiro.ts AAAA-MM-DD:novo
  */
 import fs from "node:fs/promises";
@@ -18,7 +19,6 @@ são uma abertura narrada de uns 35 segundos que termina numa pergunta e 1 segun
 const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
 const pauta = /^\d{4}-\d{2}-\d{2}$/.test(p) && modo === "novo";
 if (!pauta && !/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo, ou AAAA-MM-DD:novo para uma pauta");
-const { material: apurado, ...novo } = JSON.parse(await fs.readFile(`templates/roteiros/${p}.json`, "utf8")) as Roteiro & { material: string };
 const db = supabaseServico();
 /** Canal e buscas: do vídeo no banco ou, se ele ainda não existe, do arquivo de pautas. */
 async function origem() {
@@ -39,6 +39,8 @@ async function origem() {
   return { template: (v.canais as unknown as { template: unknown }).template, buscas: ideia?.termos_de_busca?.length ? ideia.termos_de_busca : [v.titulo as string], atual: v.roteiro as Roteiro };
 }
 const o = await origem();
+if (modo === "atual" && !o.atual) throw new Error("não há roteiro no banco");
+const { material: apurado = "", ...novo } = (modo === "atual" ? o.atual : JSON.parse(await fs.readFile(`templates/roteiros/${p}.json`, "utf8"))) as Roteiro & { material?: string };
 const t = validarTemplate(o.template);
 const base = await pesquisarAmpla(o.buscas, t.idioma.split("-")[0]);
 const blocos = [FORMATO, `${apurado}\n\n`, ...(base.blocos ?? [base.texto])];
@@ -52,8 +54,8 @@ const avaliar = async (nome: string, r: Roteiro) => {
   return [`COM === ${nome}: nota ${parecer.nota_geral} (meta ${meta}) | ${parecer.membros.map((m) => `${m.membro} ${m.nota}`).join("; ")}`, `COM ${parecer.resumo}`, ...parecer.membros.flatMap((m) => [`COM + ${m.membro}: ${m.pontos_fortes}`, ...m.melhorias.map((x) => `COM - ${m.membro}: ${x}`)])].join("\n");
 };
 const [a, b, c] = await Promise.all([
-  avaliar("novo", novo),
-  modo === "novo" || !o.atual ? "" : avaliar("atual", o.atual),
+  avaliar(modo || "novo", novo),
+  modo || !o.atual ? "" : avaliar("atual", o.atual),
   checarRoteiro(t, llm, novo, material).then((r) => { usd += r.custo.usd; return JSON.stringify(r); }),
 ]);
 console.log([a, b, `COM FATOS ${c}`, `COM CUSTO US$ ${usd.toFixed(3)}`].filter(Boolean).join("\n"));
