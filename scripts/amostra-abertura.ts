@@ -74,7 +74,6 @@ if (falas) {
     }
   }));
   for (const i of imagens) if (existsSync(`/tmp/${i.nome}-ok.jpg`)) await enviar(`${i.nome}.jpg`, `/tmp/${i.nome}-ok.jpg`);
-  if (!textos.length) process.exit(0);
   let usd = 0;
   for (const [k, texto] of textos.entries()) {
     const f = `/tmp/fala-${k + 1}.mp3`;
@@ -84,8 +83,8 @@ if (falas) {
     console.log(`TEMPOS fala-${k + 1} ${(await fs.readFile(`${f}.tempos.json`, "utf8")).replace(/\s+/g, " ")}`);
   }
   console.log(`CUSTO voz US$ ${usd.toFixed(3)}`);
-  await enviar("cena-1.mp3", path.join(pasta, "cena-000.mp3"));
-  for (const [k, d] of Object.entries((v.metadados as { animacoes_sob_medida?: Record<string, { html: string }> } | null)?.animacoes_sob_medida ?? {})) {
+  if (textos.length && nomes.includes("cena-000.mp3")) await enviar("cena-1.mp3", path.join(pasta, "cena-000.mp3"));
+  if (textos.length) for (const [k, d] of Object.entries((v.metadados as { animacoes_sob_medida?: Record<string, { html: string }> } | null)?.animacoes_sob_medida ?? {})) {
     await fs.writeFile("/tmp/d.html", d.html);
     await enviar(`desenho-${Number(k) + 1}.html`, "/tmp/d.html");
   }
