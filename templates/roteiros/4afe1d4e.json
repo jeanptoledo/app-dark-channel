@@ -14,7 +14,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Um mês depois, ele estaria morto.",
+   "narracao": "Para chegar até ali, ele tinha atravessado a Amazônia e deixado um rastro de mortos. Um mês depois, o morto seria ele.",
    "imagem": "candle going out beside the letter",
    "ano": "",
    "capitulo": ""
@@ -26,31 +26,31 @@
    "capitulo": ""
   },
   {
-   "narracao": "Lope de Aguirre nasceu por volta de mil quinhentos e dez, no País Basco. Foi jovem para o Peru, atrás da riqueza dos incas.",
-   "imagem": "sailing ship leaving Seville, 16th century",
-   "ano": "1536",
-   "capitulo": "O Soldado"
-  },
-  {
-   "narracao": "Lá, encontrou os espanhóis em guerra uns com os outros. E lutou pela Coroa.",
-   "imagem": "Spanish soldiers fighting each other in the Andes",
+   "narracao": "Conta-se que, em Potosí, um juiz mandou açoitar um soldado em público. O soldado era Lope de Aguirre.",
+   "imagem": "square of a mining town in the Andes, crowd seen from behind, empty post",
    "ano": "",
    "capitulo": "O Soldado"
   },
   {
-   "narracao": "Conta-se que, em Potosí, um juiz mandou açoitar Aguirre em público. Ele teria perseguido esse juiz por três anos, a pé, até matá-lo.",
+   "narracao": "Ele teria perseguido o juiz por três anos, a pé, até matá-lo.",
    "imagem": "lone walker on an Andean road at night, distant rider",
    "ano": "",
    "capitulo": "O Soldado"
   },
   {
-   "narracao": "Em mil quinhentos e cinquenta e quatro, numa batalha do lado do rei, levou dois tiros na perna direita. Ficou manco para sempre.",
+   "narracao": "Aguirre nasceu por volta de mil quinhentos e dez, no País Basco. Foi para o Peru atrás da riqueza dos incas. Encontrou os espanhóis em guerra uns com os outros.",
+   "imagem": "sailing ship leaving Seville, 16th century",
+   "ano": "1536",
+   "capitulo": "O Soldado"
+  },
+  {
+   "narracao": "Em mil quinhentos e cinquenta e quatro, numa batalha do lado do rei, levou dois tiros na perna direita. Ficou manco para sempre. Mas ainda teria uma última chance.",
    "imagem": "smoke of arquebuses in an Andean valley",
    "ano": "1554",
    "capitulo": "O Soldado"
   },
   {
-   "narracao": "Então surgiu uma promessa. Em mil quinhentos e sessenta, uma expedição saiu do Peru atrás do Eldorado, o reino do ouro.",
+   "narracao": "Em mil quinhentos e sessenta, uma expedição saiu do Peru atrás do Eldorado, o reino do ouro.",
    "imagem": "boats leaving a Peruvian river port at dawn",
    "ano": "1560",
    "capitulo": "O Rio"
@@ -86,7 +86,7 @@
    "capitulo": "O Rio"
   },
   {
-   "narracao": "O rei da floresta durou poucas semanas. Aguirre mandou matá-lo e ficou com o comando.",
+   "narracao": "Em maio, o rei da floresta estava morto. Aguirre ficou com o comando.",
    "imagem": "improvised crown sinking in river water",
    "ano": "",
    "capitulo": "O Rio"
@@ -104,25 +104,19 @@
    "capitulo": "O Rio"
   },
   {
-   "narracao": "Mas por qual rio saíram? Por muito tempo, se discutiu: Amazonas ou Orinoco. Em mil novecentos e vinte e sete, o historiador Emiliano Jos defendeu que só podia ser o Amazonas.",
-   "imagem": "map with two possible river routes, one lighting up",
-   "ano": "1927",
-   "capitulo": "O Rio"
-  },
-  {
-   "narracao": "O próprio Aguirre deixou a pista. Escreveu que desceu o rio das Amazonas, com mais de seis mil ilhas, em dez meses e meio.",
+   "narracao": "Mais tarde, escreveria que desceu o rio das Amazonas, com seis mil ilhas, em mais de dez meses e meio.",
    "imagem": "aerial maze of river islands",
    "ano": "",
    "capitulo": "O Rio"
   },
   {
-   "narracao": "Em meados de mil quinhentos e sessenta e um, os barcos chegaram à ilha de Margarita, no Caribe. Pareciam náufragos pedindo ajuda.",
+   "narracao": "Em meados de mil quinhentos e sessenta e um, os barcos chegaram à ilha de Margarita, no Caribe.",
    "imagem": "two battered boats approaching a Caribbean beach",
    "ano": "1561",
    "capitulo": "O Tirano"
   },
   {
-   "narracao": "O governador foi recebê-los. Tinham lhe falado de tesouros. Era uma armadilha.",
+   "narracao": "O governador, Juan de Villandrando, foi recebê-los. Tinham lhe falado de tesouros. Era uma armadilha.",
    "imagem": "governor's party walking towards a beach, shadows of armed men",
    "ano": "",
    "capitulo": "O Tirano"
@@ -134,7 +128,7 @@
    "capitulo": "O Tirano"
   },
   {
-   "narracao": "Então, passou para o continente. E foi ali que escreveu ao rei.",
+   "narracao": "De Margarita, passou para o continente. E foi ali que escreveu ao rei.",
    "imagem": "boat reaching the mainland, letter in close view",
    "ano": "",
    "capitulo": "O Tirano"
@@ -146,13 +140,13 @@
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Ele lembra a perna que perdeu a força por causa do rei. E chama Filipe Segundo de cruel e ingrato.",
+   "narracao": "Lembra a perna ferida em nome do rei. E chama Filipe Segundo de cruel e ingrato.",
    "imagem": "Philip II portrait, words appearing",
    "ano": "",
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Acusa os juízes enviados à América de crueldade, e os frades, de corrupção.",
+   "narracao": "Acusa os juízes enviados à América de crueldade. E reclama da vida desregrada dos frades.",
    "imagem": "scales of justice tipping under coins",
    "ano": "",
    "capitulo": "A Carta"
@@ -164,19 +158,19 @@
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Só que a guerra dele já tinha matado companheiros, um governador e muita gente que não devia nada a ele.",
+   "narracao": "Só que a guerra dele não atingiu o rei. Atingiu Ursúa, Guzmán, o governador de Margarita e muitos dos próprios companheiros.",
    "imagem": "row of extinguished candles on a beach",
    "ano": "",
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Em outubro, em Barquisimeto, veio o fim. As tropas do rei fecharam o cerco. E os homens de Aguirre foram passando para o outro lado.",
+   "narracao": "Em outubro, em Barquisimeto, veio o fim. As tropas do rei ofereceram perdão. E os homens de Aguirre foram passando para o outro lado.",
    "imagem": "men slipping away from a camp at night",
    "ano": "1561",
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Quando se viu perdido, ele matou a própria filha. Disse que não queria deixá-la nas mãos dos inimigos. Elvira não tinha escolhido aquela guerra.",
+   "narracao": "Quando se viu perdido, ele matou a própria filha. Segundo os relatos, disse que não queria vê-la nas mãos de gente ruim. Elvira não tinha escolhido aquela guerra.",
    "imagem": "empty doorway, a small ribbon on the ground, silence",
    "ano": "",
    "capitulo": "A Carta"
@@ -188,13 +182,13 @@
    "capitulo": "A Carta"
   },
   {
-   "narracao": "A cabeça foi exposta numa gaiola. E uma sentença condenou até a memória dele.",
+   "narracao": "A cabeça foi exposta numa gaiola, em El Tocuyo. Ali, uma sentença condenou até a memória dele.",
    "imagem": "old judicial document, a name being crossed out",
    "ano": "",
    "capitulo": "A Carta"
   },
   {
-   "narracao": "Não adiantou. Em Margarita, o lugar do desembarque ainda é chamado de El Tirano.",
+   "narracao": "Não adiantou. Em Margarita, o porto onde ele desembarcou ainda é chamado de El Tirano.",
    "imagem": "Caribbean fishing beach today",
    "ano": "",
    "capitulo": "O Nome que Não Morreu"
@@ -206,7 +200,7 @@
    "capitulo": "O Nome que Não Morreu"
   },
   {
-   "narracao": "Mas o mais surpreendente veio duzentos e sessenta anos depois. Em setembro de mil oitocentos e vinte e um, um general embarcou em Maracaibo com uma cópia daquela carta.",
+   "narracao": "E a carta? Duzentos e sessenta anos depois, ela reapareceu nas mãos de um general. Em setembro de mil oitocentos e vinte e um, ele embarcou em Maracaibo.",
    "imagem": "19th century boat on lake Maracaibo, general reading a paper, face hidden",
    "ano": "1821",
    "capitulo": "O Nome que Não Morreu"
@@ -218,13 +212,19 @@
    "capitulo": "O Nome que Não Morreu"
   },
   {
+   "narracao": "Ele mandou copiar a carta para sair num jornal. A ordem ainda existe. Não se sabe se o texto chegou a ser impresso.",
+   "imagem": "handwritten order, empty newspaper column",
+   "ano": "1821",
+   "capitulo": "O Nome que Não Morreu"
+  },
+  {
    "narracao": "Segundo o historiador Vicente de Amézaga, Bolívar leu a carta em voz alta. E deu a ela um nome: primeira ata da independência da América.",
    "imagem": "letter pages in the wind, the sea behind",
    "ano": "",
    "capitulo": "O Nome que Não Morreu"
   },
   {
-   "narracao": "Bolívar mandou publicar a carta. A Espanha tinha condenado a memória de Aguirre. E quem derrotou a Espanha fez questão de lembrar.",
+   "narracao": "A Espanha condenou a memória daquele soldado. E quem derrotou a Espanha fez questão de lembrar.",
    "imagem": "Philip II and Bolívar portraits on each side of the letter",
    "ano": "",
    "capitulo": "O Nome que Não Morreu"
@@ -266,5 +266,5 @@
    "url": "https://es.wikipedia.org/wiki/Tirano_Aguirre"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Carta de Aguirre a Filipe II, Borburata, setembro de 1561: \"hacerte en estas partes la más cruda guerra\"; serviço de \"veinte y cuatro años\"; rei \"cruel e ingrato\"; \"cojo de mi pierna derecha\", por dois tiros em Chuquinga; queixa das crueldades dos ouvidores (juízes) e da \"disolución de los frailes\"; \"lo alzamos por nuestro rey\" (Guzmán); sobre os que tramaram contra ele, \"yo los ahorqué a todos\"; desceu o \"río de las Amazonas, que se llama el Marañón\", com \"seis mil islas\", em \"más de diez meses y medio\"; assina \"rebelde hasta la muerte por tu ingratitud\".\n- Unicamp: expedição de Omagua e Dorado, 1560 e 1561, cerca de 300 soldados, além de indígenas e escravizados; manco da perna direita por lutar ao lado de Alonso de Alvarado contra Hernández Girón; a sentença dada em El Tocuyo condenou a memória dele.\n- Wikipedia em espanhol: 186 assinaturas em 23/3/1561; desde a tese de Emiliano Jos (1927) considera-se possível só a rota do Amazonas; morto a tiros por um de seus próprios homens em outubro de 1561; matou a filha Elvira; cabeça numa gaiola em El Tocuyo; na Venezuela, os fogos-fátuos são tidos como a alma dele. A Wikipedia em inglês ainda fala em Orinoco \"provavelmente\".\n- Revista Estampas: Puerto Fermín, em Margarita, é chamado de El Tirano desde 1561; Aguirre atraiu o governador Juan de Villandrando com a promessa de tesouros e mandou matar todos.\n- Crônicas: Guzmán foi morto em maio de 1561; o plano era voltar ao Peru; em Barquisimeto, os homens desertaram com a oferta de perdão.\n- Bolívar: em 18/9/1821, ao embarcar em Maracaibo, mandou copiar a carta e publicá-la no Correo Nacional; restam a ordem e um recibo, e não se confirma que tenha saído impressa. Segundo Vicente de Amézaga (Bolívar y los vascos, 1964), leu a carta em voz alta na travessia e a chamou de \"acta primera de la Independencia de América\".\n- Já existe no canal um vídeo sobre o lago Parima."
+ "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Carta de Aguirre a Filipe II, Borburata, setembro de 1561: \"hacerte en estas partes la más cruda guerra\"; serviço de \"veinte y cuatro años\"; rei \"cruel e ingrato\"; \"cojo de mi pierna derecha\", por dois tiros em Chuquinga; queixa das crueldades dos ouvidores (juízes) e da \"disolución de los frailes\"; \"lo alzamos por nuestro rey\" (Guzmán); sobre os que tramaram contra ele, \"yo los ahorqué a todos\"; desceu o \"río de las Amazonas, que se llama el Marañón\", com \"seis mil islas\", em \"más de diez meses y medio\"; assina \"rebelde hasta la muerte por tu ingratitud\".\n- Unicamp: expedição de Omagua e Dorado, 1560 e 1561, cerca de 300 soldados, além de indígenas e escravizados; manco da perna direita por lutar ao lado de Alonso de Alvarado contra Hernández Girón; a sentença dada em El Tocuyo condenou a memória dele.\n- Wikipedia em espanhol: 186 assinaturas em 23/3/1561; desde a tese de Emiliano Jos (1927) considera-se possível só a rota do Amazonas; morto a tiros por um de seus próprios homens em outubro de 1561; matou a filha Elvira; cabeça numa gaiola em El Tocuyo; na Venezuela, os fogos-fátuos são tidos como a alma dele. A Wikipedia em inglês ainda fala em Orinoco \"provavelmente\".\n- Revista Estampas: Puerto Fermín, em Margarita, é chamado de El Tirano desde 1561; Aguirre atraiu o governador Juan de Villandrando com a promessa de tesouros e mandou matar todos.\n- Crônicas: Guzmán foi morto em maio de 1561; o plano era voltar ao Peru; em Barquisimeto, os homens desertaram com a oferta de perdão.\n- Bolívar: em 18/9/1821, ao embarcar em Maracaibo, mandou copiar a carta e publicá-la no Correo Nacional; restam a ordem e um recibo, e não se confirma que tenha saído impressa. Segundo Vicente de Amézaga (Bolívar y los vascos, 1964), leu a carta em voz alta na travessia e a chamou de \"acta primera de la Independencia de América\".\n- 1/1/1561: data da morte de Ursúa nas crônicas da jornada. Nascido por volta de 1510, Aguirre tinha cerca de 50 anos em 1561.\n- Já existe no canal um vídeo sobre o lago Parima, desenhado em mapas antigos e nunca encontrado."
 }
