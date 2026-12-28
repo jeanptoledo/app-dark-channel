@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 28: Mesbla e Mappin, duas gigantes em crise.
+// foto real de cada loja, uma de cada lado
+const S=window.SEGUNDOS||9,I=imagens({a:'predio.webp',b:'mappin.webp'});
+const lado=(img,x,w,X,Y,z)=>{c.save();c.beginPath();c.rect(x,0,w,A);c.clip();c.translate(x+w/2,540);c.scale(z,z);c.translate(-X,-Y);c.imageSmoothingQuality='high';c.drawImage(img,0,0);c.restore()};
+const veu=()=>{let g=c.createLinearGradient(0,0,0,380);g.addColorStop(0,'rgba(16,10,6,.88)');g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,380);g=c.createLinearGradient(0,640,0,900);g.addColorStop(0,'rgba(16,10,6,0)');g.addColorStop(1,'rgba(16,10,6,.85)');c.fillStyle=g;c.fillRect(0,640,L,440)};
+window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const u=t/S;c.fillStyle='#0E0905';c.fillRect(0,0,L,A);const e=suave(.35,.6,u);lado(I.a,0,lig(1920,956,e),lig(960,620,e),lig(720,640,u),lig(1.06,1,e));if(e>0)lado(I.b,lig(1920,964,e),956,lig(420,470,u),lig(560,520,u),1.15);veu();escrita('1997: um comprador',84,162,70,CLARO,ss(.1,.14,u));escrita('Mesbla',84,870,80,'#FFD98A',ss(.45,.5,u));escrita('Mappin',1050,870,80,'#FFD98A',ss(.7,.75,u));
+ poeira(t,'#FFE9B8',18,.25);credito(t,'Mesbla: A. C. Bueno dos Santos, 2013 · Mappin: Fortepan',ss(.3,.8,t));vinheta();c.fillStyle=`rgba(10,6,4,${Math.max(1-ss(0,.25,t),ss(S-.2,S,t))})`;c.fillRect(0,0,L,A)};
+</script>

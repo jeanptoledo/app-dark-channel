@@ -1,0 +1,174 @@
+{
+  "imagens": [
+    {
+      "nome": "mesbla-ia-09",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-10",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-11",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-12",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-13",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-14",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-15",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-16",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-18",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-22",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-22.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-25",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-26",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-26.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-27",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-30",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-31",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-31.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-33",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-33.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "mesbla-ia-38",
+      "url": "arquivo:templates/acervos/img/mesbla-ia-38.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    }
+  ]
+}
