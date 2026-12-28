@@ -26,7 +26,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "O navio era o Prince of Wales. Tinha saído de Glasgow, na Escócia, com carvão, tecidos e vinho. Ia para Buenos Aires e encalhou no Rio Grande do Sul.",
+   "narracao": "O navio era o Prince of Wales. Tinha saído de Glasgow, na Escócia, com carvão, tecidos e vinho. Ia para Buenos Aires e encalhou na costa do Albardão, no Rio Grande do Sul.",
    "imagem": "merchant sailing ship leaving a Scottish harbour",
    "ano": "1861",
    "capitulo": "A praia do Albardão"
@@ -44,7 +44,7 @@
    "capitulo": "A praia do Albardão"
   },
   {
-   "narracao": "Vereker desconfia de assassinato. As autoridades locais falam em afogamento. Mas ninguém tem provas.",
+   "narracao": "Vereker desconfia de assassinato, mas não tem provas. Para as autoridades locais, foi o mar.",
    "imagem": "two men arguing beside dunes, notebook in hand",
    "ano": "",
    "capitulo": "A praia do Albardão"
@@ -62,7 +62,7 @@
    "capitulo": "A praia do Albardão"
   },
   {
-   "narracao": "A cobrança cai nas mãos de William Christie, o representante britânico no Rio de Janeiro. Até que três ingleses passam uma noite na cadeia. E tudo piora.",
+   "narracao": "A cobrança cai nas mãos de William Christie, o representante britânico no Rio de Janeiro. E ali, na capital, surge um segundo problema.",
    "imagem": "Victorian diplomat at a desk in tropical Rio",
    "ano": "1862",
    "capitulo": "A cobrança"
@@ -104,7 +104,7 @@
    "capitulo": "Dois impérios"
   },
   {
-   "narracao": "Mas do outro lado estava a marinha mais poderosa do mundo.",
+   "narracao": "Mas, no mar, estava a marinha mais poderosa do mundo.",
    "imagem": "line of British warships at sea",
    "ano": "",
    "capitulo": "Dois impérios"
@@ -122,13 +122,13 @@
    "capitulo": "Dois impérios"
   },
   {
-   "narracao": "Em maio de 1863, por causa daqueles navios, o Brasil rompe relações com o Império Britânico.",
+   "narracao": "Sem acordo, em maio de 1863, o Brasil rompe relações com o Império Britânico.",
    "imagem": "two flags on opposite sides of a dark ocean",
    "ano": "1863",
    "capitulo": "Dois impérios"
   },
   {
-   "narracao": "Ainda faltava a decisão sobre os oficiais presos. O árbitro era Leopoldo Primeiro, rei dos belgas. E tio da rainha da Inglaterra.",
+   "narracao": "Ainda faltava a decisão sobre os oficiais presos. O árbitro era Leopoldo Primeiro, rei dos belgas. E tio da rainha Vitória.",
    "imagem": "portrait of an elderly Belgian king in uniform",
    "ano": "1863",
    "capitulo": "Dois impérios"
@@ -152,19 +152,19 @@
    "capitulo": "As desculpas e um nome"
   },
   {
-   "narracao": "Uruguaiana fica no Rio Grande do Sul, a mesma província onde o navio encalhou. Ali, os dois impérios fazem as pazes. Mas os cinco navios, Londres nunca pagou.",
+   "narracao": "Uruguaiana fica no Rio Grande do Sul, a mesma província onde o navio encalhou. Os dois impérios voltam a se falar. Mas, pelos cinco navios, Londres nunca pagou.",
    "imagem": "handshake silhouettes at sunset on the pampas",
    "ano": "1865",
    "capitulo": "As desculpas e um nome"
   },
   {
-   "narracao": "E a pergunta do cônsul? Até onde apuramos, nunca teve resposta provada. Mas, mais de um século depois, um nome daquela praia reapareceu.",
+   "narracao": "E a pergunta do cônsul? Até onde apuramos, nunca teve resposta provada. E os nomes da mulher e da menina enterradas na praia, nós não encontramos.",
    "imagem": "hands turning pages of an old register in an archive",
    "ano": "",
    "capitulo": "As desculpas e um nome"
   },
   {
-   "narracao": "Moira Stewart procurava um antepassado. E achou a pista em Glasgow, num registro da lei dos pobres. Estava no nome da mulher dele: Ann Gray.",
+   "narracao": "Mas um nome reapareceu. Uma descendente, Moira Stewart, foi atrás de um antepassado. A pista estava em Glasgow, num registro de ajuda aos pobres, no nome da mulher dele: Ann Gray.",
    "imagem": "aged ledger page, a woman in a shawl waiting on a bench",
    "ano": "",
    "capitulo": "As desculpas e um nome"
@@ -176,7 +176,7 @@
    "capitulo": "As desculpas e um nome"
   },
   {
-   "narracao": "Ele se chamava William Gray. Era o contramestre do navio e pai de vários filhos.",
+   "narracao": "Ele se chamava William Gray. Tinha nascido em Glasgow, casou com Ann em 1854 e teve vários filhos. Era o contramestre do navio.",
    "imagem": "sailor's portrait silhouette beside a ship's wheel",
    "ano": "",
    "capitulo": "As desculpas e um nome"
@@ -188,14 +188,8 @@
    "capitulo": "As desculpas e um nome"
   },
   {
-   "narracao": "Não achamos registro de que Ann tenha recebido alguma coisa. Dois impérios brigaram pela honra. E a mulher do contramestre foi parar no registro dos pobres.",
+   "narracao": "Não achamos registro de que Ann tenha recebido alguma coisa. Dois impérios brigaram pela honra. E o que restou da família do contramestre foi uma linha num livro de ajuda aos pobres.",
    "imagem": "woman in a shawl walking away in a narrow foggy street",
-   "ano": "",
-   "capitulo": "As desculpas e um nome"
-  },
-  {
-   "narracao": "E os nomes da mulher e da menina enterradas na praia, nós não encontramos.",
-   "imagem": "two small crosses on a dune, sea behind",
    "ano": "",
    "capitulo": "As desculpas e um nome"
   },
@@ -240,5 +234,5 @@
    "url": "https://www.glasgowlife.org.uk/libraries/family-history/stories-and-blogs-from-the-mitchell/your-stories-on-using-our-family-history-resources/moira-stewart-pirates-shipwrecks-and-war"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (26 e 28/12/2026), lida por trechos nas fontes listadas:\n- O Prince of Wales saiu de Glasgow em 2/4/1861 para Buenos Aires e encalhou entre 5 e 8/6/1861 na costa do Albardão, Rio Grande do Sul. Carga: carvão, linho, tecidos, vinho e comida (Moira Stewart); 253 barris de cerveja e 150 toneladas de carvão (Parlamento britânico).\n- Em 16/6/1861, o cônsul Henry Vereker foi ao local. Barris forçados e vazios. Autoridades informaram dez corpos enterrados: oito homens, uma mulher e uma menina; só o comandante, John McKinnon, foi identificado. Dez corpos foram relatados, mas só quatro mostrados (debate de 6/3/1863).\n- Vereker suspeitou de assassinato; as autoridades brasileiras falaram em afogamento. Vizinhos se recusaram a testemunhar; Manuel Maria Rodrigues, apontado como suspeito, fugiu para o Uruguai.\n- 5/9/1861: Londres fala em \"negligência grave, se não má conduta\" das autoridades.\n- 17/6/1862: três oficiais do navio Forte, à paisana, presos na Tijuca. Relatos opostos: eles dizem que foram agredidos; a polícia, que tinham bebido vinho e conhaque e começaram a briga. Passaram a noite presos.\n- Dezembro de 1862: ultimato de William Christie, com resposta até 20 de dezembro (Cruz, p. 9). Exigia reparação pelo Prince of Wales e demissão dos policiais. O Brasil recusou.\n- 30/12/1862: o vapor Stromboli saiu do porto; o Curlew, no dia seguinte. Cinco embarcações brasileiras capturadas: Paraíba, Chaves, Áurea, Senhora do Carmo e Trinta e Um de Outubro (Cruz, p. 47-48).\n- 4/1/1863: multidão no paço imperial, vivas ao imperador e protestos contra os ingleses (Cruz, p. 51). O Brasil concordou em pagar sob protesto pelo Prince of Wales e levar o caso do Forte a arbitragem.\n- 25/5/1863: o Brasil rompe relações. 18/6/1863: laudo de Leopoldo I, DEPOIS do rompimento (pt.wikipedia, Questão Christie).\n- Leopoldo I, rei dos belgas, era tio materno da rainha Vitória. Decidiu a favor do Brasil: \"não houve premeditação de ofensa, nem ofensa\" à marinha britânica.\n- Dom Pedro II exigiu reparação pelos navios; Londres recusou e nunca pagou. Retomada em 1865.\n- 23/9/1865: cerco de Uruguaiana (RS), Guerra do Paraguai. Edward Thornton, enviado britânico, pediu desculpas publicamente em nome da rainha Vitória e do governo britânico, antes de o imperador deixar Uruguaiana.\n- Conta cobrada do Brasil: 3.200 libras; 2.360 pela carga e 840 para as famílias da tripulação (Parlamento britânico, 16/7/1863). 2.360 é 2,8 vezes 840.\n- William Gray, nascido em Glasgow em 1823, casou com Ann Turnbull em 1854, vários filhos. Moira Stewart, descendente, achou o antepassado num registro da lei dos pobres (Poor Law) de Glasgow, no nome da mulher, Ann Gray: marinheiro havia 26 anos, perdido com seu navio, o Prince of Wales. A lista da tripulação (Crew Agreement, National Maritime Museum) o traz como contramestre (bosun).\n- Não achamos registro de pagamento a Ann Gray nem os nomes da mulher e da menina."
+ "material": "APURAÇÃO PRÓPRIA (26 e 28/12/2026), lida por trechos nas fontes listadas:\n- O Prince of Wales saiu de Glasgow em 2/4/1861 para Buenos Aires e encalhou entre 5 e 8/6/1861 na costa do Albardão, Rio Grande do Sul. Carga: carvão, linho, tecidos, vinho e comida (Moira Stewart); 253 barris de cerveja e 150 toneladas de carvão (Parlamento britânico).\n- Em 16/6/1861, o cônsul Henry Vereker foi ao local. Barris forçados e vazios. Autoridades informaram dez corpos enterrados: oito homens, uma mulher e uma menina; só o comandante, John McKinnon, foi identificado. Dez corpos foram relatados, mas só quatro mostrados (debate de 6/3/1863).\n- Vereker suspeitou de assassinato; as autoridades brasileiras falaram em afogamento. Vizinhos se recusaram a testemunhar; Manuel Maria Rodrigues, apontado como suspeito, fugiu para o Uruguai.\n- 5/9/1861: Londres fala em \"negligência grave, se não má conduta\" das autoridades.\n- 17/6/1862: três oficiais do navio Forte, à paisana, presos na Tijuca. Relatos opostos: eles dizem que foram agredidos; a polícia, que tinham bebido vinho e conhaque e começaram a briga. Passaram a noite presos.\n- Dezembro de 1862: ultimato de William Christie, com resposta até 20 de dezembro (Cruz, p. 9). Exigia reparação pelo Prince of Wales e demissão dos policiais. O Brasil recusou.\n- 30/12/1862: o vapor Stromboli saiu do porto; o Curlew, no dia seguinte. Cinco embarcações brasileiras capturadas: Paraíba, Chaves, Áurea, Senhora do Carmo e Trinta e Um de Outubro (Cruz, p. 47-48).\n- 4/1/1863: multidão no paço imperial, vivas ao imperador e protestos contra os ingleses (Cruz, p. 51). O Brasil concordou em pagar sob protesto pelo Prince of Wales e levar o caso do Forte a arbitragem.\n- 25/5/1863: o Brasil rompe relações. 18/6/1863: laudo de Leopoldo I, DEPOIS do rompimento (pt.wikipedia, Questão Christie).\n- Leopoldo I, rei dos belgas, era tio materno da rainha Vitória. Decidiu a favor do Brasil: \"não houve premeditação de ofensa, nem ofensa\" à marinha britânica.\n- Dom Pedro II exigiu reparação pelos navios; Londres recusou e nunca pagou. Retomada em 1865.\n- 23/9/1865: cerco de Uruguaiana (RS), Guerra do Paraguai. Edward Thornton, enviado britânico, pediu desculpas publicamente em nome da rainha Vitória e do governo britânico, antes de o imperador deixar Uruguaiana.\n- Conta cobrada do Brasil: 3.200 libras; 2.360 pela carga e 840 para as famílias da tripulação (Parlamento britânico, 16/7/1863). 2.360 é 2,8 vezes 840.\n- William Gray, nascido em Glasgow em 1823, casou com Ann Turnbull em 1854, vários filhos. Moira Stewart, descendente, achou o antepassado num registro da lei dos pobres (Poor Law) de Glasgow, no nome da mulher, Ann Gray: marinheiro havia 26 anos, perdido com seu navio, o Prince of Wales. A lista da tripulação (Crew Agreement, National Maritime Museum) o traz como contramestre (bosun).\n- Com o pedido de desculpas de Thornton, em Uruguaiana, as relações foram retomadas em 1865. A marinha britânica era a maior do mundo no século 19 (conhecimento geral).\n- Não achamos registro de pagamento a Ann Gray nem os nomes da mulher e da menina."
 }
