@@ -7,11 +7,13 @@
  * Uso: npx tsx scripts/amostra-abertura.ts 14dec2c7 40 2,14,40 [abertura-tupi]   (id, segundos do começo, cenas a partir de 1)
  */
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { supabaseServico } from "../src/lib/core/banco";
 import type { Template } from "../src/lib/core/template";
 import { criarProvedores } from "../src/lib/provedores";
+import { imagemCloudflare } from "../src/lib/provedores/imagem";
 
 const db = supabaseServico();
 const [p = "", seg = "40", cenas = "", falas = ""] = process.argv.slice(2);
@@ -57,9 +59,22 @@ for (const c of cenas.split(",").filter(Boolean).map(Number)) {
 }
 
 if (falas) {
-  const { falas: textos } = JSON.parse(await fs.readFile(path.join("templates/amostras", `${path.basename(falas)}.json`), "utf8")) as { falas: string[] };
+  const { falas: textos, imagens = [] } = JSON.parse(await fs.readFile(path.join("templates/amostras", `${path.basename(falas)}.json`), "utf8")) as { falas: string[]; imagens?: { nome: string; prompt: string; estilo?: string; modelo?: string }[] };
   const { data: canal } = await db.from("canais").select("template").eq("id", v.canal_id).single();
   const { voz } = criarProvedores(canal!.template as Template, v.voz as string | null, false);
+  // Imagens de teste (ou definitivas, para guardar em templates/acervos/img), com estilo e modelo próprios.
+  const t = canal!.template as Template;
+  await Promise.all(imagens.map(async (i) => {
+    try {
+      const c = await imagemCloudflare({ ...t, visual: { ...t.visual, modelo: i.modelo ?? t.visual.modelo, estilo: i.estilo ?? t.visual.estilo } }).gerar(i.prompt, `/tmp/${i.nome}.jpg`);
+      ff("-i", `/tmp/${i.nome}.jpg`, "-q:v", "3", `/tmp/${i.nome}-ok.jpg`);
+      console.log(`CUSTO imagem ${i.nome} US$ ${c.usd.toFixed(3)}`);
+    } catch (e) {
+      console.log(`SEM imagem ${i.nome}: ${e instanceof Error ? e.message : e}`);
+    }
+  }));
+  for (const i of imagens) if (existsSync(`/tmp/${i.nome}-ok.jpg`)) await enviar(`${i.nome}.jpg`, `/tmp/${i.nome}-ok.jpg`);
+  if (!textos.length) process.exit(0);
   let usd = 0;
   for (const [k, texto] of textos.entries()) {
     const f = `/tmp/fala-${k + 1}.mp3`;

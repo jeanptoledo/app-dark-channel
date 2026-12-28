@@ -38,6 +38,13 @@ export function custoElevenLabs(modelo: string, caracteres: number) {
   return caracteres * (PRECOS.elevenlabs[modelo] ?? 0.08 / 1000);
 }
 
+/** Neurons de uma imagem FLUX.2: o dev cobra por tile de 512x512 e por passo; o klein, por megapixel. */
+export function neuronsFlux2(modelo: string, largura: number, altura: number, passos: number) {
+  if (modelo.endsWith("-dev")) return Math.ceil(largura / 512) * Math.ceil(altura / 512) * 37.5 * passos;
+  const [primeiro, outros] = modelo.endsWith("-klein-9b") ? [1363.64, 181.82] : [104.2, 104.2];
+  return primeiro + Math.max(0, (largura * altura) / 1048576 - 1) * outros;
+}
+
 /** Neurons de uma imagem flux-1-schnell (tiles de 512x512 + passos). */
 export function neuronsFluxSchnell(largura: number, altura: number, passos: number) {
   const tiles = Math.ceil(largura / 512) * Math.ceil(altura / 512);
