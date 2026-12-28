@@ -24,6 +24,26 @@
     "37": {
       "html": "cena-37.html",
       "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 1
     }
   },
   "falas": {
@@ -39,7 +59,7 @@
     "39": "fala-39.mp3"
   },
   "creditos": [
-    "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional), estátua de Raposo Tavares, de Luigi Brizzolara, e Partida da Monção, de José Ferraz de Almeida Júnior (1897)",
+    "Domínio público, via Wikimedia Commons: Prospecto da Fortaleza de Gurupá, de João André Schwebel (1756), mapa do rio Amazonas, de Samuel Fritz (1707), mapa Carte du Paraguay (1756), ruínas do forte de Gurupá, de B. Rondon (1929-1930, Arquivo Nacional), estátua de Raposo Tavares, de Luigi Brizzolara, e Partida da Monção, de José Ferraz de Almeida Júnior (1897)",
     "Mapas: Natural Earth (domínio público)"
   ]
 }

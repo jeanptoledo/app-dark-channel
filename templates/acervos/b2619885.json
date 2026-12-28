@@ -1,0 +1,54 @@
+{
+  "imagens": [
+    {
+      "nome": "raposo-missoes",
+      "url": "arquivo:templates/acervos/img/raposo-missoes.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "raposo-guaranis",
+      "url": "arquivo:templates/acervos/img/raposo-guaranis.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "raposo-prata",
+      "url": "arquivo:templates/acervos/img/raposo-prata.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "raposo-divisa",
+      "url": "arquivo:templates/acervos/img/raposo-divisa.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "raposo-aguas",
+      "url": "arquivo:templates/acervos/img/raposo-aguas.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 39
+        }
+      ]
+    }
+  ]
+}
