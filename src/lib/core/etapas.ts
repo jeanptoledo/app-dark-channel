@@ -354,6 +354,8 @@ Resumo: ${ideia.resumo}
 Duração: ${minutos} minutos, cerca de ${palavras} palavras de narração no total.
 Se o material não sustenta essa duração com fatos novos a cada cena, faça um vídeo mais curto (até 60% do tamanho):
 é melhor um vídeo mais curto e denso do que encher com contexto genérico, biografia longa ou repetição.
+A duração segue a história: quem maratona o canal não pode cansar. Conte uma vez só cada fato, sem resumir o que já foi dito,
+e vá até o fim da história: curto não é incompleto (começo, conflito, resposta e o que aconteceu depois).
 Divida em cerca de ${cenas} cenas de ${t.formato.segundos_por_cena} segundos (cada cena = 1 imagem na tela).
 Estrutura, na ordem:
 ${lista(t.formato.estrutura)}
@@ -385,7 +387,9 @@ Para cada cena:
 Retenção (gancho, história que prende e recompensa):
 - Gancho: abra com UMA promessa clara, a pergunta central do vídeo, tirada do fato mais intrigante do material.
 - História que prende: conte como uma narrativa, com personagem, objetivo, obstáculo e virada. Cada capítulo abre uma
-  pergunta menor e a responde ao longo dele, deixando outra no ar para o próximo (ciclos abertos). Evite listar fatos soltos.
+  dúvida menor e a responde ao longo dele, deixando outra no ar para o próximo (ciclos abertos). Evite listar fatos soltos.
+  Prefira deixar a dúvida no ar por um acontecimento, e não por uma pergunta falada: no vídeo inteiro, a pergunta central aparece
+  no gancho e, no máximo, mais uma vez, na hora da resposta; as outras perguntas são poucas (até 3) e nunca dizem o mesmo.
 - Emoção: cada capítulo faz o público sentir algo (curiosidade, medo, tensão, alívio, alegria, vitória, tristeza), sempre por
   fatos e cenas do material. Nunca invente fato, fala ou pensamento para emocionar.
 - Recompensa: escolha para o gancho uma pergunta que o material responde com algo concreto (fato, nome, data ou número) e
@@ -450,7 +454,7 @@ ${pauta}
 - A pergunta do gancho precisa ter resposta concreta no material (fato, nome, data ou número). Se a pergunta da pauta não tem, troque-a.
 - Emoção: diga em cada capítulo o que o público deve sentir (curiosidade, medo, tensão, alívio, vitória, tristeza), sem inventar fato.
 - "duracao_minutos": entre ${Math.ceil(alvo * 0.6)} e ${alvo}. Conte os fatos bons que o material tem: cada cena de ${t.formato.segundos_por_cena} segundos precisa de um fato novo.
-  Pouco material = vídeo mais curto, sem enrolação.
+  Pouco material = vídeo mais curto, sem enrolação. A história manda na duração: completa, fluida e sem fato ou pergunta repetidos entre capítulos.
 - Use só fatos do material. Quando as fontes discordam, mostre a contradição: ela é parte da história.
 ${blocoLicoes(t, "plano", "Aproveite os que o material permitir.")}
 <material_de_pesquisa>
@@ -570,6 +574,8 @@ Membros (avalie todos, nesta ordem):
    desperta emoção (curiosidade, medo, alívio, vitória, tristeza) por fatos, sem inventar? Há um fator uau no fim, um fato real
    surpreendente que não apareceu antes? Se faltar resposta concreta ou fator uau, a nota deste membro fica abaixo de 7. O final deixa
    vontade de ver outro vídeo? A chamada final soa natural?
+   Fluidez: a duração é a que a história pede? Aponte cada cena de enrolação, fato recontado ou pergunta que repete outra, e
+   diga o que cortar. Aponte também o contrário: parte da história que ficou incompleta. Com repetição clara, nota abaixo de 7.
 3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
    entre cenas e capítulos, introdução em uma frase, nada de frases proibidas, datas e números fáceis de acompanhar.
 4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
