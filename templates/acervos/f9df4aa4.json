@@ -1,0 +1,352 @@
+{
+  "imagens": [
+    {
+      "nome": "pedro-quarto",
+      "url": "arquivo:templates/acervos/img/pedro-quarto.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "pedro-pacote",
+      "url": "arquivo:templates/acervos/img/pedro-pacote.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 2
+        },
+        {
+          "cena": 4
+        },
+        {
+          "cena": 39
+        }
+      ]
+    },
+    {
+      "nome": "pedro-nadar",
+      "url": "arquivo:templates/acervos/img/pedro-nadar.jpg",
+      "credito": "Dom Pedro II, foto de Nadar, 1891",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "pedro-baile",
+      "url": "arquivo:templates/acervos/img/pedro-baile.jpg",
+      "credito": "Quadro de Aurélio de Figueiredo, 1905",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "pedro-menu",
+      "url": "arquivo:templates/acervos/img/pedro-menu.jpg",
+      "credito": "Cardápio do baile, 1889, Biblioteca Nacional",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c07",
+      "url": "arquivo:templates/acervos/img/pedro-c07.jpg",
+      "credito": "Ilha Fiscal, foto de 2021, Marinha do Brasil, CC BY-SA 2.0, cor alterada",
+      "usos": [
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c08",
+      "url": "arquivo:templates/acervos/img/pedro-c08.jpg",
+      "credito": "Quadro de Benedito Calixto, 1893",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c09",
+      "url": "arquivo:templates/acervos/img/pedro-c09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c10",
+      "url": "arquivo:templates/acervos/img/pedro-c10.jpg",
+      "credito": "Quadro de Benedito Calixto, 1893",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "pedro-familia",
+      "url": "arquivo:templates/acervos/img/pedro-familia.jpg",
+      "credito": "Família imperial, foto de Otto Hees, 1889",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c12",
+      "url": "arquivo:templates/acervos/img/pedro-c12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c13",
+      "url": "arquivo:templates/acervos/img/pedro-c13.jpg",
+      "credito": "Dom Pedro II, foto de Brady e Handy, 1876",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c14",
+      "url": "arquivo:templates/acervos/img/pedro-c14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "pedro-partida",
+      "url": "arquivo:templates/acervos/img/pedro-partida.jpg",
+      "credito": "Partida para o exílio, Urias da Silveira, 1890",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c17",
+      "url": "arquivo:templates/acervos/img/pedro-c17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c18",
+      "url": "arquivo:templates/acervos/img/pedro-c18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c19",
+      "url": "arquivo:templates/acervos/img/pedro-c19.jpg",
+      "credito": "Teresa Cristina, foto de Nadar, 1888",
+      "usos": [
+        {
+          "cena": 19
+        },
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c21",
+      "url": "arquivo:templates/acervos/img/pedro-c21.jpg",
+      "credito": "Família imperial, foto de Otto Hees, 1889",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c22",
+      "url": "arquivo:templates/acervos/img/pedro-c22.jpg",
+      "credito": "Dom Pedro II, foto de Nadar, 1891",
+      "usos": [
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c23",
+      "url": "arquivo:templates/acervos/img/pedro-c23.jpg",
+      "credito": "Marechal Deodoro, quadro de G. A. Roth, 1891",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c24",
+      "url": "arquivo:templates/acervos/img/pedro-c24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c25",
+      "url": "arquivo:templates/acervos/img/pedro-c25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c27",
+      "url": "arquivo:templates/acervos/img/pedro-c27.jpg",
+      "credito": "Conde d’Eu, foto de Leopold Bude, CC BY-SA 4.0 | cena: recriação",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "pedro-aberto",
+      "url": "arquivo:templates/acervos/img/pedro-aberto.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 28
+        },
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "pedro-montes",
+      "url": "arquivo:templates/acervos/img/pedro-montes.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c31",
+      "url": "arquivo:templates/acervos/img/pedro-c31.jpg",
+      "credito": "Desenho de Charles Morel, 1891",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c32",
+      "url": "arquivo:templates/acervos/img/pedro-c32.jpg",
+      "credito": "Funeral em Paris, foto de 1891",
+      "usos": [
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c33",
+      "url": "arquivo:templates/acervos/img/pedro-c33.jpg",
+      "credito": "São Vicente de Fora, foto de Dirk Olbertz, 2010, CC BY 2.0",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "pedro-epitacio",
+      "url": "arquivo:templates/acervos/img/pedro-epitacio.jpg",
+      "credito": "Epitácio Pessoa, foto de c. 1919",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c35",
+      "url": "arquivo:templates/acervos/img/pedro-c35.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 35
+        }
+      ]
+    },
+    {
+      "nome": "pedro-c36",
+      "url": "arquivo:templates/acervos/img/pedro-c36.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "pedro-catedral",
+      "url": "arquivo:templates/acervos/img/pedro-catedral.jpg",
+      "credito": "Catedral de Petrópolis, por Donatas Dabravolskas, 2017, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    },
+    {
+      "nome": "pedro-tumulo",
+      "url": "arquivo:templates/acervos/img/pedro-tumulo.jpg",
+      "credito": "Túmulo de Dom Pedro II, por Renan Rangel Camargo, 2012, CC BY-SA 3.0",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    }
+  ]
+}

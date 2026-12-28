@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 26: a morte.
+pintura({img:'quarto.webp',de:[700,440,1.14],para:[640,440,1.55],linhas:[['“Paz e prosperidade',.36],['para o Brasil”',.5]],efeitos:(t,S)=>{const a=1-ss(.24*S,.4*S,t);fogo(610,398,90,t,0,.7*a);c.save();c.globalCompositeOperation='multiply';c.fillStyle=`rgba(60,64,92,${.85*(1-a)})`;c.fillRect(0,0,1536,864);c.restore();c.save();c.beginPath();c.rect(872,0,320,470);c.clip();for(let k=0;k<44;k++){const r=q=>{const s=Math.sin((k+1)*q)*43758.5;return s-Math.floor(s)};brilho(872+320*r(3.1),(470*r(7.7)+t*(24+20*r(5)))%470,3.4,'#FFFFFF',.8)}c.restore()},credo:'Recriação em estilo de época'});
+</script>

@@ -1,0 +1,159 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      32.11,
+      33.51
+    ]
+  },
+  "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 2
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 3
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "37": {
+      "html": "cena-37.html",
+      "cenas": 2
+    },
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 1
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 1
+    },
+    "39": {
+      "html": "cena-39.html",
+      "cenas": 1
+    },
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "6": "cena-6.mp3",
+    "11": "cena-11.mp3",
+    "15": "cena-15.mp3",
+    "16": "cena-16.mp3",
+    "28": "cena-28.mp3",
+    "29": "cena-29.mp3",
+    "30": "cena-30.mp3",
+    "34": "cena-34.mp3",
+    "37": "cena-37.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Ilha Fiscal, foto da Marinha do Brasil (2021), CC BY-SA 2.0, via Wikimedia Commons, com cor alterada",
+    "Conde d’Eu, por Leopold Bude (década de 1890), CC BY-SA 4.0, via Wikimedia Commons",
+    "São Vicente de Fora, por Dirk Olbertz (2010), CC BY 2.0, via Wikimedia Commons",
+    "Catedral de Petrópolis, por Donatas Dabravolskas (2017), CC BY-SA 4.0, via Wikimedia Commons",
+    "Túmulo de Dom Pedro II, por Renan Rangel Camargo (2012), CC BY-SA 3.0, via Wikimedia Commons, com cor alterada",
+    "Domínio público, via Wikimedia Commons: Dom Pedro II (Nadar, 1891, restauro de Adam Cuerden; Brady e Handy, 1876), baile da Ilha Fiscal (Aurélio de Figueiredo, 1905), programa e cardápio do baile (1889), Proclamação da República (Benedito Calixto, 1893), família imperial (Otto Hees, 1889), partida para o exílio (Urias da Silveira, 1890), Teresa Cristina (Nadar, 1888), Deodoro (G. A. Roth, 1891), funeral em Paris (Charles Morel e foto de autor desconhecido, 1891) e Epitácio Pessoa (c. 1919)",
+    "Cenas marcadas como recriação: feitas com IA ou desenhadas, no estilo da época"
+  ]
+}
