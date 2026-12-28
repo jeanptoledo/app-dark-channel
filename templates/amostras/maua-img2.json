@@ -1,0 +1,23 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "maua-pampa-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Wide empty pampa grassland of southern Brazil at dusk under a huge heavy sky, a low thatched ranch house far to the left, a small boy of six seen from behind holding his mother's hand, the woman in a long dark dress and shawl, both on the right side looking at a saddled horse without rider that stands alone in the grass in the centre, a dirt road going to the horizon",
+   "estilo": "Watercolour over fine pencil painted around 1820 by a travelling European artist in southern Brazil, in the manner of Debret and Rugendas, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-pampa-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Wide empty pampa grassland of southern Brazil at dusk under a huge heavy sky, a low thatched ranch house far to the left, a small boy of six seen from behind holding his mother's hand, the woman in a long dark dress and shawl, both on the right side looking at a saddled horse without rider that stands alone in the grass in the centre, a dirt road going to the horizon",
+   "estilo": "Watercolour over fine pencil painted around 1820 by a travelling European artist in southern Brazil, in the manner of Debret and Rugendas, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-pampa-c",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Wide empty pampa grassland of southern Brazil at dusk under a huge heavy sky, a low thatched ranch house far to the left, a small boy of six seen from behind holding his mother's hand, the woman in a long dark dress and shawl, both on the right side looking at a saddled horse without rider that stands alone in the grass in the centre, a dirt road going to the horizon",
+   "estilo": "Watercolour over fine pencil painted around 1820 by a travelling European artist in southern Brazil, in the manner of Debret and Rugendas, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  }
+ ]
+}
