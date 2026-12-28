@@ -52,6 +52,13 @@ jobs:
         run: |
           IFS=':' read -r _ ID NOTA <<< "$ARGS"
           npx tsx scripts/novo-roteiro.ts "$ID" "$NOTA"
+      - if: startsWith(github.event.inputs.video, 'historico-voz:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ARGS: ${{ github.event.inputs.video }}
+        run: npx tsx scripts/historico-voz.ts "${ARGS#*:}"
       - if: startsWith(github.event.inputs.video, 'adiar:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
