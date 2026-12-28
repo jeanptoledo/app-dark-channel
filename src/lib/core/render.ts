@@ -58,7 +58,7 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
     const topoTxt = `${destino}.topo.txt`;
     await fs.writeFile(topoTxt, l.topo.replace(/[\r\n]+/g, " ").trim());
     partes.push(
-      `drawtext=fontfile='${fonte}':textfile='${path.resolve(topoTxt)}':fontsize=${Math.round(altura * 0.04)}:fontcolor=0xD4AF37:alpha='${alfa}':x=(w-text_w)/2:y=h*0.36`,
+      `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(topoTxt)}':fontsize=${Math.round(altura * 0.04)}:fontcolor=0xD4AF37:alpha='${alfa}':x=(w-text_w)/2:y=h*0.36`,
     );
   }
   // Lista (várias linhas): alinhada à esquerda num bloco centralizado; título (uma linha): centralizado.
@@ -69,7 +69,7 @@ async function filtroLetreiro(l: Letreiro, destino: string, largura: number, alt
     await fs.writeFile(f, linha);
     const y = l.topo ? `h*0.45+${k * altLinha}` : `(h-${blocoAlt})/2+${k * altLinha}`;
     partes.push(
-      `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=${xBloco}:y=${y}`,
+      `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=white:borderw=3:bordercolor=black:alpha='${alfa}':x=${xBloco}:y=${y}`,
     );
   }
   return partes.join(",");
@@ -116,12 +116,12 @@ async function filtroFicha(f: Ficha, destino: string, largura: number, altura: n
   const partes = [
     `drawbox=x=0:y=${yNome - Math.round(altura * 0.03)}:w=iw*0.62:h=${Math.round(tamNome * 1.25 + (f.linha ? tamLinha * 1.6 : 0) + altura * 0.05)}:color=black@0.45:t=fill:${on}`,
     `drawbox=x=${x0 - Math.round(largura * 0.012)}:y=${yNome - Math.round(altura * 0.01)}:w=${Math.max(4, Math.round(largura * 0.003))}:h=${Math.round(tamNome * 1.15 + (f.linha ? tamLinha * 1.5 : 0))}:color=0xE0B84A:t=fill:${on}`,
-    `drawtext=fontfile='${fonte}':textfile='${path.resolve(nome)}':fontsize=${tamNome}:fontcolor=white:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+${desliza}':y=${yNome}`,
+    `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(nome)}':fontsize=${tamNome}:fontcolor=white:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+${desliza}':y=${yNome}`,
   ];
   if (f.linha?.trim()) {
     const linha = `${destino}.ficha2.txt`;
     await fs.writeFile(linha, f.linha.replace(/[\r\n]+/g, " ").trim());
-    partes.push(`drawtext=fontfile='${fonte}':textfile='${path.resolve(linha)}':fontsize=${tamLinha}:fontcolor=0xE0B84A:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+(${desliza})*1.5':y=${yLinha}`);
+    partes.push(`drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(linha)}':fontsize=${tamLinha}:fontcolor=0xE0B84A:borderw=2:bordercolor=black@0.6:alpha='${alfa}':x='${x0}+(${desliza})*1.5':y=${yLinha}`);
   }
   return partes.join(",");
 }
@@ -164,7 +164,7 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
       await fs.writeFile(f, String(a));
       const tam = Math.round(altura * (atual ? 0.045 : 0.026));
       partes.push(
-        `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=${atual ? "0xE0B84A" : "0xECE3CF"}:borderw=2:bordercolor=black:alpha='${alfa}':x=${x}-text_w/2:y=${y + (atual ? 14 : 12)}`,
+        `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tam}:fontcolor=${atual ? "0xE0B84A" : "0xECE3CF"}:borderw=2:bordercolor=black:alpha='${alfa}':x=${x}-text_w/2:y=${y + (atual ? 14 : 12)}`,
       );
     }
   }
@@ -399,7 +399,7 @@ export async function montarCapa(imagem: string, texto: string, destino: string,
       const f = `${destino}.linha${i}.txt`;
       await fs.writeFile(f, l);
       const cor = i === linhas.length - 1 && linhas.length > 1 ? (estilo?.corDestaque ?? "0xE0B84A") : (estilo?.corTexto ?? "white");
-      return `drawtext=fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha + base}-ascent`;
+      return `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha + base}-ascent`;
     }),
   );
   const fundo = "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[f]";
