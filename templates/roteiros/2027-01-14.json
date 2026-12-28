@@ -26,7 +26,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "A resposta começa numa festa. Nove de novembro de mil oitocentos e oitenta e nove, Ilha Fiscal, no Rio de Janeiro.",
+   "narracao": "Para entender aquele pacote, é preciso voltar dois anos, até uma festa. Nove de novembro de mil oitocentos e oitenta e nove, Ilha Fiscal, no Rio de Janeiro.",
    "imagem": "glowing palace on a small island at night, boats with lanterns",
    "ano": "1889",
    "capitulo": "A última festa"
@@ -194,13 +194,7 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "A República brasileira tinha pedido que não houvesse honras oficiais. A França não atendeu.",
-   "imagem": "French soldiers standing in formation beside a funeral carriage",
-   "ano": "",
-   "capitulo": "O pacote"
-  },
-  {
-   "narracao": "Mas o corpo não voltou para casa. Foi para uma igreja de Lisboa. A família dele continuava proibida de pisar no Brasil.",
+   "narracao": "Mas o corpo não pôde voltar para casa. Foi para uma igreja de Lisboa, porque a família continuava proibida de pisar no Brasil.",
    "imagem": "coffin on a train, Lisbon church in the distance",
    "ano": "",
    "capitulo": "O pacote"
@@ -224,14 +218,14 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "O homem expulso de madrugada voltou com honras de chefe de Estado. E, se ninguém tirou aquele pacote do caixão, a terra voltou com ele.",
-   "imagem": "ray of light over a stone tomb inside a cathedral, small heap of soil",
+   "narracao": "O homem expulso de madrugada recebeu honras de chefe de Estado. Hoje ele está na Catedral de Petrópolis, a cidade de onde desceu às pressas naquele quinze de novembro.",
+   "imagem": "gothic cathedral among green mountains, morning light ",
    "ano": "",
    "capitulo": "O pacote"
   },
   {
-   "narracao": "Hoje ele está na Catedral de Petrópolis. A mesma cidade de onde desceu às pressas, naquele quinze de novembro.",
-   "imagem": "gothic cathedral among green mountains, morning light",
+   "narracao": "E o pacote? Não achamos registro de que alguém o tenha tirado do caixão. Se ele continua lá, a terra do Brasil voltou para casa com o homem que a guardou.",
+   "imagem": "ray of light over a stone tomb inside a cathedral, small heap of soil",
    "ano": "",
    "capitulo": "O pacote"
   },
