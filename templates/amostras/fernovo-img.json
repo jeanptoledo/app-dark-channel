@@ -1,0 +1,83 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fernovo-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century backlands of Brazil: three barefoot men in rolled-up trousers and cotton shirts pull a fishing net out of a calm lagoon, in the net wet gravel with a few shining green stones, bandeirantes in wide hats watch from the bank. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century: a royal envoy in black coat, lace collar and plumed hat crosses a shallow river on horseback in the hills of Minas Gerais, followed by a few men on foot carrying chests. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sad quiet scene, 1681: an empty hammock inside a thatched hut in the backlands of Brazil, an old wide-brimmed hat and a small leather pouch with green stones on the earth floor, grey morning light through the door. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1681: a young bearded man in a worn leather coat opens a small leather pouch of green stones on a table in front of a royal official in black coat with white lace collar who looks doubtful, a scribe writes beside them. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk on a wide brown river in seventeenth century Brazil: an overturned dugout canoe drifts in the current, three men on the muddy bank reach out with poles, stormy sky, sombre mood. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A seventeenth century Portuguese sailing ship alone on the Atlantic ocean under heavy clouds. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Lisbon, 1683: a jeweller in black with white collar holds a small green stone up to the window light between finger and thumb, frowning, two courtiers in wigs wait behind him. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A yellow front loader digs a small pond on a cattle farm among green hills of Minas Gerais, red earth, a farmer in straw hat watches with hands on hips, a few white cows behind the fence. No text, no letters.",
+   "estilo": "Authentic looking Brazilian colour photograph of 1978, faded Kodachrome tones, fine grain, natural light, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "fernovo-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of the muddy red edge of a small farm pond, a few small rough green pebbles lying in the wet mud, reflections of the sky. No text, no letters.",
+   "estilo": "Authentic looking Brazilian colour photograph of 1978, faded Kodachrome tones, fine grain, natural light, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "fernovo-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of the weathered open hand of a farmer holding one small rough green crystal in the sunlight, blurred farm behind. No text, no letters.",
+   "estilo": "Authentic looking Brazilian colour photograph of 1978, faded Kodachrome tones, fine grain, natural light, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "fernovo-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An underground mine tunnel cut in dark rock with a row of lamps, rails on the floor, two miners with helmets seen from behind. No text, no letters.",
+   "estilo": "Authentic looking Brazilian colour photograph of 1978, faded Kodachrome tones, fine grain, natural light, fills the whole frame. No text, no letters, no frame."
+  },
+  {
+   "nome": "fernovo-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Cross section of green hills in Brazil: a tiny line of seventeenth century explorers walks along the top, and deep below them in the dark rock small green crystals glow. No text, no letters.",
+   "estilo": "Copper engraving from the seventeenth century, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An empty trail winds through the hills of Minas Gerais at sunset, an old wide-brimmed hat left on a stone in the foreground. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
