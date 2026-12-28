@@ -1,8 +1,8 @@
 {
- "titulo": "Sobral, 1919: a lente emprestada que confirmou Einstein no sertão do Ceará",
+ "titulo": "Sobral, 1919: o eclipse no sertão do Ceará que testou Einstein",
  "cenas": [
   {
-   "narracao": "Três da madrugada, trinta de maio de mil novecentos e dezenove. Em Sobral, no sertão do Ceará, dois astrônomos ingleses revelam fotos no escuro.",
+   "narracao": "Três da madrugada, trinta de maio de mil novecentos e dezenove. Em Sobral, no sertão do Ceará, dois astrônomos britânicos revelam fotos no escuro.",
    "imagem": "two men in a dark room lit by a dim red lamp, seen from behind, developing glass plates",
    "ano": "1919",
    "capitulo": ""
@@ -50,13 +50,13 @@
    "capitulo": "A Aposta"
   },
   {
-   "narracao": "E havia a guerra. Na Inglaterra, o astrônomo Arthur Eddington se recusava a lutar. Acabou com outra missão: testar, num eclipse, a teoria de um cientista de Berlim.",
+   "narracao": "E havia a guerra. Na Inglaterra, o astrônomo Arthur Eddington se recusava a lutar. Acabou com outra missão: testar, num eclipse, a teoria de um cientista do país inimigo.",
    "imagem": "torn map of Europe with London and Berlin, extinguished candle",
    "ano": "1918",
    "capitulo": "A Aposta"
   },
   {
-   "narracao": "O astrônomo real britânico, Frank Dyson, planejou duas viagens. Eddington iria para a ilha do Príncipe, na África. Outra equipe, para Sobral.",
+   "narracao": "Em Greenwich, o astrônomo real britânico, Frank Dyson, planejou duas viagens. Eddington iria para a ilha do Príncipe, na África. Outra equipe, para Sobral.",
    "imagem": "desk with world map, two ship routes splitting",
    "ano": "1919",
    "capitulo": "A Lente Emprestada"
@@ -92,7 +92,7 @@
    "capitulo": "A Lente Emprestada"
   },
   {
-   "narracao": "No hipódromo, montaram os dois telescópios. O grande era a esperança. O pequeno, com a lente do padre, era o reserva.",
+   "narracao": "No hipódromo, montaram os dois telescópios. O grande era a esperança. O pequeno, com a lente do padre, era o reserva. Espelhos levavam a luz do céu até eles.",
    "imagem": "two horizontal telescopes on brick pillars on a race track, one large one small",
    "ano": "",
    "capitulo": "A Lente Emprestada"
@@ -134,19 +134,19 @@
    "capitulo": "Cinco Minutos"
   },
   {
-   "narracao": "Agora sabemos o que aqueles dois homens viram às três da madrugada. O calor do Sol teria deformado o espelho que alimentava o telescópio grande.",
+   "narracao": "Voltamos às três da madrugada. O telescópio grande tinha perdido o foco. Segundo o relatório oficial, o calor do Sol deformou o espelho dele.",
    "imagem": "mirror slightly warped by heat, stars turning into smudges",
    "ano": "",
    "capitulo": "Cinco Minutos"
   },
   {
-   "narracao": "Restava o reserva: uma lente pequena e emprestada. O que ela teria visto?",
+   "narracao": "Restava o reserva. O que ele teria visto?",
    "imagem": "small telescope alone in the dark, unopened plate holder",
    "ano": "",
    "capitulo": "Cinco Minutos"
   },
   {
-   "narracao": "E ali estava. Das oito placas da lente emprestada, sete mostravam estrelas nítidas. Sete estrelas em volta do Sol escuro.",
+   "narracao": "E ali estava. Das oito placas da lente emprestada, sete mostravam sete estrelas nítidas, em volta do Sol escuro.",
    "imagem": "glass plate with seven sharp stars around the dark sun",
    "ano": "",
    "capitulo": "Cinco Minutos"
@@ -164,20 +164,14 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "As da lente emprestada davam outro: um vírgula nove oito. Einstein previa um vírgula sete cinco. Newton, só metade disso.",
+   "narracao": "A lente emprestada dava outro: um vírgula nove oito segundo de arco, um ângulo minúsculo. Einstein previa um vírgula sete cinco. Newton, só metade disso.",
    "imagem": "three marks on a ruler, one near the other",
    "ano": "",
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Duas lentes, o mesmo céu, duas respostas. Dyson ficou com a do reserva. O motivo: a outra tinha perdido o foco.",
+   "narracao": "Duas lentes, o mesmo céu, duas respostas. Dyson ficou com a da lente pequena. A outra vinha de fotos fora de foco. Em Sobral, o reserva tinha salvado a missão.",
    "imagem": "man at a desk pushing one pile of plates aside",
-   "ano": "",
-   "capitulo": "A Decisão"
-  },
-  {
-   "narracao": "Em Sobral, o reserva tinha salvado a missão. A melhor prova a favor de Einstein veio da lente que o padre conseguiu.",
-   "imagem": "small lens glowing in the sertão light",
    "ano": "",
    "capitulo": "A Decisão"
   },
@@ -194,43 +188,43 @@
    "capitulo": "A Decisão"
   },
   {
-   "narracao": "Quem descartou as placas de Sobral foi Dyson, segundo o historiador Daniel Kennefick. E elas não foram destruídas. Sessenta anos depois, ainda existiam.",
+   "narracao": "Segundo o historiador Daniel Kennefick, quem descartou aquelas placas foi Dyson. E não há sinal de que Eddington tenha medido as fotos de Sobral.",
    "imagem": "archive shelves with dusty boxes of glass plates",
    "ano": "",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "Em mil novecentos e setenta e nove, uma máquina moderna mediu as fotos de Sobral outra vez. Inclusive as borradas.",
+   "narracao": "Em mil novecentos e setenta e nove, veio a prova dos nove. As placas ainda existiam, e uma máquina moderna mediu as fotos outra vez. Inclusive as borradas.",
    "imagem": "1970s measuring machine lit over an old glass plate",
    "ano": "1979",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "O número das borradas mudou. De perto de Newton, foi para um vírgula cinco cinco. Bem mais perto de Einstein.",
+   "narracao": "O resultado das borradas mudou. Saiu de perto de Newton e foi para um vírgula cinco cinco. Bem mais perto de Einstein.",
    "imagem": "needle moving from Newton to Einstein",
    "ano": "",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "Sozinhas, elas ainda eram uma prova fraca. Mas as da lente emprestada deram um vírgula nove, com erro bem menor. O reserva continuava firme.",
+   "narracao": "Sozinhas, elas ainda eram uma prova fraca. Mas as da lente emprestada deram um vírgula nove, com erro bem menor. A lente pequena continuava firme.",
    "imagem": "blurred plate and sharp plate side by side, aligned",
    "ano": "",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "E a lente do padre? Estava guardada num observatório da Irlanda. Em dois mil e dezenove, atravessou o oceano de novo.",
+   "narracao": "E ainda falta uma viagem. Em dois mil e dezenove, um objeto saiu de um observatório da Irlanda e cruzou o oceano.",
    "imagem": "wooden crate crossing the Atlantic on a map",
    "ano": "2019",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "Cem anos depois do eclipse, estava outra vez em Sobral, em cima de uma mesa, no museu da cidade.",
+   "narracao": "Era a lente do padre. Cem anos depois do eclipse, ela estava outra vez em Sobral, no museu da cidade.",
    "imagem": "real photo of the lens and mirror on a table in Sobral museum",
    "ano": "2019",
    "capitulo": "O Que as Placas Escondiam"
   },
   {
-   "narracao": "Uma lente de dez centímetros. O reserva. Com ela, o sertão do Ceará ajudou a mudar o nosso jeito de ver o universo.",
+   "narracao": "Uma lente de dez centímetros. Com ela, o sertão do Ceará ajudou a mudar o nosso jeito de ver o universo.",
    "imagem": "hand-sized lens with starry sky seen through it",
    "ano": "",
    "capitulo": "O Que as Placas Escondiam"
@@ -284,5 +278,5 @@
    "url": "https://artwaste.land/strata/the-plates-that-were-set-aside/"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Relatório oficial (Dyson, Eddington e Davidson, 1920), nota de 30 de maio, 3 h: quatro placas do astrógrafo foram reveladas e havia uma mudança séria de foco; a causa atribuída foi a dilatação desigual do espelho com o calor do Sol.\n- O astrógrafo de Greenwich era o instrumento principal; a lente de 4 polegadas era o reserva (Kennefick, Physics Today). Foi feita por Howard Grubb, em Dublin, pertencia à Royal Irish Academy e foi obtida pelo padre Aloysius Cortie, que não pôde viajar; Andrew Crommelin foi no lugar dele.\n- Chegada a Sobral em 30/4/1919; telescópios no hipódromo do Jockey Club; totalidade perto das 9 h; dia nublado que abriu; 5 min 13 s; 19 placas no astrógrafo, 8 na lente de 4 polegadas, 7 delas com 7 estrelas.\n- Seca, água em jumentos (Davidson, 1920); automóvel trazido do Rio, \"o primeiro que jamais foi visto em Sobral\" (Crommelin, 1919); sem gelo, a água foi resfriada em potes de barro a quase 20 graus (Crommelin, 1920). Citados por Rodrigues, 2011.\n- Galinhas no poleiro, igreja e medo do fim do mundo: lembranças de família (Diário do Nordeste).\n- Medidas de 1919: 4 polegadas 1,98; astrógrafo 0,93. Previsão de Einstein 1,75; newtoniana 0,87. Quem decidiu descartar o astrógrafo foi Dyson; não há sinal de que Eddington tenha participado da medição de Sobral (Kennefick).\n- Cortie era padre jesuíta. A lente era emprestada da Royal Irish Academy; 4 polegadas são cerca de 10 cm. Davidson escreveu que a população se retirava do campo para as cidades e que a água vinha de cacimbas, em pipas, nas costas de jumentos. As placas de Sobral ficaram no arquivo do observatório de Greenwich.\n- Eddington, quaker e pacifista, recusava-se a lutar; Dyson obteve a dispensa dele ligada à expedição do eclipse (Kennefick). A acusação de parcialidade contra Eddington é tardia e contestada por Kennefick.\n- Príncipe: 16 placas, 2 úteis.\n- Anúncio em Londres em 6/11/1919.\n- 1979: remedição com máquina Zeiss (Harvey e Clements): 4 polegadas 1,90 com erro 0,11; astrógrafo 1,55 com erro 0,34, \"ainda um resultado fraco\".\n- 2019: a lente e o celostato de Grubb, guardados em Dunsink (Irlanda), foram enviados a Sobral para o centenário; foto do Ministério da Ciência de 29/5/2019 mostra um celostato antigo e uma lente sobre uma mesa no Museu do Eclipse.\n- Já existe no canal um vídeo sobre o meteorito do Bendegó."
+ "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Relatório oficial (Dyson, Eddington e Davidson, 1920), nota de 30 de maio, 3 h: quatro placas do astrógrafo foram reveladas e havia uma mudança séria de foco; a causa atribuída foi a dilatação desigual do espelho com o calor do Sol.\n- O astrógrafo de Greenwich era o instrumento principal; a lente de 4 polegadas era o reserva (Kennefick, Physics Today). Foi feita por Howard Grubb, em Dublin, pertencia à Royal Irish Academy e foi obtida pelo padre Aloysius Cortie, que não pôde viajar; Andrew Crommelin foi no lugar dele.\n- Chegada a Sobral em 30/4/1919; telescópios no hipódromo do Jockey Club; totalidade perto das 9 h; dia nublado que abriu; 5 min 13 s; 19 placas no astrógrafo, 8 na lente de 4 polegadas, 7 delas com 7 estrelas.\n- Seca, água em jumentos (Davidson, 1920); automóvel trazido do Rio, \"o primeiro que jamais foi visto em Sobral\" (Crommelin, 1919); sem gelo, a água foi resfriada em potes de barro a quase 20 graus (Crommelin, 1920). Citados por Rodrigues, 2011.\n- Galinhas no poleiro, igreja e medo do fim do mundo: lembranças de família (Diário do Nordeste).\n- Medidas de 1919: 4 polegadas 1,98; astrógrafo 0,93. Previsão de Einstein 1,75; newtoniana 0,87. Quem decidiu descartar o astrógrafo foi Dyson; não há sinal de que Eddington tenha participado da medição de Sobral (Kennefick).\n- Cortie era padre jesuíta. A lente era emprestada da Royal Irish Academy; 4 polegadas são cerca de 10 cm. Davidson escreveu que a população se retirava do campo para as cidades e que a água vinha de cacimbas, em pipas, nas costas de jumentos. As placas de Sobral ficaram no arquivo do observatório de Greenwich.\n- Eddington, quaker e pacifista, recusava-se a lutar; Dyson obteve a dispensa dele ligada à expedição do eclipse (Kennefick). A acusação de parcialidade contra Eddington é tardia e contestada por Kennefick.\n- Henrique Morize, diretor do Observatório Nacional, indicou Sobral (Pesquisa Fapesp). Frank Dyson era o astrônomo real e coordenou as duas expedições.\n- Príncipe: 16 placas, 2 úteis.\n- Anúncio em Londres em 6/11/1919.\n- 1979: remedição com máquina Zeiss (Harvey e Clements): 4 polegadas 1,90 com erro 0,11; astrógrafo 1,55 com erro 0,34, \"ainda um resultado fraco\".\n- 2019: a lente e o celostato de Grubb, guardados em Dunsink (Irlanda), foram enviados a Sobral para o centenário; foto do Ministério da Ciência de 29/5/2019 mostra um celostato antigo e uma lente sobre uma mesa no Museu do Eclipse.\n- Já existe no canal um vídeo sobre o meteorito do Bendegó."
 }
