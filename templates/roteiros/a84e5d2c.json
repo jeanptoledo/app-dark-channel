@@ -20,7 +20,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Como um homem morto em mil oitocentos e sessenta e nove foi fotografado em mil oitocentos e noventa e oito?",
+   "narracao": "Como João Maria podia estar morto em mil oitocentos e sessenta e nove e posar para um retrato em mil oitocentos e noventa e oito?",
    "imagem": "the two portraits side by side",
    "ano": "",
    "capitulo": ""
@@ -50,7 +50,7 @@
    "capitulo": "O Forasteiro"
   },
   {
-   "narracao": "Um ano depois, ele estava no alto de um cerro em Santa Maria, no Rio Grande do Sul. Ali havia uma fonte. E ele começou ali a devoção a Santo Antão.",
+   "narracao": "Um ano depois, ele estava no alto de um cerro em Santa Maria, no Rio Grande do Sul. Lá em cima havia uma fonte. E foi lá que ele começou a devoção a Santo Antão.",
    "imagem": "green hill in southern Brazil with a small spring and wooden crosses",
    "ano": "1845",
    "capitulo": "O Forasteiro"
@@ -98,7 +98,7 @@
    "capitulo": "A Expulsão"
   },
   {
-   "narracao": "Em fevereiro de mil oitocentos e cinquenta e dois, recebeu um passaporte e trinta dias para ir embora. Perto do rio Uruguai, os fiéis perderam o rastro dele.",
+   "narracao": "Em fevereiro de mil oitocentos e cinquenta e dois, recebeu um passaporte e trinta dias para ir embora. No fim do ano, já estava do outro lado do rio Uruguai.",
    "imagem": "footprints ending at the bank of a wide river",
    "ano": "1852",
    "capitulo": "A Expulsão"
@@ -134,25 +134,25 @@
    "capitulo": "A Volta"
   },
   {
-   "narracao": "Em mil oitocentos e noventa e oito, Herculano Fonseca, de Ponta Grossa, fez o retrato. Giácomo Geremia, de Caxias do Sul, reproduziu a imagem e vendeu muitas.",
-   "imagem": "old studio camera, prints drying on a line",
-   "ano": "1898",
-   "capitulo": "A Volta"
-  },
-  {
-   "narracao": "Outra cópia dizia cento e oitenta anos. E uma pintura feita da foto trazia o nome do italiano: João Maria de Agostinho.",
-   "imagem": "three old cards with different captions",
-   "ano": "",
-   "capitulo": "A Volta"
-  },
-  {
    "narracao": "Por que tanta gente acreditou? Médico era raro no interior. Erva, água e reza eram o que muitas famílias tinham para salvar um filho.",
    "imagem": "mother holding a sick child by a spring, candle light",
    "ano": "",
    "capitulo": "A Volta"
   },
   {
-   "narracao": "Para resolver o enigma, é preciso seguir o italiano. Ele cruzou os Andes, passou pelo Chile e pelo México.",
+   "narracao": "Em mil oitocentos e noventa e oito, Herculano Fonseca, de Ponta Grossa, fez o retrato. Giácomo Geremia, de Caxias do Sul, reproduziu a imagem e vendeu muitas.",
+   "imagem": "old studio camera, prints drying on a line",
+   "ano": "1898",
+   "capitulo": "A Volta"
+  },
+  {
+   "narracao": "Numa cópia, a legenda dava a ele cento e oitenta anos. Em outra, cento e oitenta e oito. E uma pintura feita da foto trazia o nome do italiano: João Maria de Agostinho.",
+   "imagem": "three old cards with different captions",
+   "ano": "",
+   "capitulo": "A Volta"
+  },
+  {
+   "narracao": "Para resolver o enigma, é preciso seguir o italiano. Ele cruzou os Andes, passou pelo Chile e chegou ao México. Lá, juntou tantos devotos que foi preso e deportado.",
    "imagem": "map of the Americas with a line from the Uruguay river to New Mexico",
    "ano": "1859",
    "capitulo": "Dois Homens"
@@ -164,13 +164,13 @@
    "capitulo": "Dois Homens"
   },
   {
-   "narracao": "Em mil oitocentos e sessenta e três, ele chegou ao Novo México. Seis anos depois, a fogueira se apagou.",
+   "narracao": "Em mil oitocentos e sessenta e três, chegou ao Novo México. Foi lá que, seis anos depois, a fogueira se apagou.",
    "imagem": "mountain in New Mexico at night, campfire fading",
    "ano": "1863",
    "capitulo": "Dois Homens"
   },
   {
-   "narracao": "Mas o homem morto no Novo México era mesmo o monge do cerro de Santa Maria? Ou só um eremita com história parecida?",
+   "narracao": "Mas, por muito tempo, faltou prova do destino do italiano. O morto do Novo México era mesmo o monge do cerro de Santa Maria?",
    "imagem": "a mountain in New Mexico and a hill in southern Brazil facing each other",
    "ano": "",
    "capitulo": "Dois Homens"
@@ -188,37 +188,37 @@
    "capitulo": "A Mão"
   },
   {
-   "narracao": "É a esquerda. E o defeito está em três dedos. Para o historiador Alexandre Karsburg, o sinal parece ser uma prova irrefutável. Era o mesmo homem.",
+   "narracao": "É a esquerda. E o defeito está em três dedos. Para o historiador Alexandre Karsburg, esse sinal parece ser uma prova irrefutável de que era o mesmo homem.",
    "imagem": "close view of the left hand in the 1867 portrait",
    "ano": "",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "O monge do cerro estava enterrado em Mesilla, no Novo México, desde mil oitocentos e sessenta e nove. Então, quem posou no Brasil vinte e nove anos depois?",
+   "narracao": "O monge do cerro estava enterrado no cemitério San Albino, em Mesilla, desde mil oitocentos e sessenta e nove. Então, quem posou no Brasil vinte e nove anos depois?",
    "imagem": "quiet desert cemetery at sunset",
    "ano": "1869",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "Outro homem. João Maria de Jesus. Segundo estudiosos, ele adotou o nome do italiano para ganhar a confiança do povo.",
+   "narracao": "Outro homem. O do retrato era João Maria de Jesus. Segundo estudiosos, ele adotou o nome do italiano para ganhar a confiança do povo, mas nunca disse ser o primeiro renascido.",
    "imagem": "1898 portrait, slow approach, then the two portraits apart",
    "ano": "1898",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "Um morreu, o outro chegou, e o povo juntou os dois numa vida só. Por isso a legenda podia dizer cento e oitenta e oito anos.",
+   "narracao": "Um morreu, o outro chegou, e o povo juntou os dois numa vida só. Talvez venha daí a legenda dos cento e oitenta e oito anos.",
    "imagem": "two lines of light merging into one",
    "ano": "",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "Essa fé teve peso na história. Em mil novecentos e doze, outro monge, José Maria, morreu em combate. Durante a Guerra do Contestado, os seguidores esperaram a volta dele também.",
+   "narracao": "Essa fé chegou até a guerra. Em mil novecentos e doze, outro monge, José Maria, morreu em combate. Durante a Guerra do Contestado, os seguidores esperaram a volta dele também.",
    "imagem": "troops marching in the Contestado war",
    "ano": "1912",
    "capitulo": "O Que Ficou"
   },
   {
-   "narracao": "E no cerro de Santa Maria, a festa de Santo Antão continua. Em janeiro de dois mil e vinte e seis, foi realizada pela vez de número cento e setenta e oito.",
+   "narracao": "E no cerro de Santa Maria, a festa de Santo Antão continua. Em janeiro de dois mil e vinte e seis, chegou à edição de número cento e setenta e oito.",
    "imagem": "people climbing a green hill to a small chapel in the morning",
    "ano": "2026",
    "capitulo": "O Que Ficou"
@@ -236,7 +236,7 @@
    "capitulo": "O Que Ficou"
   },
   {
-   "narracao": "Alguém da sua família já falou em João Maria? Conte nos comentários. Outra figura que passou de boca em boca é o Saci, e a história dele está aqui no canal.",
+   "narracao": "Alguém da sua família já falou em João Maria? Conte nos comentários. O Saci também passou de boca em boca. A história dele está aqui no canal.",
    "imagem": "grandmother telling a story by the wood stove",
    "ano": "",
    "capitulo": "O Que Ficou"
