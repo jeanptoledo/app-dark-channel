@@ -2,7 +2,7 @@
  "titulo": "Frei Caneca: o condenado que nenhum carrasco quis enforcar",
  "cenas": [
   {
-   "narracao": "Recife, treze de janeiro de mil oitocentos e vinte e cinco, nove horas da manhã. A forca está pronta. O condenado é um frade.",
+   "narracao": "Recife, treze de janeiro de mil oitocentos e vinte e cinco, nove horas da manhã. A forca está pronta. O condenado é um frade, professor e jornalista, que enfrentou o imperador.",
    "imagem": "empty wooden gallows beside a white fortress wall, morning light",
    "ano": "1825",
    "capitulo": ""
@@ -26,7 +26,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Três anos antes, o mesmo frade subia ao púlpito no Recife para celebrar o novo imperador, Dom Pedro Primeiro. Em pouco tempo, os dois seriam inimigos.",
+   "narracao": "Pouco mais de dois anos antes, o mesmo frade pregava numa igreja do Recife para celebrar o novo imperador, Dom Pedro Primeiro. Em pouco tempo, os dois seriam inimigos.",
    "imagem": "pulpit in a golden baroque church",
    "ano": "1822",
    "capitulo": "O Filho do Tanoeiro"
@@ -56,13 +56,13 @@
    "capitulo": "O Filho do Tanoeiro"
   },
   {
-   "narracao": "Lá dentro, escreveu uma gramática. Quando saiu, o Brasil estava prestes a virar um país. Ele acreditou em Dom Pedro. Não por muito tempo.",
+   "narracao": "Lá dentro, escreveu uma gramática. Quando saiu, o Brasil estava prestes a virar um país. E esse país teria um imperador.",
    "imagem": "manuscript page by candlelight in a cell",
    "ano": "1822",
    "capitulo": "O Filho do Tanoeiro"
   },
   {
-   "narracao": "O que mudou? No fim de mil oitocentos e vinte e três, o imperador mandou fechar, à força, a assembleia que escrevia a primeira Constituição. Para Caneca, era uma traição: ele queria liberdade para as províncias.",
+   "narracao": "O que mudou? No fim de mil oitocentos e vinte e três, o imperador mandou fechar, à força, a assembleia que escrevia a primeira Constituição. Caneca queria liberdade para as províncias. O que veio foi o contrário.",
    "imagem": "soldiers surrounding an assembly building at night",
    "ano": "1823",
    "capitulo": "A Tinta"
@@ -92,7 +92,7 @@
    "capitulo": "A Tinta"
   },
   {
-   "narracao": "Em julho, Pernambuco rompeu com o imperador e proclamou a Confederação do Equador. O sonho era unir as províncias do Norte.",
+   "narracao": "Em julho, Pernambuco rompeu com o imperador e proclamou a Confederação do Equador. O sonho era unir as províncias do Norte. Quase ninguém veio.",
    "imagem": "blue flag of the Confederation raised",
    "ano": "1824",
    "capitulo": "A Tinta"
@@ -104,7 +104,7 @@
    "capitulo": "A Tinta"
   },
   {
-   "narracao": "Em setembro, o Recife caiu. O chefe do governo rebelde fugiu num navio inglês. Caneca ficou.",
+   "narracao": "Em setembro, o Recife caiu. Manuel de Carvalho, chefe do governo rebelde, fugiu num navio inglês. Caneca escolheu outro caminho.",
    "imagem": "small boat rowing to a ship, a friar walking the other way",
    "ano": "1824",
    "capitulo": "A Marcha"
@@ -116,19 +116,19 @@
    "capitulo": "A Marcha"
   },
   {
-   "narracao": "Era o diário de uma derrota. Pelo sertão, viu morrer o amigo João Soares Lisboa, jornalista como ele.",
+   "narracao": "Pelo sertão, viu a revolta acabar aos poucos. Perdeu ali um companheiro de marcha, João Soares Lisboa, jornalista como ele.",
    "imagem": "hat and a folded newspaper on the dry ground",
    "ano": "",
    "capitulo": "A Marcha"
   },
   {
-   "narracao": "Em novembro, cercados no Ceará, os últimos se renderam. Caneca voltou ao Recife como prisioneiro. E o tribunal que o esperava tinha um rosto conhecido.",
+   "narracao": "Em vinte e nove de novembro, no Ceará, os últimos se renderam. Caneca voltou ao Recife como prisioneiro. E o tribunal que o esperava tinha um rosto conhecido.",
    "imagem": "weapons laid on the ground at sunset",
    "ano": "1824",
    "capitulo": "A Marcha"
   },
   {
-   "narracao": "Um decreto já tinha preparado o julgamento: uma comissão militar, sem demora e sem as garantias da Constituição.",
+   "narracao": "Em julho, antes mesmo da derrota, um decreto já tinha preparado o julgamento: uma comissão militar, sem demora e sem as garantias da Constituição.",
    "imagem": "table with sabre, candle and papers",
    "ano": "1824",
    "capitulo": "A Cela"
@@ -152,31 +152,31 @@
    "capitulo": "A Cela"
   },
   {
-   "narracao": "Numa delas, ele usou outra palavra: esta vida, minha filha, é um tormento para todos que nascem.",
+   "narracao": "Numa delas, não escreveu afilhada. Escreveu: esta vida, minha filha, é um tormento para todos que nascem.",
    "imagem": "ink writing by candlelight, one word glowing",
    "ano": "",
    "capitulo": "A Cela"
   },
   {
-   "narracao": "Não assinou com o nome. Pôs apenas: o mesmo. Há quem afirme que eram filhas dele. No papel, continuaram afilhadas.",
+   "narracao": "Não assinou com o nome. Pôs apenas: o mesmo. Há quem afirme que eram filhas dele. Também podia ser só carinho. Ele levou a resposta.",
    "imagem": "letter signed with two words, blurred",
    "ano": "",
    "capitulo": "A Cela"
   },
   {
-   "narracao": "Chega a manhã de janeiro. Na igreja do Terço, ele é expulso das ordens sagradas. Tiram dele as vestes de padre.",
+   "narracao": "Voltamos ao dia treze de janeiro. Na igreja do Terço, Caneca é expulso das ordens sagradas. Já não é padre. Agora, pode ser enforcado.",
    "imagem": "church of Terço in Recife, folded vestments",
    "ano": "1825",
    "capitulo": "A Forca"
   },
   {
-   "narracao": "Dali até a forca, são poucas ruas. Ela foi montada junto ao Forte das Cinco Pontas. Chamam o carrasco. E ele não obedece.",
+   "narracao": "A forca espera junto ao Forte das Cinco Pontas. Chamam o carrasco. Ele se recusa.",
    "imagem": "fort wall, hangman's hood on the ground",
    "ano": "",
    "capitulo": "A Forca"
   },
   {
-   "narracao": "Conta-se que foram três. E que presos chamados para o serviço também recusaram. Os nomes se perderam.",
+   "narracao": "Conta-se que três disseram não. E que presos chamados para o serviço fizeram o mesmo. Os nomes se perderam.",
    "imagem": "three silhouettes with arms crossed",
    "ano": "",
    "capitulo": "A Forca"
@@ -194,13 +194,13 @@
    "capitulo": "A Forca"
   },
   {
-   "narracao": "A resposta está ali, num papel do próprio governo. O Império não enforcou Caneca porque os carrascos desobedeceram. O motivo deles, a certidão não conta.",
+   "narracao": "O próprio governo confirmou, por escrito: os carrascos desobedeceram. O motivo deles, a certidão não conta.",
    "imagem": "rope left on the ground, officers looking at each other",
    "ano": "",
    "capitulo": "A Forca"
   },
   {
-   "narracao": "Então o general deu outra ordem. Amarraram o frade a uma haste da forca e chamaram os soldados. Conta-se que ele só pediu para não sofrer muito.",
+   "narracao": "Então o general deu outra ordem. Amarraram o frade a uma haste da forca e chamaram os soldados. Conta-se que ele só pediu para não sofrer muito. Perto das nove, Frei Caneca morreu fuzilado.",
    "imagem": "line of soldiers with bowed heads",
    "ano": "",
    "capitulo": "A Forca"
@@ -224,13 +224,13 @@
    "capitulo": "O Lugar do Imperador"
   },
   {
-   "narracao": "Francisco de Lima e Silva. O general que mandou fuzilar Caneca em nome do imperador agora governava no lugar dele.",
+   "narracao": "Francisco de Lima e Silva. O general que mandou fuzilar Caneca em nome do imperador agora era um dos três no lugar dele.",
    "imagem": "the general's chair next to the throne",
    "ano": "",
    "capitulo": "O Lugar do Imperador"
   },
   {
-   "narracao": "E o frade? No Rio, a cidade do imperador, uma rua leva o nome dele. O homem que os carrascos não quiseram enforcar, o Brasil não conseguiu esquecer.",
+   "narracao": "E o frade? No Rio, a cidade do imperador, uma rua leva o nome dele. E nela funcionou, por muito tempo, um grande presídio. O homem que os carrascos não quiseram enforcar, o Brasil não conseguiu esquecer.",
    "imagem": "portrait of Frei Caneca with light on the face",
    "ano": "",
    "capitulo": "O Lugar do Imperador"
@@ -276,5 +276,5 @@
    "url": "https://algomais.com/frei-caneca-o-martir-esquecido/"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Certidão do escrivão, citada por Denis Bernardes, professor da UFPE: levado à forca das Cinco Pontas, morreu perto das 9 h; antes foi desautorado das ordens na igreja do Terço; foi atado a uma haste da forca e fuzilado por ordem do general, \"visto não poder ser enforcado pela desobediência dos carrascos\".\n- Três carrascos e presos que também recusaram: tradição, sem nomes. Pedido para não sofrer muito: José Ricardo de Souza, Diario de Pernambuco.\n- Bernardo José Martins, contemporâneo que diz ter assistido em 1825, manuscrito citado por Lemos Brito: \"sem mostra exterior de susto nem ostentação de coragem\".\n- Três cartas da prisão, a três irmãs, afilhadas: Carlota, Joaninha e Anninha, assinadas \"O mesmo\"; trecho \"Esta vida, minha filha, é um tormento para todos que nascem\". Lemos Brito registra como tradição que ele teve filhos e não dá os nomes; José Ricardo de Souza diz que as afilhadas eram filhas.\n- Decretos de 26/7/1824: processo sumário e suspensão de garantias constitucionais; comissão militar sob Francisco de Lima e Silva, que também comandou as tropas. Representantes do clero pediram clemência ao imperador, em vão (Senado). 16 executados no Recife, em Fortaleza e no Rio.\n- Últimas tropas renderam-se em 29/11/1824, no Ceará. O Itinerário é o diário da marcha, escrito por ele. João Soares Lisboa morreu no caminho.\n- Nasceu em 20/8/1779, filho de tanoeiro português; ordenado em 1801; preso de 1817 a 1821 na Bahia, onde escreveu uma gramática; pregou em 1822 na aclamação de Pedro I; Typhis Pernambucano desde 25/12/1823; Tífis era o piloto da nau Argo; chamou o Poder Moderador de \"chave mestra da opressão da nação brasileira\".\n- A Assembleia Constituinte foi dissolvida pela força em 12/11/1823; a Constituição foi outorgada em 25/3/1824. Confederação do Equador proclamada em 2/7/1824; Recife ocupado em setembro; Manuel de Carvalho fugiu em navio britânico.\n- Corpo deixado perto da igreja do Carmo, recolhido pelos religiosos e enterrado em ponto desconhecido do convento.\n- Em 7/4/1831, Pedro I abdicou em favor do filho de 5 anos; Francisco de Lima e Silva foi eleito para a Regência Trina provisória e, em junho, para a permanente.\n- A forca foi montada junto ao Forte das Cinco Pontas (Impressões Rebeldes, UFF; Algomais). A degradação das ordens antes da pena capital foi autorizada pelo bispo do Rio em 31/7/1824 (Denis Bernardes).\n- O Typhis trazia versos de Camões sobre uma nuvem que escurece os ares. Caneca defendia a autonomia das províncias (Evaldo Cabral de Mello).\n- Pedro I abdicou depois de perder o apoio de tropas e da população no Rio, em abril de 1831.\n- Já existe no canal um vídeo sobre o monge João Maria."
+ "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Certidão do escrivão, citada por Denis Bernardes, professor da UFPE: levado à forca das Cinco Pontas, morreu perto das 9 h; antes foi desautorado das ordens na igreja do Terço; foi atado a uma haste da forca e fuzilado por ordem do general, \"visto não poder ser enforcado pela desobediência dos carrascos\".\n- Três carrascos e presos que também recusaram: tradição, sem nomes. Pedido para não sofrer muito: José Ricardo de Souza, Diario de Pernambuco.\n- Bernardo José Martins, contemporâneo que diz ter assistido em 1825, manuscrito citado por Lemos Brito: \"sem mostra exterior de susto nem ostentação de coragem\".\n- Três cartas da prisão, a três irmãs, afilhadas: Carlota, Joaninha e Anninha, assinadas \"O mesmo\"; trecho \"Esta vida, minha filha, é um tormento para todos que nascem\". Lemos Brito registra como tradição que ele teve filhos e não dá os nomes; José Ricardo de Souza diz que as afilhadas eram filhas.\n- Decretos de 26/7/1824: processo sumário e suspensão de garantias constitucionais; comissão militar sob Francisco de Lima e Silva, que também comandou as tropas. Representantes do clero pediram clemência ao imperador, em vão (Senado). 16 executados no Recife, em Fortaleza e no Rio.\n- Últimas tropas renderam-se em 29/11/1824, no Ceará. O Itinerário é o diário da marcha, escrito por ele. João Soares Lisboa morreu no caminho.\n- Nasceu em 20/8/1779, filho de tanoeiro português; ordenado em 1801; preso de 1817 a 1821 na Bahia, onde escreveu uma gramática; pregou em 1822 na aclamação de Pedro I; Typhis Pernambucano desde 25/12/1823; Tífis era o piloto da nau Argo; chamou o Poder Moderador de \"chave mestra da opressão da nação brasileira\".\n- A Assembleia Constituinte foi dissolvida pela força em 12/11/1823; a Constituição foi outorgada em 25/3/1824. Confederação do Equador proclamada em 2/7/1824; Recife ocupado em setembro; Manuel de Carvalho fugiu em navio britânico.\n- Corpo deixado perto da igreja do Carmo, recolhido pelos religiosos e enterrado em ponto desconhecido do convento.\n- Em 7/4/1831, Pedro I abdicou em favor do filho de 5 anos; Francisco de Lima e Silva foi eleito para a Regência Trina provisória e, em junho, para a permanente.\n- A forca foi montada junto ao Forte das Cinco Pontas (Impressões Rebeldes, UFF; Algomais). A degradação das ordens antes da pena capital foi autorizada pelo bispo do Rio em 31/7/1824 (Denis Bernardes).\n- O Typhis trazia versos de Camões sobre uma nuvem que escurece os ares. Caneca defendia a autonomia das províncias (Evaldo Cabral de Mello).\n- O complexo penitenciário da Rua Frei Caneca, no Rio, foi demolido em 2010.\n- Pedro I abdicou depois de perder o apoio de tropas e da população no Rio, em abril de 1831.\n- Já existe no canal um vídeo sobre o monge João Maria."
 }
