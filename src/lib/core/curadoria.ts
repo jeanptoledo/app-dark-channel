@@ -34,6 +34,9 @@ async function enderecoOpenverse(origem: string) {
   return url;
 }
 
+/** Logotipo em PNG transparente: sem isto, o que está escondido na transparência aparece como manchas brancas. O fundo fica preto. */
+const SEM_TRANSPARENCIA = "format=rgba,premultiply=inplace=1,format=yuvj420p";
+
 async function baixar(url: string, destino: string) {
   if (await fs.stat(destino).then((s) => s.size > 0, () => false)) return;
   if (url.startsWith("arquivo:")) return void (await fs.copyFile(url.slice(8), destino));
@@ -71,7 +74,7 @@ export async function aplicarOriginais(o: Originais, pasta: string, cenas: numbe
     if (origem === "coberta") { cobertas.push(i); continue; }
     if (!origem) { faltam.push(i + 1); continue; }
     await baixar(origem, `${f}.orig`);
-    await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", `${f}.orig`, "-frames:v", "1", "-vf", "format=yuvj420p", "-q:v", "2", f]);
+    await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", `${f}.orig`, "-frames:v", "1", "-vf", SEM_TRANSPARENCIA, "-q:v", "2", f]);
     await fs.rm(`${f}.orig`, { force: true });
     if (/^(commons|openverse):/.test(origem)) {
       await fs.writeFile(`${f}.acervo`, origem.replace(/^commons:/, "File:"));
@@ -109,7 +112,7 @@ export async function aplicarCuradoria(c: Curadoria, pasta: string, cenas: numbe
       if ((await fs.readFile(`${f}.acervo`, "utf8").catch(() => "")) !== chave) {
         const novo = `${f}.curada.jpg`;
         const [x, y, w, h] = recorte ?? [0, 0, 1, 1];
-        await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", original, "-frames:v", "1", "-vf", `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y},format=yuvj420p`, "-q:v", "2", novo]);
+        await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", original, "-frames:v", "1", "-vf", `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y},${SEM_TRANSPARENCIA}`, "-q:v", "2", novo]);
         await fs.rename(novo, f);
         await fs.writeFile(`${f}.acervo`, chave);
         await fs.writeFile(`${f}.juiz`, "aprovada");
