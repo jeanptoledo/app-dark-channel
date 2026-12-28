@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pedro.js"></script><script src="sul.js"></script><script>
 // Cenas 28 a 30: a revelação. O pacote fechado, um segundo de silêncio visual, a terra, o bilhete e o mapa que se enche.
-const S=window.SEGUNDOS||21,T={},I=imagens({p:'pacote.webp',a:'aberto.webp',m:'montes.webp'});
+const S=window.SEGUNDOS||21,T={"dinheiro": 1.43, "terra": 2.11, "c29": 2.74, "eterra": 4.16, "quero": 5.62, "dentro": 6.79, "se": 7.87, "minha": 8.9, "c30": 9.98, "todas": 12.6, "provincias": 13.12, "pedido": 14.8},I=imagens({p:'pacote.webp',a:'aberto.webp',m:'montes.webp'});
 const E=[];for(const n of ['Brazil'])for(const q of PAISES[n]){const o=q.map(([x,y])=>[1330+(x+53)*19.6,505-(y+14)*19.6]);E.push(o)}
 const forma=()=>{c.beginPath();E.forEach(o=>{o.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.closePath()})};
 const GR=[];for(let k=0;k<2600;k++)GR.push([920+caso(k)*820,90+caso(k+5e3)*850,2+5*caso(k+9e3),caso(k+7e3)]);
