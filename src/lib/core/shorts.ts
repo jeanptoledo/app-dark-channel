@@ -180,7 +180,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       .replace(/(Style: Padrao,[^\n]*\n)/, `$1Style: Topo,DejaVu Sans,66,&H004AB8E0,&H004AB8E0,&H64000000,&H64000000,-1,0,0,0,100,100,0,0,3,14,0,8,70,70,230,1\n`)
       .trimEnd() +
       `\nDialogue: 1,${tempo(0)},${tempo(total)},Topo,,0,0,0,,${limpar(plano.gancho)}` +
-      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5${animado ? "\\pos(540,1450)" : ""}\\fs58}Vídeo completo no canal\n`;
+      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5\\pos(540,1450)\\fs58}Vídeo completo no canal\n`;
     await fs.writeFile(legendas, ass);
 
     const musica = await musicaDoShort(t, roteiro, pasta, total);

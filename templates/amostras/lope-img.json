@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "lope-10a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sixteenth century expedition setting out from the bank of a wide Amazonian river: a long column of Spanish soldiers in morion helmets and many Indigenous porters carrying bundles boarding several large wooden rafts and brigantines, in the foreground a bearded limping old soldier with a sword walks beside his teenage daughter in a long plain dress and shawl, dense rainforest with palms behind. No text, no letters, no signature, no frame.",
+   "estilo": "Copper engraving from the 1590s in the manner of Theodor de Bry, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "lope-10b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "View from the river: a flotilla of wooden boats of 1560 loaded with Spanish soldiers in morion helmets and Indigenous rowers leaving a jungle river port, at the stern of the nearest boat an old bearded soldier sits beside his teenage daughter in a long plain dress and shawl, both looking at the river ahead, rainforest wall behind. No text, no letters, no signature, no frame.",
+   "estilo": "Copper engraving from the 1590s in the manner of Theodor de Bry, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  }
+ ]
+}
