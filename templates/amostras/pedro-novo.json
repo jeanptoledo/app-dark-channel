@@ -1,0 +1,99 @@
+{
+ "falas": [
+  "Paris, cinco de dezembro de mil oitocentos e noventa e um. Num quarto do Hotel Bedford, morre o homem que governou o Brasil por quase cinquenta anos.",
+  "Enquanto preparam o corpo, alguém encontra um pacote lacrado. Junto, um bilhete escrito por ele.",
+  "Dois anos antes, esse homem tinha um trono e palácios. Agora, tinha aquele quarto. E aquele pacote.",
+  "O que Dom Pedro Segundo guardou até morrer? E por que quis levar aquilo no caixão?",
+  "Para entender aquele pacote, é preciso voltar dois anos, até uma festa. Nove de novembro de mil oitocentos e oitenta e nove, Ilha Fiscal, no Rio de Janeiro.",
+  "O Império recebe os oficiais de um navio do Chile. O cardápio tem peru com castanhas, jacutinga, que é uma ave da mata, e creme de chocolate com violetas.",
+  "No dia seguinte, um major entrega a ordem. A família imperial tem vinte e quatro horas para deixar o país.",
+  "O país que o viu virar imperador aos cinco anos fica para trás, no escuro.",
+  "No mar, ele escreve um verso: breve não avisto mais a pátria amada.",
+  "Não era joia. Não era dinheiro. Era terra.",
+  "O bilhete dizia: é terra de meu país. Quero que seja posta dentro do meu caixão, se eu morrer longe de minha pátria.",
+  "Segundo os registros, havia ali terra de todas as províncias do Brasil. O pedido foi cumprido.",
+  "Só em mil novecentos e vinte, o presidente Epitácio Pessoa assina o fim do banimento. Com uma pena de ouro.",
+  "O homem expulso de madrugada recebeu honras de chefe de Estado. Hoje ele está na Catedral de Petrópolis, a cidade de onde desceu às pressas naquele quinze de novembro.",
+  "E o pacote? Não achamos registro de que alguém o tenha tirado do caixão. Se ele continua lá, a terra do Brasil voltou para casa com o homem que a guardou."
+ ],
+ "imagens": [
+  {
+   "nome": "pe-01",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Modest room of a Paris hotel in December 1891 at night, a bed with white sheets seen only partly in shadow with nobody visible, a night table with an oil lamp, books and papers, snow falling outside the tall window",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Inside a small railway carriage of 1889 going down a green mountain, an old emperor with a long white beard, tall, plain black frock coat and top hat seen from behind sits calm by the window, an old lady in a dark dress in front of him holds her hands tight, worried",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro in the middle of the night, November 1889, soldiers with lanterns and rifles wait in the rain in front of a large palace, a closed black carriage with two horses at the door",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A closed black horse carriage crosses a dark wet square toward a small harbour pier at three in the morning, gas lamps in the fog, two soldiers on horseback behind, the sea and a steam launch waiting, Rio de Janeiro 1889",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dining saloon of a small steamship at sea in December 1889, a few passengers in mourning clothes around a table with one single bottle of champagne raise their glasses, an old emperor with a long white beard, tall, plain black frock coat seen from behind at the head of the table",
+   "estilo": "Late 19th century wood engraving from an illustrated newspaper, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A calm old hand in a black sleeve pushes back across a desk a paper with a ribbon and an open chest full of gold coins, a military officer on the other side stands surprised",
+   "estilo": "Late 19th century wood engraving from an illustrated newspaper, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Freezing grey day in Paris in November 1891, an open horse carriage drives slowly along the bank of the river Seine, an old emperor with a long white beard, tall, plain black frock coat and top hat seen from behind wrapped in a blanket, bare trees, a stone bridge in the mist",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dim hotel bedroom in Paris in winter 1891, a single candle burns on the night table beside an old book and a pair of glasses, frost on the window, an empty armchair with a blanket",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A man with a dark beard in a black suit seen from behind opens the door of a wardrobe in a hotel bedroom in 1891 and finds a small package tied with string on the shelf, lamp light",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Enormous crowd fills a wide avenue of Paris in December 1891 under rain with umbrellas, a tall black funeral carriage covered with flowers pulled by eight horses, cavalry escort, seen from above",
+   "estilo": "Late 19th century wood engraving from an illustrated newspaper, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A large grey battleship of 1910 with two lattice masts and tall funnels enters Guanabara bay in Rio de Janeiro at dawn, small boats around, the Sugarloaf mountain behind",
+   "estilo": "Authentic black and white press photograph from 1921 in Rio de Janeiro, glass plate negative, soft contrast, slight scratches. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Huge crowd in Rio de Janeiro in January 1921, old men holding their hats against the chest cry, women kneel on the pavement, everybody looks toward a passing cortege out of view",
+   "estilo": "Authentic black and white press photograph from 1921 in Rio de Janeiro, glass plate negative, soft contrast, slight scratches. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pe-39",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An old small package wrapped in brown paper and tied with string lies alone on a wooden table beside a window with the sea far away, soft evening light",
+   "estilo": "Academic oil painting from the 1890s in the manner of Benedito Calixto and Pedro Americo, visible brushstrokes, warm varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
