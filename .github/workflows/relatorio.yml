@@ -294,7 +294,11 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ARGS: ${{ github.event.inputs.video }}
-        run: npx tsx scripts/roteiro-do-arquivo.ts "${ARGS#roteiro-do-arquivo:}"
+        run: |
+          case "$ARGS" in
+            roteiro-do-arquivo:pauta-*) npx tsx scripts/video-da-pauta.ts "${ARGS#roteiro-do-arquivo:pauta-}" ;;
+            *) npx tsx scripts/roteiro-do-arquivo.ts "${ARGS#roteiro-do-arquivo:}" ;;
+          esac
       - if: startsWith(github.event.inputs.video, 'reescrever:')
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

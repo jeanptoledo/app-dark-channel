@@ -45,8 +45,11 @@ const balde = db.storage.from("previas"), base = `${v.canal_id}/${v.id}`;
 const guardado = JSON.stringify({ titulo: v.titulo, roteiro: v.roteiro, metadados: v.metadados, checagem: v.checagem });
 const g = await balde.upload(`${base}-roteiro-antigo.json`, guardado, { contentType: "application/json" });
 if (g.error) throw new Error(`cópia do roteiro atual: ${g.error.message}`);
-const c = await balde.copy(`${base}.mp4`, `${base}-roteiro-antigo.mp4`);
-if (c.error) throw new Error(`cópia da prévia atual: ${c.error.message}`);
+// Vídeo criado por video-da-pauta.ts ainda não tem prévia para guardar.
+if (!(v.metadados as { sem_previa?: boolean } | null)?.sem_previa) {
+  const c = await balde.copy(`${base}.mp4`, `${base}-roteiro-antigo.mp4`);
+  if (c.error) throw new Error(`cópia da prévia atual: ${c.error.message}`);
+}
 if (v.capa_caminho) {
   const { data: capa } = await db.storage.from("capas").download(v.capa_caminho);
   if (capa) await balde.upload(`${base}-roteiro-antigo.jpg`, Buffer.from(await capa.arrayBuffer()), { contentType: "image/jpeg", upsert: true });
