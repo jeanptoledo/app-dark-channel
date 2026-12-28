@@ -8,19 +8,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "É uma fortaleza em forma de estrela, com muros de oito metros. Está em ruínas. Portas, janelas e telhas foram furtadas.",
+   "narracao": "Vista de cima, parece uma estrela de quatro pontas, com muros de oito metros. Está em ruínas. Portas, janelas e telhas foram furtadas.",
    "imagem": "star-shaped fort seen from above, then 1930 photo of ruins",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Ela foi feita para cinquenta e seis canhões. Mas os primeiros só chegaram quarenta e sete anos depois da obra pronta.",
+   "narracao": "Ela foi feita para cinquenta e seis canhões. Mas os primeiros enviados para ela só chegaram quarenta e sete anos depois da obra pronta.",
    "imagem": "empty embrasures along a stone wall",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Para que servia uma fortaleza sem canhões no meio da selva?",
+   "narracao": "Para que servia uma fortaleza no meio da selva, se os canhões dela não chegavam?",
    "imagem": "the star fort alone in the forest at dusk",
    "ano": "",
    "capitulo": ""
@@ -32,15 +32,15 @@
    "capitulo": "A Fronteira"
   },
   {
-   "narracao": "Antes da estrela, havia ali perto um forte pequeno e frágil. Os espanhóis avançaram contra ele. Quem deteve o ataque foram as febres.",
+   "narracao": "Os portugueses já tinham ali um posto frágil. Os espanhóis tentaram tomá-lo. Quem deteve o ataque foram as febres.",
    "imagem": "sick soldiers in a jungle camp by the river, small wooden fort far away",
    "ano": "1769",
    "capitulo": "A Fronteira"
   },
   {
-   "narracao": "Depois, uma enchente arruinou o que restava.",
+   "narracao": "Depois, veio uma enchente. Ela arruinou um forte dos portugueses, que se chamava Bragança. Guarde esse nome.",
    "imagem": "river flooding a small fort",
-   "ano": "",
+   "ano": "1771",
    "capitulo": "A Fronteira"
   },
   {
@@ -50,7 +50,7 @@
    "capitulo": "A Fronteira"
   },
   {
-   "narracao": "Ele aprovou uma colina na margem direita. E, desta vez, o forte seria de pedra.",
+   "narracao": "Ele aprovou um lugar na margem direita. Desta vez, o forte seria de pedra. Mas como erguer tanta pedra tão longe de tudo?",
    "imagem": "green hill beside a wide river, surveyors",
    "ano": "1773",
    "capitulo": "A Fronteira"
@@ -74,7 +74,7 @@
    "capitulo": "A Obra"
   },
   {
-   "narracao": "Por esse caminho, também vieram pessoas à força. Em mil setecentos e setenta e seis, vinte escravizados morreram na viagem pelo rio Amazonas.",
+   "narracao": "Por esse caminho, também vieram pessoas à força. Naquele mesmo ano, vinte escravizados morreram na viagem pelo rio Amazonas.",
    "imagem": "dark river at night, empty boat, twenty small lights going out",
    "ano": "1776",
    "capitulo": "A Obra"
@@ -92,26 +92,20 @@
    "capitulo": "A Obra"
   },
   {
-   "narracao": "A malária também atingiu quem mandava. O engenheiro Domingos Sambuceti morreu sem ver o forte pronto.",
+   "narracao": "A malária atingiu a obra inteira. O engenheiro do forte, Domingos Sambuceti, morreu sem ver a muralha pronta.",
    "imagem": "empty drawing table with a fort plan, mosquito net",
    "ano": "",
    "capitulo": "A Obra"
   },
   {
-   "narracao": "Em mil setecentos e oitenta e três, a estrela estava de pé. Quatro baluartes, fosso e ponte levadiça.",
+   "narracao": "Em mil setecentos e oitenta e três, a fortaleza estava de pé. Quatro baluartes, um fosso e uma ponte.",
    "imagem": "star fort drawn line by line until complete",
    "ano": "1783",
    "capitulo": "A Obra"
   },
   {
-   "narracao": "Faltavam os canhões. As aberturas da muralha ficaram à espera.",
-   "imagem": "row of empty embrasures",
-   "ano": "",
-   "capitulo": "A Espera"
-  },
-  {
-   "narracao": "Passaram-se dez anos. Vinte. Trinta. Quarenta.",
-   "imagem": "same wall as vegetation grows, years flipping",
+   "narracao": "Faltavam os canhões. As aberturas da muralha esperaram dez anos. Vinte. Trinta. Quarenta.",
+   "imagem": "row of empty embrasures while vegetation grows and years flip",
    "ano": "",
    "capitulo": "A Espera"
   },
@@ -122,7 +116,7 @@
    "capitulo": "A Espera"
   },
   {
-   "narracao": "Quando chegaram, o Brasil já era independente. E a disputa que tinha criado a fortaleza havia ficado para trás.",
+   "narracao": "Quando chegaram, o rei que mandou erguer o forte estava morto havia mais de cinquenta anos. E o Brasil já era independente.",
    "imagem": "old cannon on a stone wall facing an empty river",
    "ano": "1830",
    "capitulo": "A Espera"
@@ -134,7 +128,7 @@
    "capitulo": "A Espera"
   },
   {
-   "narracao": "O forte virou prisão. Na parede de uma cela, alguém deixou escrito que, em dezoito de setembro de mil oitocentos e cinquenta e dois, a terra tremeu.",
+   "narracao": "O forte também virou prisão. Numa parede, ficou uma data: dezoito de setembro de mil oitocentos e cinquenta e dois. A inscrição conta que, naquele dia, a terra tremeu.",
    "imagem": "scratched writing on a cell wall, dust falling",
    "ano": "1852",
    "capitulo": "A Espera"
@@ -146,7 +140,7 @@
    "capitulo": "A Espera"
   },
   {
-   "narracao": "Então, para que serviu tanto esforço? A resposta passa na frente da muralha.",
+   "narracao": "Então, para que serviu tanto esforço? E por que os canhões demoraram? Os documentos que consultamos não explicam a demora. Mas a função do forte corre bem na frente da muralha: é o rio.",
    "imagem": "camera moving from the fort wall to the river",
    "ano": "",
    "capitulo": "O Plano Secreto"
@@ -170,20 +164,14 @@
    "capitulo": "O Plano Secreto"
   },
   {
-   "narracao": "Segundo a historiadora Vanice Siqueira de Melo, o forte protegia a fronteira e guardava as mercadorias que passavam pelo rio.",
+   "narracao": "Segundo um estudo da historiadora Vanice Siqueira de Melo, o forte protegia a fronteira e também guardava as mercadorias que passavam pelo rio.",
    "imagem": "warehouse inside a stone fort, crates and barrels",
    "ano": "",
    "capitulo": "O Plano Secreto"
   },
   {
-   "narracao": "Essa é a resposta. Era uma guarda de fronteira e um armazém. E a própria muralha já era um aviso: aquela margem tinha dono.",
+   "narracao": "Essa é a resposta. Era uma guarda de fronteira e um armazém. E aquela margem, que Portugal queria guardar, hoje é Rondônia.",
    "imagem": "star fort from above, river shining in front",
-   "ano": "",
-   "capitulo": "O Plano Secreto"
-  },
-  {
-   "narracao": "E por que os canhões demoraram tanto? Os documentos que consultamos não explicam. Mas a margem direita ficou com Portugal. Hoje, ela é Rondônia.",
-   "imagem": "map of Rondônia with the Guaporé as border",
    "ano": "",
    "capitulo": "O Plano Secreto"
   },
@@ -200,43 +188,49 @@
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Em dois mil e vinte e três, um relatório oficial reconheceu o território deles. Em maio de dois mil e vinte e seis, eles ainda esperavam o título da terra.",
+   "narracao": "Em dois mil e vinte e três, um relatório oficial delimitou o território da comunidade. Em maio de dois mil e vinte e seis, o título da terra ainda não tinha saído.",
    "imagem": "land map with an outline, empty stamp space",
    "ano": "2023",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Foi essa gente que levou um arqueólogo até umas paredes de pedra no meio da mata. Os moradores chamavam o lugar de labirinto.",
+   "narracao": "Em dois mil e dezesseis, um líder da comunidade, Elvis Pessoa, contou a um arqueólogo sobre umas paredes de pedra no meio da mata. O lugar tinha até apelido: o labirinto.",
    "imagem": "stone walls among trees, narrow passage",
    "ano": "2016",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Depois, um avião passou por cima com um laser, capaz de enxergar o chão por baixo das árvores.",
+   "narracao": "Eram quase vinte construções. Pesquisadores acreditam que fosse um posto militar português. E aquilo era só o começo.",
+   "imagem": "stone walls among trees, plan drawn over them",
+   "ano": "",
+   "capitulo": "O Que a Floresta Escondia"
+  },
+  {
+   "narracao": "Depois, um voo com laser varreu a região. Essa luz passa entre as folhas e desenha o chão.",
    "imagem": "small plane sending light beams through the canopy",
    "ano": "2024",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "E a floresta se abriu. Ali estavam os traços de duas povoações portuguesas do século dezoito. Ninguém sabia mais o lugar exato delas.",
+   "narracao": "E apareceram os traços de duas povoações portuguesas do século dezoito. Uma delas é aquele nome que você guardou: Bragança. Estava num mapa antigo, mas ninguém sabia mais onde ficava.",
    "imagem": "forest canopy dissolving, streets and ditches appearing",
    "ano": "2024",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Numa delas, chamada Lamego, podem ter vivido umas trezentas pessoas. No começo do século dezenove, já não havia ninguém.",
+   "narracao": "A outra seria Lamego. Ali podem ter vivido umas trezentas pessoas. No começo do século dezenove, já não havia ninguém.",
    "imagem": "empty streets drawn in light, houses fading",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Por mais de cem anos, a fortaleza pareceu sozinha na selva. Ela nunca esteve. O resto estava debaixo das árvores.",
+   "narracao": "Hoje, a fortaleza parece sozinha na selva. Mas ela teve vizinhos. E o rastro deles ficou esse tempo todo debaixo das árvores.",
    "imagem": "star fort and around it the lines of two lost towns",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "O que mais a floresta ainda esconde? Conte nos comentários. Outra obra gigante apareceu quando a mata caiu: os círculos do Acre, e a história deles está aqui no canal.",
+   "narracao": "O que mais a floresta ainda esconde? Conte nos comentários. Outra obra gigante apareceu quando a mata caiu: os círculos do Acre. Essa história já está aqui no canal.",
    "imagem": "geometric earthworks in Acre from above",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
@@ -272,5 +266,5 @@
    "url": "https://pt.wikipedia.org/wiki/Real_Forte_Pr%C3%ADncipe_da_Beira"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Melo (Fronteras de la Historia, 2024): na década de 1770 foi elaborado o \"Secretíssimo Plano de Comércio\"; um dos objetivos era drenar a prata espanhola para os cofres portugueses; previa sete feitorias e um aparato de defesa; coube ao governador Luís de Albuquerque construir o Real Forte Príncipe da Beira, que protegia a fronteira e também guardava produtos da Companhia Geral do Grão-Pará e Maranhão, transportados pela rota Guaporé, Mamoré e Madeira.\n- Artigo sobre rotas comerciais (Dialnet 9897921): o plano, aprovado em 1770, visava obter a prata espanhola \"mediante o contrabando\".\n- Wikipédia, com base em Ferraz e Garrido: projeto para 56 canhões; \"quatro bocas de fogo de calibre 24, enviadas do Pará desde 1825\" chegaram em 1830, a primeira artilharia; muralhas de 8,22 m; primeira pedra em 20/6/1776; pronta em 1783; revolta da guarnição em 1831; prisão, com inscrição \"No dia 18 de setembro de 1852... a terra tremeu\"; visita e ata de 6/7/1913, com furto de portas, janelas, telhas e canhões pequenos de bronze.\n- Ruris e Ciência e Cultura, com base nos Anais de Vila Bela: vinte escravizados mortos na viagem pelo rio Amazonas em 1776; \"seis escravos pedreiros, mandados comprar pela Fazenda Real\" em 1779; famílias da comunidade são descendentes de negros e indígenas escravizados que trabalharam na construção.\n- Informe do governador, de 1786: sempre se trabalhou ali com ao menos duzentas pessoas.\n- Revista Labirinto (Unir): malária durante a obra; forte abandonado em 1895.\n- Pesquisa FAPESP: o Lidar mostrou os restos de uma vila portuguesa chamada Bragança num mapa do século XVIII, de localização antes desconhecida; moradores são descendentes de escravizados levados para construir o forte.\n- 18 Horas (2/12/2024): Lamego e Bragança, a oito quilômetros uma da outra; cerca de 300 pessoas em Lamego, segundo o arqueólogo Carlos Zimpel; no início do século XIX os habitantes já tinham saído; identificação provável. Labirinto: conjunto de quase 20 estruturas de pedra, identificado como guarda militar portuguesa.\n- Olhar Digital (10/4/2025): Zimpel conheceu o labirinto em 2016, levado pela comunidade, por Elvis Pessoa.\n- Amazônia Real (2026): relatório do Incra publicado em julho de 2023; em maio de 2026 a titulação seguia pendente.\n- O vídeo dos círculos do Acre (geoglifos) já está publicado no canal."
+ "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Melo (Fronteras de la Historia, 2024): na década de 1770 foi elaborado o \"Secretíssimo Plano de Comércio\"; um dos objetivos era drenar a prata espanhola para os cofres portugueses; previa sete feitorias e um aparato de defesa; coube ao governador Luís de Albuquerque construir o Real Forte Príncipe da Beira, que protegia a fronteira e também guardava produtos da Companhia Geral do Grão-Pará e Maranhão, transportados pela rota Guaporé, Mamoré e Madeira.\n- Artigo sobre rotas comerciais (Dialnet 9897921): o plano, aprovado em 1770, visava obter a prata espanhola \"mediante o contrabando\".\n- Wikipédia, com base em Ferraz e Garrido: projeto para 56 canhões; \"quatro bocas de fogo de calibre 24, enviadas do Pará desde 1825\" chegaram em 1830, a primeira artilharia; muralhas de 8,22 m; primeira pedra em 20/6/1776; pronta em 1783; revolta da guarnição em 1831; prisão, com inscrição \"No dia 18 de setembro de 1852... a terra tremeu\"; visita e ata de 6/7/1913, com furto de portas, janelas, telhas e canhões pequenos de bronze.\n- Ruris e Ciência e Cultura, com base nos Anais de Vila Bela: vinte escravizados mortos na viagem pelo rio Amazonas em 1776; \"seis escravos pedreiros, mandados comprar pela Fazenda Real\" em 1779; famílias da comunidade são descendentes de negros e indígenas escravizados que trabalharam na construção.\n- Informe do governador, de 1786: sempre se trabalhou ali com ao menos duzentas pessoas.\n- Revista Labirinto (Unir): malária durante a obra; forte abandonado em 1895.\n- Pesquisa FAPESP: o Lidar mostrou os restos de uma vila portuguesa chamada Bragança num mapa do século XVIII, de localização antes desconhecida; moradores são descendentes de escravizados levados para construir o forte.\n- 18 Horas (2/12/2024): Lamego e Bragança, a oito quilômetros uma da outra; cerca de 300 pessoas em Lamego, segundo o arqueólogo Carlos Zimpel; no início do século XIX os habitantes já tinham saído; identificação provável. Labirinto: conjunto de quase 20 estruturas de pedra, identificado como guarda militar portuguesa.\n- Olhar Digital (10/4/2025): Zimpel conheceu o labirinto em 2016, levado pela comunidade, por Elvis Pessoa.\n- Amazônia Real (2026): relatório do Incra publicado em julho de 2023; em maio de 2026 a titulação seguia pendente.\n- Rei: D. José I ordenou o forte e morreu em 1777; os canhões chegaram em 1830.\n- Vista aérea atual: planta quadrada com quatro baluartes salientes, que lembra uma estrela de quatro pontas.\n- A rota de Belém ao Guaporé subia o rio Madeira e suas cachoeiras.\n- A autora citada como Melo é Vanice Siqueira de Melo.\n- Elvis Cayaduro Pessoa (1977 a 2023), fundador da associação da comunidade, relatou o \"labirinto\" ao arqueólogo; Lidar feito por voo.\n- O vídeo dos círculos do Acre (geoglifos) já está publicado no canal."
 }
