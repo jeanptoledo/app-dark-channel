@@ -1,0 +1,74 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      34.13,
+      35.53
+    ]
+  },
+  "cenas": {
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 2
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 4
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 4
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 2
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "14": "cena-14.mp3",
+    "15": "cena-15.mp3",
+    "18": "cena-18.mp3",
+    "19": "cena-19.mp3",
+    "20": "cena-20.mp3",
+    "21": "cena-21.mp3",
+    "22": "cena-22.mp3",
+    "23": "cena-23.mp3",
+    "24": "cena-24.mp3",
+    "25": "cena-25.mp3",
+    "26": "cena-26.mp3",
+    "29": "cena-29.mp3",
+    "31": "cena-31.mp3",
+    "34": "cena-34.mp3",
+    "35": "cena-35.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Felipe II, de Antonis Mor (c. 1549-1550), foto de Jl FilpoC (2025), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada",
+    "Aerial view of the Amazon Rainforest, por lubasi (2009), CC BY-SA 2.0, via Wikimedia Commons, com cor alterada",
+    "Parque Nacional de Anavilhanas, por Carine Emer (2010), CC BY-SA 4.0, via Wikimedia Commons, com barcos desenhados",
+    "Domínio público, via Wikimedia Commons: Cerro de Potosí (Pedro Cieza de León, 1553) e Simón Bolívar (José Gil de Castro). Mapas: Natural Earth"
+  ]
+}

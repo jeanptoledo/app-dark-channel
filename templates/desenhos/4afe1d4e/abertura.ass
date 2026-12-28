@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.13,Padrao,,0,0,0,,Setembro de 1561,
+Dialogue: 0,0:00:03.13,0:00:05.54,Padrao,,0,0,0,,litoral da atual Venezuela.
+Dialogue: 0,0:00:05.54,0:00:06.88,Padrao,,0,0,0,,Um soldado manco,
+Dialogue: 0,0:00:06.88,0:00:08.18,Padrao,,0,0,0,,de uns cinquenta anos,
+Dialogue: 0,0:00:08.18,0:00:09.74,Padrao,,0,0,0,,escreve uma carta.
+Dialogue: 0,0:00:10.25,0:00:12.22,Padrao,,0,0,0,,Ela é para Filipe II,
+Dialogue: 0,0:00:12.22,0:00:13.65,Padrao,,0,0,0,,o rei da Espanha.
+Dialogue: 0,0:00:13.65,0:00:14.66,Padrao,,0,0,0,,O soldado avisa
+Dialogue: 0,0:00:14.66,0:00:15.82,Padrao,,0,0,0,,que vai fazer contra ele
+Dialogue: 0,0:00:15.82,0:00:17.22,Padrao,,0,0,0,,a mais crua guerra.
+Dialogue: 0,0:00:17.22,0:00:18.29,Padrao,,0,0,0,,E assina:
+Dialogue: 0,0:00:18.29,0:00:20.39,Padrao,,0,0,0,,rebelde até a morte.
+Dialogue: 0,0:00:21.00,0:00:22.37,Padrao,,0,0,0,,Para chegar até ali,
+Dialogue: 0,0:00:22.37,0:00:24.27,Padrao,,0,0,0,,ele tinha atravessado a Amazônia
+Dialogue: 0,0:00:24.27,0:00:26.30,Padrao,,0,0,0,,e deixado um rastro de mortos.
+Dialogue: 0,0:00:26.30,0:00:27.33,Padrao,,0,0,0,,Um mês depois,
+Dialogue: 0,0:00:27.33,0:00:29.05,Padrao,,0,0,0,,o morto seria ele.
+Dialogue: 0,0:00:29.65,0:00:31.02,Padrao,,0,0,0,,Por que um soldado manco
+Dialogue: 0,0:00:31.02,0:00:32.37,Padrao,,0,0,0,,declarou guerra ao rei
+Dialogue: 0,0:00:32.37,0:00:34.18,Padrao,,0,0,0,,mais poderoso do mundo?
+Dialogue: 0,0:00:35.78,0:00:37.69,Padrao,,0,0,0,,Conta-se que, em Potosí,
+Dialogue: 0,0:00:37.69,0:00:39.08,Padrao,,0,0,0,,um juiz mandou açoitar
+Dialogue: 0,0:00:39.08,0:00:40.53,Padrao,,0,0,0,,um soldado em público.
+Dialogue: 0,0:00:40.53,0:00:43.09,Padrao,,0,0,0,,O soldado era Lope de Aguirre.

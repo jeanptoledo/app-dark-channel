@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="lope.js"></script><script>
+// Cena 18: o rio das Amazonas na carta. A foto é do Rio Negro de hoje, só para dar a paisagem.
+const S=window.SEGUNDOS||8,T={"amazonas": 2.91, "seis": 4.04, "dez": 6.27},I=imagens({a:'anavilhanas.webp'});
+window.quadro=t=>{inicio();const s=t/S,z=lig(2.5,2.75,s);naFoto(lig(430,380,s),lig(260,280,s),z,()=>{c.imageSmoothingQuality='high';c.drawImage(I.a,0,0)});tinge('#E9C48A',.8);tinge('#5A5A66',.35);barco(lig(1500,1180,s),800,1.1,t);barco(lig(1760,1440,s),830,.95,t,2);lateral(1150,.88);escrita('Na carta dele:',84,280,48,CLARO,ss(.1,.5,t));escrita('rio das Amazonas',84,370,64,'#FFD98A',ss(T.amazonas-.4,T.amazonas,t));escrita('6 mil ilhas',84,500,84,CLARO,ss(T.seis-.1,T.seis+.3,t));escrita('mais de 10 meses e meio',84,600,52,'#FFD98A',ss(T.dez-.1,T.dez+.3,t));credito(t,'Rio Negro, hoje · barcos: recriação',ss(.2,.6,t)); grao(t,.07);poeira(t,'#FFE0A8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>
