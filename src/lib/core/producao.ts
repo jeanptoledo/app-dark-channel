@@ -10,6 +10,7 @@ import { baixarItemAcervo, palavrasDoAssunto, pesquisarAcervoDoTema, type ItemAc
 import { revisarDesenho } from "./ortografia";
 import { coresDaAnimacao, dadosDoMapa, renderizarAnimacao } from "./animacoes";
 import { ACERVOS_VERSAO } from "../provedores/imagem";
+import { FALA_ALTA, volumeDaFala } from "../provedores/voz";
 import type { Emocao } from "./climas";
 import { juntarCurtos, comporTrilha, escolherClima } from "./trilha";
 import { FPS, clipeDaCena, filtroAcabamento, comAbertura, comPausaNoInicio, concatenar, duracao, escreverLegendas, faixaDeVinhetas, juntarAudios, montarCapa, montarFinal, trilhaSintetica, vinhetaSintetica, clipeDeVideo, type Letreiro, type LinhaDoTempo, type Ficha } from "./render";
@@ -214,12 +215,34 @@ export async function produzirVideo(
   const { desenhos } = opcoes;
   if (desenhos) await aplicarFalas(desenhos, pasta);
   const passoVoz = faixa(25, 55, "Narração");
+  const gravadasAgora: number[] = [];
   const audios = await emParalelo(roteiro.cenas, 3, async (cena, i) => {
     const f = path.join(pasta, `cena-${String(i).padStart(3, "0")}.mp3`);
-    if (!(await existe(f))) custos.push(await p.voz.sintetizar(cena.narracao, f));
+    if (!(await existe(f))) {
+      custos.push(await p.voz.sintetizar(cena.narracao, f));
+      gravadasAgora.push(i);
+    }
     passoVoz();
     return f;
   });
+  // Uma fala inteira pode sair mais alta e mais grave que as outras: compara com as vizinhas e grava de novo a que destoa.
+  if (gravadasAgora.length) {
+    const volumes = await Promise.all(audios.map(volumeDaFala));
+    const normal = [...volumes].sort((a, b) => a - b)[Math.floor(volumes.length / 2)];
+    for (const i of gravadasAgora) {
+      for (let n = 0; n < 2 && normal && volumes[i] > FALA_ALTA * normal; n++) {
+        const outra = `${audios[i]}.nova.mp3`;
+        custos.push(await p.voz.sintetizar(roteiro.cenas[i].narracao, outra));
+        const v = await volumeDaFala(outra);
+        console.warn(`cena ${i + 1}: fala destoa das outras (${(volumes[i] / normal).toFixed(2)}), gravada de novo: ${(v / normal).toFixed(2)}`);
+        if (v < volumes[i]) {
+          volumes[i] = v;
+          for (const x of ["", ".tempos.json"]) await fs.copyFile(`${outra}${x}`, `${audios[i]}${x}`).catch(() => undefined);
+        }
+        for (const x of ["", ".tempos.json"]) await fs.rm(`${outra}${x}`, { force: true });
+      }
+    }
+  }
   // Capítulos: respiro antes de cada um (para a vinheta e o título na tela) e lista na introdução.
   const inicioCap = roteiro.cenas
     .map((c, i) => ({ i, titulo: (c.capitulo ?? "").trim() }))

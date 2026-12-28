@@ -40,6 +40,22 @@ export async function saltoDeVoz(arquivo: string) {
   return mediana ? Math.max(...janelas.slice(4)) / mediana : 1;
 }
 
+/** Acima disto a fala inteira saiu mais alta que as outras. Em 28/12/2026 a do Raposo (cena 15) deu 1,9 e as boas ficaram até 1,4. */
+export const FALA_ALTA = 1.45;
+
+/** Volume médio da fala, sem contar os silêncios. */
+export async function volumeDaFala(arquivo: string) {
+  const cru = `${arquivo}.vol.raw`;
+  await executar("ffmpeg", ["-y", "-loglevel", "error", "-i", arquivo, "-ac", "1", "-ar", "8000", "-f", "s16le", cru]);
+  const b = await fs.readFile(cru);
+  await fs.rm(cru, { force: true });
+  const pcm = new Int16Array(b.buffer, b.byteOffset, Math.floor(b.length / 2));
+  const passos: number[] = [];
+  for (let i = 0; i + 800 <= pcm.length; i += 800) passos.push(pcm.subarray(i, i + 800).reduce((a, x) => a + x * x, 0) / 800);
+  const comVoz = passos.filter((x) => x > 400 ** 2);
+  return comVoz.length ? Math.sqrt(comVoz.reduce((a, x) => a + x, 0) / comVoz.length) : 0;
+}
+
 /** ElevenLabs: a melhor voz em português hoje. https://elevenlabs.io/docs/api-reference/text-to-speech/convert */
 export function vozElevenLabs(t: Template, vozId = t.voz.voz_id, apiKey = process.env.ELEVENLABS_API_KEY): Voz {
   if (!apiKey) throw new Error("Falta ELEVENLABS_API_KEY.");
