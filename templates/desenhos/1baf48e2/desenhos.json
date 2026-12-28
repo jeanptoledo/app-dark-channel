@@ -1,0 +1,77 @@
+{
+  "abertura": {
+    "cenas": 5,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      30.82,
+      32.22
+    ]
+  },
+  "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 2
+    },
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 2
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 3
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 3
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "5": "fala-5.flac",
+    "6": "cena-6.mp3",
+    "12": "cena-12.mp3",
+    "13": "cena-13.mp3",
+    "16": "cena-16.mp3",
+    "19": "cena-19.mp3",
+    "25": "cena-25.mp3",
+    "28": "cena-28.mp3",
+    "29": "cena-29.mp3",
+    "30": "cena-30.mp3",
+    "33": "cena-33.mp3",
+    "34": "cena-34.mp3",
+    "35": "cena-35.mp3",
+    "36": "cena-36.mp3",
+    "37": "cena-37.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Original image of the 1919 solar eclipse, por F. W. Dyson, A. S. Eddington e C. Davidson, cópia do observatório de Heidelberg, CC BY 4.0, via Wikimedia Commons, com desfoque e cor alterados",
+    "Museu do Eclipse de Sobral (29/5/2019), por Ivan Luís, MCTIC, CC BY 2.0, via Wikimedia Commons",
+    "Praça do Patrocínio (Sobral), por GLandovsky (2014), CC BY-SA 4.0, via Wikimedia Commons, com cor alterada e estrelas desenhadas",
+    "Domínio público, via Wikimedia Commons: telescópios em Sobral (C. Davidson, 1919), negativo do eclipse (1919), Einstein (Herman Mishkin, 1921), Andrew Crommelin, aparelho de Cortie em Tonga (Henry Winkelmann, 1911) e The New York Times (25/11/1919). Mapas: Natural Earth"
+  ]
+}

@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:01.56,Padrao,,0,0,0,,Três da madrugada,
+Dialogue: 0,0:00:01.56,0:00:02.44,Padrao,,0,0,0,,30 de maio
+Dialogue: 0,0:00:02.44,0:00:04.65,Padrao,,0,0,0,,de 1919.
+Dialogue: 0,0:00:04.65,0:00:06.79,Padrao,,0,0,0,,Em Sobral, no sertão do Ceará,
+Dialogue: 0,0:00:06.79,0:00:08.45,Padrao,,0,0,0,,dois astrônomos britânicos
+Dialogue: 0,0:00:08.45,0:00:10.35,Padrao,,0,0,0,,revelam fotos no escuro.
+Dialogue: 0,0:00:10.85,0:00:12.33,Padrao,,0,0,0,,Horas antes, eles tinham
+Dialogue: 0,0:00:12.33,0:00:13.59,Padrao,,0,0,0,,fotografado um eclipse
+Dialogue: 0,0:00:13.59,0:00:14.84,Padrao,,0,0,0,,para responder:
+Dialogue: 0,0:00:14.84,0:00:17.10,Padrao,,0,0,0,,Albert Einstein estava certo?
+Dialogue: 0,0:00:17.10,0:00:18.71,Padrao,,0,0,0,,A imagem surge no vidro.
+Dialogue: 0,0:00:18.71,0:00:20.07,Padrao,,0,0,0,,E está borrada.
+Dialogue: 0,0:00:20.57,0:00:21.82,Padrao,,0,0,0,,O telescópio principal
+Dialogue: 0,0:00:21.82,0:00:22.76,Padrao,,0,0,0,,tinha falhado.
+Dialogue: 0,0:00:22.76,0:00:24.34,Padrao,,0,0,0,,E um eclipse não se repete
+Dialogue: 0,0:00:24.34,0:00:25.61,Padrao,,0,0,0,,no dia seguinte.
+Dialogue: 0,0:00:26.11,0:00:27.34,Padrao,,0,0,0,,Com o melhor telescópio
+Dialogue: 0,0:00:27.34,0:00:28.34,Padrao,,0,0,0,,fora de foco,
+Dialogue: 0,0:00:28.34,0:00:29.41,Padrao,,0,0,0,,como Sobral confirmou
+Dialogue: 0,0:00:29.41,0:00:30.87,Padrao,,0,0,0,,a teoria de Einstein?
+Dialogue: 0,0:00:32.47,0:00:34.20,Padrao,,0,0,0,,Em Berlim, Einstein dizia
+Dialogue: 0,0:00:34.20,0:00:35.49,Padrao,,0,0,0,,uma coisa estranha:
+Dialogue: 0,0:00:35.49,0:00:36.79,Padrao,,0,0,0,,a gravidade do Sol
+Dialogue: 0,0:00:36.79,0:00:38.95,Padrao,,0,0,0,,entorta a luz das estrelas.
