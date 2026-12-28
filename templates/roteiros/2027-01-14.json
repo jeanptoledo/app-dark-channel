@@ -32,31 +32,19 @@
    "capitulo": "A última festa"
   },
   {
-   "narracao": "O Império recebe os oficiais de um navio do Chile. Os números variam, mas fala-se em oitocentos quilos de camarão e dez mil litros de cerveja.",
-   "imagem": "banquet kitchen with shrimp baskets and beer barrels",
-   "ano": "",
-   "capitulo": "A última festa"
-  },
-  {
-   "narracao": "O cardápio impresso sobreviveu. Tem peru com castanhas, jacutinga, que é uma ave da mata, e creme de chocolate com violetas.",
+   "narracao": "O Império recebe os oficiais de um navio do Chile. O cardápio tem peru com castanhas, jacutinga, que é uma ave da mata, e creme de chocolate com violetas.",
    "imagem": "ornate printed menu card beside silver platters",
    "ano": "",
    "capitulo": "A última festa"
   },
   {
-   "narracao": "Dom Pedro passa a noite sentado. Segundo André Boccato, que estudou os cardápios dele, o imperador gostava mesmo era de canja de galinha.",
-   "imagem": "plain bowl of chicken and rice soup beside a grand banquet table",
-   "ano": "",
-   "capitulo": "A última festa"
-  },
-  {
-   "narracao": "Perto de uma da manhã, ele vai embora. Sem jantar. Era a última grande festa do Império. Oito dias depois, ele seria expulso do Brasil.",
+   "narracao": "Dom Pedro passa a noite sentado. Perto de uma da manhã, vai embora sem jantar. Oito dias depois, ele seria expulso do Brasil.",
    "imagem": "small boat leaving an illuminated island at night",
    "ano": "",
    "capitulo": "A última festa"
   },
   {
-   "narracao": "Quinze de novembro. Há tropas nas ruas do Rio. Dom Pedro está em Petrópolis e desce às pressas.",
+   "narracao": "Quinze de novembro. Há tropas nas ruas do Rio. Dom Pedro está em Petrópolis, na serra, e desce às pressas.",
    "imagem": "steam train descending green mountains",
    "ano": "1889",
    "capitulo": "Uma semana"
@@ -80,7 +68,7 @@
    "capitulo": "Uma semana"
   },
   {
-   "narracao": "Nem esse prazo foi respeitado. O novo governo temia que o povo saísse em defesa do imperador. A ordem era embarcar a família antes de o sol nascer.",
+   "narracao": "Mas o novo governo temia que o povo saísse em defesa dele. E mandou embarcar a família ainda de madrugada.",
    "imagem": "soldiers with lanterns at a palace gate before dawn",
    "ano": "",
    "capitulo": "Uma semana"
@@ -116,7 +104,7 @@
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "O novo governo tinha oferecido uma fortuna: cinco mil contos de réis. No diário, ele anota que não aceitou.",
+   "narracao": "O novo governo tinha oferecido uma fortuna: cinco mil contos de réis. Ele não aceitou.",
    "imagem": "closed chest of banknotes beside an open diary",
    "ano": "",
    "capitulo": "Longe de casa"
@@ -128,7 +116,7 @@
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Naquele dia, ele escreve: morreu, haverá meia hora, a imperatriz, essa santa.",
+   "narracao": "No diário, ele escreve: morreu, haverá meia hora, a imperatriz, essa santa.",
    "imagem": "diary page with blurred ink, a candle",
    "ano": "",
    "capitulo": "Longe de casa"
@@ -140,19 +128,13 @@
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Começa a vida em hotéis da Europa. Há dias em que ele anota: jantei bem. Num dia de abril, só um morango.",
-   "imagem": "single strawberry on a small plate beside a diary",
-   "ano": "1890",
-   "capitulo": "Longe de casa"
-  },
-  {
-   "narracao": "Em vinte e dois de setembro de mil oitocentos e noventa e um, ele escreve: só desejo sossego no Brasil.",
+   "narracao": "Ele passa a viver em hotéis da Europa. Em setembro de mil oitocentos e noventa e um, escreve: só desejo sossego no Brasil.",
    "imagem": "old man seen from behind looking at a grey sea",
    "ano": "1891",
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Então, dois meses depois, chega uma notícia que parecia impossível. Deodoro, o marechal que derrubou o Império, renunciou.",
+   "narracao": "Dois meses depois, chega uma notícia: Deodoro, o marechal que derrubou o Império, renunciou.",
    "imagem": "newspaper bundle on a Paris street, telegraph wires",
    "ano": "1891",
    "capitulo": "Longe de casa"
@@ -224,7 +206,7 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "Passam quase trinta anos. Em mil novecentos e vinte, o presidente Epitácio Pessoa assina o fim do banimento. Com uma pena de ouro.",
+   "narracao": "Só em mil novecentos e vinte, o presidente Epitácio Pessoa assina o fim do banimento. Com uma pena de ouro.",
    "imagem": "golden pen signing a document on a presidential desk",
    "ano": "1920",
    "capitulo": "O pacote"
