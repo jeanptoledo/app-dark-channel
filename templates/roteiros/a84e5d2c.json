@@ -8,13 +8,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Foi encontrado morto. Era João Maria, um italiano que tinha atraído multidões no Sul do Brasil.",
+   "narracao": "Foi encontrado morto, e o crime nunca foi esclarecido. Era João Maria, um italiano que tinha atraído multidões no Sul do Brasil.",
    "imagem": "1867 portrait of the hooded hermit, thin smoke passing",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Vinte e nove anos depois, no Sul do Brasil, um João Maria de barba branca posou para um retrato. Numa das cópias, a legenda dava a idade: cento e oitenta e oito anos.",
+   "narracao": "Vinte e nove anos depois, no Sul do Brasil, um homem de barba branca chamado João Maria posou para um retrato. Numa das cópias, a legenda dava a idade: cento e oitenta e oito anos.",
    "imagem": "1898 portrait of a white-bearded pilgrim, old card caption",
    "ano": "1898",
    "capitulo": ""
@@ -26,7 +26,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "João Maria de Agostini nasceu em Sizzano, no norte da Itália, em mil oitocentos e um. Queria viver como os antigos eremitas: sozinho, com quase nada.",
+   "narracao": "João Maria de Agostini nasceu em Sizzano, no norte da Itália, em mil oitocentos e um. Na América, viveria como eremita, em cavernas e morros.",
    "imagem": "small medieval village in northern Italy",
    "ano": "1801",
    "capitulo": "O Forasteiro"
@@ -44,13 +44,13 @@
    "capitulo": "O Forasteiro"
   },
   {
-   "narracao": "Anotou o nome, a origem e um detalhe do corpo dele. Guarde essa página. Ela volta no fim da história.",
+   "narracao": "Na página, ficou anotado um detalhe do corpo dele. Guarde essa página. Ela volta no fim da história.",
    "imagem": "old handwritten page, one line blurred",
    "ano": "",
    "capitulo": "O Forasteiro"
   },
   {
-   "narracao": "Um ano depois, ele estava no alto de um cerro em Santa Maria, no Rio Grande do Sul. Ali havia uma fonte.",
+   "narracao": "Um ano depois, ele estava no alto de um cerro em Santa Maria, no Rio Grande do Sul. Ali havia uma fonte. E ele começou ali a devoção a Santo Antão.",
    "imagem": "green hill in southern Brazil with a small spring and wooden crosses",
    "ano": "1845",
    "capitulo": "O Forasteiro"
@@ -80,13 +80,13 @@
    "capitulo": "A Expulsão"
   },
   {
-   "narracao": "Meses depois, um documento o livrou das acusações. Mas ele não podia voltar ao Rio Grande do Sul.",
+   "narracao": "Meses depois, deixou a ilha. Mas estava proibido de voltar ao Rio Grande do Sul.",
    "imagem": "official paper with a wax seal, empty road behind",
    "ano": "",
    "capitulo": "A Expulsão"
   },
   {
-   "narracao": "Mesmo proibido, voltou. No Natal de mil oitocentos e cinquenta e um, em São Borja, pregou contra a escravidão, segundo pesquisadores.",
+   "narracao": "Voltou mesmo assim. No Natal de mil oitocentos e cinquenta e um, em São Borja, pregou contra a escravidão, segundo pesquisadores.",
    "imagem": "silhouette of a preacher in a small church facing rich listeners",
    "ano": "1851",
    "capitulo": "A Expulsão"
@@ -98,7 +98,7 @@
    "capitulo": "A Expulsão"
   },
   {
-   "narracao": "Em mil oitocentos e cinquenta e dois, recebeu um passaporte e trinta dias para ir embora. Perto do rio Uruguai, o rastro dele se perdeu.",
+   "narracao": "Em fevereiro de mil oitocentos e cinquenta e dois, recebeu um passaporte e trinta dias para ir embora. Perto do rio Uruguai, os fiéis perderam o rastro dele.",
    "imagem": "footprints ending at the bank of a wide river",
    "ano": "1852",
    "capitulo": "A Expulsão"
@@ -110,14 +110,14 @@
    "capitulo": "A Expulsão"
   },
   {
-   "narracao": "Então, no fim do século, um homem de barba branca surgiu nas estradas do Sul. Curava com ervas e água de fonte. E se chamava João Maria.",
+   "narracao": "Passaram-se quarenta anos. Na década de mil oitocentos e noventa, um homem de barba branca andava pelas estradas do Sul. Curava com ervas e água de fonte. E se chamava João Maria.",
    "imagem": "white-bearded walker on a dirt road among araucaria trees, seen from afar",
    "ano": "1890",
    "capitulo": "A Volta"
   },
   {
-   "narracao": "Perguntavam de onde ele vinha. A resposta era um enigma: tinha nascido no mar e se criado em Buenos Aires.",
-   "imagem": "open sea dissolving into a dirt road",
+   "narracao": "Quando perguntavam de onde vinha, a resposta era um enigma: tinha nascido no mar e se criado em Buenos Aires.",
+   "imagem": "village people questioning a white-bearded walker, seen from behind; the road becomes sea",
    "ano": "",
    "capitulo": "A Volta"
   },
@@ -134,13 +134,13 @@
    "capitulo": "A Volta"
   },
   {
-   "narracao": "Em mil oitocentos e noventa e oito, Herculano Fonseca, de Ponta Grossa, fez o retrato. Giácomo Geremia, de Caxias do Sul, copiou e vendeu muitas cópias.",
+   "narracao": "Em mil oitocentos e noventa e oito, Herculano Fonseca, de Ponta Grossa, fez o retrato. Giácomo Geremia, de Caxias do Sul, reproduziu a imagem e vendeu muitas.",
    "imagem": "old studio camera, prints drying on a line",
    "ano": "1898",
    "capitulo": "A Volta"
   },
   {
-   "narracao": "Numa cópia, ele tinha cento e oitenta anos. Em outra, cento e oitenta e oito. E uma pintura feita da foto trazia o nome do italiano: João Maria de Agostinho.",
+   "narracao": "Outra cópia dizia cento e oitenta anos. E uma pintura feita da foto trazia o nome do italiano: João Maria de Agostinho.",
    "imagem": "three old cards with different captions",
    "ano": "",
    "capitulo": "A Volta"
@@ -152,43 +152,25 @@
    "capitulo": "A Volta"
   },
   {
-   "narracao": "E a fé na volta dos monges ficou perigosa. Em mil novecentos e doze, outro deles, José Maria, morreu num combate em Irani. Começava a Guerra do Contestado.",
-   "imagem": "troops marching in the Contestado war",
-   "ano": "1912",
-   "capitulo": "A Volta"
-  },
-  {
-   "narracao": "Os seguidores esperavam que ele também voltasse, com um exército encantado.",
-   "imagem": "ghostly riders in the fog among araucaria trees",
-   "ano": "",
-   "capitulo": "A Volta"
-  },
-  {
-   "narracao": "Então, como um morto foi fotografado? Não foi. Eram dois homens.",
-   "imagem": "the two portraits separating, one on each side",
-   "ano": "",
-   "capitulo": "Dois Homens"
-  },
-  {
-   "narracao": "O do retrato de mil oitocentos e noventa e oito era João Maria de Jesus. Segundo estudiosos, ele adotou o nome do italiano para ganhar a confiança do povo.",
-   "imagem": "1898 portrait, slow approach",
-   "ano": "1898",
-   "capitulo": "Dois Homens"
-  },
-  {
-   "narracao": "O nome verdadeiro talvez fosse Atanás Marcaf. Ele sumiu por volta de mil novecentos e oito.",
-   "imagem": "empty road, hat left on a fence post",
-   "ano": "1908",
-   "capitulo": "Dois Homens"
-  },
-  {
-   "narracao": "E o italiano? Cruzou os Andes, passou pelo Chile, pelo México e por Cuba. Em mil oitocentos e sessenta e três, chegou ao Novo México.",
+   "narracao": "Para resolver o enigma, é preciso seguir o italiano. Ele cruzou os Andes, passou pelo Chile e pelo México.",
    "imagem": "map of the Americas with a line from the Uruguay river to New Mexico",
+   "ano": "1859",
+   "capitulo": "Dois Homens"
+  },
+  {
+   "narracao": "Em Havana, um fotógrafo fez o retrato dele e deu um título: A Maravilha do Nosso Século.",
+   "imagem": "old photo studio in Havana, camera on a tripod, no visible face",
+   "ano": "1861",
+   "capitulo": "Dois Homens"
+  },
+  {
+   "narracao": "Em mil oitocentos e sessenta e três, ele chegou ao Novo México. Seis anos depois, a fogueira se apagou.",
+   "imagem": "mountain in New Mexico at night, campfire fading",
    "ano": "1863",
    "capitulo": "Dois Homens"
   },
   {
-   "narracao": "Mas quem garante que o eremita morto nos Estados Unidos era o mesmo monge do Sul do Brasil?",
+   "narracao": "Mas o homem morto no Novo México era mesmo o monge do cerro de Santa Maria? Ou só um eremita com história parecida?",
    "imagem": "a mountain in New Mexico and a hill in southern Brazil facing each other",
    "ano": "",
    "capitulo": "Dois Homens"
@@ -206,40 +188,58 @@
    "capitulo": "A Mão"
   },
   {
-   "narracao": "É a esquerda. E o defeito está em três dedos. Para o historiador Alexandre Karsburg, parece ser uma prova irrefutável: era o mesmo homem.",
+   "narracao": "É a esquerda. E o defeito está em três dedos. Para o historiador Alexandre Karsburg, o sinal parece ser uma prova irrefutável. Era o mesmo homem.",
    "imagem": "close view of the left hand in the 1867 portrait",
    "ano": "",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "Volte ao retrato de mil oitocentos e noventa e oito. Nas mãos em volta dos joelhos, não se percebe esse defeito.",
-   "imagem": "close view of the clasped hands in the 1898 portrait",
-   "ano": "1898",
-   "capitulo": "A Mão"
-  },
-  {
-   "narracao": "O italiano foi enterrado em Mesilla, no Novo México. Está lá até hoje.",
+   "narracao": "O monge do cerro estava enterrado em Mesilla, no Novo México, desde mil oitocentos e sessenta e nove. Então, quem posou no Brasil vinte e nove anos depois?",
    "imagem": "quiet desert cemetery at sunset",
    "ano": "1869",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "E no cerro de Santa Maria, a festa que ele começou continua. Em janeiro de dois mil e vinte e seis, chegou à edição de número cento e setenta e oito.",
-   "imagem": "people climbing a green hill to a small chapel in the morning",
-   "ano": "2026",
+   "narracao": "Outro homem. João Maria de Jesus. Segundo estudiosos, ele adotou o nome do italiano para ganhar a confiança do povo.",
+   "imagem": "1898 portrait, slow approach, then the two portraits apart",
+   "ano": "1898",
    "capitulo": "A Mão"
   },
   {
-   "narracao": "No Novo México, ele precisava de uma fogueira para mostrar que estava vivo. No Sul do Brasil, bastou o nome.",
-   "imagem": "small campfire at night turning into many candles on a hill",
+   "narracao": "Um morreu, o outro chegou, e o povo juntou os dois numa vida só. Por isso a legenda podia dizer cento e oitenta e oito anos.",
+   "imagem": "two lines of light merging into one",
    "ano": "",
    "capitulo": "A Mão"
+  },
+  {
+   "narracao": "Essa fé teve peso na história. Em mil novecentos e doze, outro monge, José Maria, morreu em combate. Durante a Guerra do Contestado, os seguidores esperaram a volta dele também.",
+   "imagem": "troops marching in the Contestado war",
+   "ano": "1912",
+   "capitulo": "O Que Ficou"
+  },
+  {
+   "narracao": "E no cerro de Santa Maria, a festa de Santo Antão continua. Em janeiro de dois mil e vinte e seis, foi realizada pela vez de número cento e setenta e oito.",
+   "imagem": "people climbing a green hill to a small chapel in the morning",
+   "ano": "2026",
+   "capitulo": "O Que Ficou"
+  },
+  {
+   "narracao": "Agora procure no mapa a montanha onde ele viveu no Novo México. Ela se chama Pico do Eremita. O homem que o Rio Grande do Sul expulsou virou nome de montanha nos Estados Unidos.",
+   "imagem": "Hermit's Peak, New Mexico, wide view at dawn",
+   "ano": "",
+   "capitulo": "O Que Ficou"
+  },
+  {
+   "narracao": "Lá, ele acendia uma fogueira para mostrar que estava vivo. No Sul do Brasil, bastou o nome para que ele continuasse vivo.",
+   "imagem": "small campfire at night turning into many candles on a hill",
+   "ano": "",
+   "capitulo": "O Que Ficou"
   },
   {
    "narracao": "Alguém da sua família já falou em João Maria? Conte nos comentários. Outra figura que passou de boca em boca é o Saci, e a história dele está aqui no canal.",
    "imagem": "grandmother telling a story by the wood stove",
    "ano": "",
-   "capitulo": "A Mão"
+   "capitulo": "O Que Ficou"
   }
  ],
  "fontes": [
@@ -264,5 +264,5 @@
    "url": "https://diariosm.com.br/noticias/geral/comunidade-de-santo-antao-realiza-neste-fim-de-semana-a-178-edicao-de-uma-das-mais-antigas-festas-religiosas-de-santa-maria.15439878"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Karsburg (Debates do NER, 2014): registro de Sorocaba, dezembro de 1844: \"aleijado de três dedos da mão esquerda\". Foto de 1867, Santa Fé, Novo México: \"a mão esquerda, postada na altura do abdômen, sem luvas, apresenta um aleijão, notadamente em três de seus dedos\"; o sinal \"parece ser uma prova irrefutável de se tratar do mesmo indivíduo\". Milhares de pessoas foram ao cerro do Campestre, vindas do Rio Grande do Sul e de países vizinhos; a análise disse que a água era apenas potável, e a afluência não diminuiu. Antes da pesquisa não havia prova do destino do italiano; a crença o via como santo \"encantado\", no alto de uma montanha ou gruta, à espera de ressurgir. Muitos homens se apresentaram como João Maria, e o povo os confundia num só. Morte violenta em abril de 1869, perto de Mesilla, em circunstâncias não esclarecidas.\n- Guerra Santa do Contestado Tintim por Tintim (2023): Motupe, Peru, 1839 a 1841, caverna a 16 km das casas mais próximas; Campestre de novembro de 1845 a outubro de 1846; prisão e Santa Catarina em 1848; Ilha do Arvoredo até maio de 1849; Santa Fé em 1863; fogueira nas noites de sexta como sinal de que estava bem; em 30 de abril de 1869 o fogo não foi visto; corpo achado longe da caverna; enterrado no cemitério San Albino, em Mesilla, \"onde se encontra até hoje\". A descrição da mão ajudou a reconhecê-lo em duas fotos, de 1861 e 1867.\n- Tese de Karsburg: passaporte de 11 de fevereiro de 1852; no fim de 1852 ele estava num morro do outro lado do rio Uruguai.\n- João Maria de Jesus: veio da Argentina em 1886 e andou pelo Sul nos anos 1890; fotografado por Herculano Fonseca, de Ponta Grossa, em 1898; Giácomo Geremia, de Caxias do Sul, copiou e vendeu muitas; cópias com 180 e com 188 anos; pintura feita da foto com o nome João Maria de Agostinho; \"nascido no mar e criado em Buenos Aires\"; caminharia quatorze anos sem ficar na casa de ninguém; assumiu o nome do primeiro para ganhar credibilidade; sumiu em 1908. O nome Atanás Marcaf é suposição.\n- Diário de Santa Maria: a 178ª Festa de Santo Antão foi de 14 a 18 de janeiro de 2026; a devoção está ligada ao monge João Maria Agostini.\n- Observação feita nas duas fotos: na de 1867 a mão esquerda está à vista, na altura do abdômen; na de 1898 as duas mãos abraçam os joelhos e não se percebe o defeito."
+ "material": "APURAÇÃO PRÓPRIA (lida por trechos nos trabalhos citados):\n- Karsburg (Debates do NER, 2014): registro de Sorocaba, dezembro de 1844: \"aleijado de três dedos da mão esquerda\". Foto de 1867, Santa Fé, Novo México: \"a mão esquerda, postada na altura do abdômen, sem luvas, apresenta um aleijão, notadamente em três de seus dedos\"; o sinal \"parece ser uma prova irrefutável de se tratar do mesmo indivíduo\". Milhares de pessoas foram ao cerro do Campestre, vindas do Rio Grande do Sul e de países vizinhos; a análise disse que a água era apenas potável, e a afluência não diminuiu. Antes da pesquisa não havia prova do destino do italiano; a crença o via como santo \"encantado\", no alto de uma montanha ou gruta, à espera de ressurgir. Muitos homens se apresentaram como João Maria, e o povo os confundia num só. Morte violenta em abril de 1869, perto de Mesilla, em circunstâncias não esclarecidas.\n- Guerra Santa do Contestado Tintim por Tintim (2023): Motupe, Peru, 1839 a 1841, caverna a 16 km das casas mais próximas; Campestre de novembro de 1845 a outubro de 1846; prisão e Santa Catarina em 1848; Ilha do Arvoredo até maio de 1849; Santa Fé em 1863; fogueira nas noites de sexta como sinal de que estava bem; em 30 de abril de 1869 o fogo não foi visto; corpo achado longe da caverna; enterrado no cemitério San Albino, em Mesilla, em 2 de maio de 1869, \"onde se encontra até hoje\". A descrição da mão ajudou a reconhecê-lo em duas fotos, de 1861 e 1867.\n- Tese de Karsburg: passaporte de 11 de fevereiro de 1852; no fim de 1852 ele estava num morro do outro lado do rio Uruguai.\n- João Maria de Jesus: veio da Argentina em 1886 e andou pelo Sul nos anos 1890; fotografado por Herculano Fonseca, de Ponta Grossa, em 1898; Giácomo Geremia, de Caxias do Sul, copiou e vendeu muitas; cópias com 180 e com 188 anos; pintura feita da foto com o nome João Maria de Agostinho; \"nascido no mar e criado em Buenos Aires\"; caminharia quatorze anos sem ficar na casa de ninguém; assumiu o nome do primeiro para ganhar credibilidade; sumiu em 1908. O nome Atanás Marcaf é suposição.\n- Diário de Santa Maria: a 178ª Festa de Santo Antão foi de 14 a 18 de janeiro de 2026; a devoção está ligada ao monge João Maria Agostini.\n- Hermit's Peak (Pico do Eremita), montanha no condado de San Miguel, Novo México, tem esse nome por causa dele (Wikipedia, Giovanni Maria de Agostini; Smithsonian Magazine).\n- Observação feita nas duas fotos: na de 1867 a mão esquerda está à vista, na altura do abdômen; na de 1898 as duas mãos abraçam os joelhos e não se percebe o defeito."
 }
