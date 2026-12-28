@@ -1,0 +1,53 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "maua-rua-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk in a colonial street in the centre of Rio de Janeiro in 1854, two-storey sobrados with balconies, a lamplighter seen from behind on a short ladder lighting an iron gas street lamp, a row of already lit gas lamps going away along the street, men in top hats and women in long dresses stop to look up",
+   "estilo": "Hand-coloured lithograph printed in Rio de Janeiro in the 1850s by a travelling European artist, delicate crayon-stone grain, soft watercolour washes, slightly stained paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-rua-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk in a colonial street in the centre of Rio de Janeiro in 1854, two-storey sobrados with balconies, a lamplighter seen from behind on a short ladder lighting an iron gas street lamp, a row of already lit gas lamps going away along the street, men in top hats and women in long dresses stop to look up",
+   "estilo": "Hand-coloured lithograph printed in Rio de Janeiro in the 1850s by a travelling European artist, delicate crayon-stone grain, soft watercolour washes, slightly stained paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-trem-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Opening day of the first railway of Brazil in April 1854: a very small early steam locomotive with a tall chimney pulling three open wooden carriages leaves a wooden pier at the bottom of a wide calm bay, small crowd in top hats and crinolines waving, palm trees, blue granite mountains of the Serra dos Orgaos behind",
+   "estilo": "Hand-coloured lithograph printed in Rio de Janeiro in the 1850s by a travelling European artist, delicate crayon-stone grain, soft watercolour washes, slightly stained paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-trem-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Opening day of the first railway of Brazil in April 1854: a very small early steam locomotive with a tall chimney pulling three open wooden carriages leaves a wooden pier at the bottom of a wide calm bay, small crowd in top hats and crinolines waving, palm trees, blue granite mountains of the Serra dos Orgaos behind",
+   "estilo": "Hand-coloured lithograph printed in Rio de Janeiro in the 1850s by a travelling European artist, delicate crayon-stone grain, soft watercolour washes, slightly stained paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "maua-serra-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small steam train of 1889 with a tall chimney crosses a stone viaduct on a steep mountain covered by Atlantic rainforest above a misty bay, seen from far away, the last carriage is dark and closed, nobody visible",
+   "estilo": "Authentic albumen photograph from the 1880s, warm sepia tones, soft lens fall-off, fine scratches and small stains, long exposure. No text, no signature, no frame."
+  },
+  {
+   "nome": "maua-serra-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small steam train of 1889 with a tall chimney crosses a stone viaduct on a steep mountain covered by Atlantic rainforest above a misty bay, seen from far away, the last carriage is dark and closed, nobody visible",
+   "estilo": "Authentic albumen photograph from the 1880s, warm sepia tones, soft lens fall-off, fine scratches and small stains, long exposure. No text, no signature, no frame."
+  },
+  {
+   "nome": "maua-leilao-a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A household auction in the front room of a Brazilian mansion in 1878: jacaranda chairs, a grand piano, silver trays, portraits leaning against the wall, folded coats on a table, a small group of men in dark frock coats seen from behind, an auctioneer raising his hand",
+   "estilo": "Authentic albumen photograph from the 1880s, warm sepia tones, soft lens fall-off, fine scratches and small stains, long exposure. No text, no signature, no frame."
+  },
+  {
+   "nome": "maua-leilao-b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A household auction in the front room of a Brazilian mansion in 1878: jacaranda chairs, a grand piano, silver trays, portraits leaning against the wall, folded coats on a table, a small group of men in dark frock coats seen from behind, an auctioneer raising his hand",
+   "estilo": "Authentic albumen photograph from the 1880s, warm sepia tones, soft lens fall-off, fine scratches and small stains, long exposure. No text, no signature, no frame."
+  }
+ ]
+}
