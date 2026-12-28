@@ -175,6 +175,21 @@ export async function suspender(acesso: string, videoId: string, sintetico: bool
   });
 }
 
+/** Troca ids de vídeo nos links da descrição, sem mexer no resto (nem na privacidade ou na data). */
+export async function trocarNaDescricao(acesso: string, videoId: string, antigos: string[], novo: string) {
+  type Snippet = { title: string; description: string; tags?: string[]; categoryId: string; defaultLanguage?: string; defaultAudioLanguage?: string };
+  const j = await api<{ items?: { snippet: Snippet }[] }>(acesso, `/youtube/v3/videos?part=snippet&id=${encodeURIComponent(videoId)}`);
+  const s = j.items?.[0]?.snippet;
+  if (!s || !antigos.some((a) => s.description.includes(a))) return false;
+  const description = antigos.reduce((d, a) => d.replaceAll(a, novo), s.description);
+  await api(acesso, "/youtube/v3/videos?part=snippet", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id: videoId, snippet: { title: s.title, description, tags: s.tags, categoryId: s.categoryId, defaultLanguage: s.defaultLanguage, defaultAudioLanguage: s.defaultAudioLanguage } }),
+  });
+  return true;
+}
+
 /** Situação de publicação de vídeos (privacidade e data agendada). */
 export async function situacao(acesso: string, ids: string[]) {
   const j = await api<{ items?: { id: string; status: { privacyStatus: string; publishAt?: string } }[] }>(acesso, `/youtube/v3/videos?part=status&id=${ids.map(encodeURIComponent).join(",")}`);
