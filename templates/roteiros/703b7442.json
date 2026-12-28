@@ -14,7 +14,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Ela foi feita para cinquenta e seis canhões. Mas os primeiros enviados para ela só chegaram quarenta e sete anos depois da obra pronta.",
+   "narracao": "Ela foi feita para cinquenta e seis canhões. Mas os primeiros só chegaram quarenta e sete anos depois da obra pronta.",
    "imagem": "empty embrasures along a stone wall",
    "ano": "",
    "capitulo": ""
@@ -38,13 +38,13 @@
    "capitulo": "A Fronteira"
   },
   {
-   "narracao": "Depois, veio uma enchente. Ela arruinou um forte dos portugueses, que se chamava Bragança. Guarde esse nome.",
+   "narracao": "Depois, veio uma enchente. Ela arruinou o velho forte dos portugueses, chamado Bragança. Guarde esse nome.",
    "imagem": "river flooding a small fort",
    "ano": "1771",
    "capitulo": "A Fronteira"
   },
   {
-   "narracao": "Em mil setecentos e setenta e dois, chegou um governador novo: Luís de Albuquerque. A ordem da Coroa era dominar as duas margens do rio.",
+   "narracao": "No ano seguinte, chegou um governador novo: Luís de Albuquerque. A ordem da Coroa era dominar as duas margens do rio.",
    "imagem": "portrait of governor Luís de Albuquerque in red coat",
    "ano": "1772",
    "capitulo": "A Fronteira"
@@ -75,7 +75,7 @@
   },
   {
    "narracao": "Por esse caminho, também vieram pessoas à força. Naquele mesmo ano, vinte escravizados morreram na viagem pelo rio Amazonas.",
-   "imagem": "dark river at night, empty boat, twenty small lights going out",
+   "imagem": "antique map of the Amazon river route, slow travelling line",
    "ano": "1776",
    "capitulo": "A Obra"
   },
@@ -92,19 +92,19 @@
    "capitulo": "A Obra"
   },
   {
-   "narracao": "A malária atingiu a obra inteira. O engenheiro do forte, Domingos Sambuceti, morreu sem ver a muralha pronta.",
+   "narracao": "A malária castigou a obra. O engenheiro do forte, Domingos Sambuceti, morreu sem ver a muralha pronta.",
    "imagem": "empty drawing table with a fort plan, mosquito net",
    "ano": "",
    "capitulo": "A Obra"
   },
   {
-   "narracao": "Em mil setecentos e oitenta e três, a fortaleza estava de pé. Quatro baluartes, um fosso e uma ponte.",
+   "narracao": "Sete anos depois da primeira pedra, a fortaleza estava de pé. Quatro baluartes, um fosso e uma ponte. Só faltava o principal.",
    "imagem": "star fort drawn line by line until complete",
    "ano": "1783",
    "capitulo": "A Obra"
   },
   {
-   "narracao": "Faltavam os canhões. As aberturas da muralha esperaram dez anos. Vinte. Trinta. Quarenta.",
+   "narracao": "Os canhões. As aberturas da muralha esperaram dez anos. Vinte. Trinta. Quarenta. Por quê? Os documentos que consultamos não explicam.",
    "imagem": "row of empty embrasures while vegetation grows and years flip",
    "ano": "",
    "capitulo": "A Espera"
@@ -140,7 +140,7 @@
    "capitulo": "A Espera"
   },
   {
-   "narracao": "Então, para que serviu tanto esforço? E por que os canhões demoraram? Os documentos que consultamos não explicam a demora. Mas a função do forte corre bem na frente da muralha: é o rio.",
+   "narracao": "Então, para que servia essa fortaleza sem os seus canhões? A primeira pista passa bem na frente dela: o rio Guaporé.",
    "imagem": "camera moving from the fort wall to the river",
    "ano": "",
    "capitulo": "O Plano Secreto"
@@ -164,13 +164,13 @@
    "capitulo": "O Plano Secreto"
   },
   {
-   "narracao": "Segundo um estudo da historiadora Vanice Siqueira de Melo, o forte protegia a fronteira e também guardava as mercadorias que passavam pelo rio.",
+   "narracao": "A historiadora Vanice Siqueira de Melo estudou essa rota. O forte protegia a fronteira. E também guardava as mercadorias que passavam pelo rio.",
    "imagem": "warehouse inside a stone fort, crates and barrels",
    "ano": "",
    "capitulo": "O Plano Secreto"
   },
   {
-   "narracao": "Essa é a resposta. Era uma guarda de fronteira e um armazém. E aquela margem, que Portugal queria guardar, hoje é Rondônia.",
+   "narracao": "Essa é a resposta. Mesmo sem os canhões, o forte marcava a fronteira e era um grande armazém da Coroa. Deu certo: aquela margem ficou com Portugal, e hoje é Rondônia.",
    "imagem": "star fort from above, river shining in front",
    "ano": "",
    "capitulo": "O Plano Secreto"
@@ -188,19 +188,19 @@
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Em dois mil e vinte e três, um relatório oficial delimitou o território da comunidade. Em maio de dois mil e vinte e seis, o título da terra ainda não tinha saído.",
+   "narracao": "O forte esperou pelos canhões. Essa comunidade ainda esperava, em maio de dois mil e vinte e seis, o título da própria terra.",
    "imagem": "land map with an outline, empty stamp space",
-   "ano": "2023",
+   "ano": "2026",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Em dois mil e dezesseis, um líder da comunidade, Elvis Pessoa, contou a um arqueólogo sobre umas paredes de pedra no meio da mata. O lugar tinha até apelido: o labirinto.",
+   "narracao": "Em dois mil e dezesseis, um arqueólogo visitou o lugar. Elvis Pessoa, líder da comunidade, falou de umas paredes de pedra na mata. Elas tinham até apelido: o labirinto.",
    "imagem": "stone walls among trees, narrow passage",
    "ano": "2016",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Eram quase vinte construções. Pesquisadores acreditam que fosse um posto militar português. E aquilo era só o começo.",
+   "narracao": "São quase vinte construções. Para os pesquisadores, era uma guarda militar portuguesa. E aquilo era só o começo.",
    "imagem": "stone walls among trees, plan drawn over them",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
@@ -212,19 +212,19 @@
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "E apareceram os traços de duas povoações portuguesas do século dezoito. Uma delas é aquele nome que você guardou: Bragança. Estava num mapa antigo, mas ninguém sabia mais onde ficava.",
+   "narracao": "E apareceram os traços de duas povoações portuguesas do século dezoito. Uma delas seria uma vila com o nome que você guardou: Bragança. Ela estava num mapa antigo, mas ninguém sabia mais onde ficava.",
    "imagem": "forest canopy dissolving, streets and ditches appearing",
    "ano": "2024",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "A outra seria Lamego. Ali podem ter vivido umas trezentas pessoas. No começo do século dezenove, já não havia ninguém.",
+   "narracao": "A outra seria Lamego. Segundo o arqueólogo Carlos Zimpel, viviam ali cerca de trezentas pessoas. No começo do século dezenove, já não havia ninguém.",
    "imagem": "empty streets drawn in light, houses fading",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
   },
   {
-   "narracao": "Hoje, a fortaleza parece sozinha na selva. Mas ela teve vizinhos. E o rastro deles ficou esse tempo todo debaixo das árvores.",
+   "narracao": "Quem olhava para o forte via uma muralha perdida na selva. Mas ele fazia parte de um mundo inteiro. E o rastro desse mundo ainda está debaixo das árvores.",
    "imagem": "star fort and around it the lines of two lost towns",
    "ano": "",
    "capitulo": "O Que a Floresta Escondia"
