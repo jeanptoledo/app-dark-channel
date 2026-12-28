@@ -32,19 +32,19 @@
    "capitulo": "A última festa"
   },
   {
-   "narracao": "O Império recebe os oficiais de um navio do Chile. Fala-se em oitocentos quilos de camarão e dez mil litros de cerveja.",
+   "narracao": "O Império recebe os oficiais de um navio do Chile. Os números variam, mas fala-se em oitocentos quilos de camarão e dez mil litros de cerveja.",
    "imagem": "banquet kitchen with shrimp baskets and beer barrels",
    "ano": "",
    "capitulo": "A última festa"
   },
   {
-   "narracao": "O cardápio impresso sobreviveu. Tem peru com castanhas, jacutinga e creme de chocolate com violetas.",
+   "narracao": "O cardápio impresso sobreviveu. Tem peru com castanhas, jacutinga, que é uma ave da mata, e creme de chocolate com violetas.",
    "imagem": "ornate printed menu card beside silver platters",
    "ano": "",
    "capitulo": "A última festa"
   },
   {
-   "narracao": "Dom Pedro passa a noite sentado. O prato de que ele gostava era outro, bem mais simples: canja de galinha.",
+   "narracao": "Dom Pedro passa a noite sentado. Segundo André Boccato, que estudou os cardápios dele, o imperador gostava mesmo era de canja de galinha.",
    "imagem": "plain bowl of chicken and rice soup beside a grand banquet table",
    "ano": "",
    "capitulo": "A última festa"
@@ -68,7 +68,7 @@
    "capitulo": "Uma semana"
   },
   {
-   "narracao": "E tinha acabado mesmo. Só que o que acabou foi o Império.",
+   "narracao": "E tinha mesmo acabado. Mas não a revolta. O Império.",
    "imagem": "imperial crown on an empty desk, soldiers outside the window",
    "ano": "1889",
    "capitulo": "Uma semana"
@@ -80,7 +80,7 @@
    "capitulo": "Uma semana"
   },
   {
-   "narracao": "Nem esse prazo valeu. O novo governo temia que o povo saísse em defesa do imperador. Mandou tirá-lo dali antes de o sol nascer.",
+   "narracao": "Nem esse prazo foi respeitado. O novo governo temia que o povo saísse em defesa do imperador. A ordem era embarcar a família antes de o sol nascer.",
    "imagem": "soldiers with lanterns at a palace gate before dawn",
    "ano": "",
    "capitulo": "Uma semana"
@@ -98,7 +98,7 @@
    "capitulo": "Uma semana"
   },
   {
-   "narracao": "Sem multidão. Sem despedida. O país que ele governou desde menino fica para trás, no escuro.",
+   "narracao": "O país que o viu virar imperador aos cinco anos fica para trás, no escuro.",
    "imagem": "ship leaving a dark harbour, city lights fading",
    "ano": "",
    "capitulo": "Uma semana"
@@ -110,7 +110,7 @@
    "capitulo": "Uma semana"
   },
   {
-   "narracao": "A bordo, faz sessenta e quatro anos. Há uma única garrafa de champanhe. E ele brinda à prosperidade do Brasil.",
+   "narracao": "A bordo, ele faz sessenta e quatro anos. Uma baronesa que viajava junto registrou a cena: uma única garrafa de champanhe, e um brinde à prosperidade do Brasil.",
    "imagem": "single champagne bottle and glasses in a ship cabin",
    "ano": "1889",
    "capitulo": "Longe de casa"
@@ -140,25 +140,25 @@
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Vêm os hotéis da Europa. E o diário encolhe: almocei bem. Jantei bem. Num dia de abril, só um morango.",
+   "narracao": "Vêm os hotéis da Europa. Num dia de abril, ele anota que não comeu nada, a não ser um morango.",
    "imagem": "single strawberry on a small plate beside a diary",
    "ano": "1890",
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Em setembro de mil oitocentos e noventa e um, uma frase diz tudo: só desejo sossego no Brasil.",
+   "narracao": "Em vinte e dois de setembro de mil oitocentos e noventa e um, ele escreve: só desejo sossego no Brasil.",
    "imagem": "old man seen from behind looking at a grey sea",
    "ano": "1891",
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Dois meses depois, chega uma notícia. Deodoro, o marechal que derrubou o Império, acaba de renunciar.",
+   "narracao": "Então, dois meses depois, chega uma notícia que parecia impossível. Deodoro, o marechal que derrubou o Império, renunciou.",
    "imagem": "newspaper bundle on a Paris street, telegraph wires",
    "ano": "1891",
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "Dom Pedro registra a queda no diário. Mas não há festa. Ele sai num carro aberto pela beira do Sena, num dia gelado.",
+   "narracao": "Dom Pedro anota a queda no diário. Depois, sai num carro aberto pela beira do rio Sena, num dia gelado.",
    "imagem": "open horse carriage along the river Seine in winter fog",
    "ano": "",
    "capitulo": "Longe de casa"
@@ -176,7 +176,7 @@
    "capitulo": "Longe de casa"
   },
   {
-   "narracao": "E então, o pacote. Quem o encontra é o genro dele, o conde d'Eu.",
+   "narracao": "Agora, voltamos àquele quarto de hotel. Quem encontra o pacote é o conde d'Eu, genro do imperador.",
    "imagem": "man's hands lifting a sealed parcel from a drawer",
    "ano": "1891",
    "capitulo": "O pacote"
@@ -200,9 +200,15 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "Paris parou para o funeral. As estimativas falam em pelo menos duzentas mil pessoas nas ruas.",
+   "narracao": "Paris parou para o funeral. As estimativas falam em duzentas a trezentas mil pessoas nas ruas.",
    "imagem": "huge crowd in the rain in front of a columned Paris church",
    "ano": "1891",
+   "capitulo": "O pacote"
+  },
+  {
+   "narracao": "Entre quase duzentas coroas de flores, uma trazia esta mensagem: um negro brasileiro, em nome de sua raça.",
+   "imagem": "wreath of flowers with a ribbon in the rain, blurred crowd behind",
+   "ano": "",
    "capitulo": "O pacote"
   },
   {
@@ -212,7 +218,7 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "Mas o corpo não voltou para casa. Foi para Portugal. A família dele continuava proibida de pisar no Brasil.",
+   "narracao": "Mas o corpo não voltou para casa. Foi para uma igreja de Lisboa. A família dele continuava proibida de pisar no Brasil.",
    "imagem": "coffin on a train, Lisbon church in the distance",
    "ano": "",
    "capitulo": "O pacote"
@@ -224,7 +230,7 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "E quem vai buscar o velho imperador é um navio de guerra da própria República.",
+   "narracao": "E quem traz o velho imperador é o encouraçado São Paulo, um navio de guerra da própria República.",
    "imagem": "large early twentieth century battleship crossing the Atlantic",
    "ano": "",
    "capitulo": "O pacote"
@@ -236,8 +242,14 @@
    "capitulo": "O pacote"
   },
   {
-   "narracao": "O homem que saiu de madrugada voltou com honras de chefe de Estado. E, se ninguém tirou aquele pacote do caixão, a terra voltou com ele.",
+   "narracao": "O homem expulso de madrugada voltou com honras de chefe de Estado. E, se ninguém tirou aquele pacote do caixão, a terra voltou com ele.",
    "imagem": "ray of light over a stone tomb inside a cathedral, small heap of soil",
+   "ano": "",
+   "capitulo": "O pacote"
+  },
+  {
+   "narracao": "Hoje ele está na Catedral de Petrópolis. A mesma cidade de onde desceu às pressas, naquele quinze de novembro.",
+   "imagem": "gothic cathedral among green mountains, morning light",
    "ano": "",
    "capitulo": "O pacote"
   },
@@ -290,5 +302,5 @@
    "url": "https://www.gazetadopovo.com.br/caderno-g/artes-visuais/mostra-revela-habitos-de-dom-pedro-ii-1188fxpwoik3r5pmcrczgksf2"
   }
  ],
- "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Baile da Ilha Fiscal, 9/11/1889, para os oficiais do navio chileno Almirante Cochrane. Quantidades variam por fonte: 800 kg de camarão, 10 mil litros de cerveja. O imperador ficou sentado e saiu à 1h sem jantar (pt.wikipedia, Baile da Ilha Fiscal). Cardápio impresso lido na imagem: Dinde aux marrons, Jacutinga, Crême au chocolat et aux violettes. André Boccato, que estudou os cardápios do imperador: \"Ele gostava mesmo era de canja de galinha\" (Gazeta do Povo).\n- Dom Pedro II nasceu em 2/12/1825, virou imperador com 5 anos, em 1831, e foi declarado maior em 1840, aos 14. Governou por quase 50 anos (diário: \"Quase 50 destes procurei servir o Brasil\").\n- 15/11/1889: desceu de Petrópolis; respondeu à imperatriz, preocupada: \"quando eu chegar lá, já terá acabado\". República proclamada no mesmo dia. 16/11: major Solón entregou a ordem de sair em 24 horas. O governo temia manifestações a favor do imperador e mandou o tenente-coronel Mallet antecipar o embarque para a madrugada do dia 17. Dom Pedro: \"Então terei de embarcar a esta hora da noite?\". Por volta das 3h, um único coche negro levou a família ao Cais Pharoux (Alesp). Vapor Parnaíba e depois Alagoas.\n- Diário, volume 29: poema de 24/11/1889 \"Breve não avisto mais a pátria amada\"; 31/12/1889 \"juros de 5.000 contos que não aceitei do Governo provisório\"; 28/12/1889 \"Morreu haverá meia hora a imperatriz, essa santa.\"\n- 2/12/1889, a bordo: 64 anos; única garrafa de champanhe; \"Brindo à prosperidade do Brasil\" (diário de uma baronesa a bordo, Aventuras na História).\n- Teresa Cristina morreu no Porto em 28/12/1889, enquanto ele visitava a Academia de Belas-Artes; ele voltou ao hotel e ela já havia morrido (Alesp).\n- Diário do exílio: \"Almocei bem\", \"Jantei bem\"; 30/4/1890 \"nada comi senão um morango de confeitaria\"; 22/9/1891 \"só desejo sossego no Brasil\".\n- Em 23/11/1891, Deodoro da Fonseca renunciou. Dom Pedro anotou no diário às 10h30 da manhã seguinte que Deodoro tinha saído e depois fez um longo passeio em carro aberto à beira do Sena, num dia muito frio. À noite sentiu-se mal; virou pneumonia. Em 2/12 fez 66 anos na cama. Morreu à 0h35 de 5/12/1891 no Hotel Bedford. Últimas palavras: pedido de paz e prosperidade para o Brasil.\n- Enquanto o corpo era preparado, o conde d'Eu, genro dele, encontrou o pacote lacrado com terra de todas as províncias e o bilhete: \"É terra de meu país, quero que seja posta dentro do meu caixão se eu morrer longe de minha pátria\". Foi posto no caixão.\n- Funeral: estimativas de 200 mil a 300 mil pessoas no trajeto e cerca de 80 mil soldados. O governo francês ignorou os pedidos da República brasileira para negar o funeral oficial. Corpo levado para São Vicente de Fora, em Lisboa.\n- 3/9/1920: o presidente Epitácio Pessoa assinou o fim do banimento, com uma pena de ouro dada pela Associação Brasileira de Imprensa. O encouraçado São Paulo trouxe os caixões de Dom Pedro e de Teresa Cristina. Chegada no início de 1921 (Jornal Opção: \"só voltou para o Brasil em 1921\"). Honras de chefe de Estado; milhares de pessoas no Rio; relato: \"idosos choravam. Muitos se ajoelharam. Todos aplaudiam.\" Desde 1939, está na Catedral de Petrópolis.\n- Não achamos registro de a terra ter sido retirada nem confirmada na volta: por isso o \"se\"."
+ "material": "APURAÇÃO PRÓPRIA (28/12/2026), lida por trechos nas fontes listadas:\n- Baile da Ilha Fiscal, 9/11/1889, para os oficiais do navio chileno Almirante Cochrane. Quantidades variam por fonte: 800 kg de camarão, 10 mil litros de cerveja. O imperador ficou sentado e saiu à 1h sem jantar (pt.wikipedia, Baile da Ilha Fiscal). Cardápio impresso lido na imagem: Dinde aux marrons, Jacutinga, Crême au chocolat et aux violettes. André Boccato, que estudou os cardápios do imperador: \"Ele gostava mesmo era de canja de galinha\" (Gazeta do Povo).\n- Dom Pedro II nasceu em 2/12/1825, virou imperador com 5 anos, em 1831, e foi declarado maior em 1840, aos 14. Governou por quase 50 anos (diário: \"Quase 50 destes procurei servir o Brasil\").\n- 15/11/1889: desceu de Petrópolis; respondeu à imperatriz, preocupada: \"quando eu chegar lá, já terá acabado\". República proclamada no mesmo dia. 16/11: major Solón entregou a ordem de sair em 24 horas. O governo temia manifestações a favor do imperador e mandou o tenente-coronel Mallet antecipar o embarque para a madrugada do dia 17. Dom Pedro: \"Então terei de embarcar a esta hora da noite?\". Por volta das 3h, um único coche negro levou a família ao Cais Pharoux (Alesp). Vapor Parnaíba e depois Alagoas.\n- Diário, volume 29: poema de 24/11/1889 \"Breve não avisto mais a pátria amada\"; 31/12/1889 \"juros de 5.000 contos que não aceitei do Governo provisório\"; 28/12/1889 \"Morreu haverá meia hora a imperatriz, essa santa.\"\n- 2/12/1889, a bordo: 64 anos; única garrafa de champanhe; \"Brindo à prosperidade do Brasil\" (diário de uma baronesa a bordo, Aventuras na História).\n- Teresa Cristina morreu no Porto em 28/12/1889, enquanto ele visitava a Academia de Belas-Artes; ele voltou ao hotel e ela já havia morrido (Alesp).\n- Diário do exílio: \"Almocei bem\", \"Jantei bem\"; 30/4/1890 \"nada comi senão um morango de confeitaria\"; 22/9/1891 \"só desejo sossego no Brasil\".\n- Em 23/11/1891, Deodoro da Fonseca renunciou. Dom Pedro anotou no diário às 10h30 da manhã seguinte que Deodoro tinha saído e depois fez um longo passeio em carro aberto à beira do Sena, num dia muito frio. À noite sentiu-se mal; virou pneumonia. Em 2/12 fez 66 anos na cama. Morreu à 0h35 de 5/12/1891 no Hotel Bedford. Últimas palavras: pedido de paz e prosperidade para o Brasil.\n- Enquanto o corpo era preparado, o conde d'Eu, genro dele, encontrou o pacote lacrado com terra de todas as províncias e o bilhete: \"É terra de meu país, quero que seja posta dentro do meu caixão se eu morrer longe de minha pátria\". Foi posto no caixão.\n- Quase 200 coroas de flores; uma com a mensagem 'Um negro brasileiro, em nome de sua raça' (Jornal do Sudoeste).\n- Deodoro da Fonseca liderou o golpe de 15/11/1889 e foi o primeiro presidente.\n- Funeral: estimativas de 200 mil a 300 mil pessoas no trajeto e cerca de 80 mil soldados. O governo francês ignorou os pedidos da República brasileira para negar o funeral oficial. Corpo levado para São Vicente de Fora, em Lisboa.\n- 3/9/1920: o presidente Epitácio Pessoa assinou o fim do banimento, com uma pena de ouro dada pela Associação Brasileira de Imprensa. O encouraçado São Paulo trouxe os caixões de Dom Pedro e de Teresa Cristina. Chegada no início de 1921 (Jornal Opção: \"só voltou para o Brasil em 1921\"). Honras de chefe de Estado; milhares de pessoas no Rio; relato: \"idosos choravam. Muitos se ajoelharam. Todos aplaudiam.\" Desde 1939, está na Catedral de Petrópolis.\n- Não achamos registro de a terra ter sido retirada nem confirmada na volta: por isso o \"se\"."
 }
