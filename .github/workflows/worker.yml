@@ -16,6 +16,10 @@ on:
         description: "Só para emergência: número da rodada cuja pasta de trabalho deve voltar (deixe vazio)"
         type: string
         default: ""
+      conferir:
+        description: "Ensaio do envio, sem enviar nada: ids (ou 'todos') dos aprovados a comparar com a prévia"
+        type: string
+        default: ""
 
 concurrency:
   group: worker
@@ -49,8 +53,9 @@ jobs:
           restore-keys: ${{ github.event.inputs.resgatar && 'nenhuma-outra' || 'trabalho-' }}
           fail-on-cache-miss: ${{ github.event.inputs.resgatar != '' && github.event.inputs.resgatar != null }}
       - name: Esvaziar a fila
-        run: npx tsx worker/index.ts --uma-vez ${{ github.event.inputs.agora == 'true' && '--agora' || '' }}
+        run: npx tsx worker/index.ts --uma-vez ${{ github.event.inputs.agora == 'true' && '--agora' || '' }} "--conferir=$CONFERIR"
         env:
+          CONFERIR: ${{ github.event.inputs.conferir }}
           GITHUB_TOKEN: ${{ github.token }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

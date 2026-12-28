@@ -586,6 +586,53 @@ async function enviarAoYoutube(canalId: string, tp: Template, videoId: string, a
 }
 
 // ---------------------------------------------------------------- 8. Publicação depois do OK
+/**
+ * Remonta o vídeo aprovado igual à prévia, com as mesmas peças da produção (desenhos com imagens reais, falas gravadas e
+ * imagens escolhidas a dedo). Sem acervo: na hora de enviar não há pesquisa nova de imagens.
+ */
+async function remontarAprovado(canal: { template: Template }, v: { id: string; roteiro: unknown; metadados: unknown; voz: string | null; clipes: unknown }, pasta: string, progresso: (msg: string, pct?: number) => void) {
+  const m = (v.metadados ?? {}) as { trilha?: Template["visual"]["trilha"]; final_segundos?: number; animacoes_sob_medida?: Record<number, { html: string; ideia: string }>; emocoes?: { texto: string; lista: Emocao[] } };
+  // Trilha e final também são os da versão aprovada (os vídeos de antes de 25/12/2026 não têm essa marca).
+  const { trilha = "antiga", final_segundos = 0 } = m;
+  const aprovado = { ...canal.template, visual: { ...canal.template.visual, trilha, final_segundos } };
+  return produzirVideo(aprovado, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes as never), acervo: undefined }, pasta, progresso, {
+    htmls: m.animacoes_sob_medida,
+    pedirNovas: false,
+    curadoria: await lerCuradoria(v.id),
+    desenhos: await lerDesenhos(v.id),
+    emocoes: m.emocoes,
+    // Os textos do vídeo já estão prontos: a IA não é chamada para escrevê-los de novo.
+    metadados: MetadadosSchema.safeParse(v.metadados).data,
+  });
+}
+
+/** O final.mp4 tem a mesma assinatura da prévia que o dono viu? */
+async function igualAoAprovado(pasta: string) {
+  const ler = (f: string) => fs.readFile(path.join(pasta, f), "utf8").catch(() => "");
+  const [previa, final] = await Promise.all([ler("previa.chave"), ler("final.mp4.chave")]);
+  return !!previa && previa === final;
+}
+
+/** Ensaio do envio (entrada "conferir" do worker): remonta os aprovados e diz se saem iguais à prévia. Não envia nada. */
+async function conferirAprovados(prefixos: string[]) {
+  const { data } = await db.from("videos").select("id, canal_id, status, youtube_video_id, roteiro, metadados, voz, clipes, publicar_em").in("status", ["publicando", "agendado", "publicado", "aguardando_ok"]).order("publicar_em");
+  // "todos" são os aprovados que ainda vão subir; os outros só entram pelo id.
+  for (const v of (data ?? []).filter((x) => (prefixos.includes("todos") && x.status === "publicando" && !x.youtube_video_id) || prefixos.some((p) => x.id.startsWith(p)))) {
+    const pasta = path.join(PASTA, v.id);
+    try {
+      if (!(await temImagens(pasta, (v.roteiro as Roteiro).cenas.length))) {
+        console.log(`CONFERE ${v.id.slice(0, 8)}: faltam imagens no cache`);
+        continue;
+      }
+      const guardado = await fs.stat(path.join(pasta, "final.mp4")).then(() => true, () => false);
+      const r = await remontarAprovado(await carregarCanal(v.canal_id), v, pasta, () => {});
+      console.log(`CONFERE ${v.id.slice(0, 8)}: ${(await igualAoAprovado(pasta)) ? "igual à prévia aprovada" : "DIFERENTE da prévia aprovada"} (${r.duracaoTotal.toFixed(1)} s, final ${guardado ? "guardado" : "remontado"}, cenas montadas agora: ${r.refeitas.length})`);
+    } catch (e) {
+      console.log(`CONFERE ${v.id.slice(0, 8)}: erro: ${e instanceof Error ? e.message.slice(0, 200) : e}`);
+    }
+  }
+}
+
 async function tarefaPublicar(t: Tarefa) {
   const canal = await carregarCanal(t.canal_id);
   const { data: v } = await db.from("videos").select("id, titulo, status, publicar_em, youtube_video_id, roteiro, metadados, capa_caminho, voz, clipes").eq("id", t.video_id!).single();
@@ -618,14 +665,11 @@ async function tarefaPublicar(t: Tarefa) {
         return "as imagens aprovadas se perderam do cache: vídeo refeito, à espera de novo OK";
       }
       // O arquivo se perdeu (cache do GitHub): remonta reaproveitando imagens e narração já pagas.
-      // Sem acervo: o vídeo aprovado não troca imagens na hora de enviar (nada de pesquisa nova de imagens).
-      // Trilha e final também são os da versão aprovada (os vídeos de antes de 25/12/2026 não têm essa marca).
-      const { trilha = "antiga", final_segundos = 0 } = (v.metadados ?? {}) as { trilha?: Template["visual"]["trilha"]; final_segundos?: number };
-      const aprovado = { ...canal.template, visual: { ...canal.template.visual, trilha, final_segundos } };
-      const r = await produzirVideo(aprovado, v.roteiro as Roteiro, { ...criarProvedores(canal.template, v.voz, v.clipes), acervo: undefined }, pasta, progresso, { htmls: (v.metadados as { animacoes_sob_medida?: Record<number, { html: string; ideia: string }> } | null)?.animacoes_sob_medida, pedirNovas: false, emocoes: (v.metadados as { emocoes?: { texto: string; lista: Emocao[] } } | null)?.emocoes });
+      const r = await remontarAprovado(canal, v, pasta, progresso);
       arquivo = r.video;
       custos.push(...r.custos);
     }
+    if (!(await igualAoAprovado(pasta))) throw new Error("O arquivo montado não é igual à versão aprovada (a prévia do painel). Nada foi enviado ao YouTube.");
     progresso("Enviando ao YouTube", 95);
     let capa: string | null = null;
     if (v.capa_caminho) {
@@ -944,6 +988,8 @@ async function principal() {
     const { data: soltas } = await db.from("tarefas").update({ travada_ate: new Date().toISOString() }).eq("status", "rodando").select("id");
     if (soltas?.length) console.log(`  ${soltas.length} tarefa(s) de rodada interrompida liberada(s).`);
   }
+  const conferir = process.argv.find((a) => a.startsWith("--conferir="))?.slice("--conferir=".length);
+  if (conferir) await conferirAprovados(conferir.split(",").map((x) => x.trim()).filter(Boolean));
   const inicioRodada = Date.now();
   let ultimaReposicao = 0;
   for (;;) {
