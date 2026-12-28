@@ -7,7 +7,7 @@ import { historicoElevenLabs, chaveDaFala } from "../src/lib/provedores/historic
 import type { Roteiro } from "../src/lib/core/tipos";
 import type { Template } from "../src/lib/core/template";
 
-const pedidos = (process.argv[2] ?? "").split(",").filter(Boolean);
+const pedidos = (process.argv[2] ?? "").split(",").filter((p) => p && p !== "todos");
 const db = supabaseServico();
 const { data: vs, error } = await db.from("videos").select("id, roteiro, voz, publicar_em, canais(template)").is("youtube_video_id", null).in("status", ["publicando", "aguardando_ok", "produzindo"]).order("publicar_em");
 if (error) throw new Error(error.message);
