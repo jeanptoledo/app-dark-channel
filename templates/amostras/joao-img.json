@@ -1,0 +1,113 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "jm-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Mouth of a dry cave high on an arid mountain in northern Peru, a thin hermit with a long beard, dark hooded habit and a tall wooden staff sitting alone at the entrance beside a small fire, seen from far away, immense empty valley with one tiny house at the horizon",
+   "estilo": "Mid 19th century wood engraving from an illustrated travel book, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Green rounded hill in southern Brazil in 1846, a thin hermit with a long beard, dark hooded habit and a tall wooden staff seen from behind plants a rough wooden cross beside a small spring that runs between rocks, low forest and wide grassland below",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Hundreds of country people climb a green hill by a winding path at dawn, women in shawls, men in ponchos and hats, children, all carrying clay jugs and gourds to a small spring near the top where a wooden cross stands",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two serious officials in 1840s frock coats at a wooden table on a hillside, one holds a clear glass flask of water against the light, instruments and jugs on the table, behind them a crowd of country people waits in line, not leaving",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Imperial Brazilian soldiers on horseback in 1848, dark blue coats and shakos, ride up a green hill at dusk toward a thin hermit with a long beard, dark hooded habit and a tall wooden staff who stands still beside a wooden cross, frightened people around",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "a thin hermit with a long beard, dark hooded habit and a tall wooden staff seen from behind walks away on an empty dirt road along a rocky sea coast in southern Brazil in 1849, a small rowing boat left on the beach, grey sky",
+   "estilo": "Mid 19th century wood engraving from an illustrated travel book, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Interior of a small whitewashed colonial church in southern Brazil on Christmas night 1851 lit by candles, a thin hermit with a long beard, dark hooded habit and a tall wooden staff speaks with a raised arm from the altar steps, seen from the back of the nave behind rich landowners in fine coats who turn to each other in anger, enslaved women standing at the side listen",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night in a small colonial town, a thin hermit with a long beard, dark hooded habit and a tall wooden staff seen from behind walks away in the rain with a small bundle, two men close the heavy wooden doors of a white church, candle light through the gap",
+   "estilo": "Mid 19th century wood engraving from an illustrated travel book, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Wide calm river between Brazil and Argentina at sunset in 1852, a small canoe with a thin hermit with a long beard, dark hooded habit and a tall wooden staff sitting still and one rower crosses toward the far bank, footprints in the mud of the near bank",
+   "estilo": "Watercolour over fine pencil from the 1840s by a travelling European artist in Brazil, in the manner of Rugendas and Debret, loose transparent washes, earthy colours, aged paper filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Misty forested mountain in southern Brazil at night, a faint warm light glows inside a high grotto, three small country people with a lantern look up from the valley, araucaria pine trees",
+   "estilo": "Mid 19th century wood engraving from an illustrated travel book, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A white-bearded old wanderer in worn dark clothes, small cap and a walking stick, seen from behind far away on a dirt road among tall araucaria pine trees with their flat umbrella crowns, southern Brazil",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Country people of southern Brazil in the 1890s, men in hats and ponchos, women in long skirts, stand in a half circle around an old white-bearded wanderer seen from behind in front of a wooden plank house",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Cold night outdoors, an old white-bearded wanderer seen from behind sits alone by a small campfire under a huge araucaria pine tree, a tin kettle on the fire, a wooden house with lit window far away",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A poor family of settlers in the 1890s, father with hat, mother, grandmother and four children, stand at the door of a wooden plank house in southern Brazil and look down the empty dirt road",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Interior of a poor wooden house in the 1890s, a mother sits beside the bed of a sick child and holds a cup of herb tea, bundles of dried herbs on the wall, a candle and a small wooden cross on the table",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A photographer in the 1890s, seen from behind under the dark cloth of a large wooden studio camera on tripod, painted backdrop with trees and an empty chair in front, daylight from a glass roof",
+   "estilo": "Authentic albumen photograph from the 1890s in southern Brazil, warm sepia, soft lens fall-off, long exposure, scratches and stains. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Small desert cemetery in New Mexico around 1870, wooden crosses and low adobe walls, dry mountains behind, long shadows at sunset, one fresh mound with a tall wooden cross, nobody",
+   "estilo": "Mid 19th century wood engraving from an illustrated travel book, dense fine hatching, black ink on aged cream paper with one soft sepia wash, filled edge to edge. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "jm-40",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A grandmother tells a story beside a burning iron wood stove in a wooden kitchen in rural southern Brazil in the 1950s, three children seen from behind listen on a bench, a kettle and a gourd of mate",
+   "estilo": "Authentic black and white family photograph from the 1950s, soft available light, silver gelatin print, fine grain. No text, no letters, no signature, no frame."
+  }
+ ]
+}
