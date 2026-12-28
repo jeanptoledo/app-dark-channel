@@ -34,7 +34,7 @@ const CENAS=[
   // o rastro apagado no escuro: eles não tinham mapa nenhum
   c.save();c.globalAlpha=q*.55;c.fillStyle='#0B0705';c.fillRect(0,0,L,A);c.restore();
   if(q>0){const n=(R_RIO.length-1)*lig(.25,.6,suave(M.como,D,t)),i=Math.floor(n),[X,Y]=P(R_RIO[i]);brilho(X,Y,130+10*Math.sin(t*5),'#FFC978',.8*q);canoa(X,Y,96,t*4,4,'#0B0705',q,1)}
-  const k=ss(M.dezmil-.2,M.dezmil+.4,t)*(1-q);if(k>0){c.save();c.globalAlpha=k*.9;c.fillStyle='rgba(24,16,10,.82)';c.fillRect(60,740,690,150);c.restore();escrita('cerca de 10.000 km',100,812,58,'#FFD98A',k);escrita('estimativa de Jaime Cortesão',102,862,34,CLARO,k)}
+  const k=ss(M.dezmil-.2,M.dezmil+.4,t)*(1-q);if(k>0){c.save();c.globalAlpha=k*.9;c.fillStyle='rgba(24,16,10,.82)';c.fillRect(1470,640,420,136);c.restore();escrita('≈ 10.000 km',1496,706,52,'#FFD98A',k);escrita('cálculo de Cortesão',1498,752,32,CLARO,k)}
   escrita('Como sobreviver sem saber',84,170,78,CLARO,q);escrita('onde está?',84,264,78,'#FFD98A',ss(M.onde-.3,M.onde+.2,t));
   credito(t,'Rota por Jaime Cortesão, aproximada',ss(.4,.9,t)*(1-q));vinheta();escurece(Math.max(1-ss(0,.3,t),fim))},
 (t,D)=>{const u=t/D,AG=[[1150,505],[1180,480],[1290,480],[1400,500],[1408,535],[1378,590],[1372,650],[1300,705],[1255,755],[1185,790],[1140,775],[1010,770],[1000,700],[1030,660],[985,615],[1045,570],[1040,535],[1120,525]];
