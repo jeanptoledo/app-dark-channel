@@ -558,7 +558,7 @@ export async function produzirVideo(
   }
 
   progresso("Título, descrição e capa", 92);
-  const m = await gerarMetadados(t, p.llm, roteiro, duracoes, opcoes.metadados);
+  const m = await gerarMetadados(t, p.llm, roteiro, duracoes, opcoes.metadados, desenhos?.segredo);
   if (m.custo) custos.push(m.custo);
   // Créditos das imagens de acervo que pedem atribuição (CC BY/BY-SA); domínio público não precisa.
   const creditos = [...new Set([...(desenhos?.creditos ?? []), ...(await Promise.all(imagens.map((f) => fs.readFile(`${f}.credito`, "utf8").catch(() => ""))))].filter(Boolean))];

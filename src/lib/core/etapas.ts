@@ -815,7 +815,7 @@ export function capitulosComTempo(roteiro: Roteiro, duracoes: number[]) {
 }
 
 /** prontos: textos que o vídeo já tem (remontagem); com eles, só capítulos e fontes são refeitos e a IA não é chamada. */
-export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[], prontos?: Metadados): Promise<{ metadados: Metadados; custo?: Custo }> {
+export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, duracoes: number[], prontos?: Metadados, segredo?: number): Promise<{ metadados: Metadados; custo?: Custo }> {
   const capitulos = capitulosComTempo(roteiro, duracoes);
   // O YouTube só mostra capítulos com pelo menos 3 marcas, a primeira em 0:00 e cada uma com 10 s ou mais.
   const capitulosValidos = capitulos.length >= 3 && capitulos.every((c, i) => i === 0 || c.inicio - capitulos[i - 1].inicio >= 10);
@@ -825,7 +825,7 @@ export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, du
   duracoes.reduce((acc, d) => (inicios.push(acc), acc + d), 0);
   const passo = Math.max(1, Math.ceil(roteiro.cenas.length / 6));
   const marcas = roteiro.cenas
-    .map((c, i) => ({ i, t: inicios[i] ?? 0, trecho: c.narracao.slice(0, 120) }))
+    .map((c, i) => ({ i, t: inicios[i] ?? 0, trecho: segredo && i >= segredo - 1 ? "(a resposta: dê um nome que não a entregue)" : c.narracao.slice(0, 120) }))
     .filter((c) => c.i % passo === 0)
     .map((c) => `${fmtTempo(c.t)} ${c.trecho}`)
     .join("\n");
@@ -838,6 +838,7 @@ Regras do comitê de embalagem (aprendidas com o canal):
   (ex.: "Fordlândia", "Minas dos Martírios", "para inglês ver", "a cobra vai fumar"). Se o título de trabalho já é forte, mantenha-o.
 - Evite "O que aconteceu com...?" genérico: use o gancho mais estranho da história.
 - Até 60 caracteres. Não prometa mais que o vídeo prova ("inventou", "não existe", "ninguém respondeu" só se for fato).
+- Título, capa e descrição NUNCA entregam a resposta da pergunta central nem a revelação do final: despertam a pergunta.
 - Quando houver duelo de versões ou nomes (Florence x Daguerre, Amazonas ou Orinoco), use o duelo na capa.
 ${blocoLicoes(t, "titulo", "O nome que o público busca vem primeiro.")}Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
 (título "O que aconteceu com Percy Fawcett?" → capa "A expedição que sumiu"); a última palavra é a da curiosidade. Estilo visual da capa: ${t.capa.estilo.trim()}
@@ -848,8 +849,8 @@ ${marcas}`}
 
 Tags: 8 a 15, específicas do caso.
 
-Roteiro:
-${roteiro.cenas.map((c) => c.narracao).join(" ")}`;
+Roteiro${segredo ? " (até antes da resposta, que fica só no vídeo)" : ""}:
+${roteiro.cenas.slice(0, segredo ? segredo - 1 : undefined).map((c) => c.narracao).join(" ")}`;
   const { dados, custo } = prontos ? { dados: prontos, custo: undefined } : await llm.gerar({ tarefa: "rapido", sistema: sistemaCanal(t), prompt, schema: MetadadosSchema, maxTokens: 16000 });
   const fontes = roteiro.fontes.map((f) => `- ${f.titulo}: ${f.url}`).join("\n");
   const descricao = [dados.descricao.trim(), blocoCapitulos, fontes ? `Fontes:\n${fontes}` : "", t.seo.rodape_descricao.trim()].filter(Boolean).join("\n\n");

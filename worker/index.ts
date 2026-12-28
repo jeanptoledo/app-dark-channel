@@ -456,7 +456,7 @@ async function tarefaProducao(t: Tarefa) {
   else if (tp.shorts.ativo && tp.shorts.quantidade > 0 && !v.youtube_video_id) {
     try {
       progresso("Cortando os Shorts", 97);
-      const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97));
+      const s = await produzirShorts(tp, criarProvedores(tp).llm, v.roteiro as Roteiro, pasta, (m) => progresso(m, 97), undefined, undefined, desenhos?.segredo);
       custos.push(...s.custos);
       await garantirBucketPrevias();
       for (const [k, arq] of s.arquivos.entries()) {

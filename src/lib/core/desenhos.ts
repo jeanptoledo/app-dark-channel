@@ -18,6 +18,7 @@ const DesenhosSchema = z.object({
   cenas: z.record(z.string(), z.object({ html: z.string(), cenas: z.number().int().min(1).describe("Quantas cenas seguidas o desenho cobre") })).default({}).describe("Cena (a partir de 1) e o desenho dela"),
   falas: z.record(z.string(), z.string()).default({}).describe("Cena (a partir de 1) e a narração já gravada; os tempos ficam em <nome>.tempos.json"),
   creditos: z.array(z.string()).default([]).describe("Obras que pedem crédito na descrição"),
+  segredo: z.number().int().min(2).optional().describe("Cena (a partir de 1) em que a resposta começa: dela em diante, nada vai para Shorts, título, capa ou descrição"),
 });
 export type Desenhos = z.infer<typeof DesenhosSchema> & { pasta: string };
 
