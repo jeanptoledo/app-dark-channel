@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "jm-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Authentic black and white family photograph from the 1950s, soft available light, silver gelatin print, fine grain. No text, no letters, no signature, no frame.",
+   "prompt": "Rural home altar in southern Brazil around 1905: a small framed portrait photograph of an old bearded hermit with a staff stands on a wooden shelf between two lit candles and dried flowers, wooden plank wall behind"
+  },
+  {
+   "nome": "jm-25b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Authentic black and white family photograph from the 1950s, soft available light, silver gelatin print, fine grain. No text, no letters, no signature, no frame.",
+   "prompt": "Street seller of small prints in a village of southern Brazil around 1900 shows to two country women in shawls a small card portrait of a bearded old hermit"
+  },
+  {
+   "nome": "jm-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Nineteenth century wood engraving, fine black lines on aged cream paper. No text, no letters, no signature, no frame.",
+   "prompt": "Lonely rocky mountain peak in the New Mexico desert at dusk, a small thin column of smoke rising from a dying campfire near the summit, wide empty plain"
+  },
+  {
+   "nome": "jm-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Documentary colour photograph, natural light, film grain. No text, no letters, no signature, no frame.",
+   "prompt": "Present day Catholic pilgrimage in Rio Grande do Sul, Brazil: ordinary families in modern everyday clothes and jackets seen from behind walk up a green grassy hill on a dirt path towards a small white chapel, morning light"
+  }
+ ]
+}
