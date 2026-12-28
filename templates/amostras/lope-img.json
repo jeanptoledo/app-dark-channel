@@ -2,15 +2,15 @@
  "falas": [],
  "imagens": [
   {
-   "nome": "lope-10a",
+   "nome": "lope-10c",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "Sixteenth century expedition setting out from the bank of a wide Amazonian river: a long column of Spanish soldiers in morion helmets and many Indigenous porters carrying bundles boarding several large wooden rafts and brigantines, in the foreground a bearded limping old soldier with a sword walks beside his teenage daughter in a long plain dress and shawl, dense rainforest with palms behind. No text, no letters, no signature, no frame.",
+   "prompt": "Sixteenth century expedition leaving a jungle river port: in the foreground exactly two people seen from the side, a bearded old Spanish soldier in a steel breastplate and morion helmet and one teenage girl in a long plain dress and shawl, standing together on the river bank; behind them, on the wide brown river, many big wooden boats crowded with soldiers in morion helmets, dense rainforest with palms. Only one girl. No text, no letters, no signature, no frame.",
    "estilo": "Copper engraving from the 1590s in the manner of Theodor de Bry, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
   },
   {
-   "nome": "lope-10b",
+   "nome": "lope-10d",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "prompt": "View from the river: a flotilla of wooden boats of 1560 loaded with Spanish soldiers in morion helmets and Indigenous rowers leaving a jungle river port, at the stern of the nearest boat an old bearded soldier sits beside his teenage daughter in a long plain dress and shawl, both looking at the river ahead, rainforest wall behind. No text, no letters, no signature, no frame.",
+   "prompt": "Wide view of a very broad Amazonian river in 1560 with a fleet of ten big wooden sailing barges crowded with Spanish soldiers in morion helmets and Indigenous rowers leaving the bank, on the bank in the foreground an old bearded soldier leads one teenage girl in a long dress by the hand towards the boats, rainforest behind. Only one girl. No text, no letters, no signature, no frame.",
    "estilo": "Copper engraving from the 1590s in the manner of Theodor de Bry, fine cross-hatching, soft hand-colouring in sepia, green and ochre on old paper, fills the whole sheet. No text, no letters, no signature, no frame."
   }
  ]
