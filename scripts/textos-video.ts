@@ -2,11 +2,11 @@
 import { supabaseServico } from "../src/lib/core/banco";
 
 const [p = "", termos = ""] = (process.argv[2] ?? "").trim().split(":");
-const { data: vs } = await supabaseServico().from("videos").select("titulo, status, metadados, roteiro").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
+const { data: vs } = await supabaseServico().from("videos").select("id, titulo, status, metadados, roteiro").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 const m = (v.metadados ?? {}) as Record<string, unknown>;
-const campos = { titulo_app: v.titulo, status: v.status, titulo: m.titulo, descricao: m.descricao, texto_capa: m.texto_capa, prompt_capa: m.prompt_capa, tags: m.tags, shorts: m.shorts, capas: Object.fromEntries(Object.entries(m).filter(([k]) => /capa|titulos|embalagem/.test(k))) };
+const campos = { link: `/painel/videos/${v.id}`, titulo_app: v.titulo, status: v.status, titulo: m.titulo, descricao: m.descricao, texto_capa: m.texto_capa, prompt_capa: m.prompt_capa, tags: m.tags, shorts: m.shorts, capas: Object.fromEntries(Object.entries(m).filter(([k]) => /capa|titulos|embalagem/.test(k))) };
 for (const [k, x] of Object.entries(campos)) console.log(`TXT ${k}: ${typeof x === "string" ? x.replace(/\n/g, " / ") : JSON.stringify(x)}`);
 if (termos) {
   const r = new RegExp(termos, "i");
