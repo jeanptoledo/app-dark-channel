@@ -13,6 +13,11 @@ import {
   RevisaoFinalSchema,
   EsqueletoSchema,
   ParecerEsqueletoSchema,
+  MapaHistoriaSchema,
+  LeituraLeigaSchema,
+  CoberturaSchema,
+  type MapaHistoria,
+  type Completude,
   type Esqueleto,
   type ParecerEsqueleto,
   type RevisaoFinal,
@@ -171,17 +176,30 @@ export async function escreverRoteiro(
   aviso?.(revisao ? "Reescrevendo o roteiro com o seu pedido" : "Escrevendo o roteiro");
   const comite: Comite | undefined = cfg.ativo ? { ciclos: [], imagens: 0, aprovado: false, meta: cfg.nota_minima } : undefined;
   let esqueleto: Esqueleto | undefined;
+  // História completa: antes de escrever, lista o que o público precisa saber e busca o que a pesquisa ainda não responde.
+  let mapa: MapaHistoria | undefined;
+  if (comite && cfg.completude && material.texto) {
+    try {
+      aviso?.("Listando o que a história precisa ter");
+      const m = await mapearHistoria(t, llm, ideia, material);
+      custos.push(...m.custos);
+      mapa = m.mapa;
+      material = m.material;
+    } catch (e) {
+      console.warn(`  mapa da história falhou (escreve sem ele): ${(e as Error).message}`);
+    }
+  }
   // Um pedido do dono parte do roteiro que ele leu: não muda a estrutura por conta própria.
   if (comite && cfg.esqueleto && material.texto && !revisao) {
     try {
-      comite.esqueleto = await planejarEsqueleto(t, llm, ideia, material, custos, aviso);
+      comite.esqueleto = await planejarEsqueleto(t, llm, ideia, material, custos, aviso, mapa);
       esqueleto = comite.esqueleto.plano;
     } catch (e) {
       console.warn(`  esqueleto falhou (escreve sem ele): ${(e as Error).message}`);
     }
     aviso?.("Escrevendo o roteiro");
   }
-  let roteiro = await redigir(t, llm, ideia, material, custos, revisao, esqueleto);
+  let roteiro = await redigir(t, llm, ideia, material, custos, revisao, esqueleto, mapa);
   // O Opus confere os fatos ANTES do comitê, para um erro de data não derrubar a nota nem gastar um ciclo de reescrita.
   let revisaoFinal: RevisaoFinal | undefined;
   const conferir = async (etapa: string, alteradas?: number[]) => {
@@ -205,7 +223,7 @@ export async function escreverRoteiro(
   };
   await conferir("Conferindo datas e fatos com a pesquisa (antes do comitê)");
   const conferido = new Set(custos.some((c) => /revisor/.test(c.item)) ? roteiro.cenas.map((c) => c.narracao) : []);
-  type Melhor = { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number; versao: number; parecer?: ParecerComite };
+  type Melhor = { roteiro: Roteiro; checagem: Checagem | null; nota: number; graves: number; versao: number; parecer?: ParecerComite; completude?: Completude };
   let melhor: Melhor | null = null;
   let recusa = ""; // por que a última versão não virou a melhor (vai para a próxima reescrita)
   const QUEDA_MAX = 0.5; // variação natural das notas entre avaliações do mesmo texto
@@ -218,9 +236,21 @@ export async function escreverRoteiro(
       checagem = c.checagem;
       custos.push(c.custo);
     }
-    const graves = checagem?.problemas.filter((p) => p.gravidade === "alta") ?? [];
+    // Parte essencial que ficou fora, ou trecho que o leitor leigo não entendeu, pesa como erro grave.
+    let completude: Completude | undefined;
+    if (mapa) {
+      aviso?.(`Conferindo se a história está completa (versão ${ciclo + 1})`);
+      try {
+        const c = await conferirCompletude(t, llm, roteiro, mapa);
+        completude = c.completude;
+        custos.push(...c.custos);
+      } catch (e) {
+        console.warn(`  conferência de história completa falhou (segue sem ela): ${(e as Error).message}`);
+      }
+    }
+    const graves = [...(checagem?.problemas.filter((p) => p.gravidade === "alta") ?? []), ...(completude?.faltas.filter((f) => f.essencial) ?? []), ...(completude?.duvidas.filter((d) => d.grave) ?? [])];
     if (!comite) {
-      melhor = { roteiro, checagem, nota: 0, graves: graves.length, versao: ciclo + 1 };
+      melhor = { roteiro, checagem, nota: 0, graves: graves.length, versao: ciclo + 1, completude };
       break;
     }
     aviso?.(`Comitê avaliando a versão ${ciclo + 1}`);
@@ -239,13 +269,13 @@ export async function escreverRoteiro(
     const bateMeta = p.nota_geral >= cfg.nota_minima && graves.length === 0;
     let motivoRecusa = "";
     if (melhor && !bateMeta) {
-      if (graves.length > melhor.graves) motivoRecusa = `tem mais erros graves (${graves.length}) que a versão ${melhor.versao}`;
+      if (graves.length > melhor.graves) motivoRecusa = `tem mais erros graves ou partes faltando (${graves.length}) que a versão ${melhor.versao}`;
       else if (graves.length === melhor.graves && p.nota_geral <= melhor.nota) motivoRecusa = `nota ${p.nota_geral.toFixed(1)} não superou ${melhor.nota.toFixed(1)} da versão ${melhor.versao}`;
       else if (graves.length === melhor.graves && quedas.length) motivoRecusa = `caiu a nota de ${quedas.map((q) => `${q.membro} (${q.de} → ${q.para})`).join(", ")}`;
     }
     comite.ciclos.push({ versao: ciclo + 1, nota: p.nota_geral, resumo: p.resumo, membros: p.membros, base: ciclo ? melhor?.versao : undefined, recusada: motivoRecusa || undefined });
     if (!motivoRecusa) {
-      melhor = { roteiro, checagem, nota: p.nota_geral, graves: graves.length, versao: ciclo + 1, parecer: p };
+      melhor = { roteiro, checagem, nota: p.nota_geral, graves: graves.length, versao: ciclo + 1, parecer: p, completude };
       recusa = "";
     } else {
       recusa =
@@ -279,6 +309,8 @@ export async function escreverRoteiro(
     const pb = base.parecer ?? p;
     const gravesBase = base.checagem?.problemas.filter((x) => x.gravidade === "alta") ?? [];
     const pedidos = [
+      ...(base.completude?.faltas ?? []).map((f) => `História completa${f.essencial ? " (essencial)" : ""}: falta "${f.assunto}", perto da cena [${f.cena}]. Sugestão: ${f.frase}`),
+      ...(base.completude?.duvidas ?? []).map((d) => `Leitor que não conhece o assunto, cena [${d.cena}]: ${d.duvida}${d.grave ? "" : " (só se couber sem alongar)"}`),
       ...gravesBase.map((g) => `Checador de fatos (erro grave): "${g.trecho}": ${g.problema}`),
       ...pb.membros.flatMap((m) => m.melhorias.map((x) => `${m.membro}: ${x}`)),
       ...(ciclo === 0 ? (revisaoFinal?.duvidas ?? []).map((d) => `Conferência de fatos: "${d.trecho}": ${d.duvida} Se o material não resolve, conte como dúvida ou corte.`) : []),
@@ -298,7 +330,7 @@ export async function escreverRoteiro(
       }
     }
     try {
-      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" }, esqueleto);
+      roteiro = await redigir(t, llm, ideia, material, custos, { nota, roteiroAnterior: base.roteiro, origem: "comite" }, esqueleto, mapa);
     } catch (e) {
       console.warn(`  reescrita do comitê falhou, fica a melhor versão: ${(e as Error).message}`);
       break;
@@ -312,6 +344,7 @@ export async function escreverRoteiro(
   const alteradas = roteiro.cenas.flatMap((c, i) => (conferido.has(c.narracao) ? [] : [i + 1]));
   if (alteradas.length) await conferir(`Conferindo os fatos das ${alteradas.length} cenas reescritas`, alteradas);
   if (comite) {
+    comite.completude = melhor!.completude;
     if (cfg.imagens) {
       aviso?.("Diretor de arte escolhendo as imagens das cenas");
       try {
@@ -329,7 +362,7 @@ export async function escreverRoteiro(
   return { roteiro, checagem, custos };
 }
 
-async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], revisao?: Revisao, esqueleto?: Esqueleto): Promise<Roteiro> {
+async function redigir(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], revisao?: Revisao, esqueleto?: Esqueleto, mapa?: MapaHistoria): Promise<Roteiro> {
   // A duração segue o material: com pouco fato, o plano aprovado pede um vídeo mais curto.
   const minutos = esqueleto?.duracao_minutos ?? t.formato.duracao_minutos;
   const palavras = Math.round((palavrasAlvo(t) * minutos) / t.formato.duracao_minutos);
@@ -415,7 +448,7 @@ Em "fontes", liste apenas URLs que aparecem no material.
 
 ESQUELETO APROVADO pelo comitê: siga o gancho, a ordem dos capítulos (use estes títulos), as viradas e o final. Pode deixar de fora
 um fato fraco, mas não mude a ordem nem adiante a revelação do final.
-${JSON.stringify(esqueleto)}` : ""}${pedidoRevisao}`;
+${JSON.stringify(esqueleto)}` : ""}${blocoMapa(mapa)}${pedidoRevisao}`;
 
   // O redator escreve só texto e descrição; busca, animação e direção de arte são do diretor de arte.
   const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
@@ -437,7 +470,7 @@ ${JSON.stringify(esqueleto)}` : ""}${pedidoRevisao}`;
  * Esqueleto: o redator planeja o vídeo em uma página e o comitê avalia gancho, ordem, final e fatos. Corrigir aqui custa
  * centavos; corrigir depois é reescrever o roteiro inteiro. Um ajuste no máximo (o segundo não subiu a nota no teste); fica a versão de maior nota.
  */
-export async function planejarEsqueleto(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], aviso?: (etapa: string) => void) {
+export async function planejarEsqueleto(t: Template, llm: Llm, ideia: IdeiaBase, material: Material, custos: Custo[], aviso?: (etapa: string) => void, mapa?: MapaHistoria) {
   const alvo = t.formato.duracao_minutos;
   const pesquisa = [...(material.blocos ?? [material.texto])];
   const pauta = `Título provisório: ${ideia.titulo}\nPergunta central: ${ideia.pergunta_central}\nResumo: ${ideia.resumo}`;
@@ -480,18 +513,90 @@ ${blocoLicoes(t, "plano", 'Quando o material permite e o plano ignorou um sinal,
     aviso?.(n === 1 ? "Planejando gancho, capítulos e final" : `Ajustando o plano do vídeo (versão ${n})`);
     const p = await llm.gerar({
       tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasPlano, ...pesquisa], schema: EsqueletoSchema, maxTokens: 16000,
-      prompt: `\n</material_de_pesquisa>${melhor ? `\n\nMelhore este plano aplicando os pedidos do comitê e mantendo o que funciona.\nPlano: ${JSON.stringify(melhor.plano)}\nNotas: ${JSON.stringify(melhor.parecer.notas)}\nPedidos:\n${lista(melhor.parecer.melhorias)}` : ""}`,
+      prompt: `\n</material_de_pesquisa>${blocoMapa(mapa)}${melhor ? `\n\nMelhore este plano aplicando os pedidos do comitê e mantendo o que funciona.\nPlano: ${JSON.stringify(melhor.plano)}\nNotas: ${JSON.stringify(melhor.parecer.notas)}\nPedidos:\n${lista(melhor.parecer.melhorias)}` : ""}`,
     });
     custos.push(p.custo);
     const plano: Esqueleto = { ...p.dados, duracao_minutos: Math.min(alvo, Math.max(Math.ceil(alvo * 0.6), Math.round(p.dados.duracao_minutos))) };
     aviso?.(`Comitê avaliando o plano (versão ${n})`);
-    const c = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasComite, ...pesquisa], schema: ParecerEsqueletoSchema, maxTokens: 12000, prompt: `\n</material_de_pesquisa>\n\n<plano>\n${JSON.stringify(plano, null, 1)}\n</plano>` });
+    const c = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo: [regrasComite, ...pesquisa], schema: ParecerEsqueletoSchema, maxTokens: 12000, prompt: `\n</material_de_pesquisa>${blocoMapa(mapa)}\n\n<plano>\n${JSON.stringify(plano, null, 1)}\n</plano>` });
     custos.push(c.custo);
     versoes.push(c.dados);
     if (!melhor || media(c.dados) > media(melhor.parecer)) melhor = { plano, parecer: c.dados };
     if (c.dados.aprovado || !melhor.parecer.melhorias.length) break;
   }
   return { plano: melhor!.plano, versoes };
+}
+
+/** O mapa entra nos pedidos do plano e do roteiro. Completa não é longa: cada item cabe numa frase. */
+function blocoMapa(mapa?: MapaHistoria) {
+  const itens = mapa?.itens.filter((i) => i.resposta) ?? [];
+  if (!itens.length) return "";
+  return `
+
+O QUE A HISTÓRIA PRECISA TER: quem nunca ouviu falar do assunto precisa sair sabendo os itens ESSENCIAIS. Cada um entra uma vez só,
+em uma frase curta, no ponto em que faz falta. Os outros só entram se ajudarem a história. Não alongue nem vire lista de fatos.
+${lista(itens.map((i) => `${i.essencial ? "ESSENCIAL" : "se couber"}: ${i.assunto}. ${i.resposta}`))}`;
+}
+
+/** Antes do roteiro: o que o público precisa saber para a história fechar, o que a pesquisa responde e o que ainda falta buscar. */
+export async function mapearHistoria(t: Template, llm: Llm, ideia: IdeiaBase, material: Material): Promise<{ mapa: MapaHistoria; material: Material; custos: Custo[] }> {
+  const custos: Custo[] = [];
+  const pedir = async (m: Material) => {
+    const r = await llm.gerar({
+      tarefa: "roteiro", sistema: sistemaCanal(t), schema: MapaHistoriaSchema, maxTokens: 12000,
+      prefixo: [`Antes de escrever um vídeo, liste o que a história precisa ter para ficar COMPLETA para quem nunca ouviu falar do assunto.
+Título provisório: ${ideia.titulo}
+Pergunta central: ${ideia.pergunta_central}
+Resumo: ${ideia.resumo}
+
+Pense como o público: quem é cada pessoa e qual a relação entre elas (dois irmãos, dois filhos ou dois reis precisam ser distinguidos);
+o que cada um queria; por que aconteceu; as viradas; quem ganhou e quem perdeu; o que aconteceu com cada personagem importante no fim;
+o que existe hoje. Inclua o fato que todo conhecedor do assunto estranharia não ouvir.
+"essencial" é só o que, se faltar, deixa a história confusa ou pela metade (no máximo 8). Use só fatos do material nas respostas.
+
+<material_de_pesquisa>
+`, ...(m.blocos ?? [m.texto])],
+      prompt: "\n</material_de_pesquisa>",
+    });
+    custos.push(r.custo);
+    return r.dados;
+  };
+  const mapa = await pedir(material);
+  const termos = mapa.pesquisar_mais.slice(0, 4);
+  if (!termos.length || !mapa.itens.some((i) => i.essencial && !i.resposta)) return { mapa, material, custos };
+  const extra = await pesquisarAmpla(termos, t.idioma.split("-")[0]).catch(() => null);
+  const novas = extra?.fontes.filter((f) => !material.fontes.some((x) => x.url === f.url)) ?? [];
+  const novo = extra && novas.length ? `\n\n${extra.texto}`.slice(0, Math.max(0, 120000 - material.texto.length)) : "";
+  if (!novo) return { mapa, material, custos };
+  const maior = { fontes: [...material.fontes, ...novas], texto: material.texto + novo, blocos: [...(material.blocos ?? [material.texto]), novo] };
+  return { mapa: await pedir(maior), material: maior, custos };
+}
+
+/** Depois do roteiro: um leitor que só tem o texto diz o que não entendeu, e outro confere o que do mapa ficou de fora. */
+export async function conferirCompletude(t: Template, llm: Llm, roteiro: Roteiro, mapa: MapaHistoria): Promise<{ completude: Completude; resumo: string; custos: Custo[] }> {
+  const texto = `<roteiro>\n${roteiro.cenas.map((c, i) => `[${i + 1}] ${c.narracao}`).join("\n")}\n</roteiro>`;
+  const [leigo, cobertura] = await Promise.all([
+    llm.gerar({
+      tarefa: "roteiro", sistema: "Você é uma pessoa comum assistindo a um vídeo de história. Você NÃO conhece o assunto e não pode usar nada que saiba de fora do texto.", schema: LeituraLeigaSchema, maxTokens: 6000,
+      prompt: `${texto}
+
+Diga o que você não entendeu: pessoa citada sem explicar quem é, duas pessoas que parecem a mesma, contradição aparente (alguém morto que reaparece),
+salto de tempo ou de lugar, causa que não foi dita, personagem que some sem desfecho, pergunta aberta que ninguém responde.
+Dúvida que o próprio texto apresenta como dúvida histórica está certa: não aponte. Não peça detalhes só por curiosidade como graves.`,
+    }),
+    llm.gerar({
+      tarefa: "roteiro", sistema: sistemaCanal(t), schema: CoberturaSchema, maxTokens: 6000,
+      prompt: `Compare o roteiro com a lista do que a história precisa ter. Aponte só o que falta de verdade: se o roteiro já diz com outras palavras, não aponte.
+Marque "essencial" como está na lista. A frase sugerida tem até 20 palavras e não repete o que o roteiro já conta.
+
+<precisa_ter>
+${lista(mapa.itens.filter((i) => i.resposta).map((i) => `${i.essencial ? "[essencial]" : "[se couber]"} ${i.assunto}: ${i.pergunta} ${i.resposta}`))}
+</precisa_ter>
+
+${texto}`,
+    }),
+  ]);
+  return { completude: { mapa, faltas: cobertura.dados.faltas, duvidas: leigo.dados.duvidas }, resumo: leigo.dados.resumo, custos: [leigo.custo, cobertura.custo] };
 }
 
 export async function checarRoteiro(t: Template, llm: Llm, roteiro: Roteiro, material: Material) {

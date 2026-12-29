@@ -12,7 +12,7 @@ export type ConfigBasica = {
   shorts: boolean; qtdShorts: number; horaShorts: string;
   porSemana: number; horario: string;
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
-  revisaoFinal: boolean; pesquisaFunda: boolean; esqueleto: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
+  revisaoFinal: boolean; pesquisaFunda: boolean; esqueleto: boolean; completude: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
   ideias: number; temas: string; vetados: string;
   licoesPauta: string; licoesPlano: string; licoesTitulo: string;
 };
@@ -136,6 +136,7 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
           <Campo rotulo="Máximo de ciclos" dica="Trava de segurança. Cada ciclo custa uns US$ 0,15."><input name="ciclos" type="number" min={0} max={8} defaultValue={c.ciclos} className="campo" /></Campo>
           <Campo rotulo="Meta de nota" dica="De 0 a 10. Reescreve até chegar; se o comitê vir que não chega, para e avisa."><input name="notaMinima" type="number" min={0} max={10} step={0.5} defaultValue={c.notaMinima} className="campo" /></Campo>
         </div>
+        <Liga nome="completude" rotulo="Comitê confere se a história está completa e clara, antes e depois do roteiro" ligado={c.completude} />
         <Liga nome="esqueleto" rotulo="Comitê aprova gancho, capítulos e final antes da escrita" ligado={c.esqueleto} />
         <Liga nome="arte" rotulo="Diretor de arte recomenda a imagem de cada cena" ligado={c.arte} />
         <p className="text-xs text-suave">Historiador, roteirista de retenção, editor de narração e diretor de arte dão nota e pedem melhorias.</p>
