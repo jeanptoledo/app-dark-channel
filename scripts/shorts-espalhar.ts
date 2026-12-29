@@ -2,7 +2,7 @@
  * Shorts já agendados no YouTube para o mesmo horário: mantém o primeiro e passa os outros para um horário livre do mesmo dia
  * (template shorts.horarios). Não mexe em Short público nem muda o dia. Uso: npx tsx scripts/shorts-espalhar.ts
  */
-import { horarioDoShort } from "../src/lib/core/agenda";
+import { horarioDoShort, horariosDosShorts } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import type { InfoShort } from "../src/lib/core/shorts";
 import { validarTemplate } from "../src/lib/core/template";
@@ -28,7 +28,7 @@ for (const c of canais ?? []) {
     const repetido = usados.some((u) => Math.abs(u.getTime() - atual.getTime()) < 60_000);
     // Os horários dos que ainda vêm também contam, para não empurrar um Short para cima de outro.
     const ocupados = [...usados, ...lista.filter((y) => y !== x).map((y) => new Date(y.quando))];
-    const novo = repetido && noYt.get(x.yt)?.publishAt ? horarioDoShort(t.agenda.fuso, atual, 0, t.shorts.horarios, ocupados) : null;
+    const novo = repetido && noYt.get(x.yt)?.publishAt ? horarioDoShort(t.agenda.fuso, atual, 0, horariosDosShorts(t), ocupados) : null;
     if (novo && novo.getTime() !== atual.getTime()) {
       await publicar(acesso, x.yt, novo, t.qualidade.conteudo_sintetico);
       const { data: v } = await db.from("videos").select("metadados").eq("id", x.video).single();

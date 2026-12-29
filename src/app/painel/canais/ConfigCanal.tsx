@@ -10,7 +10,7 @@ export type ConfigBasica = {
   reais: boolean; clipes: boolean; qtdClipes: number; estilo: string;
   volume: number; variacoes: number;
   shorts: boolean; qtdShorts: number; horaShorts: string;
-  porSemana: number; horario: string;
+  porSemana: number; horarioSemana: string;
   aprovaPauta: boolean; aprovaRoteiro: boolean; checagem: boolean;
   revisaoFinal: boolean; pesquisaFunda: boolean; esqueleto: boolean; completude: boolean; comite: boolean; ciclos: number; notaMinima: number; arte: boolean;
   ideias: number; temas: string; vetados: string;
@@ -120,7 +120,7 @@ export function ConfigCanal({ canalId, c }: { canalId: string; c: ConfigBasica }
       <Secao titulo="Agenda e aprovações">
         <div className="grid grid-cols-2 gap-3">
           <Campo rotulo="Vídeos por semana"><input name="porSemana" type="number" min={0} max={21} defaultValue={c.porSemana} className="campo" /></Campo>
-          <Campo rotulo="Horário de publicação" dica="Brasília"><input name="horario" type="time" defaultValue={c.horario} className="campo" /></Campo>
+          <Campo rotulo="Horários de estreia" dica="segunda a domingo, Brasília"><input name="horarioSemana" defaultValue={c.horarioSemana} className="campo" /></Campo>
         </div>
         <Liga nome="aprovaPauta" rotulo="Aprovar pautas antes do roteiro" ligado={c.aprovaPauta} />
         <Liga nome="aprovaRoteiro" rotulo="Aprovar roteiro antes da produção" ligado={c.aprovaRoteiro} />

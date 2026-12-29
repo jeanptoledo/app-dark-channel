@@ -143,6 +143,11 @@ export const TemplateSchema = z.object({
     videos_por_semana: z.number().int().min(0).max(21).default(3),
     intervalo_dias: z.number().int().min(1).max(30).default(3).describe("Dias entre uma estreia e outra; nos dias do meio sai 1 Short por dia"),
     horario_publicacao: z.string().regex(/^\d{2}:\d{2}$/).default("18:00"),
+    horarios_semana: z
+      .array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/))
+      .length(7)
+      .default(["14:00", "17:00", "17:00", "16:00", "18:00", "18:00", "18:00"])
+      .describe("Horário de estreia de domingo a sábado, 1 a 2 h antes do pico do público (YouTube Studio, 29/12); vale para vídeos e para o Short do dia"),
     fuso: z.string().default("America/Sao_Paulo"),
   }),
 

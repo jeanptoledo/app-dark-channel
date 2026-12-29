@@ -23,26 +23,36 @@ export function noFuso(fuso: string, ano: number, mes: number, dia: number, hh: 
  * (publicar agora).
  */
 export function proximoHorario(agenda: Template["agenda"], ocupados: Date[], agora = new Date()): Date | null {
-  const [hh, mm] = agenda.horario_publicacao.split(":").map(Number);
   const intervaloDias = agenda.intervalo_dias;
   const ultimo = ocupados.filter((d) => d > new Date(agora.getTime() - 7 * 864e5)).sort((a, b) => b.getTime() - a.getTime())[0];
-  const minimo = ultimo ? new Date(ultimo.getTime() + intervaloDias * 864e5 - 3600e3) : agora;
+  const minimo = ultimo ? new Date(Date.parse(`${diaLocal(agenda.fuso, ultimo)}T00:00:00Z`) + intervaloDias * 864e5).toISOString().slice(0, 10) : "";
 
   const hoje = new Date(agora.getTime() + deslocamento(agenda.fuso, agora));
   for (let d = 0; d < 60; d++) {
-    const c = noFuso(agenda.fuso, hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate() + d, hh, mm);
-    if (c > agora && c >= minimo) return c.getTime() - agora.getTime() < 3600e3 ? null : c;
+    const meioDia = noFuso(agenda.fuso, hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate() + d, 12, 0);
+    const dia = diaLocal(agenda.fuso, meioDia);
+    const c = horarioDoDia(agenda, dia);
+    if (c > agora && dia >= minimo) return c.getTime() - agora.getTime() < 3600e3 ? null : c;
   }
   return null;
+}
+
+/**
+ * Horários dos Shorts num dia: primeiro o de pico daquele dia da semana, depois os do template.
+ */
+export type HorariosDoDia = (diaSemana: number) => string[];
+export function horariosDosShorts(t: Pick<Template, "agenda" | "shorts">): HorariosDoDia {
+  return (d) => [...new Set([t.agenda.horarios_semana[d], ...t.shorts.horarios])];
 }
 
 /**
  * Horário de um Short: `dias` depois da data local de `base`, no primeiro horário da lista que ainda está livre naquele dia
  * (`ocupados` são os Shorts já agendados do canal). Com todos ocupados, repete o que tiver menos Shorts. Nunca no passado.
  */
-export function horarioDoShort(fuso: string, base: Date, dias: number, horarios: string[], ocupados: Date[] = [], agora = new Date()): Date | null {
+export function horarioDoShort(fuso: string, base: Date, dias: number, horarios: HorariosDoDia, ocupados: Date[] = [], agora = new Date()): Date | null {
   const local = new Date(base.getTime() + deslocamento(fuso, base));
-  const opcoes = horarios
+  const diaSemana = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias)).getUTCDay();
+  const opcoes = horarios(diaSemana)
     .map((h) => {
       const [hh, mm] = h.split(":").map(Number);
       const c = noFuso(fuso, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + dias, hh, mm);
@@ -68,7 +78,7 @@ export function ordemDosShorts<T extends { animado?: boolean }>(shorts: T[]): { 
  * Valem os dias entre esta estreia e a próxima que ainda não têm Short; no dia da próxima estreia sai o animado dela.
  * Short sem dia livre não sobe: fica guardado no app.
  */
-export function diasDosShorts(fuso: string, base: Date, proxima: Date | null, horarios: string[], ocupados: Date[], agora = new Date()): number[] {
+export function diasDosShorts(fuso: string, base: Date, proxima: Date | null, horarios: HorariosDoDia, ocupados: Date[], agora = new Date()): number[] {
   const dia = (d: Date) => Date.parse(diaLocal(fuso, d)) / DIA;
   const usados = new Set(ocupados.map(dia));
   const fim = proxima ? dia(proxima) - dia(base) : 31;
@@ -81,19 +91,17 @@ export function diaLocal(fuso: string, instante: Date) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Instante UTC da publicação num dia local "AAAA-MM-DD", no horário da agenda do canal. */
+/** Instante UTC da publicação num dia local "AAAA-MM-DD", no horário da agenda para aquele dia da semana. */
 export function horarioDoDia(agenda: Template["agenda"], dia: string) {
-  const [hh, mm] = agenda.horario_publicacao.split(":").map(Number);
   const [a, m, d] = dia.split("-").map(Number);
+  const [hh, mm] = agenda.horarios_semana[new Date(Date.UTC(a, m - 1, d)).getUTCDay()].split(":").map(Number);
   return noFuso(agenda.fuso, a, m - 1, d, hh, mm);
 }
 
-/** Antecedência do envio ao YouTube: o vídeo sobe na véspera (1 vídeo e os Shorts por dia, dentro do limite de envios). */
-export const ANTECEDENCIA_ENVIO_H = 30;
-
-/** Quando o envio ao YouTube deve acontecer para uma estreia (nunca no passado). */
-export function momentoDoEnvio(estreia: Date, agora = new Date()) {
-  const t = estreia.getTime() - ANTECEDENCIA_ENVIO_H * 3600e3;
+/** Quando o envio ao YouTube deve acontecer: sempre às 12h da véspera, seja qual for a hora da estreia (nunca no passado). */
+export function momentoDoEnvio(estreia: Date, agora = new Date(), fuso = "America/Sao_Paulo") {
+  const [a, m, d] = diaLocal(fuso, estreia).split("-").map(Number);
+  const t = noFuso(fuso, a, m - 1, d - 1, 12, 0).getTime();
   return new Date(Math.max(t, agora.getTime()));
 }
 

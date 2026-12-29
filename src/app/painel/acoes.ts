@@ -142,7 +142,10 @@ export async function salvarConfiguracoes(canalId: string, _: string | null, for
   t.capa = { ...t.capa, variacoes: num("variacoes") };
   const horarios = String(form.get("horaShorts") ?? "").split(/[\s,;]+/).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
   t.shorts = { ...(t.shorts ?? {}), ativo: liga("shorts"), quantidade: num("qtdShorts"), horarios: horarios.length ? horarios : undefined };
-  t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horario_publicacao: String(form.get("horario") ?? "18:00") };
+  // Campo de segunda a domingo; o template guarda de domingo a sábado.
+  const semana = String(form.get("horarioSemana") ?? "").split(/[\s,;]+/).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+  if (semana.length !== 7) return "Preencha os 7 horários de estreia, de segunda a domingo, separados por vírgula.";
+  t.agenda = { ...t.agenda, videos_por_semana: num("porSemana"), horarios_semana: [semana[6], ...semana.slice(0, 6)] };
   t.aprovacao = { ...t.aprovacao, pauta: liga("aprovaPauta"), roteiro: liga("aprovaRoteiro") };
   t.qualidade = { ...t.qualidade, checagem_de_fatos: liga("checagem"), revisao_final: liga("revisaoFinal"), licoes: { pauta: linhas("licoesPauta"), plano: linhas("licoesPlano"), titulo: linhas("licoesTitulo") }, comite: { ...(t.qualidade?.comite ?? {}), ativo: liga("comite"), ciclos: num("ciclos"), nota_minima: num("notaMinima"), esqueleto: liga("esqueleto"), completude: liga("completude"), imagens: liga("arte") } };
   t.pauta = { ...t.pauta, pesquisa_funda: liga("pesquisaFunda"), ideias_por_rodada: num("ideias"), temas: linhas("temas"), vetados: linhas("vetados") };

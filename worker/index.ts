@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { diasDosShorts, horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
+import { diasDosShorts, horarioDoShort, horariosDosShorts, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
@@ -881,7 +881,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
   const { data: prox } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).neq("id", videoId).not("status", "in", "(rejeitado,erro)").gt("publicar_em", base.toISOString()).order("publicar_em").limit(1);
-  const livres = diasDosShorts(tp.agenda.fuso, base, prox?.[0]?.publicar_em ? new Date(prox[0].publicar_em) : null, tp.shorts.horarios, ocupados);
+  const livres = diasDosShorts(tp.agenda.fuso, base, prox?.[0]?.publicar_em ? new Date(prox[0].publicar_em) : null, horariosDosShorts(tp), ocupados);
   const guardados: number[] = [];
   for (const { short: s, dias: posicao } of ordemDosShorts(shorts)) {
     if (s.youtube_id && !suspenso(s)) continue;
@@ -892,7 +892,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
     }
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
     // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
-    const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, tp.shorts.horarios, ocupados);
+    const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, horariosDosShorts(tp), ocupados);
     const dados: yt.DadosUpload = {
       titulo: s.titulo.slice(0, 95),
       descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,

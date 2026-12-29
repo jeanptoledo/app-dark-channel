@@ -76,13 +76,13 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
           const dias = Array.from({ length: DIAS }, (_, d) => new Date(Date.parse(`${hoje}T12:00:00Z`) + d * 864e5).toISOString().slice(0, 10));
           const depois = [...porDia.keys()].filter((d) => d > dias.at(-1)!).sort();
           const semData = itens.filter((i) => !i.publicar_em);
-          const fmt = (dia: string) => new Date(horarioDoDia(tp.agenda, dia)).toLocaleDateString("pt-BR", { timeZone: fuso, weekday: "short", day: "2-digit", month: "2-digit" });
+          const fmt = (dia: string) => new Date(horarioDoDia(tp.agenda, dia)).toLocaleDateString("pt-BR", { timeZone: fuso, weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
           let anterior: string | null = null;
           return (
             <section key={c.id} className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-lg font-semibold">{c.nome}</h2>
-                <span className="text-sm text-suave">estreias às {tp.agenda.horario_publicacao}</span>
+                <span className="text-sm text-suave">estreias no horário de pico de cada dia</span>
                 <form action={organizarAgenda.bind(null, c.id)} className="ml-auto">
                   <Botao className="botao-secundario" aguarde="Organizando...">Organizar automaticamente</Botao>
                 </form>
@@ -98,7 +98,7 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
                   anterior = doDia[0]?.playlist ?? null;
                   return (
                     <li key={dia} className={`flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center ${dia === hoje ? "bg-cartao" : ""}`}>
-                      <span className={`w-28 shrink-0 text-sm ${doDia.length ? "font-medium" : "text-suave"}`}>{dia === hoje ? "Hoje" : fmt(dia)}</span>
+                      <span className={`w-40 shrink-0 text-sm ${doDia.length ? "font-medium" : "text-suave"}`}>{dia === hoje ? "Hoje" : fmt(dia)}</span>
                       <div className="flex min-w-0 flex-1 flex-col gap-2">
                         {doDia.length ? doDia.map((i) => <Cartao key={i.id} i={i} comData minimo={amanha} />) : <span className="text-xs text-suave">livre</span>}
                         {doDia.length > 1 && <span className="text-xs text-alerta">Dois vídeos no mesmo dia: o limite de envios só comporta um.</span>}
