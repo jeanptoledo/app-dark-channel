@@ -35,10 +35,10 @@ const shorts = (meta.shorts ?? []).map((s): InfoShort => {
 });
 const { error } = await db.from("videos").update({ metadados: { ...meta, shorts, ...(novo.sem_tags && meta.tags ? { tags: meta.tags.filter((t) => !novo.sem_tags!.includes(t)) } : {}) } }).eq("id", v.id).eq("status", v.status);
 if (error) throw new Error(error.message);
-// Trecho novo: sem a prévia antiga, a montagem refaz o Short (sem isto ele só seria refeito em vídeo com imagens escolhidas à mão).
-const trocados = shorts.filter((x) => novo.shorts[String(x.n)]?.cenas).map((x) => `${v.canal_id}/${v.id}-short-${x.n}.mp4`);
+// Trecho ou gancho novo (o gancho fica gravado na imagem; o animado é redesenhado): sem a prévia antiga, a montagem refaz o Short (sem isto ele só seria refeito em vídeo com imagens escolhidas à mão).
+const trocados = shorts.filter((x) => novo.shorts[String(x.n)]?.cenas || novo.shorts[String(x.n)]?.gancho).map((x) => `${v.canal_id}/${v.id}-short-${x.n}.mp4`);
 if (trocados.length) await db.storage.from("previas").remove(trocados);
 for (const s of shorts.filter((x) => novo.shorts[String(x.n)])) {
   const refaz = (meta.regravar ?? []).some((i) => i >= s.cenas[0] && i <= s.cenas[1]);
-  console.log(`TXT Short ${s.n}: ${s.gancho} | ${s.titulo} | ${s.descricao} | ${refaz || novo.shorts[String(s.n)].cenas ? "será refeito na montagem (reproduzir:ID:cenas)" : "ATENÇÃO: o Short não será refeito, o gancho antigo continua na imagem"}`);
+  console.log(`TXT Short ${s.n}: ${s.gancho} | ${s.titulo} | ${s.descricao} | ${refaz || novo.shorts[String(s.n)].cenas || novo.shorts[String(s.n)].gancho ? "será refeito na montagem (reproduzir:ID:cenas)" : "ATENÇÃO: o Short não será refeito, o gancho antigo continua na imagem"}`);
 }
