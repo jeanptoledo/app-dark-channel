@@ -1,9 +1,0 @@
-<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="aleixo.js"></script><script>
-// As amostras de prata voltam para o litoral, no mapa de 1544.
-const S=window.SEGUNDOS||10,I=imagens({ma:'mapa.webp',lh:'lhama.webp'});
-window.quadro=t=>{inicio();const u=t/S,p=suave(0,1,u),pt=mapa(I.ma,lig(1060,1190,p),lig(800,850,p),2),R=[...IDA].reverse().map(pt),n=R.length-1,g=suave(.16,.72,u);
- pino(pt(ANDES),t,ss(.03,.1,u));for(let k=0;k<=n;k+=5){c.save();c.globalAlpha=.55*ss(.08,.16,u);c.fillStyle='#5B2A1C';c.beginPath();c.arc(...R[k],5,0,7);c.fill();c.restore()}rota(R,0,g,'#DCE8EC',10);pino(pt(SC),t,ss(.6,.7,u));
- const q=R[Math.floor(n*g)];c.save();c.globalCompositeOperation='screen';brilho(q[0],q[1]-50,210,'#CFE3EC',.55);c.restore();const md=ss(.08,.15,u),my=q[1]-150;c.save();c.globalAlpha=md;c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=30;c.fillStyle='#141A1E';c.beginPath();c.arc(q[0],my,118,0,7);c.fill();c.shadowBlur=0;c.strokeStyle='#DCE8EC';c.lineWidth=6;c.stroke();c.fillStyle='#DCE8EC';c.beginPath();c.moveTo(q[0]-16,my+118);c.lineTo(q[0]+16,my+118);c.lineTo(q[0],my+142);c.fill();c.restore();lhama(I.lh,q[0]-22,my+88,170,1,lig(-.4,1.5,(t%2.4)/2.4),ss(.08,.15,u));pepita(q[0]+52,my+74,20,2,ss(.1,.17,u),t);pepita(q[0]+80,my+62,14,5,ss(.12,.19,u),t);
- const s=pt(SC),a=pt(ANDES);rot('Andes',a[0]-250,a[1]+90,CLARO,ss(.05,.12,u));rot('Santa Catarina',s[0]-60,s[1]+110,CLARO,ss(.62,.7,u));topo(.86,300);escrita('uma parte da prata voltou',84,130,60,'#EAF4F8',ss(.16,.24,u));escrita('citada na carta de 1528',84,210,46,'#FFD98A',ss(.72,.8,u));
- poeira(t,'#DDEBF0',16,.35);credito(t,'mapa de Sebastião Caboto, 1544 · trajeto aproximado',ss(.03,.1,u));baixo(.7);vinheta()};fonte();
-</script>

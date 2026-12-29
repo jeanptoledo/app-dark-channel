@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 19
+const T={},X=imagens({"l": "peca.webp"}),PX=window.pronto;
+pintura({img:'c19.webp',de:[700, 520, 1.42],para:[768, 360, 1.12],linhas:[["Tarabuco, na atual Bolívia", 0.04, 58], ["prata, cobre, tecidos", 0.56], ["e pessoas escravizadas", 0.78]],capitulo:2.8,efeitos:(t,S)=>{cintila(t,[[640,560],[780,480],[640,720],[760,800]],'#F2FAFF',50,.6)},sobre:(t,S)=>{const a=ss(.52*S,.6*S,t);moldura(X.l,1640,440+40*(1-a),330,.03,a);placa('Peça inca, 1400 a 1533, Met Museum',1590,740,CLARO,a,24)},baixo:1});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
+</script>

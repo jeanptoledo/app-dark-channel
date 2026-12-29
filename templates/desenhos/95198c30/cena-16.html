@@ -1,13 +1,5 @@
-<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="aleixo.js"></script><script>
-// A montanha de prata contada à noite, na fumaça da fogueira.
-const S=window.SEGUNDOS||8,I=imagens({ce:'cerro.webp'});
-function sentado(x,y,h,s){c.save();c.translate(x,y);c.scale(h/100*s,h/100);c.fillStyle='#080605';c.beginPath();c.moveTo(-26,0);c.quadraticCurveTo(-30,-40,-12,-62);c.quadraticCurveTo(-2,-70,8,-60);c.quadraticCurveTo(14,-46,12,-32);c.quadraticCurveTo(30,-40,38,-26);c.lineTo(44,-2);c.lineTo(36,0);c.lineTo(28,-20);c.quadraticCurveTo(20,-4,14,0);c.closePath();c.fill();c.beginPath();c.ellipse(2,-77,9.5,11.5,.1,0,7);c.fill();c.restore()}
-window.quadro=t=>{inicio();const u=t/S,g=c.createLinearGradient(0,0,0,A);g.addColorStop(0,'#0A111C');g.addColorStop(.6,'#1B2430');g.addColorStop(1,'#1A130D');c.fillStyle=g;c.fillRect(0,0,L,A);for(let k=0;k<120;k++){c.save();c.globalAlpha=.25+.6*Math.abs(Math.sin(t*.8+k*1.7));c.fillStyle='#E9EEF2';c.beginPath();c.arc(caso(k)*1920,caso(k+40)*620,.8+caso(k+9)*1.7,0,7);c.fill();c.restore()}
- // fumaça que sobe da fogueira
- for(let k=0;k<22;k++){const f=(t*.11+k/22)%1,x=960+Math.sin(f*5+k)*60*f+(caso(k)-.5)*560*f,y=lig(820,190,f),r=50+190*f;c.save();c.globalAlpha=.17*Math.sin(f*PI);const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#B9C6CC');q.addColorStop(1,'rgba(150,165,172,0)');c.fillStyle=q;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
- cerro(I.ce,1090,lig(150,120,u),1150,ss(.1,.38,u)*(.92+.08*Math.sin(t*1.8)),t,9);mata(t*.6,-.05,'#05070A','#0B1114');
- const m=.9+.1*Math.sin(t*11)+.06*Math.sin(t*27);c.save();c.globalCompositeOperation='screen';brilho(960,850,560,'#FF9A3C',.5*m);c.restore();c.fillStyle='#080605';c.beginPath();c.ellipse(960,1000,1300,120,0,0,7);c.fill();
- c.save();c.globalCompositeOperation='screen';for(let k=0;k<16;k++){const f=(t*1.1+k/16)%1,x=960+(caso(k)-.5)*80*(1-f)+8*Math.sin(t*7+k),y=890-f*150,r=34*(1-f)+6;brilho(x,y,r,k%3?'#FF8A2C':'#FFE09A',.7*(1-f))}c.restore();c.strokeStyle='#120B07';c.lineWidth=15;c.lineCap='round';for(const [a,b] of [[-70,60],[70,-60]]){c.beginPath();c.moveTo(960+a,900);c.lineTo(960+b,878);c.stroke()}
- sentado(650,900,230,1);sentado(1275,900,225,-1);sentado(500,915,205,1);poeira(t,'#FFB45A',30,.5);topo(.5,260);
- mao('uma montanha de prata',84,130,64,'#EAF4F8',.2*S,.42*S,t);mao('e um rei branco',84,226,64,'#FFD98A',.66*S,.8*S,t);credito(t,'recriação, com gravura de 1553',ss(.05,.12,u));vinheta()};fonte();
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 16
+const T={},X=imagens({}),PX=window.pronto;
+pintura({img:'c16.webp',de:[620, 430, 1.45],para:[768, 440, 1.12],linhas:[["Eles tinham seus motivos", 0.03, 60], ["Já tinham atacado terras incas", 0.5]],efeitos:(t,S)=>{brilho(1360,250,420,'#FFD9A0',.24+.05*Math.sin(t*1.5))},baixo:1});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
 </script>

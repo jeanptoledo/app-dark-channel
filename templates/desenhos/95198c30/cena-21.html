@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 21
+const T={},X=imagens({}),PX=window.pronto;
+pintura({img:'c21.webp',de:[1000, 640, 1.3],para:[800, 500, 1.12],linhas:[["O segredo: os guaranis", 0.03]],efeitos:(t,S)=>{const p=curva([[1137,791],[1037,779],[941,737],[845,695],[749,653],[668,599],[595,530],[538,461]],false),g=ss(.1*S,.95*S,t);c.save();c.lineCap='round';c.lineJoin='round';const m=Math.floor((p.length-1)*g);for(const [w,k] of [[17,'rgba(36,24,15,.55)'],[9,'#8E3325']]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();for(let q=0;q<=m;q++)c.lineTo(...p[q]);c.stroke()}brilho(p[m][0],p[m][1],60,'#FFD98A',.9);c.restore()},sobre:(t,S)=>{[['a língua deles',.3],['as trilhas deles',.55],['e um exército deles',.78]].forEach(([w,q],k)=>placa(w,96,300+k*92,'#FFD98A',ss(q*S,q*S+.4,t),50,'left'))},credo:"Mapa-múndi de Sebastião Caboto, 1544, rota aproximada"});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
+</script>

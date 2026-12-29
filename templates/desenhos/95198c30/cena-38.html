@@ -1,9 +1,5 @@
-<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="aleixo.js"></script><script>
-// O cerro de Potosí de perto (gravura de 1553), com os veios que acendem em prata.
-const S=window.SEGUNDOS||8,I=imagens({tr:'traco.webp'});
-// veios, em pontos da gravura original (862 x 650), vezes 2,4
-const V=[[[388,72],[362,100],[338,122],[330,150],[326,185]],[[400,78],[382,110],[360,140],[345,170],[336,205]],[[412,98],[396,120],[384,150],[372,178],[366,205]],[[444,80],[436,104],[420,128],[410,146]]].map(P=>curva(P.map(([x,y])=>[x*2.4,y*2.4]),false));
-window.quadro=t=>{inicio();const u=t/S,p=suave(0,1,u),g=c.createRadialGradient(960,440,100,960,540,1200);g.addColorStop(0,'#33414A');g.addColorStop(1,'#0D1317');c.fillStyle=g;c.fillRect(0,0,L,A);const z=lig(1.12,1.42,p);c.save();c.translate(1080,500);c.scale(z,z);c.translate(-lig(985,960,p),-lig(470,390,p));c.imageSmoothingQuality='high';c.save();c.globalAlpha=.85;c.drawImage(traco(I.tr,'#A9BBC4'),0,0);c.restore();c.save();c.globalCompositeOperation='screen';brilho(920,320,560,'#BFD8E4',.35*ss(.1,.4,u));c.restore();V.forEach((P,k)=>luz(P,ss(.12+k*.07,.4+k*.07,u),.75+.25*Math.sin(t*2.3+k),5.5,'#DCEFF8'));c.restore();
- const f=c.createLinearGradient(0,0,980,0);f.addColorStop(0,'rgba(10,14,17,.92)');f.addColorStop(.6,'rgba(10,14,17,.6)');f.addColorStop(1,'rgba(10,14,17,0)');c.fillStyle=f;c.fillRect(0,0,980,A);
- mao('Potosí',84,400,150,'#EAF4F8',.04*S,.2*S,t);escrita('a mesma montanha',90,540,56,CLARO,ss(.4,.48,u));escrita('das histórias?',90,615,56,CLARO,ss(.46,.54,u));escrita('hipótese',90,730,62,'#FFD98A',ss(.8,.87,u));poeira(t,'#DDEBF0',28,.4);credito(t,'Cerro de Potosí, gravura de 1553',ss(.05,.12,u));baixo(.6);vinheta()};fonte();
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 38
+const T={},X=imagens({}),PX=window.pronto;
+pintura({img:'c38.webp',de:[850, 380, 1.42],para:[768, 440, 1.12],linhas:[["Esperar um navio", 0.45], ["ou seguir Aleixo?", 0.76]],efeitos:(t,S)=>{brilho(300,250,420,'#FFC890',.18+.04*Math.sin(t*1.5))}});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
 </script>

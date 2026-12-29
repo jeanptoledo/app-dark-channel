@@ -4,29 +4,141 @@
     "html": "abertura.html",
     "legenda": "abertura.ass",
     "silencio": [
-      33.5,
-      34.85
+      29.61,
+      30.76
     ]
   },
   "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 1
+    },
     "16": {
       "html": "cena-16.html",
       "cenas": 1
     },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 1
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 1
+    },
+    "37": {
+      "html": "cena-37.html",
+      "cenas": 1
+    },
     "38": {
       "html": "cena-38.html",
-      "cenas": 1
-    },
-    "40": {
-      "html": "cena-40.html",
-      "cenas": 1
-    },
-    "48": {
-      "html": "cena-48.html",
-      "cenas": 1
-    },
-    "71": {
-      "html": "cena-71.html",
       "cenas": 1
     }
   },
@@ -35,10 +147,15 @@
     "2": "fala-2.flac",
     "3": "fala-3.flac",
     "4": "fala-4.flac",
-    "5": "fala-5.flac"
+    "5": "fala-5.flac",
+    "30": "fala-30.mp3",
+    "31": "fala-31.mp3",
+    "36": "fala-36.mp3"
   },
   "creditos": [
     "Praia dos Naufragados, de Andreia Reis, CC BY 2.0, via Wikimedia Commons (animada, sem o farol e as casas de hoje): https://commons.wikimedia.org/wiki/File%3APraia_dos_Naufragados_(5376339078).jpg",
-    "Domínio público ou CC0, via Wikimedia Commons: Cerro de Potosí, na Crónica del Perú, de Cieza de León (1553); mapa-múndi de Sebastião Caboto (1544); Huayna Capac e Pedro de Candia, de Guaman Poma de Ayala (c. 1615); figura inca de camelídeo, Metropolitan Museum of Art"
-  ]
+    "Domínio público ou CC0, via Wikimedia Commons: Cerro de Potosí, na Crónica del Perú, de Cieza de León (1553); mapa-múndi de Sebastião Caboto (1544); Huayna Capac e Pedro de Candia, de Guaman Poma de Ayala (c. 1615); figura inca de camelídeo, Metropolitan Museum of Art",
+    "Serra do Rio do Rastro, de Micaela Ronchi, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ASerra_do_Rio_do_rastro.jpg"
+  ],
+  "segredo": 27
 }
