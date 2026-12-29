@@ -1,0 +1,20 @@
+// Cenas com pintura ou gravura feita por IA no estilo do século 17: câmera lenta, luz, fumaça, água e aves por cima.
+// A imagem entra inteira em 1536 x 864; os pontos (x, y) dos efeitos são medidos nela. Tudo depende só de t.
+function pintura({img,de,para,linhas=[],efeitos=()=>{},capitulo=0,baixo=0,cor='#FFD98A',credo='Recriação em estilo de época',sobre=()=>{}}){const I=imagens({p:img}),S=window.SEGUNDOS||8;
+ window.quadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';const u=suave(0,S,t)*.7+.3*t/S,x=lig(de[0],para[0],u),y=lig(de[1],para[1],u),z=lig(de[2],para[2],u)*1.25;
+  c.save();c.translate(960,540);c.scale(z,z);const w=960/z,h=540/z;c.translate(-Math.max(w+14,Math.min(1522-w,x)),-Math.max(h+14,Math.min(850-h,y)));c.imageSmoothingQuality='high';c.drawImage(I.p,0,0);efeitos(t,S);c.restore();
+  const v=t-capitulo;c.save();const g=c.createLinearGradient(0,0,0,linhas.length&&!baixo?500:360);g.addColorStop(0,`rgba(16,10,6,${linhas.length&&!baixo?.9:.35})`);g.addColorStop(1,'rgba(16,10,6,0)');c.fillStyle=g;c.fillRect(0,0,L,500);const B=baixo?600:800,b=c.createLinearGradient(0,B,0,B+280);b.addColorStop(0,'rgba(16,10,6,0)');b.addColorStop(1,`rgba(16,10,6,${baixo?.85:.6})`);c.fillStyle=b;c.fillRect(0,B,L,A-B);c.restore();
+  c.save();c.shadowColor='rgba(8,5,3,.95)';c.shadowBlur=16;linhas.forEach(([txt,q,tam=48],k)=>{const Z=typeof q==='string'?T[q]-.1:q*(S-capitulo);escrita(txt,84+(k?4:0),(baixo?610:0)+(k?238+(k-1)*62:162),k?tam:tam==48?70:tam,k?cor:CLARO,ss(Z,Z+.45,typeof q==='string'?t:v))});c.restore();
+  sobre(t,S);poeira(t,'#FFE9B8',20,.3);credito(t,credo,ss(.3,.8,v));vinheta();c.fillStyle=`rgba(10,6,4,${Math.max(1-ss(0,.25,t),ss(S-.2,S,t))})`;c.fillRect(0,0,L,A)}}
+function fumo(x,y,t,k=0,a=.3,cor='#D8CDB8',s=1){for(let q=0;q<9;q++){const p=((t*.09+q/9+k*.37)%1),r=(16+70*p)*s;brilho(x+(26*Math.sin(p*5+k+q)+60*p)*s,y-230*p*s,r,cor,a*Math.sin(PI*p))}}
+function fogo(x,y,r,t,k=0,a=.8){c.save();c.globalCompositeOperation='screen';brilho(x,y,r*(1+.12*Math.sin(t*9+k)+.08*Math.sin(t*15.3+k*2)),'#FF9A3C',a);brilho(x,y,r*.35,'#FFE0A0',a*.8);c.restore()}
+function agua(t,x0,x1,y0,y1,n=60,cor='#FFF3D0',a=.35){c.save();c.globalCompositeOperation='screen';c.strokeStyle=cor;c.lineCap='round';for(let k=0;k<n;k++){const r=q=>{const s=Math.sin((k+1)*q)*43758.5;return s-Math.floor(s)},y=lig(y0,y1,r(12.9)),x=lig(x0,x1,(r(78.2)+t*.012)%1),b=Math.max(0,Math.sin(t*1.7+k*2.1));c.globalAlpha=a*b;c.lineWidth=1.2+1.6*r(3.3);c.beginPath();c.moveTo(x,y);c.lineTo(x+10+34*r(5.1),y);c.stroke()}c.restore()}
+
+const caso=k=>{const s=Math.sin(k*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+const noite=(a=.9,cor='#46548A')=>{c.save();c.globalCompositeOperation='multiply';c.globalAlpha=a;c.fillStyle=cor;c.fillRect(0,0,1536,864);c.restore()};
+const nuvens=(t,y=120,a=.12,cor='#F4EFE6')=>{for(let q=0;q<5;q++)brilho((q*370+t*22)%1900-160,y+(q%3)*50,220,cor,a)};
+const chuvas=(t,n=110,a=.35)=>{c.save();c.strokeStyle=`rgba(210,220,228,${a})`;c.lineWidth=1.6;for(let k=0;k<n;k++){const x=caso(k)*1600,y=(caso(k+40)*980+t*(820+300*caso(k+9)))%980-60;c.beginPath();c.moveTo(x,y);c.lineTo(x-7,y+34);c.stroke()}c.restore()};
+const cintila=(t,P,cor='#BFFFD8',r=34,a=.8)=>{c.save();c.globalCompositeOperation='screen';P.forEach(([x,y],k)=>brilho(x,y,r*(.7+.3*Math.sin(t*2.6+k*1.9)),cor,a*(.45+.55*Math.max(0,Math.sin(t*1.9+k*2.3)))));c.restore()};
+// foto em moldura clara, na tela: x,y centro, w largura
+const moldura=(i,x,y,w,giro,a)=>{if(a<=0)return;const h=w*i.height/i.width;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(giro);c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#EFE4C8';c.fillRect(-w/2-16,-h/2-16,w+32,h+32);c.shadowColor='transparent';c.imageSmoothingQuality='high';c.drawImage(i,-w/2,-h/2,w,h);c.restore()};
+const placa=(txt,x,y,cor,a,tam=44,al='center')=>{if(a<=0)return;c.save();c.globalAlpha=a;c.font=`bold ${tam}px "DejaVu Serif"`;const w=c.measureText(txt).width,X=al==='center'?x-w/2:x;c.fillStyle='rgba(28,20,14,.88)';c.fillRect(X-22,y-tam*1.1,w+44,tam*1.55);c.fillStyle=cor;c.textAlign='left';c.fillText(txt,X,y);c.restore()};

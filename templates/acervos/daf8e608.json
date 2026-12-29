@@ -1,19 +1,303 @@
 {
   "imagens": [
     {
-      "nome": "cidades-reducoes",
-      "url": "arquivo:templates/acervos/img/cidades-reducoes.jpg",
+      "nome": "daffim-mapa1732",
+      "url": "arquivo:templates/acervos/img/daffim-mapa1732.jpg",
+      "credito": "Mapa da Companhia de Jesus, 1732",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "daffim-maquete",
+      "url": "arquivo:templates/acervos/img/daffim-maquete.jpg",
+      "credito": "Maquete de Vila Rica, foto de C. Parellada, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 2
+        },
+        {
+          "cena": 4
+        }
+      ]
+    },
+    {
+      "nome": "daffim-quedas1929",
+      "url": "arquivo:templates/acervos/img/daffim-quedas1929.jpg",
+      "credito": "Sete Quedas, 1929 a 1930, Arquivo Nacional",
+      "usos": [
+        {
+          "cena": 3
+        }
+      ]
+    },
+    {
+      "nome": "daffim-mapa1756",
+      "url": "arquivo:templates/acervos/img/daffim-mapa1756.jpg",
+      "credito": "Mapa francês do Paraguai, 1756",
+      "usos": [
+        {
+          "cena": 5
+        },
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c06",
+      "url": "arquivo:templates/acervos/img/daffim-c06.jpg",
       "credito": "",
       "usos": [
+        {
+          "cena": 6
+        },
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c08",
+      "url": "arquivo:templates/acervos/img/daffim-c08.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c09",
+      "url": "arquivo:templates/acervos/img/daffim-c09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c10",
+      "url": "arquivo:templates/acervos/img/daffim-c10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c11",
+      "url": "arquivo:templates/acervos/img/daffim-c11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c12",
+      "url": "arquivo:templates/acervos/img/daffim-c12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c13",
+      "url": "arquivo:templates/acervos/img/daffim-c13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c14",
+      "url": "arquivo:templates/acervos/img/daffim-c14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c15",
+      "url": "arquivo:templates/acervos/img/daffim-c15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        },
         {
           "cena": 28
         }
       ]
     },
     {
-      "nome": "cidades-cerco",
-      "url": "arquivo:templates/acervos/img/cidades-cerco.jpg",
+      "nome": "daffim-montoya",
+      "url": "arquivo:templates/acervos/img/daffim-montoya.jpg",
+      "credito": "Antonio Ruiz de Montoya, foto Jonathan.adrianzen, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c17",
+      "url": "arquivo:templates/acervos/img/daffim-c17.jpg",
       "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c18",
+      "url": "arquivo:templates/acervos/img/daffim-c18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c19",
+      "url": "arquivo:templates/acervos/img/daffim-c19.jpg",
+      "credito": "Salto das Sete Quedas em 1982, hoje sob o lago de Itaipu",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c20",
+      "url": "arquivo:templates/acervos/img/daffim-c20.jpg",
+      "credito": "San Ignacio Miní hoje, ruína posterior. Foto: Josep M. Gracia, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c22",
+      "url": "arquivo:templates/acervos/img/daffim-c22.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        },
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c23",
+      "url": "arquivo:templates/acervos/img/daffim-c23.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c24",
+      "url": "arquivo:templates/acervos/img/daffim-c24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c25",
+      "url": "arquivo:templates/acervos/img/daffim-c25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c26",
+      "url": "arquivo:templates/acervos/img/daffim-c26.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c27",
+      "url": "arquivo:templates/acervos/img/daffim-c27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c30",
+      "url": "arquivo:templates/acervos/img/daffim-c30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        },
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c32",
+      "url": "arquivo:templates/acervos/img/daffim-c32.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 32
+        },
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c34",
+      "url": "arquivo:templates/acervos/img/daffim-c34.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "daffim-c35",
+      "url": "arquivo:templates/acervos/img/daffim-c35.jpg",
+      "credito": "Serra do Ybytyruzú vista de Villarrica, 2017. Foto: Cmasi, CC BY-SA 4.0",
       "usos": [
         {
           "cena": 35
@@ -21,8 +305,8 @@
       ]
     },
     {
-      "nome": "cidades-comando-2",
-      "url": "arquivo:templates/acervos/img/cidades-comando-2.jpg",
+      "nome": "daffim-c36",
+      "url": "arquivo:templates/acervos/img/daffim-c36.jpg",
       "credito": "",
       "usos": [
         {
@@ -31,32 +315,12 @@
       ]
     },
     {
-      "nome": "cidades-oferta-2",
-      "url": "arquivo:templates/acervos/img/cidades-oferta-2.jpg",
+      "nome": "daffim-c37",
+      "url": "arquivo:templates/acervos/img/daffim-c37.jpg",
       "credito": "",
       "usos": [
         {
           "cena": 37
-        }
-      ]
-    },
-    {
-      "nome": "cidades-ruinas",
-      "url": "arquivo:templates/acervos/img/cidades-ruinas.jpg",
-      "credito": "",
-      "usos": [
-        {
-          "cena": 49
-        }
-      ]
-    },
-    {
-      "nome": "cidades-mapeadas",
-      "url": "arquivo:templates/acervos/img/cidades-mapeadas.jpg",
-      "credito": "",
-      "usos": [
-        {
-          "cena": 50
         }
       ]
     }

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Petit Formal Script";src:url(petit.woff2)}body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="../comum/cenario.js"></script><script src="cidades.js"></script><script>
+// Cena 31: De volta ao mapa de 1732
+const S=window.SEGUNDOS||9,ESC='rgba(18,13,8,.85)',I=imagens({ma:'mapa1732.webp'});fonte();window.pronto=window.pronto||(async()=>{});
+window.quadro=t=>{inicio();const u=t/S;const v=Math.max(0,t-2.8)/(S-2.8),p=suave(0,1,v),X=lig(512,862,Math.min(1,p*1.3)),Y=lig(430,664,p),z=lig(1.95,6,p);c.fillStyle='#1A130C';c.fillRect(0,0,L,A);foto(I.ma,X,Y,z);tinge('#EFD9AE',.35);poeira(t,'#FFF3CF',26,.3);topo(.75,320);const w=ss(.3,.36,v)*(1-ss(.62,.68,v));if(w>0){c.save();c.translate(960,560);c.rotate(-.05);c.globalAlpha=w;c.strokeStyle='#A5281B';c.lineWidth=9;c.fillStyle='rgba(240,226,192,.94)';c.fillRect(-330,-82,660,150);c.strokeRect(-330,-82,660,150);escrita('DESTRUÍDA',0,32,96,'#A5281B',w,'center','DejaVu Sans');c.restore()}escrita('Os moradores não desistiram',90,170,70,CLARO,ss(.66,.74,v));credito(t,'Mapa da Companhia de Jesus, 1732',1);
+baixo(.5);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

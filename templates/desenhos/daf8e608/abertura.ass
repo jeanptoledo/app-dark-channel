@@ -3,11 +3,9 @@ ScriptType: v4.00+
 PlayResX: 1920
 PlayResY: 1080
 WrapStyle: 0
-
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
-
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.25,0:00:01.71,Padrao,,0,0,0,,Num mapa jesuíta
@@ -30,12 +28,10 @@ Dialogue: 0,0:00:33.32,0:00:35.38,Padrao,,0,0,0,,em 700 balsas.
 Dialogue: 0,0:00:35.98,0:00:37.07,Padrao,,0,0,0,,Quem tirou do mapa
 Dialogue: 0,0:00:37.07,0:00:38.21,Padrao,,0,0,0,,as cidades espanholas
 Dialogue: 0,0:00:38.21,0:00:39.30,Padrao,,0,0,0,,do Paraná?
-Dialogue: 0,0:00:40.90,0:00:42.82,Padrao,,0,0,0,,O Guairá ficava no limite
-Dialogue: 0,0:00:42.82,0:00:44.77,Padrao,,0,0,0,,entre dois impérios.
-Dialogue: 0,0:00:44.77,0:00:46.34,Padrao,,0,0,0,,No século 16,
-Dialogue: 0,0:00:46.34,0:00:48.67,Padrao,,0,0,0,,a linha do Tratado de Tordesilhas,
-Dialogue: 0,0:00:48.67,0:00:50.01,Padrao,,0,0,0,,que separava as terras
-Dialogue: 0,0:00:50.01,0:00:51.76,Padrao,,0,0,0,,de Espanha e de Portugal,
-Dialogue: 0,0:00:51.76,0:00:54.17,Padrao,,0,0,0,,marcava o leste da região.
-Dialogue: 0,0:00:54.17,0:00:56.59,Padrao,,0,0,0,,Era mata densa, entre os rios
-Dialogue: 0,0:00:56.59,0:00:59.31,Padrao,,0,0,0,,Iguaçu, Paraná e Tietê.
+Dialogue: 0,0:00:40.90,0:00:43.12,Padrao,,0,0,0,,Em 1494,
+Dialogue: 0,0:00:43.12,0:00:44.80,Padrao,,0,0,0,,Espanha e Portugal
+Dialogue: 0,0:00:44.80,0:00:46.44,Padrao,,0,0,0,,dividiram as novas terras
+Dialogue: 0,0:00:46.44,0:00:47.82,Padrao,,0,0,0,,com uma linha:
+Dialogue: 0,0:00:47.82,0:00:50.25,Padrao,,0,0,0,,o Tratado de Tordesilhas.
+Dialogue: 0,0:00:50.25,0:00:52.14,Padrao,,0,0,0,,Quase todo o Paraná de hoje
+Dialogue: 0,0:00:52.14,0:00:54.16,Padrao,,0,0,0,,ficou do lado espanhol.
