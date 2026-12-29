@@ -9,24 +9,132 @@
     ]
   },
   "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 1
+    },
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
     "18": {
       "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
       "cenas": 1
     },
     "33": {
       "html": "cena-33.html",
       "cenas": 1
     },
-    "40": {
-      "html": "cena-40.html",
+    "34": {
+      "html": "cena-34.html",
       "cenas": 1
     },
-    "41": {
-      "html": "cena-41.html",
+    "35": {
+      "html": "cena-35.html",
       "cenas": 1
     },
-    "45": {
-      "html": "cena-45.html",
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 1
+    },
+    "37": {
+      "html": "cena-37.html",
       "cenas": 1
     }
   },
@@ -36,19 +144,17 @@
     "3": "fala-3.flac",
     "4": "fala-4.flac",
     "5": "fala-5.flac",
-    "28": "fala-28.mp3",
-    "40": "fala-40.mp3",
-    "41": "fala-41.mp3",
-    "49": "fala-49.mp3",
-    "53": "fala-53.mp3",
-    "57": "fala-57.mp3",
-    "60": "fala-60.mp3",
-    "61": "fala-61.mp3"
+    "17": "fala-17.mp3",
+    "33": "fala-33.mp3",
+    "35": "fala-35.mp3"
   },
   "creditos": [
     "Parque do Sumidouro, de Mayra L. Carvalho Marques, CC BY-SA 4.0, via Wikimedia Commons (animado): https://commons.wikimedia.org/wiki/File%3AParque_Estadual_do_Sumidouro_Mayra_Carvalho_Marques_(02).jpg https://commons.wikimedia.org/wiki/File%3AParque_Estadual_do_Sumidouro_Mayra_Carvalho_Marques_(01).jpg",
     "Turmalina verde, de Mauro Cateb, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ABrazilian_green_tourmaline.jpg",
     "Turmalina melancia, de W.carter, CC BY-SA 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3APale_watermelon_tourmaline_crystal_2.jpg",
-    "Domínio público, via Wikimedia Commons: Morte de Fernão Dias Paes Leme, de Antônio Parreiras (por volta de 1920), e pintura do Pátio do Colégio, de Benedito Calixto"
-  ]
+    "Domínio público, via Wikimedia Commons: Morte de Fernão Dias Paes Leme, de Antônio Parreiras (por volta de 1920), e pintura do Pátio do Colégio, de Benedito Calixto",
+    "Itabira, de HVL, CC BY 4.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3AVista_panor%C3%A2mica_da_regi%C3%A3o_central_de_Itabira_MG.JPG",
+    "Esmeralda da mina Carnaíba, Bahia, de Géry Parent, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3AB%C3%A9ryl_var._%C3%A9meraude_sur_quartz_(Carnaiba_Mine%2C_Bahia_-_Brazil).jpg"
+  ],
+  "segredo": 26
 }
