@@ -3,7 +3,7 @@
  * na montagem (ex.: linha do tempo). Uso: npx tsx scripts/reproduzir.ts 95198c30
  */
 import { supabaseServico } from "../src/lib/core/banco";
-import { enfileirar, refazerAnimacoes } from "../src/lib/fluxo";
+import { aprovarFinal, enfileirar, refazerAnimacoes } from "../src/lib/fluxo";
 
 const [prefixo = "", modo = "", numero = ""] = (process.argv[2] ?? "").trim().split(":");
 // modo "animacoes": refaz só as animações (o Opus desenha as principais); imagens, título, capas e Shorts ficam. Pede OK só depois do modo "liberar".
@@ -33,6 +33,8 @@ if (modo === "liberar") {
   if (v.status !== "produzindo" || !(v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia || fila?.length) throw new Error(`status ${v.status}: não está em conferência`);
   await db.from("videos").update({ status: "aguardando_ok", progresso: null, metadados: { ...((v.metadados ?? {}) as object), em_conferencia: undefined } }).eq("id", v.id);
   console.log("liberado para o OK:", v.titulo);
+  // "liberar:aprovado": o Jean já tinha aprovado e só mudou um ajuste que ele mesmo pediu (ex.: o final). O envio volta para a data de antes.
+  if (numero === "aprovado") console.log((await aprovarFinal(v.id, db)) ? "  aprovação dele mantida, envio marcado de novo" : "  ATENÇÃO: a aprovação não voltou");
   process.exit(0);
 }
 // modo "cenas": depois de corrigir-cenas ou de mudar templates/acervos/<id>.json. Animações, título e capas ficam; só as

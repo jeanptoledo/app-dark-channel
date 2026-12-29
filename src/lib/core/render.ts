@@ -174,10 +174,9 @@ async function filtroLinhaDoTempo(lt: LinhaDoTempo, destino: string, largura: nu
 /** Clipe com legenda já é a versão final da cena (entra no vídeo sem codificar de novo); sem legenda, é só um passo do meio. */
 const codificacao = (pronto: boolean) => (pronto ? ["-preset", "veryfast", "-crf", "21"] : ["-preset", "ultrafast", "-crf", "18"]);
 
-/** Últimos segundos do vídeo, depois da fala: a imagem escurece devagar e apaga no fim. */
+/** Últimos segundos do vídeo, depois da fala: a imagem some devagar, do fim da fala até o preto (Jean, 29/12). */
 function filtroFinal(segundos: number, final: number) {
-  const k = `min(1,max(0,(t-${(segundos - final).toFixed(2)})/2.5))`;
-  return `eq=brightness='-0.18*${k}':saturation='1-0.4*${k}':eval=frame,fade=t=out:st=${(segundos - 1.2).toFixed(2)}:d=1.1`;
+  return `fade=t=out:st=${(segundos - final).toFixed(2)}:d=${(final - 0.15).toFixed(2)}`;
 }
 
 /** Um quadro do vídeo, em imagem. */
@@ -336,9 +335,9 @@ export async function montarFinal(op: { video: string; narracao: string; destino
   // Níveis medidos (teste:trilha): voz em -16 LUFS; música ~-28 LUFS nas pausas e ~-32 LUFS sob a fala.
   // Antes a música ficava ~-50 LUFS sob a fala (ducking forte + trilha só de graves): ninguém ouvia.
   const ganho = Math.min(1, (0.5 * op.volumeMusica) / 0.18).toFixed(3);
-  // Com final só de música, ela cresce quando a fala termina e some no último instante.
+  // Com final só de música, ela cresce quando a fala termina e some devagar, junto com a imagem.
   const final = op.final ?? 0;
-  const saida = final > 0 ? 3 : 4;
+  const saida = final > 0 ? Math.max(3, final - 0.5) : 4;
   const volume = final > 0 ? `'${ganho}*(1+0.9*min(1,max(0,(t-${(op.duracao - final).toFixed(2)})/1.5)))':eval=frame` : ganho;
   const a = op.musica
     ? // Ducking suave: a música abaixa uns 5 dB enquanto a voz fala e volta nas pausas; entra e sai com fade.
