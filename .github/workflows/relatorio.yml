@@ -401,7 +401,7 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ github.event.inputs.video }}
         run: |
-          which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+          which ffmpeg > /dev/null || for k in 1 2 3; do sudo timeout 60 apt-get update -qq; sudo timeout 90 apt-get install -y -qq ffmpeg > /dev/null && break; done
           if [[ "$ARGS" == *:som* ]]; then A="${ARGS#quadros-short:}"; npx tsx scripts/ouvir-trecho.ts "${A/:som/}"; exit; fi
           npx tsx scripts/quadros-short.ts "${ARGS#quadros-short:}"
       - if: startsWith(github.event.inputs.video, 'trocar-longo:')
