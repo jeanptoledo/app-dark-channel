@@ -24,7 +24,10 @@ const db = supabaseServico();
 const { data: vs } = await db.from("videos").select("id, titulo, status, youtube_video_id, roteiro, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
-if (v.youtube_video_id || !["aguardando_roteiro", "aguardando_ok", "publicando"].includes(v.status)) throw new Error(`status ${v.status}: só corrijo roteiro pronto ou vídeo ainda não enviado`);
+// Montagem marcada que ainda não começou: a correção entra na mesma passada, sem montar o vídeo duas vezes.
+const { data: rodando } = await db.from("tarefas").select("id").eq("video_id", v.id).eq("status", "rodando");
+const naFila = v.status === "produzindo" && (v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia === true && !rodando?.length;
+if (v.youtube_video_id || (!naFila && !["aguardando_roteiro", "aguardando_ok", "publicando"].includes(v.status))) throw new Error(`status ${v.status}: só corrijo roteiro pronto ou vídeo ainda não enviado`);
 
 const roteiro = v.roteiro as Roteiro;
 const meta = (v.metadados ?? {}) as Record<string, unknown>;
