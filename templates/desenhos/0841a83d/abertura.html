@@ -38,16 +38,16 @@ const CENAS=[
   c.save();c.globalCompositeOperation='screen';brilho(1500,170,620,'#FFB45A',.34+.05*Math.sin(t*1.7));brilho(700,1000,520,'#FFB45A',.14);c.restore();nevoa(t,350,.34,'226,190,150',7,30);nevoa(t+20,470,.2,'210,170,130',6,24);
   topo(.82,400);const n=1-ss(4.7,5,u);escrita('1861: um naufrágio',84,150,70,CLARO,ss(.3,.8,u));escrita('1863: o rompimento',84,246,70,'#FFD98A',ss(2.6,3.2,u));escrita('?',930,244,170,'#FFD98A',ss(4.1,4.5,u)*(.85+.15*Math.sin(t*3)));
   poeira(t,'#FFE0A0',20,.35);credito(t,'Victor Meirelles, estudo para "Questão Christie", 1864',ss(.3,.8,u));baixo(.7);vinheta();escurece(Math.max(1-ss(0,.35,u),ss(5.35,5.9,u)))}},
-{a:38.27,b:90,d(t){const u=t-38.27,p=suave(0,11,u),z=lig(3.02,2.72,p),X=lig(868,890,p),Y=lig(742,712,p),pt=([x,y])=>[(x-X)*z+960,(y-Y)*z+540];c.save();c.imageSmoothingQuality='high';c.translate(960,540);c.scale(z,z);c.translate(-X,-Y);c.drawImage(I.ma,0,0);c.restore();tinge('#D9B98A',.5);
-  const R=ROTA.map(pt),Q=RESTO.map(pt),g=suave(6.1,10.3,u),fim=Q.at(-1);
+{a:38.27,b:90,d(t){const u=t-38.27,p=suave(0,14.83,u),z=lig(3.02,2.72,p),X=lig(868,890,p),Y=lig(742,712,p),pt=([x,y])=>[(x-X)*z+960,(y-Y)*z+540];c.save();c.imageSmoothingQuality='high';c.translate(960,540);c.scale(z,z);c.translate(-X,-Y);c.drawImage(I.ma,0,0);c.restore();tinge('#D9B98A',.5);
+  const R=ROTA.map(pt),Q=RESTO.map(pt),g=suave(3.99,11.12,u),fim=Q.at(-1);
   // Buenos Aires, o destino
-  const a=ss(.6,1.1,u);c.save();c.globalAlpha=a;c.strokeStyle='#8E3325';c.lineWidth=8;c.beginPath();c.arc(fim[0],fim[1],26+4*Math.sin(t*3),0,7);c.stroke();c.setLineDash([16,16]);c.lineWidth=7;c.globalAlpha=a*.85;c.beginPath();Q.forEach(q=>c.lineTo(...q));c.stroke();c.restore();
+  const a=ss(9.25,9.75,u);c.save();c.globalAlpha=a;c.strokeStyle='#8E3325';c.lineWidth=8;c.beginPath();c.arc(fim[0],fim[1],26+4*Math.sin(t*3),0,7);c.stroke();c.setLineDash([16,16]);c.lineWidth=7;c.globalAlpha=a*.85;c.beginPath();Q.forEach(q=>c.lineTo(...q));c.stroke();c.restore();
   const rot=(txt,x,y,cor,k)=>{if(k<=0)return;c.save();c.globalAlpha=k;c.font='bold 44px "DejaVu Serif"';const w=c.measureText(txt).width;c.fillStyle='rgba(36,24,15,.88)';c.fillRect(x-20,y-48,w+40,68);c.fillStyle=cor;c.fillText(txt,x,y);c.restore()};
-  rot('Buenos Aires',fim[0]-400,fim[1]+16,CLARO,ss(.8,1.3,u));
+  rot('Buenos Aires',fim[0]-400,fim[1]+16,CLARO,ss(9.450000000000001,9.950000000000001,u));
   c.save();c.lineCap='round';c.lineJoin='round';const m=Math.floor((R.length-1)*g);if(g>0){for(const [w,cor] of [[15,'rgba(36,24,15,.55)'],[8,'#8E3325']]){c.strokeStyle=cor;c.lineWidth=w;c.beginPath();for(let i=0;i<=m;i++)c.lineTo(...R[i]);c.stroke()}}c.restore();
-  const e=R[m];if(g>0)barca(e[0],e[1]+8,170,.03*Math.sin(t*2)-.09*ss(10,10.6,u),1,'#24180F','#F3EBD6',ss(6,6.4,u),-1);
-  const x=R.at(-1),k=Math.max(ss(1.4,1.9,u)*(1-ss(5.6,6,u)),ss(10.2,10.6,u));c.save();c.globalAlpha=k;c.strokeStyle='#8E3325';c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(x[0]-24,x[1]+6);c.lineTo(x[0]+24,x[1]+54);c.moveTo(x[0]+24,x[1]+6);c.lineTo(x[0]-24,x[1]+54);c.stroke();c.restore();
-  rot('de Glasgow, na Escócia',1290,250,'#FFD98A',ss(6.2,6.7,u));
-  topo(.86,330);capitulo('A viagem e o naufrágio',u);escrita('2 de abril de 1861',84,226,64,'#FFD98A',ss(3.2,3.7,u));poeira(t,'#FFE0A0',16,.35);credito(t,'Mapa de S. A. Mitchell, anos 1860 · rota aproximada',ss(.3,.8,u));baixo(.5);vinheta();escurece(1-ss(0,.35,u))}}];
+  const e=R[m];if(g>0)barca(e[0],e[1]+8,170,.03*Math.sin(t*2)-.09*ss(10.62,11.219999999999999,u),1,'#24180F','#F3EBD6',ss(3.89,4.29,u),-1);
+  const x=R.at(-1),k=ss(10.62,11.02,u);c.save();c.globalAlpha=k;c.strokeStyle='#8E3325';c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(x[0]-24,x[1]+6);c.lineTo(x[0]+24,x[1]+54);c.moveTo(x[0]+24,x[1]+6);c.lineTo(x[0]-24,x[1]+54);c.stroke();c.restore();
+  rot('de Glasgow, na Escócia',1290,250,'#FFD98A',ss(3.89,4.390000000000001,u)*(1-ss(11.46,11.96,u)));rot('Albardão',x[0]+70,x[1]+50,'#FFD98A',ss(11.860000000000001,12.260000000000002,u));
+  topo(.94,470);capitulo('A praia do Albardão',u);escrita('Prince of Wales',84,226,68,'#FFD98A',ss(1.26,1.6600000000000001,u));escrita('carvão, tecidos e vinho',84,296,48,CLARO,ss(5.87,6.27,u));poeira(t,'#FFE0A0',16,.35);credito(t,'Mapa de S. A. Mitchell, anos 1860 · rota aproximada',ss(.3,.8,u));baixo(.5);vinheta();escurece(1-ss(0,.35,u))}}];
 window.quadro=t=>{inicio();c.fillStyle='#000';c.fillRect(0,0,L,A);(CENAS.find(x=>t>=x.a&&t<x.b)||CENAS.at(-1)).d(t)};
 </script>

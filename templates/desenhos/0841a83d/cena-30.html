@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 30
+const T={"william": 2.41, "casou": 5.21, "contramestre": 10.1},X=imagens({}),PX=window.pronto;
+pintura({img:'c30.webp',de:[900, 300, 1.5],para:[700, 420, 1.14],linhas:[],efeitos:(t,S)=>{noite(.95*(1-ss(T.william-.9,T.william+.5,t)),'#0C1016');agua(t,1180,1520,330,560,40,'#FFF3D0',.3)},sobre:(t,S)=>{const a=ss(T.william-.1,T.william+.5,t);c.save();c.shadowColor='#000';c.shadowBlur=26;escrita('William Gray',84,230,130,'#FFD98A',a);escrita('casado com Ann, pai de vários filhos',90,316,46,CLARO,ss(T.casou-.1,T.casou+.3,t));escrita('contramestre do Prince of Wales',90,384,46,CLARO,ss(T.contramestre-.1,T.contramestre+.3,t));c.restore()}});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
+</script>

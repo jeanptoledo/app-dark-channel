@@ -9,16 +9,112 @@
     ]
   },
   "cenas": {
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 1
+    },
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 1
+    },
     "17": {
       "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
       "cenas": 1
     },
     "26": {
       "html": "cena-26.html",
       "cenas": 1
     },
-    "51": {
-      "html": "cena-51.html",
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
       "cenas": 1
     }
   },
@@ -28,16 +124,14 @@
     "3": "fala-3.flac",
     "4": "fala-4.flac",
     "5": "fala-5.flac",
-    "10": "fala-10.mp3",
-    "11": "fala-11.mp3",
-    "45": "fala-45.mp3",
-    "49": "fala-49.mp3",
-    "50": "fala-50.mp3",
-    "51": "fala-51.mp3"
+    "26": "fala-26.mp3",
+    "30": "fala-30.mp3",
+    "31": "fala-31.mp3"
   },
   "creditos": [
     "Praia do Cassino com outro naufrágio, de PercioNeto, CC BY-SA 3.0, via Wikimedia Commons (animada): https://commons.wikimedia.org/wiki/File%3ANavio_Altair%2C_encalhado_na_Praia_do_Cassino.jpg",
     "Farol do Albardão, de Cesar Barreto / Marinha do Brasil, CC BY-SA 2.0, via Wikimedia Commons (animado): https://commons.wikimedia.org/wiki/File%3AFarol_do_Albard%C3%A3o_-_Santa_Vit%C3%B3ria_do_Palmar_RS_(52112105317).jpg",
     "Domínio público, via Wikimedia Commons: estudo para Questão Christie, de Victor Meirelles (1864), e William Dougal Christie, de Camille Silvy (1861)"
-  ]
+  ],
+  "segredo": 24
 }

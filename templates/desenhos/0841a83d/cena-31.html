@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 31
+const T={"oit": 4.63, "quase": 8.59},X=imagens({}),PX=window.pronto;
+pintura({img:'c31.webp',de:[768, 430, 1.12],para:[768, 440, 1.24],linhas:[["Na conta cobrada do Brasil:", 0.03, 56]],efeitos:(t,S)=>{cintila(t,[[950,500],[1010,520],[980,480]],'#FFE9A0',50,.7)},sobre:(t,S)=>{placa('famílias: 840 libras',470,560,CLARO,ss(T.oit-.1,T.oit+.3,t),46);placa('carga: quase o triplo',1400,840,'#FFD98A',ss(T.quase-.1,T.quase+.3,t),46)}});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
+</script>

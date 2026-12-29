@@ -1,9 +1,9 @@
 {
   "imagens": [
     {
-      "nome": "prince-navio",
-      "url": "arquivo:templates/acervos/img/prince-navio.jpg",
-      "credito": "",
+      "nome": "prifim-cassino",
+      "url": "arquivo:templates/acervos/img/prifim-cassino.jpg",
+      "credito": "Praia do Cassino, RS, hoje, com outro naufrágio. Foto: PercioNeto, CC BY-SA 3.0",
       "usos": [
         {
           "cena": 1
@@ -11,39 +11,118 @@
       ]
     },
     {
-      "nome": "prince-covas",
-      "url": "arquivo:templates/acervos/img/prince-covas.jpg",
+      "nome": "prifim-c07",
+      "url": "arquivo:templates/acervos/img/prifim-c07.jpg",
       "credito": "",
       "usos": [
         {
           "cena": 2
+        },
+        {
+          "cena": 7
         }
       ]
     },
     {
-      "nome": "prince-barris",
-      "url": "arquivo:templates/acervos/img/prince-barris.jpg",
+      "nome": "prifim-c06",
+      "url": "arquivo:templates/acervos/img/prifim-c06.jpg",
       "credito": "",
       "usos": [
         {
           "cena": 3
+        },
+        {
+          "cena": 6
         }
       ]
     },
     {
-      "nome": "prince-meirelles",
-      "url": "arquivo:templates/acervos/img/prince-meirelles.jpg",
-      "credito": "Domínio público, via Wikimedia Commons: estudo para Questão Christie, de Victor Meirelles (1864)",
+      "nome": "prifim-c16",
+      "url": "arquivo:templates/acervos/img/prifim-c16.jpg",
+      "credito": "",
       "usos": [
         {
           "cena": 4
+        },
+        {
+          "cena": 16
         }
       ]
     },
     {
-      "nome": "prince-taim",
-      "url": "commons:Estação Ecologica do Taim-Rio Grande do Sul-Brasil-André Barroso da Veiga01.jpg",
-      "credito": "André Barroso da Veiga, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Ecologica_do_Taim-Rio_Grande_do_Sul-Brasil-Andr%C3%A9_Barroso_da_Veiga01.jpg",
+      "nome": "prifim-praia",
+      "url": "arquivo:templates/acervos/img/prifim-praia.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c08",
+      "url": "arquivo:templates/acervos/img/prifim-c08.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c09",
+      "url": "arquivo:templates/acervos/img/prifim-c09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c10",
+      "url": "arquivo:templates/acervos/img/prifim-c10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "prifim-christie",
+      "url": "arquivo:templates/acervos/img/prifim-christie.jpg",
+      "credito": "William Christie, foto de Camille Silvy, 1861",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c12",
+      "url": "arquivo:templates/acervos/img/prifim-c12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c13",
+      "url": "arquivo:templates/acervos/img/prifim-c13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c14",
+      "url": "arquivo:templates/acervos/img/prifim-c14.jpg",
+      "credito": "",
       "usos": [
         {
           "cena": 14
@@ -51,12 +130,182 @@
       ]
     },
     {
-      "nome": "prince-mapa-sul",
-      "url": "arquivo:templates/acervos/img/prince-mapa-sul.jpg",
+      "nome": "prifim-c15",
+      "url": "arquivo:templates/acervos/img/prifim-c15.jpg",
       "credito": "",
       "usos": [
         {
-          "cena": 46
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c17",
+      "url": "arquivo:templates/acervos/img/prifim-c17.jpg",
+      "credito": "Victor Meirelles, estudo para \"Questão Christie\", 1864",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c18",
+      "url": "arquivo:templates/acervos/img/prifim-c18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c19",
+      "url": "arquivo:templates/acervos/img/prifim-c19.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c20",
+      "url": "arquivo:templates/acervos/img/prifim-c20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c21",
+      "url": "arquivo:templates/acervos/img/prifim-c21.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c23",
+      "url": "arquivo:templates/acervos/img/prifim-c23.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c24",
+      "url": "arquivo:templates/acervos/img/prifim-c24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c25",
+      "url": "arquivo:templates/acervos/img/prifim-c25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c26",
+      "url": "arquivo:templates/acervos/img/prifim-c26.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c27",
+      "url": "arquivo:templates/acervos/img/prifim-c27.jpg",
+      "credito": "Farol do Albardão, hoje. Foto: Cesar Barreto, CC BY-SA 2.0",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c28",
+      "url": "arquivo:templates/acervos/img/prifim-c28.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c29",
+      "url": "arquivo:templates/acervos/img/prifim-c29.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c30",
+      "url": "arquivo:templates/acervos/img/prifim-c30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c31",
+      "url": "arquivo:templates/acervos/img/prifim-c31.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c32",
+      "url": "arquivo:templates/acervos/img/prifim-c32.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "prifim-c33",
+      "url": "arquivo:templates/acervos/img/prifim-c33.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "prifim-leopoldo",
+      "url": "commons:Saksen-Koburg Leopold-2a.jpeg",
+      "credito": "Leopoldo I, rei dos belgas",
+      "usos": [
+        {
+          "cena": 22
         }
       ]
     }
