@@ -1,14 +1,20 @@
 [
  {
-  "cena": 3,
-  "de": "O filho Garcia as mostrou",
-  "para": "Outro filho, Garcia, as mostrou",
-  "fonte": "Jean, 29/12: não ficava claro que eram dois filhos (José Dias, enforcado; Garcia Rodrigues Paes, que levou as pedras). Mesmas fontes do roteiro."
+  "cena": 6,
+  "de": "Parte desse poder veio de caçar gente. Ele liderou ataques a povos indígenas, para escravizá-los.",
+  "para": "Parte desse poder veio de caçar gente. Ele liderou ataques a povos indígenas, para escravizá-los. Mas a história o guardou com outro apelido: o Caçador de Esmeraldas.",
+  "fonte": "Jean aprovou em 29/12, 7h15 (checagem de história completa). https://pt.wikipedia.org/wiki/Fern%C3%A3o_Dias_Pais"
  },
  {
-  "cena": 22,
-  "de": "O filho Garcia entrega as pedras.",
-  "para": "Fernão Dias tinha outro filho na tropa: Garcia Rodrigues Paes. É ele quem entrega as pedras.",
-  "fonte": "Jean, 29/12: não ficava claro que eram dois filhos (José Dias, enforcado; Garcia Rodrigues Paes, que levou as pedras). Mesmas fontes do roteiro."
+  "cena": 11,
+  "de": "A bandeira cruza a serra da Mantiqueira e entra no que hoje é Minas Gerais.",
+  "para": "Em vinte e um de julho de mil seiscentos e setenta e quatro, a bandeira parte. Com ele vai o genro, Manuel de Borba Gato. Eles cruzam a serra da Mantiqueira e entram no que hoje é Minas Gerais.",
+  "fonte": "Jean aprovou em 29/12, 7h15 (checagem de história completa). fontes do roteiro"
+ },
+ {
+  "cena": 36,
+  "de": "O velho bandeirante não estava de todo errado. Havia esmeraldas em Minas. Só que elas esperaram quase trezentos anos, até alguém cavar um lago para o gado.",
+  "para": "O velho bandeirante não estava de todo errado. Havia esmeraldas em Minas. Só que elas esperaram quase trezentos anos, até alguém cavar um lago para o gado. Hoje, a estrada que liga São Paulo a Belo Horizonte leva o nome dele.",
+  "fonte": "Jean aprovou em 29/12, 7h15 (checagem de história completa). rodovia Fernão Dias, BR-381"
  }
 ]
