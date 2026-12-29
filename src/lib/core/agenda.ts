@@ -19,12 +19,12 @@ export function noFuso(fuso: string, ano: number, mes: number, dia: number, hh: 
 
 /**
  * Próximo horário livre de publicação: no horário do template, respeitando um intervalo mínimo de
- * 7 / videos_por_semana dias entre vídeos do canal. Se o horário escolhido está a menos de 1 hora, devolve null
+ * agenda.intervalo_dias dias entre vídeos do canal. Se o horário escolhido está a menos de 1 hora, devolve null
  * (publicar agora).
  */
 export function proximoHorario(agenda: Template["agenda"], ocupados: Date[], agora = new Date()): Date | null {
   const [hh, mm] = agenda.horario_publicacao.split(":").map(Number);
-  const intervaloDias = agenda.videos_por_semana > 0 ? Math.max(1, Math.floor(7 / agenda.videos_por_semana)) : 1;
+  const intervaloDias = agenda.intervalo_dias;
   const ultimo = ocupados.filter((d) => d > new Date(agora.getTime() - 7 * 864e5)).sort((a, b) => b.getTime() - a.getTime())[0];
   const minimo = ultimo ? new Date(ultimo.getTime() + intervaloDias * 864e5 - 3600e3) : agora;
 
@@ -61,6 +61,18 @@ export function ordemDosShorts<T extends { animado?: boolean }>(shorts: T[]): { 
   const estreia = shorts.find((s) => s.animado);
   const outros = shorts.filter((s) => s !== estreia);
   return [...(estreia ? [{ short: estreia, dias: 0 }] : []), ...outros.map((short, i) => ({ short, dias: i + 1 }))];
+}
+
+/**
+ * Um Short por dia no canal (Jean, 29/12): os dias (contados da estreia `base`) em que os outros Shorts do vídeo podem sair.
+ * Valem os dias entre esta estreia e a próxima que ainda não têm Short; no dia da próxima estreia sai o animado dela.
+ * Short sem dia livre não sobe: fica guardado no app.
+ */
+export function diasDosShorts(fuso: string, base: Date, proxima: Date | null, horarios: string[], ocupados: Date[], agora = new Date()): number[] {
+  const dia = (d: Date) => Date.parse(diaLocal(fuso, d)) / DIA;
+  const usados = new Set(ocupados.map(dia));
+  const fim = proxima ? dia(proxima) - dia(base) : 31;
+  return Array.from({ length: Math.max(0, fim - 1) }, (_, i) => i + 1).filter((d) => !usados.has(dia(base) + d) && horarioDoShort(fuso, base, d, horarios, ocupados, agora));
 }
 
 /** Data local "AAAA-MM-DD" de um instante no fuso. */

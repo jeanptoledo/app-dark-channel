@@ -65,10 +65,10 @@ export async function marcarNaAgenda(videoId: string, dia: string | null, db: Ba
 }
 
 /**
- * Preenche os dias livres (a partir de amanhã) com os vídeos sem data, um por dia: primeiro os mais adiantados
+ * Preenche os dias livres (a partir de amanhã) com os vídeos sem data, um a cada `intervalo_dias`: primeiro os mais adiantados
  * (prontos, em produção, roteiro), evitando a mesma playlist em dias seguidos.
  */
-export async function organizarAgenda(canalId: string, dias = 30, db: Banco = supabaseServico()) {
+export async function organizarAgenda(canalId: string, dias = 120, db: Banco = supabaseServico()) {
   const { data: canal } = await db.from("canais").select("template").eq("id", canalId).single();
   const tp: Template = validarTemplate(canal!.template);
   const itens = await itensDaAgenda(canalId, db);
@@ -80,9 +80,10 @@ export async function organizarAgenda(canalId: string, dias = 30, db: Banco = su
   const marcados: { id: string; dia: string }[] = [];
   for (let d = 1; d <= dias && livres.length; d++) {
     const dia = new Date(Date.parse(`${hoje}T12:00:00Z`) + d * 864e5).toISOString().slice(0, 10);
-    if (ocupados.has(dia)) continue;
-    const ontem = ocupados.get(new Date(Date.parse(`${dia}T12:00:00Z`) - 864e5).toISOString().slice(0, 10));
-    // A primeira da lista com playlist diferente da do dia anterior (sem playlist conhecida, serve qualquer uma).
+    const longe = (outro: string) => Math.abs(Date.parse(outro) - Date.parse(dia)) >= tp.agenda.intervalo_dias * 864e5;
+    if (![...ocupados.keys()].every(longe)) continue;
+    const ontem = ocupados.get([...ocupados.keys()].filter((x) => x < dia).sort().at(-1) ?? "");
+    // A primeira da lista com playlist diferente da da estreia anterior (sem playlist conhecida, serve qualquer uma).
     let k = livres.findIndex((i) => !ontem?.playlist || !i.playlist || i.playlist !== ontem.playlist);
     if (k < 0) k = 0;
     const [escolhido] = livres.splice(k, 1);

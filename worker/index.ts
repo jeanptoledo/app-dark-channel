@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
+import { diasDosShorts, horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
@@ -863,7 +863,7 @@ async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: s
   }
 }
 
-/** Envia os Shorts do vídeo: o animado estreia junto com o longo, os outros um por dia depois, no 1º horário livre. Retoma de onde parou. */
+/** Envia os Shorts do vídeo: o animado estreia junto com o longo, os outros nos dias livres até a próxima estreia (1 Short por dia no canal). Retoma de onde parou. */
 async function enviarShorts(canal: Canal, videoId: string, longo: string, base: Date, refresh: string, fmt: (d: Date) => string) {
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
@@ -880,8 +880,16 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   // Shorts que o canal já tem no YouTube: dois não saem no mesmo horário.
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
-  for (const { short: s, dias } of ordemDosShorts(shorts)) {
+  const { data: prox } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).neq("id", videoId).not("status", "in", "(rejeitado,erro)").gt("publicar_em", base.toISOString()).order("publicar_em").limit(1);
+  const livres = diasDosShorts(tp.agenda.fuso, base, prox?.[0]?.publicar_em ? new Date(prox[0].publicar_em) : null, tp.shorts.horarios, ocupados);
+  const guardados: number[] = [];
+  for (const { short: s, dias: posicao } of ordemDosShorts(shorts)) {
     if (s.youtube_id && !suspenso(s)) continue;
+    const dias = posicao === 0 ? 0 : livres.shift();
+    if (dias === undefined) {
+      guardados.push(s.n); // sem dia livre: o arquivo continua no app
+      continue;
+    }
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
     // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
     const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, tp.shorts.horarios, ocupados);
@@ -919,6 +927,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
     feitos.push(`${fmt(quando ?? new Date())}: ${h(s.titulo)}`);
   }
   await fs.rm(pasta, { recursive: true, force: true });
+  if (guardados.length) console.log(`Shorts guardados no app, sem dia livre: ${guardados.join(", ")}`);
   if (perdidos.length) await avisar(`<b>Atenção:</b> ${perdidos.length === 1 ? "o Short" : "os Shorts"} ${perdidos.join(", ")} de ${h(meta.titulo)} não foram enviados: o arquivo não existe mais e precisa ser refeito.`);
   if (feitos.length) await avisar(`<b>Shorts agendados</b> (${feitos.length}):\n${feitos.join("\n")}`);
 }

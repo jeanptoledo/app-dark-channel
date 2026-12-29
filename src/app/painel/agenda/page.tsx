@@ -59,7 +59,7 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
         <h1 className="text-xl font-semibold">Agenda</h1>
         <p className="mt-1 text-sm text-suave">
           Marque aqui a data de estreia de cada vídeo. Nada vai ao YouTube antes da hora: o vídeo aprovado sobe na véspera
-          (1 vídeo e os Shorts por dia, dentro do limite de envios), e a produção segue a ordem das datas.
+          (1 vídeo e os Shorts dele, dentro do limite de envios), e a produção segue a ordem das datas.
         </p>
         {erro && <p className="cartao mt-3 border-destaque text-sm text-destaque">{erro}</p>}
         {ok && <p className="cartao mt-3 border-ok text-sm text-ok">{ok}</p>}
@@ -88,8 +88,8 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
                 </form>
               </div>
               <p className="text-xs text-suave">
-                &quot;Organizar automaticamente&quot; põe os vídeos sem data nos dias livres, um por dia, os mais adiantados primeiro e sem repetir a
-                mesma playlist em dias seguidos.
+                &quot;Organizar automaticamente&quot; põe os vídeos sem data na agenda, um a cada {tp.agenda.intervalo_dias} dias, os mais adiantados primeiro e sem repetir a
+                mesma playlist em estreias seguidas. Nos dias do meio sai um Short por dia.
               </p>
               <ol className="flex flex-col divide-y divide-linha rounded-lg border border-linha">
                 {[...dias, ...depois].map((dia) => {
