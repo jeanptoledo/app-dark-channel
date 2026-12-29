@@ -1,0 +1,23 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "daf2-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century: an old Catholic bishop with white beard in a purple cassock stands alone on top of an earthen town wall and holds a tall wooden crucifix with both hands in front of his chest, colonists in wide hats below seen from behind, smoke in the sky. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf2-23b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century: an old Catholic bishop with white beard in a purple cassock stands alone on top of an earthen town wall and holds a tall wooden crucifix with both hands in front of his chest, colonists in wide hats below seen from behind, smoke in the sky, seen in profile. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf2-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century: a row of Spanish colonists in long dark cloaks and wide hats, seen from behind, cloaks covering their arms, stand on a river bank and watch many log rafts full of people pass on a very wide river. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
