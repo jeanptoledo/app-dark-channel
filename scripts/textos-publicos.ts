@@ -19,6 +19,7 @@ const Texto = z.object({
   titulo: z.string().max(100).optional(),
   abertura: z.string().max(1500).optional(),
   tags: z.array(z.string().max(60)).max(30).optional(),
+  trocas: z.array(z.tuple([z.string().min(3), z.string()])).optional().describe("[de, para] no resto da descrição (nome de fonte que entrega o final); só para vídeo que ainda não subiu"),
   shorts: z.record(z.string(), z.object({ titulo: z.string().max(95).optional(), descricao: z.string().max(600).optional() }).strict()).optional(),
 }).strict();
 
@@ -61,7 +62,8 @@ export async function textosPublicos(arg: string, db: ReturnType<typeof supabase
     if (rodando?.length) { console.log(`TXT ${novo.id} pulado: tem tarefa rodando`); continue; }
     const m = v.metadados as Meta;
     const shorts = m.shorts?.map((s) => ({ ...s, ...novo.shorts?.[String(s.n)] }));
-    const depois = { ...m, titulo: novo.titulo ?? m.titulo, descricao: novo.abertura ? trocarAbertura(m.descricao, novo.abertura) : m.descricao, tags: novo.tags ?? m.tags, ...(shorts ? { shorts } : {}) };
+    if (novo.trocas && v.youtube_video_id) throw new Error(`${novo.id}: trocas só valem antes do envio`);
+    const depois = { ...m, titulo: novo.titulo ?? m.titulo, descricao: (novo.trocas ?? []).reduce((d, [de, para]) => d.replaceAll(de, para), novo.abertura ? trocarAbertura(m.descricao, novo.abertura) : m.descricao), tags: novo.tags ?? m.tags, ...(shorts ? { shorts } : {}) };
     if (depois.descricao.length > 5000) throw new Error(`${novo.id}: descrição longa demais`);
     console.log(`TXT ${novo.id} [${v.status}] "${m.titulo}" -> "${depois.titulo}" | capa: ${m.texto_capa} | descrição ${m.descricao.length} -> ${depois.descricao.length} | tags ${m.tags.length} -> ${depois.tags.length} | Shorts: ${Object.keys(novo.shorts ?? {}).join(", ") || "-"}`);
     if (!aplicar) continue;

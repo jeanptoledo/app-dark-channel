@@ -1,9 +1,9 @@
 {
   "imagens": [
     {
-      "nome": "daffim-mapa1732",
+      "nome": "daffim-mapa1732-b",
       "url": "arquivo:templates/acervos/img/daffim-mapa1732.jpg",
-      "credito": "Mapa da Companhia de Jesus, 1732",
+      "credito": "",
       "usos": [
         {
           "cena": 1
@@ -14,9 +14,9 @@
       ]
     },
     {
-      "nome": "daffim-maquete",
+      "nome": "daffim-maquete-b",
       "url": "arquivo:templates/acervos/img/daffim-maquete.jpg",
-      "credito": "Maquete de Vila Rica, foto de C. Parellada, CC BY-SA 4.0",
+      "credito": "",
       "usos": [
         {
           "cena": 2
@@ -27,9 +27,9 @@
       ]
     },
     {
-      "nome": "daffim-quedas1929",
+      "nome": "daffim-quedas1929-b",
       "url": "arquivo:templates/acervos/img/daffim-quedas1929.jpg",
-      "credito": "Sete Quedas, 1929 a 1930, Arquivo Nacional",
+      "credito": "",
       "usos": [
         {
           "cena": 3
@@ -37,9 +37,9 @@
       ]
     },
     {
-      "nome": "daffim-mapa1756",
+      "nome": "daffim-mapa1756-b",
       "url": "arquivo:templates/acervos/img/daffim-mapa1756.jpg",
-      "credito": "Mapa francês do Paraguai, 1756",
+      "credito": "",
       "usos": [
         {
           "cena": 5
@@ -93,8 +93,8 @@
       ]
     },
     {
-      "nome": "daffim-c11",
-      "url": "arquivo:templates/acervos/img/daffim-c11.jpg",
+      "nome": "daffim-c11-2",
+      "url": "arquivo:templates/acervos/img/daffim-c11-2.jpg",
       "credito": "",
       "usos": [
         {
@@ -146,9 +146,9 @@
       ]
     },
     {
-      "nome": "daffim-montoya",
+      "nome": "daffim-montoya-b",
       "url": "arquivo:templates/acervos/img/daffim-montoya.jpg",
-      "credito": "Antonio Ruiz de Montoya, foto Jonathan.adrianzen, CC BY-SA 4.0",
+      "credito": "",
       "usos": [
         {
           "cena": 16
@@ -176,9 +176,9 @@
       ]
     },
     {
-      "nome": "daffim-c19",
+      "nome": "daffim-c19-b",
       "url": "arquivo:templates/acervos/img/daffim-c19.jpg",
-      "credito": "Salto das Sete Quedas em 1982, hoje sob o lago de Itaipu",
+      "credito": "",
       "usos": [
         {
           "cena": 19
@@ -186,9 +186,9 @@
       ]
     },
     {
-      "nome": "daffim-c20",
+      "nome": "daffim-c20-b",
       "url": "arquivo:templates/acervos/img/daffim-c20.jpg",
-      "credito": "San Ignacio Miní hoje, ruína posterior. Foto: Josep M. Gracia, CC BY-SA 4.0",
+      "credito": "",
       "usos": [
         {
           "cena": 20
@@ -295,9 +295,9 @@
       ]
     },
     {
-      "nome": "daffim-c35",
+      "nome": "daffim-c35-b",
       "url": "arquivo:templates/acervos/img/daffim-c35.jpg",
-      "credito": "Serra do Ybytyruzú vista de Villarrica, 2017. Foto: Cmasi, CC BY-SA 4.0",
+      "credito": "",
       "usos": [
         {
           "cena": 35
