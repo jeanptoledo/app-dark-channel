@@ -513,7 +513,7 @@ export async function produzirVideo(
       JSON.stringify({
         v: VERSAO_MONTAGEM, tipo: animacao ? "animacao" : animado ? "animado" : "imagem", origem: animacao?.marca ?? resumo(await fs.readFile(origem)), acervo: await tem(`${img}.acervo`), ...((await tem(`${img}.recriacao`)) && !(await tem(`${img}.acervo`)) ? { recriacao: true } : {}), segundos: segundos.toFixed(4),
         largura, altura, i: i % 4, movimento: parada ? "nenhum" : t.visual.movimento, letreiro: letreiros.get(i), linha: linhas.get(i), ficha: fichas.get(i), acabamento, legenda: textoLegenda,
-        ...(final ? { final, some: 1 } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
+        ...(final ? { final, some: 2 } : {}), ...(fichas.has(i) ? { fichaAlta: true } : {}),
       }),
     );
     chaves[i] = chave;

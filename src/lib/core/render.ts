@@ -507,9 +507,12 @@ export async function comAbertura(titulo: string, cena: string, espera: number, 
 export async function clipeDeVideo(video: string, segundos: number, destino: string, largura: number, altura: number, letreiro?: Letreiro, linhaDoTempo?: LinhaDoTempo, acabamento?: string, ficha?: Ficha, legenda?: string, final = 0) {
   const original = await duracao(video);
   const fator = Math.min(1.6, Math.max(1, (segundos - final) / original));
-  const sobra = Math.max(0, segundos - original * fator);
+  // No final do vídeo, o desenho já traz o próprio corte para o preto nos últimos décimos: parar antes dele deixa a imagem
+  // inteira na tela para sumir devagar durante os segundos do final.
+  const corte = final > 0 ? Math.min(0.5, original * fator * 0.1) : 0;
+  const sobra = Math.max(0, segundos - original * fator + corte);
   let filtro =
-    `setpts=${fator.toFixed(4)}*PTS,fps=${FPS},scale=${largura}:${altura}:force_original_aspect_ratio=increase,crop=${largura}:${altura},setsar=1` +
+    `setpts=${fator.toFixed(4)}*PTS,fps=${FPS}${corte ? `,trim=end=${(original * fator - corte).toFixed(3)}` : ""},scale=${largura}:${altura}:force_original_aspect_ratio=increase,crop=${largura}:${altura},setsar=1` +
     (sobra > 0 ? `,tpad=stop_mode=clone:stop_duration=${(sobra + 0.1).toFixed(3)}` : "") +
     (acabamento ? `,${acabamento}` : "");
   if (letreiro) filtro += `,${await filtroLetreiro(letreiro, destino, largura, altura)}`;
