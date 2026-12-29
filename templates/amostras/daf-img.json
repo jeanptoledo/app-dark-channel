@@ -1,0 +1,148 @@
+{
+ "falas": [
+  "Em 1494, Espanha e Portugal dividiram as novas terras com uma linha: o Tratado de Tordesilhas. Quase todo o Paraná de hoje ficou do lado espanhol.",
+  "Foram os bandeirantes de São Paulo que tiraram as cidades do mapa. Primeiro, levaram milhares de guaranis e puseram outros em fuga. Depois, cercaram o que sobrou.",
+  "E ela está lá até hoje. Chama-se Villarrica, tem mais de setenta mil habitantes e um apelido: Andariega, a cidade que anda.",
+  "Eles contam desde 1570. Ou seja: uma cidade do Paraguai ainda festeja o dia em que nasceu no Paraná."
+ ],
+ "imagens": [
+  {
+   "nome": "daf-6",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sixteenth century: a few Spanish travellers in worn doublets and iron helmets paddle two long dugout canoes up a wide brown river between walls of subtropical forest, seen from behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-7",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1556: a bearded Spanish captain in a dark doublet and steel breastplate stands on a river bank where two wide rivers meet, a few men raise a tall wooden cross, simple huts of thatch behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-8",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1570: a small column of about forty Spanish men on foot with two horses enters a dense araucaria and subtropical forest on a narrow path, seen from behind, morning mist. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-9",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sixteenth century: a poor colonial family group with bundles and an ox cart walks along the bank of a green river, leaving a small village of thatched huts behind, overcast sky. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A line of adult Guarani Indigenous people with straight black hair, wearing plain long cotton tunics carrying huge round baskets of green yerba mate leaves on their backs with head straps, a Spanish overseer in a wide hat watching, forest path. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a seventeenth century travel book, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bird's-eye view of a small Spanish colonial town with a square plaza, a church and straight streets of low earthen houses with thatched roofs, a river beside it, many round Indigenous huts and fields all around. No text, no letters.",
+   "estilo": "Hand-coloured copper engraving from a seventeenth century travel book, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Jesuit mission village of 1610 in southern Brazil: a simple wooden church with a cross, rows of long thatched houses, maize fields, a priest in black robe talking with adult Guarani Indigenous people with straight black hair, wearing plain long cotton tunics. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Guarani couple with bundles, wearing plain long cotton tunics, arrives at the gate of a mission with a wooden cross, a Spanish colonist in a wide hat watches from afar with folded arms. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Seventeenth century bandeirantes from São Paulo, bearded men with wide hats, leather jerkins, muskets and barefoot, march in line through the forest, seen from the side, dusk light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A mission village of thatched houses with smoke rising at dusk, distant small figures walk away in line towards the hills, a wooden church with a cross in the foreground, sombre mood. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Hundreds of bamboo and log rafts with thatched shelters carrying Guarani families in cotton tunics float down a very wide river between forests, seen from a high bank, golden light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A few seventeenth century Spanish colonists in worn doublets and wide hats with muskets stand on a river bank behind a fence of wooden stakes and raise their hands towards many rafts on the wide river. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night view from a hill: a small colonial town with a church and earthen wall, dark, surrounded by a ring of many small campfires in the forest, moonlight. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Catholic bishop of the seventeenth century with white beard, purple cassock and white rochet, holds up a wooden crucifix with one hand on an earthen town wall, a few seventeenth century Spanish colonists in worn doublets and wide hats beside him look up at him. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "In front of the wooden gate of a colonial town two groups of men talk: on the left three seventeenth century Spanish colonists in worn doublets and wide hats, on the right three bandeirantes with leather jerkins and wide hats, one offers with an open hand. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A dirt road forks in front of a small colonial town: one group of families with bundles walks to the left, another group walks to the right, seen from behind and far away, grey dawn. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Thin tired colonial families with bundles in long dugout canoes going down a calm green river between forests, a man in a wide hat stands at the bow of the first canoe, early light. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Empty dirt street of a small seventeenth century Spanish town by a wide river, open doors, an abandoned cart and a clay jar on the ground, nobody, late afternoon. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "1770: three explorers in eighteenth century coats and tricorne hats look at ruined earthen walls covered by roots and jungle, broken roof tiles and whole clay pots on the ground. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dawn: a line of colonial families with bundles and a few cattle climbs the far bank of a very wide river after crossing it in canoes, golden sky. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small colonial village with a white church stands in front of a long green mountain range with red earth fields, clear sky, eighteenth century. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Watercolour and oil scene of a present day street parade in a small Paraguayan city: dancers in white embroidered blouses and long colourful skirts, a brass band, people watching from the sidewalk, sunny day. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daf-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Endless green subtropical forest with araucaria trees in Paraná seen from above, a winding river, soft morning mist, warm light on the horizon. No text, no letters.",
+   "estilo": "Oil painting in the manner of nineteenth century South American history painters such as Benedito Calixto, visible brushstrokes, aged varnish, natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
