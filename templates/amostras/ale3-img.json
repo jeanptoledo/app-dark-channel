@@ -1,0 +1,102 @@
+{
+ "falas": [
+  "Ele nunca voltou. A prata seguiu viagem sem ele.",
+  "Como um náufrago conseguiu chegar ao Império Inca? E onde foi parar a prata que ele mandou?",
+  "O nome dele era Aleixo Garcia. Veio para a América numa expedição da Espanha, comandada por Juan Díaz de Solís.",
+  "Puseram tudo num bote. O mar estava bravo. A caminho do navio, o bote se encheu de água e afundou.",
+  "Quinze homens se afogaram. Um se salvou nadando. E o tesouro foi para o fundo do mar. É a última pista que achamos da prata de Aleixo.",
+  "E prata, em latim, é argentum. Em 1554, um mapa já chamava aquela região de Terra Argentea. Hoje, ela se chama Argentina."
+ ],
+ "imagens": [
+  {
+   "nome": "ale3-3",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view: Indigenous carriers in simple cotton cloth walk in line along a narrow forest trail carrying a woven basket filled with small pieces of silver metal, morning light through the Atlantic forest of Brazil. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-7",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An empty wooden rowing boat lies on the muddy bank of an immense brown river under a pale sky, oars abandoned, reeds, no people, three small caravels far away. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-8",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A sixteenth century caravel breaks up on rocks near a green forested island in a storm, big waves, torn sails, men swim to the beach. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A group of Guarani warriors of the sixteenth century in cotton cloth and feather bands with long bows stands on a hill at dawn looking west to distant blue mountains, dignified. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "The dry Chaco plain of Paraguay, sixteenth century: a very long line of people with bows and baskets crosses cracked pale earth among thorny bushes and bottle trees under a hard white sun. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Night camp on the bank of the Paraguay river, sixteenth century: a few dying camp fires, hammocks between trees, and many torches approaching among the dark trees in the distance, no fighting, tense mood. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small boy of about eight in a simple cotton tunic stands alone on the bank of a wide river at dawn, a Guarani village with long thatched houses behind him, seen from behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Santa Catarina beach, 1526: two bearded castaways in ragged clothes kneel on the sand and look at small pieces of silver and gold in an open woven basket, sea behind them. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Spanish sixteenth century ship with furled sails lies at anchor in a calm green bay with forested hills, southern Brazil, seen from the beach. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "On a beach of southern Brazil in 1526, two bearded castaways hand a small heavy wooden chest to Spanish sailors standing in a rowing boat at the edge of the surf, a ship at anchor far behind. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small overloaded rowing boat with Spanish sailors is swamped by a huge breaking wave in a stormy sea, water pours over the side, a sixteenth century ship far behind under dark clouds. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Under water: many small silver plates and beads sink slowly into the dark green depth of the sea, rays of light from the surface above, an open small wooden chest falling among bubbles, no people. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A Spanish fleet of three sixteenth century ships enters a calm bay with forested green hills in southern Brazil, golden evening light. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of the open weathered hand of a castaway holding a few small gold and silver beads, a richly dressed captain in black velvet with a beard leans in to look, ship cabin light. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "ale3-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A small sixteenth century Spanish ship sails up an immense wide brown river under a huge sky, low green banks far away. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

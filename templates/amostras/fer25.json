@@ -1,0 +1,26 @@
+{
+ "falas": [
+  "Ele deixou pedras verdes. Outro filho, Garcia, as mostrou ao enviado da Coroa como esmeraldas. Mas o enviado teve dúvidas.",
+  "Ele deixou pedras verdes. Outro filho, Garcia, as mostrou ao enviado da Coroa como esmeraldas. Mas o enviado teve dúvidas."
+ ],
+ "imagens": [
+  {
+   "nome": "fer25-0",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Oil painting, Lisbon 1682. An old jeweller sits at a table by a tall window, seen from the side. He holds one small uncut green crystal up to the light between thumb and finger of one hand, disappointed. His other hand rests flat on the table beside a brass balance scale. Plain black 17th century coat, white falling collar, long natural grey hair. Two noblemen with long dark natural curls and black capes stand behind him in shadow, arms under their capes. Dim wood panelled room.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer25-1",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Oil painting, Lisbon 1682. Close view of a jeweller's workbench by a window: a small pile of rough dark green crystals on black velvet, a brass balance scale, an open ledger, a candle. Behind the bench an old man in black 17th century clothes with a white collar leans over, looking down at the stones with a doubtful frown, both hands hidden behind the bench. Dramatic side light.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer25-2",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Oil painting, royal court of Lisbon 1682. A tall counsellor in black 17th century clothes with white lace collar and long dark curly hair stands in profile at a window, one arm raised holding a single small green crystal against the light, his other arm hanging down at his side. Behind him, courtiers in dark capes look disappointed. Tiled wall, blue and white azulejos.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

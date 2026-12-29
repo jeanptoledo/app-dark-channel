@@ -3,11 +3,12 @@
  * os fatos do novo. Não grava nada. Uso: npx tsx scripts/comite-roteiro.ts b2619885[:novo]
  * Só o que está no banco (vídeo já montado, sem arquivo novo): npx tsx scripts/comite-roteiro.ts b2619885:atual
  * Pauta que ainda não virou vídeo: roteiro em templates/roteiros/AAAA-MM-DD.json (o dia dela) e npx tsx scripts/comite-roteiro.ts AAAA-MM-DD:novo
+ * História completa (o que a história precisa ter, o que falta e o que um leitor leigo não entendeu): npx tsx scripts/comite-roteiro.ts 8fb6fee5:completa
  */
 import fs from "node:fs/promises";
 import { parse } from "yaml";
 import { supabaseServico } from "../src/lib/core/banco";
-import { avaliarRoteiro, checarRoteiro } from "../src/lib/core/etapas";
+import { avaliarRoteiro, checarRoteiro, conferirCompletude, mapearHistoria } from "../src/lib/core/etapas";
 import { pesquisarAmpla } from "../src/lib/core/pesquisa";
 import { validarTemplate } from "../src/lib/core/template";
 import type { Roteiro } from "../src/lib/core/tipos";
@@ -48,6 +49,15 @@ const material = { fontes: [...novo.fontes, ...base.fontes], texto: blocos.join(
 const llm = llmAnthropic();
 const meta = t.qualidade.comite.nota_minima;
 let usd = 0;
+if (modo === "completa") {
+  const { mapa, material: maior, custos } = await mapearHistoria(t, llm, { titulo: novo.titulo, pergunta_central: novo.titulo, resumo: novo.cenas.slice(0, 5).map((c) => c.narracao).join(" ") }, material);
+  const c = await conferirCompletude(t, llm, novo, mapa);
+  for (const i of mapa.itens) console.log(`COM ${i.essencial ? "ESSENCIAL" : "se couber"} | ${i.assunto} | ${i.pergunta} | ${i.resposta || "(o material não responde)"}`);
+  for (const f of c.completude.faltas) console.log(`COM FALTA${f.essencial ? " essencial" : ""} cena ${f.cena} | ${f.assunto} | ${f.frase}`);
+  for (const d of c.completude.duvidas) console.log(`COM LEIGO${d.grave ? " grave" : ""} cena ${d.cena} | ${d.duvida}`);
+  console.log(`COM RESUMO DO LEIGO ${c.resumo}\nCOM fontes ${maior.fontes.length} | CUSTO US$ ${[...custos, ...c.custos].reduce((a, x) => a + x.usd, 0).toFixed(3)}`);
+  process.exit(0);
+}
 const avaliar = async (nome: string, r: Roteiro) => {
   const { parecer, custo } = await avaliarRoteiro(t, llm, r, material, null, meta);
   usd += custo.usd;

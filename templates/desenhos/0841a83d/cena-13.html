@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pintura.js"></script><script>
+// Cena 13
+const T={},X=imagens({}),PX=window.pronto;
+pintura({img:'c13.webp',de:[768, 420, 1.12],para:[768, 380, 1.24],linhas:[],efeitos:(t,S)=>{fogo(261,150,120,t,0,.45)},sobre:(t,S)=>{const a=ss(.04*S,.04*S+.4,t),b=ss(.42*S,.42*S+.4,t);placa('Os oficiais:',430,690,CLARO,a,48);placa('foram atacados',430,772,'#FFD98A',a,48);placa('A polícia:',1440,690,CLARO,b,48);placa('eles começaram a briga',1440,772,'#FFD98A',b,48);c.save();c.globalAlpha=b;c.fillStyle=OURO;c.fillRect(957,650,6,150);c.restore()}});{const p=window.pronto;window.pronto=async()=>{await PX();await p()}}
+</script>

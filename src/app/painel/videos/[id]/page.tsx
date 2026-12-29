@@ -351,6 +351,18 @@ export default async function Video({ params, searchParams }: { params: Promise<
             {checagem.comite.parada ? <span className="block text-alerta">{checagem.comite.parada}</span> : null}
             {checagem.comite.ciclos.length} versão(ões) avaliada(s). {checagem.comite.imagens} cena(s) com imagem real recomendada pelo diretor de arte.
           </p>
+          {checagem.comite.completude && (
+            <details className="mb-2 text-sm">
+              <summary className="cursor-pointer font-medium">
+                História completa ({checagem.comite.completude.mapa.itens.filter((i) => i.essencial).length} pontos essenciais, {checagem.comite.completude.faltas.filter((f) => f.essencial).length} faltando, {checagem.comite.completude.duvidas.filter((d) => d.grave).length} trecho(s) confuso(s))
+              </summary>
+              <ul className="my-2 list-disc pl-5">
+                {checagem.comite.completude.mapa.itens.map((x, i) => <li key={i}><span className="font-medium">{x.assunto}</span>{x.essencial ? " (essencial)" : ""}: {x.resposta || "a pesquisa não responde"}</li>)}
+              </ul>
+              {checagem.comite.completude.faltas.map((f, i) => <p key={`f${i}`} className="text-alerta">Falta {f.assunto} (cena {f.cena}): {f.frase}</p>)}
+              {checagem.comite.completude.duvidas.map((d, i) => <p key={`d${i}`} className="text-suave">Leitor leigo, cena {d.cena}: {d.duvida}</p>)}
+            </details>
+          )}
           {checagem.comite.esqueleto && (
             <details className="mb-2 text-sm">
               <summary className="cursor-pointer font-medium">

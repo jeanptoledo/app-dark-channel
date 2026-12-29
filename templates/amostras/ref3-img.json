@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "ale3-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "The dry Gran Chaco plain of Paraguay: a very long line of Indigenous people with long bows and baskets seen from behind crosses pale dry earth among tall columnar cacti, low grey thorn scrub and caranday fan palms, hard white sun, wide empty horizon. No text, no letters.",
+   "estilo": "Oil painting in the manner of a nineteenth century history painter showing the early sixteenth century, visible brushstrokes, aged varnish, earthy natural colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two wooden three-masted sailing warships of the 1860s with all white sails set sail away from each other on a calm dark ocean at sunset, one to the far left and one to the far right, a wide empty stretch of golden water between them, no flags, no steam, no funnels. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro, December 1862: close view from above of a diplomat's hands in black sleeves sealing a folded letter with red wax on a dark desk, one candle, an inkwell with a quill, dark room, no window. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-7",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A cold windy beach with dunes, 1861: four simple wooden crosses stand in a row on low sand mounds in the foreground, a few men in dark long coats and hats stand looking at them, grey sky, sea behind. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black hatching on warm cream paper, fills the whole sheet to the edges. No text, no letters, no signature, no frame."
+  }
+ ]
+}

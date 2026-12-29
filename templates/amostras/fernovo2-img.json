@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fernovo2-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Dusk on a wide brown river in seventeenth century Brazil: a wooden dugout canoe floats upside down, only its rounded dark hull bottom showing above the water, a paddle and a hat float beside it, no people, stormy sky. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fernovo2-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Macro view of wet red mud at the edge of a small farm pond: a few small translucent bright green crystal pebbles, like rough emerald, sparkle half buried in the mud, no moss, no plants. No text, no letters.",
+   "estilo": "Authentic looking Brazilian colour photograph of 1978, faded Kodachrome tones, fine grain, natural light, fills the whole frame. No text, no letters, no frame."
+  }
+ ]
+}

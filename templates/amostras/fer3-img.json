@@ -1,0 +1,28 @@
+{
+ "falas": [
+  "São Paulo, mil seiscentos e setenta e dois. Uma vila pobre, de cerca de dois mil habitantes. Fernão Dias já passou dos sessenta anos e é um dos homens mais ricos dali.",
+  "De manhã, o pai mandou enforcar o filho. E continuou procurando.",
+  "Esmeraldas. De verdade.",
+  "E ela fica perto do Sumidouro, onde Fernão Dias morreu. Pelas nossas contas, menos de cem quilômetros em linha reta."
+ ],
+ "imagens": [
+  {
+   "nome": "fer3-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Grey dawn in the backlands of Brazil, 1681: an empty rope hangs from the branch of a large tree on a hill, and far below in the mist a line of small figures with packs walks away, nobody near the tree, solemn quiet mood. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer3-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Still life: an old open leather pouch, empty, lying on a dark wooden table beside a burnt-out candle, soft side light, dust, dark background. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "fer3-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Still life, extreme close view: one large rough natural emerald crystal, deep vivid green, hexagonal prism, embedded in dark mica rock, a beam of light makes it glow from inside, black background. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Henrique Bernardelli, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

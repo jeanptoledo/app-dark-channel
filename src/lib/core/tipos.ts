@@ -115,7 +115,48 @@ export const ParecerEsqueletoSchema = z.object({
 });
 export type ParecerEsqueleto = z.infer<typeof ParecerEsqueletoSchema>;
 
+/** O que a história precisa ter para quem nunca ouviu falar do assunto. Feito antes do roteiro, com a pesquisa na mão. */
+export const MapaHistoriaSchema = z.object({
+  itens: z.array(
+    z.object({
+      assunto: z.string().describe("Até 6 palavras: a pessoa, a causa, a virada ou o desfecho"),
+      pergunta: z.string().describe("A pergunta que o público faria, em uma frase"),
+      resposta: z.string().describe("O que o material responde, com nomes e datas, em até 2 frases; vazio se o material não responde"),
+      essencial: z.boolean().describe("true só se, sem isto, a história fica confusa ou incompleta"),
+    }),
+  ).describe("De 8 a 14 itens, na ordem da história"),
+  pesquisar_mais: z.array(z.string()).describe("Até 4 termos para buscar na Wikipedia o que é essencial e o material não responde; senão vazio"),
+});
+export type MapaHistoria = z.infer<typeof MapaHistoriaSchema>;
+
+/** Leitor que só conhece o texto: aponta o que ele não entendeu. */
+export const LeituraLeigaSchema = z.object({
+  resumo: z.string().describe("A história recontada em até 4 frases, como você entendeu"),
+  duvidas: z.array(
+    z.object({
+      cena: z.number().int().describe("Número da cena, entre colchetes no texto"),
+      duvida: z.string().describe("O que ficou sem explicação ou deu a entender outra coisa"),
+      grave: z.boolean().describe("true se atrapalha entender a história; false se é só curiosidade"),
+    }),
+  ).describe("Até 8; vazio se tudo ficou claro"),
+});
+
+/** O que do mapa ficou fora do roteiro, com a frase que resolve. */
+export const CoberturaSchema = z.object({
+  faltas: z.array(
+    z.object({
+      assunto: z.string(),
+      cena: z.number().int().describe("Cena em que a informação entra melhor"),
+      frase: z.string().describe("Uma frase curta, só com fatos da resposta do mapa, pronta para a narração"),
+      essencial: z.boolean(),
+    }),
+  ).describe("Só o que realmente falta; vazio se está completo"),
+});
+export type Completude = { mapa: MapaHistoria; faltas: z.infer<typeof CoberturaSchema>["faltas"]; duvidas: z.infer<typeof LeituraLeigaSchema>["duvidas"] };
+
 export type Comite = {
+  /** Mapa do que a história precisa ter e o que ainda faltava na versão escolhida. */
+  completude?: Completude;
   /** Plano aprovado antes da escrita e as notas de cada versão dele. */
   esqueleto?: { plano: Esqueleto; versoes: ParecerEsqueleto[] };
   /** base: versão de onde a reescrita partiu; recusada: motivo quando a versão não virou a melhor. */

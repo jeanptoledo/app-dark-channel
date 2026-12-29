@@ -1,0 +1,100 @@
+{
+ "falas": [
+  "O navio era o Prince of Wales. Tinha saído de Glasgow, na Escócia, com carvão, tecidos e vinho. Ia para Buenos Aires e encalhou na costa do Albardão, no Rio Grande do Sul.",
+  "Uruguaiana fica no Rio Grande do Sul, a mesma província onde o navio encalhou. Os dois impérios voltam a se falar. Mas, pelos cinco navios, Londres nunca pagou.",
+  "Ele se chamava William Gray. Tinha nascido em Glasgow, casou com Ann em 1854 e teve vários filhos. Era o contramestre do navio.",
+  "Na conta cobrada do Brasil, uma parte era para as famílias da tripulação. Oitocentas e quarenta libras. A parte da carga era quase o triplo disso."
+ ],
+ "imagens": [
+  {
+   "nome": "pri3-7",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A cold windy beach with dunes seen from afar, 1861: four shapes covered with canvas lie side by side on the sand, a few men in dark long coats and hats stand looking, grey sky. No text, no letters.",
+   "estilo": "Wood engraving from an illustrated newspaper of the 1860s, fine black hatching on warm cream paper, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro, December 1862: close view of a diplomat's hands sealing a folded letter with red wax on a desk, beside a brass clock and a candle, window with palm trees behind. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Rio de Janeiro, 1862: a Brazilian minister in black frock coat hands back a folded sealed letter to a British envoy in black frock coat across a palace hall, tense faces, tall windows with green curtains. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Guanabara Bay, Rio de Janeiro, 1862: a British paddle steam warship with tall black funnel and three masts leaves the harbour at dawn, Sugarloaf Mountain behind, small sailing merchant ships near, smoke. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A line of large British wooden warships of the 1860s with sails and funnels advances side by side on a dark sea under heavy clouds, seen from low near the water. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Two 1860s warships sail away from each other on a calm dark ocean at sunset, one to the left and one to the right, a wide empty stretch of golden water between them, no flags. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Brazilian army camp on the green pampas, September 1865: rows of white conical tents, a bearded man of forty in a grey poncho and wide hat rides a brown horse among officers in blue uniforms, seen from a distance. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "In front of a large campaign tent on the pampas, 1865: a British diplomat in black frock coat, top hat in hand, bows slightly before a tall bearded man in a dark blue uniform and poncho seen from behind, officers watch. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Sunset over the wide pampas of southern Brazil, 1865: two men on foot shake hands in silhouette, horses and tents small behind them. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Glasgow, 1860s: a poor woman in a dark plaid shawl sits alone on a wooden bench in a bare parish office, a clerk at a high desk writes in a very large register book, grey light from a tall window. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Glasgow harbour, 1860s, seen from behind: a woman in a dark plaid shawl stands on a foggy quay on the river Clyde looking at the masts of sailing ships fading in the fog. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Deck of a merchant sailing ship at sea, 1861: a sturdy bearded sailor of about forty, a boatswain in a dark blue jacket and cap, stands at the ship's wheel and looks to the horizon, sails and golden light. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Still life, 1863: a brass balance scale on a dark wooden table, the left pan high with a tiny heap of coins, the right pan low with a large heap of gold coins, candle light. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Narrow foggy street of poor stone tenements in Glasgow, 1860s, dusk: a woman in a dark plaid shawl walks away alone, a gas lamp glows, wet cobblestones. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pri3-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close view of an elderly king's hand in dark uniform sleeve with gold braid signing a document with a quill, a red wax seal and ribbon beside it, dark palace room, 1863. No text, no letters.",
+   "estilo": "Academic oil painting from the 1860s in the manner of Victor Meirelles and Eduardo de Martino, visible brushstrokes, warm aged varnish, dramatic light, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}

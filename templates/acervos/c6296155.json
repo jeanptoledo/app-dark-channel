@@ -229,6 +229,16 @@
      "cena": 38
     }
    ]
+  },
+  {
+   "nome": "mesbla-final",
+   "url": "arquivo:templates/acervos/img/mesbla-final.jpg",
+   "credito": "Logotipo da Mesbla, via Wikimedia Commons (Mesbla logo 68)",
+   "usos": [
+    {
+     "cena": 39
+    }
+   ]
   }
  ]
 }

@@ -1,19 +1,5 @@
 {
-  "shorts": {
-    "1": {
-      "gancho": "Ele chegou aos incas antes de Pizarro",
-      "titulo": "O náufrago que saiu de Santa Catarina e chegou aos incas antes de Pizarro",
-      "descricao": "Por volta de 1524, um náufrago português deixou a costa de Santa Catarina atrás de uma montanha de prata. Chegou à fronteira inca e nunca voltou. A história completa está no canal."
-    },
-    "2": {
-      "gancho": "A prata de Aleixo chegou ao litoral",
-      "titulo": "Como terminou a marcha de Aleixo Garcia até a fronteira dos incas",
-      "descricao": "A expedição voltava pelo rio Paraguai quando foi atacada, e as fontes discordam sobre quem atacou. Antes de morrer, Aleixo tinha mandado amostras de prata para o litoral. A história completa está no canal."
-    },
-    "4": {
-      "gancho": "Ele chegou aos incas 8 anos antes de Pizarro",
-      "titulo": "Aleixo Garcia pode ter sido o primeiro europeu a contatar o Império Inca",
-      "descricao": "A expedição chegou perto de Potosí, a montanha de prata. Talvez fosse a mesma das histórias que Aleixo ouvira em Santa Catarina. Isso foi cerca de oito anos antes da conquista de Pizarro."
-    }
-  }
+ "shorts": {
+  "4": { "gancho": "Um náufrago e 2 mil guaranis contra os incas", "titulo": "A expedição que atacou o Império Inca anos antes de Pizarro", "descricao": "Depois de atravessar o Chaco, Aleixo Garcia e cerca de dois mil guaranis chegaram às primeiras povoações do Império Inca, na região de Tarabuco, na atual Bolívia. E o império reagiu." }
+ }
 }

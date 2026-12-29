@@ -122,10 +122,11 @@ export const TemplateSchema = z.object({
         ativo: z.boolean().default(true).describe("Comitê editorial avalia o roteiro e pede melhorias antes de você ler"),
         ciclos: z.number().int().min(0).max(8).default(5).describe("Trava de segurança: máximo de reescritas mesmo sem atingir a meta"),
         nota_minima: z.number().min(0).max(10).default(7).describe("Meta: reescreve até o comitê dar esta nota"),
+        completude: z.boolean().default(true).describe("Antes do roteiro, lista o que a história precisa ter; depois, confere se ficou completa e clara para quem não conhece o assunto"),
         esqueleto: z.boolean().default(true).describe("O comitê aprova gancho, ordem dos capítulos e final em uma página, antes do roteiro completo"),
         imagens: z.boolean().default(true).describe("Diretor de arte recomenda a imagem de cada cena"),
       })
-      .default({ ativo: true, ciclos: 5, nota_minima: 7, esqueleto: true, imagens: true }),
+      .default({ ativo: true, ciclos: 5, nota_minima: 7, esqueleto: true, completude: true, imagens: true }),
     licoes: z
       .object({
         pauta: z.array(z.string()).default([]).describe("Pesam nas ideias novas e na nota de views do comitê de pautas"),

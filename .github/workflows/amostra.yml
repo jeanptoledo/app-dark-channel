@@ -28,7 +28,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+      - run: which ffmpeg > /dev/null || for k in 1 2 3; do sudo timeout 100 apt-get update -qq; sudo timeout 150 apt-get install -y -qq ffmpeg > /dev/null && break; done
       - uses: actions/cache/restore@v4
         with:
           path: saida
