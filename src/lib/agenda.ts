@@ -59,6 +59,8 @@ export async function marcarNaAgenda(videoId: string, dia: string | null, db: Ba
   if (v.status === "publicando") {
     // Aprovado: o envio vai para a véspera da data nova (sem data, sobe na hora e entra no próximo horário livre).
     await db.from("tarefas").update({ executar_apos: (quando ? momentoDoEnvio(quando) : new Date()).toISOString() }).eq("video_id", v.id).eq("tipo", "publicar").eq("status", "pendente");
+    const envio = quando && momentoDoEnvio(quando).toLocaleString("pt-BR", { timeZone: tp.agenda.fuso, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    await db.from("videos").update({ progresso: { etapa: envio ? `Aprovado: sobe ao YouTube na véspera (${envio})` : "Na fila para enviar ao YouTube", pct: null, inicio: new Date().toISOString() } }).eq("id", v.id);
   }
   await reordenarFila(v.canal_id, db);
   return null;
