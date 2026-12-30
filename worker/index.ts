@@ -1058,7 +1058,8 @@ async function tamanho(p: string): Promise<number> {
 async function caberNoCache() {
   const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
   if (!ids.length) return;
-  const { data } = await db.from("videos").select("id, status, publicar_em, youtube_video_id").in("id", ids);
+  const { data, error } = await db.from("videos").select("id, status, publicar_em, youtube_video_id").in("id", ids);
+  if (error) throw new Error(`sem o banco não sei o que é aprovado, então não limpo: ${error.message.slice(0, 200)}`);
   const quando = new Map((data ?? []).map((v) => [v.id as string, v.youtube_video_id ? Infinity : v.publicar_em ? new Date(v.publicar_em).getTime() : Infinity]));
   let total = await tamanho(PASTA);
   const antes = total;
@@ -1125,6 +1126,12 @@ async function chamarNovaRodada() {
 async function principal() {
   // Só leva as narrações da pasta para o armazenamento (workflow "reserva"); não mexe na fila.
   if (process.argv.includes("--guardar-vozes")) return guardarVozes();
+  // Banco recusando (ex.: limite da Supabase, 30/12): sem saber o que é aprovado, nada da pasta pode ser limpo e nada roda.
+  const { error: semBanco } = await db.from("canais").select("id").limit(1);
+  if (semBanco) {
+    console.warn(`Banco indisponível, a rodada não mexe em nada: ${semBanco.message.slice(0, 300)}`);
+    return;
+  }
   await limparTrabalhosAntigos();
   await guardarVozes().catch((e) => console.warn("cópia das narrações:", e instanceof Error ? e.message.slice(0, 200) : e));
   await caberNoCache().catch((e) => console.warn("limpar pasta:", e));
