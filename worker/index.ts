@@ -762,7 +762,9 @@ async function tarefaPublicar(t: Tarefa) {
   // Tarefa de envio esquecida na fila: sem o OK da versão atual (status "publicando") nada sobe ao YouTube.
   if (!v.youtube_video_id && v.status !== "publicando") return `envio ignorado: o vídeo está "${v.status}", sem aprovação para publicar`;
   // Agenda do app: o vídeo só sobe ao YouTube na véspera da estreia (o limite de envios do canal é por dia).
-  if (!v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
+  // Envio antecipado (Jean, 30/12): sobe antes da véspera e fica agendado no YouTube para a mesma data de estreia.
+  const antecipado = !!(v.metadados as { envio_antecipado?: boolean } | null)?.envio_antecipado;
+  if (!antecipado && !v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
     const envio = momentoDoEnvio(new Date(v.publicar_em));
     if (envio.getTime() - Date.now() > 2 * 3600e3) {
       await db.from("tarefas").insert({ tipo: "publicar", canal_id: t.canal_id, video_id: v.id, executar_apos: envio.toISOString() });
