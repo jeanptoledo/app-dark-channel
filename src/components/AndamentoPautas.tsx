@@ -29,7 +29,7 @@ function lerJson(s: string | null): Record<string, unknown> | null {
 function Recarregar() {
   const router = useRouter();
   useEffect(() => {
-    const id = setInterval(() => router.refresh(), 5000);
+    const id = setInterval(() => { if (!document.hidden) router.refresh(); }, 20_000);
     return () => clearInterval(id);
   }, [router]);
   return null;
