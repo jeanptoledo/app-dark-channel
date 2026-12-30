@@ -1,4 +1,4 @@
-import { diaLocal, diaPlanejado } from "./core/agenda";
+import { dataEspecial, diaLivrePerto, diaLocal, diaPlanejado, FOLGA_DATA_ESPECIAL, proximaDataEspecial } from "./core/agenda";
 import { supabaseServico, type Banco } from "./core/banco";
 
 /**
@@ -35,8 +35,17 @@ export async function aprovarIdeia(ideiaId: string, db = supabaseServico()) {
   if (!ideia) return null;
   const { data: video, error } = await db.from("videos").insert({ canal_id: ideia.canal_id, ideia_id: ideia.id, titulo: ideia.titulo, status: "pesquisando" }).select("id").single();
   if (error) throw new Error(error.message);
-  // Pauta com data combinada: o vídeo já entra na agenda nesse dia, se ele continuar livre.
+  // Pauta com data combinada: o vídeo já entra na agenda nesse dia, se ele continuar livre. Sem ela, vale a data especial do tema.
   const { dia } = diaPlanejado(ideia.motivo ?? "");
+  const { especial } = dataEspecial(ideia.motivo ?? "");
+  if (!dia && especial) {
+    const { itensDaAgenda, marcarNaAgenda } = await import("./agenda");
+    const desde = diaLocal("America/Sao_Paulo", new Date(Date.now() + FOLGA_DATA_ESPECIAL * 864e5));
+    const ocupados = new Set((await itensDaAgenda(ideia.canal_id, db)).filter((i) => i.publicar_em).map((i) => diaLocal("America/Sao_Paulo", new Date(i.publicar_em!))));
+    const data = proximaDataEspecial(especial.dia, desde);
+    const livre = data && diaLivrePerto(data, ocupados, desde);
+    if (livre) await marcarNaAgenda(video.id, livre, db);
+  }
   if (dia) {
     const { itensDaAgenda, marcarNaAgenda } = await import("./agenda");
     const ocupado = (await itensDaAgenda(ideia.canal_id, db)).some((i) => i.id !== video.id && i.publicar_em && diaLocal("America/Sao_Paulo", new Date(i.publicar_em)) === dia);

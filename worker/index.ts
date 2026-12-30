@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { diasDosShorts, horarioDoShort, horariosDosShorts, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
+import { comDataEspecial, diasDosShorts, horarioDoShort, horariosDosShorts, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
@@ -143,12 +143,12 @@ async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
   andamento("Salvando as pautas aprovadas", 95);
   // As descartadas ficam guardadas (status "descartada") para o painel mostrar o motivo e permitir recuperar.
   if (recusadas.length) {
-    const { error: e2 } = await db.from("ideias").insert(recusadas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo, status: "descartada" })));
+    const { error: e2 } = await db.from("ideias").insert(recusadas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: comDataEspecial(i.motivo, i.data_especial?.dia ? i.data_especial : null), status: "descartada" })));
     if (e2) console.warn("descartadas:", e2.message);
   }
   const { data: gravadas, error } = await db
     .from("ideias")
-    .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
+    .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: comDataEspecial(i.motivo, i.data_especial?.dia ? i.data_especial : null) })))
     .select("id, titulo, pontuacao")
     .order("pontuacao", { ascending: false });
   if (error) throw new Error(error.message);

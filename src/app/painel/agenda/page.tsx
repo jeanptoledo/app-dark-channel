@@ -31,6 +31,7 @@ function Cartao({ i, comData, minimo }: { i: ItemAgenda; comData: boolean; minim
       <Link href={`/painel/videos/${i.id}`} className="min-w-0 flex-1 font-medium hover:underline">{i.titulo}</Link>
       <Status status={i.status} />
       <span className="text-xs text-suave">{situacao(i)}</span>
+      {i.especial && <span className="rounded-full border border-destaque px-2 py-0.5 text-xs">Data especial {i.especial.dia.split("-").reverse().join("/")}: {i.especial.motivo}</span>}
       {i.playlist && <span className="rounded-full border border-linha px-2 py-0.5 text-xs text-suave">{i.playlist}</span>}
       {!travado && (
         <form action={marcarNaAgenda.bind(null, i.id)} className="flex items-center gap-2">
@@ -89,7 +90,7 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
               </div>
               <p className="text-xs text-suave">
                 &quot;Organizar automaticamente&quot; põe os vídeos sem data na agenda, um a cada {tp.agenda.intervalo_dias} dias, os mais adiantados primeiro e sem repetir a
-                mesma playlist em estreias seguidas. Nos dias do meio sai um Short por dia.
+                mesma playlist em estreias seguidas. Nos dias do meio sai um Short por dia. Vídeo com data especial vai para a data dele, e quem já tem data não muda.
               </p>
               <ol className="flex flex-col divide-y divide-linha rounded-lg border border-linha">
                 {[...dias, ...depois].map((dia) => {

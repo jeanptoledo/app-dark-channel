@@ -126,3 +126,38 @@ export function diaPlanejado(motivo: string) {
   const m = motivo.match(/^\[estreia (\d{4}-\d{2}-\d{2})\]\s*/);
   return { dia: m?.[1] ?? null, motivo: m ? motivo.slice(m[0].length) : motivo };
 }
+
+/** Data histórica ligada ao tema (Jean, 30/12). `dia` é "MM-DD": vale todo ano. */
+export type DataEspecial = { dia: string; motivo: string };
+/** Até quantos dias à frente uma data especial segura o vídeo; mais longe que isso, ele entra na agenda como os outros. */
+export const HORIZONTE_DATA_ESPECIAL = 150;
+/** Dias que o app precisa, no mínimo, entre aprovar a pauta e estrear (roteiro, montagem, OK e envio na véspera). */
+export const FOLGA_DATA_ESPECIAL = 5;
+const MARCA_ESPECIAL = /\[data especial (\d\d)\/(\d\d): ([^\]]*)\]\s*/;
+
+/** Lê a data especial guardada no motivo da pauta (depois da estreia planejada, se houver). */
+export function dataEspecial(motivo: string): { especial: DataEspecial | null; motivo: string } {
+  const m = motivo.match(MARCA_ESPECIAL);
+  return { especial: m ? { dia: `${m[2]}-${m[1]}`, motivo: m[3] } : null, motivo: m ? motivo.replace(m[0], "") : motivo };
+}
+/** Guarda (ou tira, com null) a data especial no motivo da pauta, sem perder a estreia planejada. */
+export function comDataEspecial(motivo: string, especial: DataEspecial | null) {
+  const p = diaPlanejado(dataEspecial(motivo).motivo);
+  if (!especial || !ocorrencias(especial.dia, "2000-01-01").length) return motivoDaPauta(p.dia, p.motivo);
+  const [m, d] = especial.dia.split("-");
+  return motivoDaPauta(p.dia, `[data especial ${d}/${m}: ${especial.motivo.replace(/[[\]]/g, "").trim()}] ${p.motivo}`);
+}
+/** "MM-DD" neste ano e no seguinte, a partir de `desde` ("AAAA-MM-DD"). Vazio se a data não existe. */
+function ocorrencias(mmdd: string, desde: string) {
+  const ano = Number(desde.slice(0, 4));
+  return [ano, ano + 1].map((a) => `${a}-${mmdd}`).filter((x) => /^\d{4}-\d\d-\d\d$/.test(x) && !Number.isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x && x >= desde);
+}
+/** Próximo dia ("AAAA-MM-DD") da data especial, a partir de `desde` e dentro do horizonte; null se está longe demais. */
+export function proximaDataEspecial(mmdd: string, desde: string): string | null {
+  const x = ocorrencias(mmdd, desde)[0];
+  return x && Date.parse(x) - Date.parse(desde) <= HORIZONTE_DATA_ESPECIAL * DIA ? x : null;
+}
+/** O dia pedido ou, se já tiver vídeo, o dia livre mais perto (até 2 dias antes ou depois, nunca antes de `desde`). */
+export function diaLivrePerto(dia: string, ocupados: Set<string>, desde: string): string | null {
+  return [0, -1, 1, -2, 2].map((d) => new Date(Date.parse(dia) + d * DIA).toISOString().slice(0, 10)).find((x) => x >= desde && !ocupados.has(x)) ?? null;
+}
