@@ -30,6 +30,14 @@ export async function pedirPautas(canalId: string, db = supabaseServico(), foco:
   return true;
 }
 
+/** Roteiro escrito na conversa do projeto: o vídeo fica "em preparo", sem tarefa na fila. Com a opção desligada no canal, o app escreve sozinho. */
+async function pedirRoteiro(db: Banco, canalId: string, videoId: string) {
+  const { data: canal } = await db.from("canais").select("template").eq("id", canalId).single();
+  const { validarTemplate } = await import("./core/template");
+  if (!validarTemplate(canal!.template).qualidade.roteiro_na_conversa) return enfileirar(db, "roteiro", { canal_id: canalId, video_id: videoId });
+  await db.from("videos").update({ progresso: { etapa: "Roteiro em preparo na conversa do projeto. Você lê e aprova por lá.", pct: null, inicio: new Date().toISOString(), parado: true } }).eq("id", videoId);
+}
+
 export async function aprovarIdeia(ideiaId: string, db = supabaseServico()) {
   const { data: ideia } = await db.from("ideias").update({ status: "aprovada" }).eq("id", ideiaId).eq("status", "nova").select("id, canal_id, titulo, motivo").maybeSingle();
   if (!ideia) return null;
@@ -47,12 +55,13 @@ export async function aprovarIdeia(ideiaId: string, db = supabaseServico()) {
     if (livre) await marcarNaAgenda(video.id, livre, db);
   }
   if (dia) {
-    const { itensDaAgenda, marcarNaAgenda } = await import("./agenda");
-    const ocupado = (await itensDaAgenda(ideia.canal_id, db)).some((i) => i.id !== video.id && i.publicar_em && diaLocal("America/Sao_Paulo", new Date(i.publicar_em)) === dia);
-    const erro = ocupado ? "dia já ocupado" : await marcarNaAgenda(video.id, dia, db);
+    // A data combinada vale se respeita o intervalo entre estreias; senão, o próximo dia que respeita.
+    const { marcarNaAgenda, proximoDiaLivre } = await import("./agenda");
+    const cedo = diaLocal("America/Sao_Paulo", new Date(Date.now() + FOLGA_DATA_ESPECIAL * 864e5));
+    const erro = await marcarNaAgenda(video.id, await proximoDiaLivre(ideia.canal_id, dia > cedo ? dia : cedo, video.id, db), db);
     if (erro) console.warn(`pauta sem data na agenda (${dia}): ${erro}`);
   }
-  await enfileirar(db, "roteiro", { canal_id: ideia.canal_id, video_id: video.id });
+  await pedirRoteiro(db, ideia.canal_id, video.id);
   return video.id as string;
 }
 
@@ -74,7 +83,7 @@ export async function aprovarRoteiro(videoId: string, db = supabaseServico(), vo
 
 export async function pedirNovoRoteiro(videoId: string, nota: string, db = supabaseServico()) {
   const v = await mudarStatus(db, videoId, "aguardando_roteiro", "pesquisando", { nota_revisao: nota.trim() || "Faça uma versão melhor: gancho mais forte e frases mais claras." });
-  if (v) await enfileirar(db, "roteiro", { canal_id: v.canal_id, video_id: v.id });
+  if (v) await pedirRoteiro(db, v.canal_id, v.id);
   return !!v;
 }
 
@@ -153,7 +162,8 @@ export async function tentarDeNovo(videoId: string, db = supabaseServico()) {
   if (!v) return false;
   const [status, tipo]: [string, TipoTarefa] = !v.roteiro ? ["pesquisando", "roteiro"] : ["produzindo", "producao"];
   if (!(await mudarStatus(db, videoId, "erro", status))) return false;
-  await enfileirar(db, tipo, { canal_id: v.canal_id, video_id: v.id });
+  if (tipo === "roteiro") await pedirRoteiro(db, v.canal_id, v.id);
+  else await enfileirar(db, tipo, { canal_id: v.canal_id, video_id: v.id });
   return true;
 }
 
@@ -233,7 +243,8 @@ export async function refazer(videoId: string, modo: "roteiro" | "producao", not
       ? { nota_revisao: nota.trim() || atual?.nota_revisao || "Refazer: mais dinâmico, com capítulos e menos datas.", youtube_video_id: null }
       : { youtube_video_id: null };
   const v = await mudarStatus(db, videoId, "rejeitado", modo === "roteiro" ? "pesquisando" : "produzindo", extra);
-  if (v) await enfileirar(db, modo === "roteiro" ? "roteiro" : "producao", { canal_id: v.canal_id, video_id: v.id });
+  if (v && modo === "roteiro") await pedirRoteiro(db, v.canal_id, v.id);
+  else if (v) await enfileirar(db, "producao", { canal_id: v.canal_id, video_id: v.id });
   return !!v;
 }
 

@@ -1,5 +1,5 @@
 const NOMES: Record<string, [string, string]> = {
-  pesquisando: ["Escrevendo roteiro", "text-suave"],
+  pesquisando: ["Roteiro em preparo", "text-suave"],
   aguardando_roteiro: ["Aprovar roteiro", "text-alerta"],
   produzindo: ["Produzindo", "text-suave"],
   aguardando_ok: ["OK final", "text-alerta"],

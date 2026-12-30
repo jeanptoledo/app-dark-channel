@@ -135,6 +135,7 @@ export const TemplateSchema = z.object({
       })
       .default({ pauta: [], plano: [], titulo: [] })
       .describe("O que os números do canal e dos concorrentes ensinaram. São sinais, não regras: mude quando os números mudarem"),
+    roteiro_na_conversa: z.boolean().default(true).describe("O roteiro é escrito na conversa do projeto, com o dono (Jean, 30/12): o app só reserva a data e mostra o andamento. Desligado, o app escreve sozinho"),
     revisao_final: z.boolean().default(true).describe("O Opus 5.6 confere datas e fatos do roteiro final com a pesquisa e corrige os trechos errados"),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),

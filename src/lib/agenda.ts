@@ -68,6 +68,16 @@ export async function marcarNaAgenda(videoId: string, dia: string | null, db: Ba
   return null;
 }
 
+/** Primeiro dia a partir de `desde` ("AAAA-MM-DD") que fica a pelo menos `intervalo_dias` de todas as estreias marcadas. */
+export async function proximoDiaLivre(canalId: string, desde: string, exceto = "", db: Banco = supabaseServico()) {
+  const { data: canal } = await db.from("canais").select("template").eq("id", canalId).single();
+  const { fuso, intervalo_dias } = validarTemplate(canal!.template).agenda;
+  const marcados = (await itensDaAgenda(canalId, db)).filter((i) => i.publicar_em && i.id !== exceto).map((i) => Date.parse(diaLocal(fuso, new Date(i.publicar_em!))));
+  let dia = Date.parse(desde);
+  while (marcados.some((m) => Math.abs(m - dia) < intervalo_dias * 864e5)) dia += 864e5;
+  return new Date(dia).toISOString().slice(0, 10);
+}
+
 /**
  * Preenche os dias livres (a partir de amanhã) com os vídeos sem data, um a cada `intervalo_dias`: primeiro os mais adiantados
  * (prontos, em produção, roteiro), evitando a mesma playlist em dias seguidos.

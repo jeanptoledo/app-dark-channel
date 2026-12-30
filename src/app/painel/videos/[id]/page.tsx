@@ -160,7 +160,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
           </div>
           <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />
-            <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido enviado. A nova versão do roteiro entrou na fila.">Pedir nova versão</Botao>
+            <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido anotado. A nova versão será feita na conversa do projeto.">Pedir nova versão</Botao>
           </form>
         </div>
       )}

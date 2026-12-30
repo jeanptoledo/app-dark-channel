@@ -21,7 +21,7 @@ function situacao(i: ItemAgenda) {
   if (i.status === "aguardando_ok") return "Pronto: falta seu OK";
   if (i.status === "produzindo") return "Em produção";
   if (i.status === "aguardando_roteiro") return "Roteiro: falta seu OK";
-  return "Escrevendo roteiro";
+  return "Roteiro em preparo";
 }
 
 function Cartao({ i, comData, minimo }: { i: ItemAgenda; comData: boolean; minimo: string }) {

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export type DadosProgresso = { etapa: string; pct: number | null; inicio: string; atualizado?: string } | null;
+export type DadosProgresso = { etapa: string; pct: number | null; inicio: string; atualizado?: string; /** Nada rodando no app: só o aviso, sem barra. */ parado?: boolean } | null;
 
 const fmt = (s: number) => (s < 60 ? `${Math.max(1, Math.round(s))} s` : `${Math.round(s / 60)} min`);
 
@@ -18,11 +18,12 @@ export function Progresso({ dados, compacto = false, espera }: { dados: DadosPro
     const id = setInterval(() => {
       setAgora(Date.now());
       router.refresh();
-    }, espera ? 60_000 : 5000);
+    }, espera || dados?.parado ? 60_000 : 5000);
     return () => clearInterval(id);
-  }, [router, espera]);
+  }, [router, espera, dados?.parado]);
 
   if (espera) return <p className={`text-xs text-suave ${compacto ? "w-40" : ""}`}>{espera}</p>;
+  if (dados?.parado) return <p className={`text-xs text-suave ${compacto ? "w-40" : ""}`}>{dados.etapa}</p>;
   if (!dados) return <p className="text-xs text-suave">Na fila do worker…</p>;
   const decorrido = (agora - new Date(dados.inicio).getTime()) / 1000;
   const pct = dados.pct;

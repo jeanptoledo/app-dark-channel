@@ -73,7 +73,7 @@ export default async function Pautas() {
                   </div>
                   <div className="flex gap-2">
                     <form action={async () => { "use server"; await aprovarIdeia(i.id); }}>
-                      <Botao mensagem="Pauta aprovada. O roteiro entrou na fila.">Produzir</Botao>
+                      <Botao mensagem="Pauta aprovada. A data está reservada e o roteiro será feito na conversa do projeto.">Produzir</Botao>
                     </form>
                     <form action={descartarIdeia.bind(null, i.id)}>
                       <Botao className="botao-secundario" mensagem="Pauta descartada.">Descartar</Botao>

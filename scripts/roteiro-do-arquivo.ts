@@ -24,7 +24,7 @@ const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
 // Aprovado com o texto antigo ("publicando") também pode: o envio marcado é cancelado e o vídeo novo pede outro OK. A data fica.
 const conferindo = v.status === "produzindo" && !!(v.metadados as { em_conferencia?: boolean } | null)?.em_conferencia;
-if (v.youtube_video_id || !(["aguardando_ok", "publicando"].includes(v.status) || conferindo)) throw new Error(`status ${v.status}: só troco o roteiro de vídeo pronto e ainda não enviado`);
+if (v.youtube_video_id || !(["aguardando_ok", "publicando", "pesquisando", "aguardando_roteiro"].includes(v.status) || conferindo)) throw new Error(`status ${v.status}: só troco o roteiro de vídeo pronto e ainda não enviado`);
 const enviados = ((v.metadados as { shorts?: { n: number; youtube_id?: string }[] } | null)?.shorts ?? []).filter((s) => s.youtube_id);
 if (enviados.length) throw new Error(`Shorts ${enviados.map((s) => s.n).join(", ")} já estão no YouTube`);
 const { data: tarefas } = await db.from("tarefas").select("tipo, status").eq("video_id", v.id).in("status", ["pendente", "rodando"]);
@@ -34,7 +34,7 @@ const desenhos = await lerDesenhos(v.id);
 const alem = Object.entries(desenhos?.cenas ?? {}).filter(([k, d]) => Number(k) + d.cenas - 1 > novo.cenas.length);
 if (alem.length) throw new Error(`desenhos em cenas que não existem: ${alem.map(([k]) => k).join(", ")}`);
 if (tarefas?.length) console.log(`ROT envio marcado do texto antigo: ${modo === "gravar" ? "será cancelado" : "cancelar ao gravar"}`);
-console.log(`ROT ${v.titulo} | ${v.status} | estreia ${v.publicar_em} | hoje ${(v.roteiro as { cenas: unknown[] }).cenas.length} cenas`);
+console.log(`ROT ${v.titulo} | ${v.status} | estreia ${v.publicar_em} | hoje ${(v.roteiro as { cenas: unknown[] } | null)?.cenas.length ?? 0} cenas`);
 console.log(`ROT novo: ${novo.titulo} | ${novo.cenas.length} cenas, ${novo.cenas.reduce((a, c) => a + c.narracao.split(/\s+/).length, 0)} palavras`);
 console.log(`ROT desenhos: abertura ${desenhos?.abertura?.cenas ?? 0} cenas; ${Object.keys(desenhos?.cenas ?? {}).join(", ") || "nenhuma"}; falas ${Object.keys(desenhos?.falas ?? {}).join(", ") || "nenhuma"}`);
 if (modo !== "gravar") {
@@ -50,7 +50,7 @@ const guardado = JSON.stringify({ titulo: v.titulo, roteiro: v.roteiro, metadado
 const g = await balde.upload(`${base}-roteiro-antigo.json`, guardado, { contentType: "application/json" });
 if (g.error) throw new Error(`cópia do roteiro atual: ${g.error.message}`);
 // Vídeo criado por video-da-pauta.ts ainda não tem prévia para guardar.
-if (!(v.metadados as { sem_previa?: boolean } | null)?.sem_previa) {
+if (!["pesquisando", "aguardando_roteiro"].includes(v.status) && !(v.metadados as { sem_previa?: boolean } | null)?.sem_previa) {
   const c = await balde.copy(`${base}.mp4`, `${base}-roteiro-antigo.mp4`);
   if (c.error) throw new Error(`cópia da prévia atual: ${c.error.message}`);
 }
