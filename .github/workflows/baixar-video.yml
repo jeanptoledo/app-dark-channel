@@ -9,6 +9,10 @@ on:
         description: "Começo do id do vídeo (ex.: a84e5d2c). Vazio = o vídeo pronto mais recente"
         type: string
         default: ""
+      listar:
+        description: "Só mostrar o que há na pasta de trabalho, sem deixar nada para baixar"
+        type: boolean
+        default: false
 
 jobs:
   baixar:
@@ -21,7 +25,13 @@ jobs:
           path: saida
           key: trabalho-nao-existe-${{ github.run_id }}
           restore-keys: trabalho-
+      - name: Listar
+        if: inputs.listar
+        run: |
+          for d in saida/*/; do i=$(basename "$d"); echo "LISTA ${i:0:8} final=$(du -m "$d/final.mp4" 2>/dev/null | cut -f1) cenas=$(ls "$d" | grep -c '^clipe.*mp4') shorts=$(ls "$d/shorts" 2>/dev/null | grep -c '^short-[0-9]*.mp4') capa=$(ls "$d" | grep -c '^capa.*jpg') previa=$(ls "$d" | grep -c previa) total=$(du -sm "$d" | cut -f1)MB"; done
+          ls -la saida/0841a83d*/ | grep -v 'cena-\|clipe-\|animacao\|animado' | head -60; ls -la saida/0841a83d*/shorts | head -20
       - name: Achar o vídeo
+        if: ${{ !inputs.listar }}
         id: achar
         env:
           VIDEO: ${{ github.event.inputs.video }}
@@ -37,6 +47,7 @@ jobs:
           echo "nome=video-${id:0:8}" >> "$GITHUB_OUTPUT"
           ls -lh "$arquivo"
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.listar }}
         with:
           name: ${{ steps.achar.outputs.nome }}
           path: ${{ steps.achar.outputs.arquivo }}
