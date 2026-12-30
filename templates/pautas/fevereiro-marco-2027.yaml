@@ -1,4 +1,4 @@
-# PROPOSTA: não cadastrar antes do OK do Jean. Falta a nota: relatorio comite-pautas:fevereiro-marco-2027
+# PROPOSTA: não cadastrar antes do OK do Jean. Notas do comitê de 30/12 (a menor das duas rodadas).
 canal: brasil-enigmatico
 tema: Grade de 21/2 a 29/3 de 2027
 so_cadastrar: true
@@ -11,6 +11,7 @@ pautas:
   - Percy Fawcett
   dia: '2027-02-21'
   motivo: Playlist Tesouros e cidades perdidas.
+  pontuacao: 8
 - titulo: Elas votaram em 1928. O Senado jogou os votos fora
   pergunta_central: O que aconteceu com os votos das primeiras eleitoras do Brasil?
   resumo: 'Resposta: Quinze mulheres do Rio Grande do Norte votaram em abril de 1928, e a comissão do Senado descontou os votos como "inapuráveis". Final: Quatro anos depois, num 24 de fevereiro, a lei passou a dizer "sem distinção de sexo". O vídeo sai no mesmo dia.'
@@ -19,6 +20,7 @@ pautas:
   - Voto feminino no Brasil
   dia: '2027-02-24'
   motivo: 'Playlist Nova: Mistérios da República. 24/2/1932: o Código Eleitoral garante o voto feminino'
+  pontuacao: 8
 - titulo: Fawcett sumiu procurando uma cidade. Havia cidades ali?
   pergunta_central: O que aconteceu com o coronel Fawcett, desaparecido em 1925?
   resumo: 'Resposta: Ninguém provou. A última carta é de 29 de maio de 1925, os Kalapalo contaram ter visto a fumaça das fogueiras por cinco dias, e os ossos apresentados em 1951 não eram dele. Final: Arqueólogos acharam no Alto Xingu restos de grandes povoações antigas, perto de onde ele pode ter procurado.'
@@ -27,6 +29,7 @@ pautas:
   - Kuhikugu
   dia: '2027-02-27'
   motivo: Playlist Expedições e desaparecimentos.
+  pontuacao: 8
 - titulo: Quem matou Solano López? O laudo achou uma bala nas costas
   pergunta_central: Foi mesmo a lança de Chico Diabo que matou Solano López?
   resumo: 'Resposta: Não só ela. O laudo de dois cirurgiões, de 25 de março de 1870, lista quatro ferimentos, entre eles um tiro de fuzil nas costas. Final: A fama ficou com a lança, mas a bala ainda estava alojada nas costelas quando os médicos examinaram o corpo.'
@@ -35,6 +38,7 @@ pautas:
   - Batalha de Cerro Corá
   dia: '2027-03-02'
   motivo: 'Playlist Mistérios do Brasil Império. 1/3/1870: morte de Solano López e fim da Guerra do Paraguai'
+  pontuacao: 8
 - titulo: O plano para tirar Napoleão da prisão e levá-lo ao Recife
   pergunta_central: Pernambuco tentou mesmo resgatar Napoleão?
   resumo: 'Resposta: Sim. Cruz Cabugá foi aos Estados Unidos com cerca de 800 mil dólares, e quatro veteranos franceses chegaram a ser recrutados, mas foram presos quando a revolução já tinha acabado. Final: A república durou 75 dias, mas a bandeira dela é a de Pernambuco até hoje, oficializada só cem anos depois, em 1917.'
@@ -43,6 +47,7 @@ pautas:
   - Cruz Cabugá
   dia: '2027-03-05'
   motivo: 'Playlist Mistérios do Brasil Colônia. 6/3/1817: Revolução Pernambucana'
+  pontuacao: 8
 - titulo: A corte fugiu às pressas para o Brasil? Os diários dizem outra coisa
   pergunta_central: A viagem da família real em 1807 foi uma fuga improvisada?
   resumo: 'Resposta: Segundo Kenneth Light, que transcreveu os diários de bordo, não: a viagem foi planejada por seis meses. Final: Os franceses entraram em Lisboa no dia seguinte, cerca de 20 horas depois de a frota sair.'
@@ -50,6 +55,7 @@ pautas:
   - Transferência da corte portuguesa para o Brasil
   dia: '2027-03-08'
   motivo: 'Playlist Mistérios do Brasil Colônia. 7 e 8/3/1808: chegada da corte ao Rio'
+  pontuacao: 7
 - titulo: Mataram Delmiro Gouveia. Os condenados eram os culpados?
   pergunta_central: Os homens presos pela morte de Delmiro Gouveia eram os culpados?
   resumo: 'Resposta: Nem todos: na década de 1980, o Tribunal de Justiça de Alagoas reviu o caso e declarou a inocência de condenados. Quem mandou matar continua sem prova. Final: A empresa inglesa que comprou a fábrica mandou destruir as máquinas, e parte foi parar no rio São Francisco.'
@@ -57,13 +63,18 @@ pautas:
   - Delmiro Gouveia
   dia: '2027-03-11'
   motivo: Playlist Impérios e fortunas que ruíram.
-- titulo: A cidade demolida por uma represa que não cobriu tudo
-  pergunta_central: São João Marcos precisava ter sido demolida?
-  resumo: 'Resposta: Boa parte, pelo visto, não: parte considerável da cidade nunca foi coberta pela água da represa. Final: A cidade foi tombada em 1939 para ser salva, e um decreto desfez a proteção já no ano seguinte.'
+  pontuacao: 7
+- titulo: O tesouro pirata da Ilha da Trindade existiu?
+  pergunta_central: Alguém achou o tesouro que levou um inglês a cavar a ilha brasileira da Trindade em 1889?
+  resumo: Edward Knight partiu da Inglaterra no veleiro Alerte com um roteiro de tesouro pirata, cavou a ilha brasileira da Trindade e voltou sem nada. O vídeo segue a pista do roteiro, a busca e o que os documentos sustentam.
   termos_de_busca:
-  - São João Marcos
+  - Ilha da Trindade
+  - Trindade e Martim Vaz
+  - The Cruise of the Alerte
+  - E. F. Knight
   dia: '2027-03-14'
   motivo: Playlist Tesouros e cidades perdidas.
+  pontuacao: 7
 - titulo: Um morto por dormente? A conta da Ferrovia do Diabo
   pergunta_central: Morreu mesmo um homem para cada dormente da Madeira-Mamoré?
   resumo: 'Resposta: Não fecha: a linha tem 366 km, o que pede centenas de milhares de dormentes (estimativa minha), e passaram por ela pouco mais de 20 mil trabalhadores. Final: Mesmo sem a lenda, Oswaldo Cruz calculou que a malária atingia de 80% a 90% do pessoal.'
@@ -71,6 +82,7 @@ pautas:
   - Estrada de Ferro Madeira-Mamoré
   dia: '2027-03-17'
   motivo: Playlist Impérios e fortunas que ruíram.
+  pontuacao: 8
 - titulo: 'Pedra da Gávea: quem escreveu lá em cima?'
   pergunta_central: As marcas da Pedra da Gávea são uma inscrição fenícia?
   resumo: 'Resposta: Não. Geólogos que subiram até lá, no século XX e em 2000, concluíram que são sulcos de erosão. Final: A dúvida tem quase 190 anos e nasceu num relatório oficial de 1839, que esperava por um "Champollion brasileiro".'
@@ -78,6 +90,7 @@ pautas:
   - Pedra da Gávea
   dia: '2027-03-20'
   motivo: Playlist Lendas com origem real.
+  pontuacao: 7
 - titulo: 'Canudos: a cidade destruída duas vezes'
   pergunta_central: Por que as ruínas de Canudos saem da água?
   resumo: 'Resposta: Porque o que está no fundo do açude de Cocorobó é a segunda Canudos, erguida sobre a primeira e coberta em 1969. Nas secas fortes, ela reaparece. Final: A igreja que surge da água foi refeita pelos moradores com as pedras e os escombros da guerra.'
@@ -86,14 +99,19 @@ pautas:
   - Açude Cocorobó
   dia: '2027-03-23'
   motivo: 'Playlist Tesouros e cidades perdidas. 22/3: Dia Mundial da Água'
-- titulo: A jangada que parou o tráfico e desapareceu do museu
-  pergunta_central: Como jangadeiros fecharam um porto ao tráfico de escravizados?
-  resumo: 'Resposta: Em 1881, os jangadeiros de Fortaleza, com José Napoleão e o Dragão do Mar, recusaram-se a levar escravizados aos navios. Três anos depois, o Ceará aboliu a escravidão, antes do resto do país. Final: A jangada foi recebida em cortejo no Rio, doada ao Museu Nacional e sumiu. Ninguém sabe onde foi parar.'
+  pontuacao: 8
+- titulo: Os jangadeiros que fecharam o porto de Fortaleza ao tráfico
+  pergunta_central: Como trabalhadores do porto conseguiram parar a venda de escravizados do Ceará em 1881?
+  resumo: Em janeiro e agosto de 1881, os jangadeiros se recusaram a levar escravizados aos navios. O liberto José Napoleão foi apontado como mentor e recusou o posto de líder; o Dragão do Mar chefiou a segunda greve. Em 25 de março de 1884 o Ceará aboliu a escravidão, quatro anos antes da Lei Áurea.
   termos_de_busca:
   - Dragão do Mar
-  - Abolição no Ceará
+  - Abolicionismo no Brasil
+  - Sociedade Cearense Libertadora
+  - História do Ceará
+  - Redenção (Ceará)
   dia: '2027-03-26'
   motivo: 'Playlist Mistérios do Brasil Império. 25/3/1884: o Ceará acaba com a escravidão'
+  pontuacao: 7
 - titulo: 'Malês: a revolta que deixou papéis em árabe na Bahia'
   pergunta_central: Como africanos escravizados organizaram a revolta de 1835 em Salvador?
   resumo: 'Resposta: Parte da resposta está nos processos: muitos eram muçulmanos, e a polícia recolheu papéis escritos em árabe. Final: Os papéis sobreviveram e estão guardados no Arquivo Público da Bahia.'
@@ -101,3 +119,4 @@ pautas:
   - Revolta dos Malês
   dia: '2027-03-29'
   motivo: 'Playlist Mistérios do Brasil Império. 29/3: aniversário de Salvador'
+  pontuacao: 8
