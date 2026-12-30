@@ -1,4 +1,4 @@
-# PROPOSTA: não cadastrar antes do OK do Jean. Notas do comitê de 30/12 (a menor das duas rodadas).
+# Grade aprovada pelo Jean em 30/12/2026, 19h13. Entra só na tela Pautas; nenhum vídeo começa.
 canal: brasil-enigmatico
 tema: Grade de 21/2 a 29/3 de 2027
 so_cadastrar: true
@@ -10,8 +10,9 @@ pautas:
   - Manuscrito 512
   - Percy Fawcett
   dia: '2027-02-21'
-  motivo: Playlist Tesouros e cidades perdidas.
+  motivo: 'Playlist Tesouros e cidades perdidas. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  atualiza: A Cidade Perdida do Manuscrito 512
 - titulo: Elas votaram em 1928. O Senado jogou os votos fora
   pergunta_central: O que aconteceu com os votos das primeiras eleitoras do Brasil?
   resumo: 'Resposta: Quinze mulheres do Rio Grande do Norte votaram em abril de 1928, e a comissão do Senado descontou os votos como "inapuráveis". Final: Quatro anos depois, num 24 de fevereiro, a lei passou a dizer "sem distinção de sexo". O vídeo sai no mesmo dia.'
@@ -19,8 +20,11 @@ pautas:
   - Celina Guimarães Viana
   - Voto feminino no Brasil
   dia: '2027-02-24'
-  motivo: 'Playlist Nova: Mistérios da República. 24/2/1932: o Código Eleitoral garante o voto feminino'
+  motivo: 'Playlist Nova: Mistérios da República. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  data_especial:
+    dia: 02-24
+    motivo: o Código Eleitoral de 1932 garante o voto feminino
 - titulo: Fawcett sumiu procurando uma cidade. Havia cidades ali?
   pergunta_central: O que aconteceu com o coronel Fawcett, desaparecido em 1925?
   resumo: 'Resposta: Ninguém provou. A última carta é de 29 de maio de 1925, os Kalapalo contaram ter visto a fumaça das fogueiras por cinco dias, e os ossos apresentados em 1951 não eram dele. Final: Arqueólogos acharam no Alto Xingu restos de grandes povoações antigas, perto de onde ele pode ter procurado.'
@@ -28,8 +32,9 @@ pautas:
   - Percy Fawcett
   - Kuhikugu
   dia: '2027-02-27'
-  motivo: Playlist Expedições e desaparecimentos.
+  motivo: 'Playlist Expedições e desaparecimentos. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  atualiza: 'Coronel Fawcett: o explorador que sumiu no Xingu'
 - titulo: Quem matou Solano López? O laudo achou uma bala nas costas
   pergunta_central: Foi mesmo a lança de Chico Diabo que matou Solano López?
   resumo: 'Resposta: Não só ela. O laudo de dois cirurgiões, de 25 de março de 1870, lista quatro ferimentos, entre eles um tiro de fuzil nas costas. Final: A fama ficou com a lança, mas a bala ainda estava alojada nas costelas quando os médicos examinaram o corpo.'
@@ -37,8 +42,11 @@ pautas:
   - Francisco Solano López
   - Batalha de Cerro Corá
   dia: '2027-03-02'
-  motivo: 'Playlist Mistérios do Brasil Império. 1/3/1870: morte de Solano López e fim da Guerra do Paraguai'
+  motivo: 'Playlist Mistérios do Brasil Império. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  data_especial:
+    dia: 03-01
+    motivo: morte de Solano López e fim da Guerra do Paraguai, em 1870
 - titulo: O plano para tirar Napoleão da prisão e levá-lo ao Recife
   pergunta_central: Pernambuco tentou mesmo resgatar Napoleão?
   resumo: 'Resposta: Sim. Cruz Cabugá foi aos Estados Unidos com cerca de 800 mil dólares, e quatro veteranos franceses chegaram a ser recrutados, mas foram presos quando a revolução já tinha acabado. Final: A república durou 75 dias, mas a bandeira dela é a de Pernambuco até hoje, oficializada só cem anos depois, em 1917.'
@@ -46,23 +54,30 @@ pautas:
   - Revolução Pernambucana
   - Cruz Cabugá
   dia: '2027-03-05'
-  motivo: 'Playlist Mistérios do Brasil Colônia. 6/3/1817: Revolução Pernambucana'
+  motivo: 'Playlist Mistérios do Brasil Colônia. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  data_especial:
+    dia: 03-06
+    motivo: Revolução Pernambucana de 1817
 - titulo: A corte fugiu às pressas para o Brasil? Os diários dizem outra coisa
   pergunta_central: A viagem da família real em 1807 foi uma fuga improvisada?
   resumo: 'Resposta: Segundo Kenneth Light, que transcreveu os diários de bordo, não: a viagem foi planejada por seis meses. Final: Os franceses entraram em Lisboa no dia seguinte, cerca de 20 horas depois de a frota sair.'
   termos_de_busca:
   - Transferência da corte portuguesa para o Brasil
   dia: '2027-03-08'
-  motivo: 'Playlist Mistérios do Brasil Colônia. 7 e 8/3/1808: chegada da corte ao Rio'
+  motivo: 'Playlist Mistérios do Brasil Colônia. Aprovada pelo Jean em 30/12. Comitê: 7.'
   pontuacao: 7
+  atualiza: A realidade sombria da viagem da corte para o Brasil
+  data_especial:
+    dia: 03-08
+    motivo: chegada da corte ao Rio, em 1808
 - titulo: Mataram Delmiro Gouveia. Os condenados eram os culpados?
   pergunta_central: Os homens presos pela morte de Delmiro Gouveia eram os culpados?
   resumo: 'Resposta: Nem todos: na década de 1980, o Tribunal de Justiça de Alagoas reviu o caso e declarou a inocência de condenados. Quem mandou matar continua sem prova. Final: A empresa inglesa que comprou a fábrica mandou destruir as máquinas, e parte foi parar no rio São Francisco.'
   termos_de_busca:
   - Delmiro Gouveia
   dia: '2027-03-11'
-  motivo: Playlist Impérios e fortunas que ruíram.
+  motivo: 'Playlist Impérios e fortunas que ruíram. Aprovada pelo Jean em 30/12. Comitê: 7.'
   pontuacao: 7
 - titulo: O inglês que cavou uma ilha do Brasil atrás de um tesouro pirata
   pergunta_central: Alguém achou o tesouro que levou um inglês a cavar a ilha brasileira da Trindade em 1889?
@@ -73,24 +88,27 @@ pautas:
   - The Cruise of the Alerte
   - E. F. Knight
   dia: '2027-03-14'
-  motivo: Playlist Tesouros e cidades perdidas.
+  motivo: 'Playlist Tesouros e cidades perdidas. Aprovada pelo Jean em 30/12. Comitê: 7.'
   pontuacao: 7
+  atualiza: O tesouro da Ilha da Trindade e o inglês que o procurou
 - titulo: Um morto por dormente? A conta da Ferrovia do Diabo
   pergunta_central: Morreu mesmo um homem para cada dormente da Madeira-Mamoré?
   resumo: 'Resposta: Não fecha: a linha tem 366 km, o que pede centenas de milhares de dormentes (estimativa minha), e passaram por ela pouco mais de 20 mil trabalhadores. Final: Mesmo sem a lenda, Oswaldo Cruz calculou que a malária atingia de 80% a 90% do pessoal.'
   termos_de_busca:
   - Estrada de Ferro Madeira-Mamoré
   dia: '2027-03-17'
-  motivo: Playlist Impérios e fortunas que ruíram.
+  motivo: 'Playlist Impérios e fortunas que ruíram. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  atualiza: 'Madeira-Mamoré: quantos morreram de fato na Ferrovia do Diabo?'
 - titulo: 'Pedra da Gávea: quem escreveu lá em cima?'
   pergunta_central: As marcas da Pedra da Gávea são uma inscrição fenícia?
   resumo: 'Resposta: Não. Geólogos que subiram até lá, no século XX e em 2000, concluíram que são sulcos de erosão. Final: A dúvida tem quase 190 anos e nasceu num relatório oficial de 1839, que esperava por um "Champollion brasileiro".'
   termos_de_busca:
   - Pedra da Gávea
   dia: '2027-03-20'
-  motivo: Playlist Lendas com origem real.
+  motivo: 'Playlist Lendas com origem real. Aprovada pelo Jean em 30/12. Comitê: 7.'
   pontuacao: 7
+  atualiza: 'Pedra da Gávea: fenícios no Rio de Janeiro?'
 - titulo: 'Canudos: a cidade destruída duas vezes'
   pergunta_central: Por que as ruínas de Canudos saem da água?
   resumo: 'Resposta: Porque o que está no fundo do açude de Cocorobó é a segunda Canudos, erguida sobre a primeira e coberta em 1969. Nas secas fortes, ela reaparece. Final: A igreja que surge da água foi refeita pelos moradores com as pedras e os escombros da guerra.'
@@ -98,9 +116,13 @@ pautas:
   - Guerra de Canudos
   - Açude Cocorobó
   dia: '2027-03-23'
-  motivo: 'Playlist Tesouros e cidades perdidas. 22/3: Dia Mundial da Água'
+  motivo: 'Playlist Tesouros e cidades perdidas. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
-- titulo: "Dragão do Mar: os jangadeiros que barraram o tráfico no Ceará"
+  atualiza: 'Canudos: a cidade que a água cobriu'
+  data_especial:
+    dia: 03-22
+    motivo: Dia Mundial da Água
+- titulo: 'Dragão do Mar: os jangadeiros que barraram o tráfico no Ceará'
   pergunta_central: Como trabalhadores do porto conseguiram parar a venda de escravizados do Ceará em 1881?
   resumo: Em janeiro e agosto de 1881, os jangadeiros se recusaram a levar escravizados aos navios. O liberto José Napoleão foi apontado como mentor e recusou o posto de líder; o Dragão do Mar chefiou a segunda greve. Em 25 de março de 1884 o Ceará aboliu a escravidão, quatro anos antes da Lei Áurea.
   termos_de_busca:
@@ -110,13 +132,22 @@ pautas:
   - História do Ceará
   - Redenção (Ceará)
   dia: '2027-03-26'
-  motivo: 'Playlist Mistérios do Brasil Império. 25/3/1884: o Ceará acaba com a escravidão'
+  motivo: 'Playlist Mistérios do Brasil Império. Aprovada pelo Jean em 30/12. Comitê: 7.'
   pontuacao: 7
+  data_especial:
+    dia: 03-25
+    motivo: o Ceará acaba com a escravidão, em 1884
 - titulo: 'Malês: a revolta que deixou papéis em árabe na Bahia'
   pergunta_central: Como africanos escravizados organizaram a revolta de 1835 em Salvador?
   resumo: 'Resposta: Parte da resposta está nos processos: muitos eram muçulmanos, e a polícia recolheu papéis escritos em árabe. Final: Os papéis sobreviveram e estão guardados no Arquivo Público da Bahia.'
   termos_de_busca:
   - Revolta dos Malês
   dia: '2027-03-29'
-  motivo: 'Playlist Mistérios do Brasil Império. 29/3: aniversário de Salvador'
+  motivo: 'Playlist Mistérios do Brasil Império. Aprovada pelo Jean em 30/12. Comitê: 8.'
   pontuacao: 8
+  atualiza: 'Revolta dos Malês: a noite em que Salvador quase caiu'
+  data_especial:
+    dia: 03-29
+    motivo: aniversário de Salvador
+sem_data:
+- 'ET de Varginha: o que aconteceu em janeiro de 1996'
