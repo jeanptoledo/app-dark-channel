@@ -2,15 +2,9 @@
  "titulo": "Como o Aleijadinho esculpiu os Profetas se mal usava as mãos?",
  "cenas": [
   {
-   "narracao": "Mariana, Minas Gerais, mil setecentos e noventa. Um vereador escreve sobre o maior escultor da região. E anota um detalhe estranho: para ele trabalhar, é preciso amarrar as ferramentas no corpo dele.",
+   "narracao": "Mariana, Minas Gerais, mil setecentos e noventa. Um vereador escreve sobre o maior escultor da região. E anota dois detalhes estranhos. Ele precisa ser carregado. E, para trabalhar, é preciso amarrar as ferramentas no corpo dele.",
    "imagem": "city councillor writing by candlelight with a quill, colonial Minas Gerais",
    "ano": "1790",
-   "capitulo": ""
-  },
-  {
-   "narracao": "Esse homem precisa ser conduzido. Muitas vezes, é carregado de uma obra para outra.",
-   "imagem": "two men carrying a covered chair up a steep cobbled street, seen from behind",
-   "ano": "",
    "capitulo": ""
   },
   {
@@ -20,7 +14,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Como um homem que mal podia usar as mãos fez profetas de pedra tão famosos?",
+   "narracao": "Como um homem que mal podia usar as mãos esculpiu essas estátuas?",
    "imagem": "chisel and mallet lying on a soapstone block, close view",
    "ano": "",
    "capitulo": ""
@@ -44,19 +38,13 @@
    "capitulo": "O menino de Isabel"
   },
   {
-   "narracao": "Aprendeu com o pai e montou a própria oficina. Fez os púlpitos da igreja de São Francisco de Assis. Mas, por ser filho de uma africana, muitas vezes só o contratavam como diarista, não como mestre.",
+   "narracao": "Aprendeu com o pai e montou a própria oficina. Fez os púlpitos da igreja de São Francisco de Assis. Mas, por ser mestiço, muitas vezes só o contratavam como diarista, não como mestre.",
    "imagem": "carved stone pulpit in a baroque church, craftsman on scaffolding",
    "ano": "",
    "capitulo": "O menino de Isabel"
   },
   {
-   "narracao": "Até que alguma coisa começou a dar errado no corpo dele.",
-   "imagem": "sculptor's silhouette pausing at a workbench at dusk",
-   "ano": "",
-   "capitulo": "O menino de Isabel"
-  },
-  {
-   "narracao": "Quem conta essa parte é Rodrigo Bretas. Ele publicou a primeira biografia do artista em mil oitocentos e cinquenta e oito, quarenta e quatro anos depois da morte dele.",
+   "narracao": "Perto dos quarenta anos, tudo mudou. Quem conta é Rodrigo Bretas, na primeira biografia do artista. Ela saiu num jornal de Minas em mil oitocentos e cinquenta e oito, quarenta e quatro anos depois da morte dele.",
    "imagem": "nineteenth century newspaper page, ink and spectacles",
    "ano": "1858",
    "capitulo": "O corpo"
@@ -74,7 +62,7 @@
    "capitulo": "O corpo"
   },
   {
-   "narracao": "Bretas conta uma cena dura. O escultor punha o formão sobre o dedo que queria cortar. E mandava um homem escravizado bater com o macete.",
+   "narracao": "Bretas conta uma cena dura. O escultor punha o formão sobre o dedo que precisava cortar. E mandava um homem escravizado bater com o macete.",
    "imagem": "chisel standing on a wooden bench beside a raised mallet, no wound",
    "ano": "",
    "capitulo": "O corpo"
@@ -86,19 +74,19 @@
    "capitulo": "O corpo"
   },
   {
-   "narracao": "É uma história poderosa. Mas saiu num jornal, décadas depois. E há quem diga que Bretas criou um personagem de romance.",
-   "imagem": "1858 Minas Gerais newspaper page beside an open romantic novel",
-   "ano": "",
-   "capitulo": "O corpo"
-  },
-  {
-   "narracao": "Em dois mil e dois, a pesquisadora Guiomar de Grammont defendeu uma tese na Universidade de São Paulo. Para ela, boa parte dessa imagem é invenção romântica. Sem Bretas, o que sobra do Aleijadinho?",
+   "narracao": "É uma história poderosa. Talvez até demais. Em dois mil e dois, a pesquisadora Guiomar de Grammont defendeu, na Universidade de São Paulo, que boa parte dessa imagem é invenção romântica.",
    "imagem": "modern archive shelves, thesis on a table",
    "ano": "2002",
    "capitulo": "O corpo"
   },
   {
-   "narracao": "Sobram os viajantes. O inglês John Luccock ouviu que as estátuas eram de um homem sem mãos, com o martelo e o cinzel presos nos pulsos.",
+   "narracao": "Então vamos fechar o livro de Bretas. Sem ele, o que sobra do Aleijadinho?",
+   "imagem": "hand closing an old leather book",
+   "ano": "",
+   "capitulo": "O corpo"
+  },
+  {
+   "narracao": "Sobram os viajantes. O inglês John Luccock ouviu falar de um artista sem mãos, com o martelo e o cinzel presos nos pulsos.",
    "imagem": "English traveller on horseback before Congonhas sanctuary, early nineteenth century",
    "ano": "1818",
    "capitulo": "As versões"
@@ -128,19 +116,19 @@
    "capitulo": "As versões"
   },
   {
-   "narracao": "Faltava uma prova que ninguém tivesse escrito para contar uma história. Ela estava num livro de despesas.",
+   "narracao": "Mas existe uma prova que não foi escrita para impressionar ninguém. É o livro de despesas de uma irmandade de Vila Rica, a das Mercês e Perdões.",
    "imagem": "thick account book of a religious brotherhood on a shelf",
    "ano": "",
    "capitulo": "As contas"
   },
   {
-   "narracao": "Irmandade das Mercês e Perdões, Vila Rica. Entre os gastos, uma linha: meia oitava de ouro para dois pretos que carregaram Antônio Francisco, para rever o projeto da obra.",
+   "narracao": "Ali, uma linha registra meia oitava de ouro para dois homens negros que carregaram Antônio Francisco. Ele precisava rever o projeto da obra.",
    "imagem": "close view of handwritten account ledger, gold scale beside it",
    "ano": "1777",
    "capitulo": "As contas"
   },
   {
-   "narracao": "O ano? Mil setecentos e setenta e sete. O mesmo ano em que Bretas diz que a doença começou.",
+   "narracao": "A data é mil setecentos e setenta e sete. O mesmo ano em que Bretas diz que a doença começou.",
    "imagem": "ledger page with a date column, candle",
    "ano": "1777",
    "capitulo": "As contas"
@@ -182,15 +170,9 @@
    "capitulo": "Doze homens de pedra"
   },
   {
-   "narracao": "Depois, até mil oitocentos e cinco, vieram os doze profetas, em pedra-sabão, diante da igreja. Em vários, os especialistas veem a mão dos ajudantes. Daniel, o maior, com o leão aos pés, pode ser só dele.",
+   "narracao": "Depois, até mil oitocentos e cinco, vieram os doze profetas, em pedra-sabão, diante da igreja. Em vários, os especialistas veem a mão dos ajudantes. Mas Daniel, o maior de todos, com o leão aos pés, pode ter saído só das mãos dele.",
    "imagem": "soapstone prophet Daniel with a lion at his feet, church terrace",
    "ano": "1805",
-   "capitulo": "Doze homens de pedra"
-  },
-  {
-   "narracao": "A resposta está nas contas e na pedra. Tudo indica que ele não esculpiu sem mãos. Esculpiu com mãos que quase não funcionavam, com o cinzel amarrado, e com outras mãos ao lado.",
-   "imagem": "stone hand of a prophet statue against the sky",
-   "ano": "",
    "capitulo": "Doze homens de pedra"
   },
   {
@@ -200,37 +182,43 @@
    "capitulo": "Doze homens de pedra"
   },
   {
-   "narracao": "Em mil novecentos e trinta, abriram o túmulo atrás de uma resposta. Os ossos das pontas dos dedos não foram encontrados. E até hoje ninguém provou que doença era.",
+   "narracao": "Em mil novecentos e trinta, abriram o túmulo. Os ossos das pontas dos dedos não foram encontrados. Mas o exame não foi conclusivo. E até hoje ninguém provou que doença era.",
    "imagem": "old stone tomb slab beside a baroque altar, lantern light, no remains visible",
    "ano": "1930",
    "capitulo": "Doze homens de pedra"
   },
   {
-   "narracao": "E como ele era? Ninguém sabe ao certo. No começo do século vinte, apareceu em Congonhas, entre as promessas deixadas pelos fiéis, o retrato de um homem pardo, bem vestido. Em mil novecentos e dezesseis, foi vendido como sendo o Aleijadinho.",
+   "narracao": "Juntando tudo, a resposta mais segura é esta. Ele não esculpiu sem mãos. Esculpiu com mãos que quase não funcionavam, com o cinzel amarrado, e com outras mãos ao lado. Só falta uma coisa: o rosto dele.",
+   "imagem": "stone hand of a prophet statue against the sky",
+   "ano": "",
+   "capitulo": "Doze homens de pedra"
+  },
+  {
+   "narracao": "No começo do século vinte, um retrato apareceu em Congonhas, entre as promessas deixadas pelos fiéis. Mostrava um homem pardo, bem vestido. Em mil novecentos e dezesseis, foi vendido como sendo o Aleijadinho.",
    "imagem": "small old oil painting in a frame, seen from an angle, face not visible",
    "ano": "1916",
    "capitulo": "O rosto por lei"
   },
   {
-   "narracao": "Os deputados de Minas quiseram torná-lo oficial. O conselho de cultura não quis atestar o quadro. O governador vetou.",
+   "narracao": "Era mesmo ele? O conselho de cultura de Minas não quis atestar. Uma lei para torná-lo oficial foi aprovada, e o governador vetou.",
    "imagem": "legislative chamber, a sheet of law with a stamp",
    "ano": "1972",
    "capitulo": "O rosto por lei"
   },
   {
-   "narracao": "Os deputados derrubaram o veto. Desde mil novecentos e setenta e dois, aquele é, por lei, o rosto oficial do Aleijadinho.",
+   "narracao": "O veto caiu. Desde mil novecentos e setenta e dois, aquele é, por lei, o rosto oficial do Aleijadinho.",
    "imagem": "official law sheet with a stamp beside a framed portrait seen from an angle",
    "ano": "1972",
    "capitulo": "O rosto por lei"
   },
   {
-   "narracao": "Agora, olhe bem para o retrato. O rosto, a roupa, a pose. Só as mãos não aparecem.",
+   "narracao": "Agora, olhe bem para o retrato. Há um rosto. Há uma roupa elegante. Só falta o que procuramos desde o começo: as mãos.",
    "imagem": "detail of an old portrait, coat covering the hands",
    "ano": "",
    "capitulo": "O rosto por lei"
   },
   {
-   "narracao": "Você acha que é ele? Conte nos comentários. E, bem antes dele, outro homem marcou Minas: Fernão Dias, que morreu atrás de esmeraldas. Essa história está aqui no canal.",
+   "narracao": "Você acha que é ele? Conte nos comentários. E, bem antes, outro homem marcou Minas: Fernão Dias, que morreu atrás de esmeraldas. Essa história está aqui no canal.",
    "imagem": "mountains of Minas Gerais at sunset, old trail",
    "ano": "",
    "capitulo": "O rosto por lei"
