@@ -4,6 +4,7 @@
  * Só o que está no banco (vídeo já montado, sem arquivo novo): npx tsx scripts/comite-roteiro.ts b2619885:atual
  * Pauta que ainda não virou vídeo: roteiro em templates/roteiros/AAAA-MM-DD.json (o dia dela) e npx tsx scripts/comite-roteiro.ts AAAA-MM-DD:novo
  * História completa (o que a história precisa ter, o que falta e o que um leitor leigo não entendeu): npx tsx scripts/comite-roteiro.ts 8fb6fee5:completa
+ * Ler o roteiro inteiro do banco, sem custo: npx tsx scripts/comite-roteiro.ts 8fb6fee5:ler
  */
 import fs from "node:fs/promises";
 import { parse } from "yaml";
@@ -41,7 +42,15 @@ async function origem() {
 }
 const o = await origem();
 if (modo === "atual" && !o.atual) throw new Error("não há roteiro no banco");
-const { material: apurado = "", ...novo } = (modo === "atual" ? o.atual : JSON.parse(await fs.readFile(`templates/roteiros/${p}.json`, "utf8"))) as Roteiro & { material?: string };
+const temArquivo = await fs.access(`templates/roteiros/${p}.json`).then(() => true, () => false);
+if (modo === "ler") {
+  // Só leitura, sem IA: o texto inteiro e o que o comitê deixou anotado.
+  const { cenas, ...resto } = o.atual as Roteiro & Record<string, unknown>;
+  cenas.forEach((c, i) => console.log(`LER [${i + 1}] ${c.capitulo ?? ""} | ${c.narracao}`));
+  for (const [k, v] of Object.entries(resto)) console.log(`LER ${k}: ${JSON.stringify(v).slice(0, 6000)}`);
+  process.exit(0);
+}
+const { material: apurado = "", ...novo } = (modo === "atual" || !temArquivo ? o.atual : JSON.parse(await fs.readFile(`templates/roteiros/${p}.json`, "utf8"))) as Roteiro & { material?: string };
 const t = validarTemplate(o.template);
 const base = await pesquisarAmpla(o.buscas, t.idioma.split("-")[0]);
 const blocos = [FORMATO, `${apurado}\n\n`, ...(base.blocos ?? [base.texto])];
