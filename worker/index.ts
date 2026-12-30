@@ -1023,8 +1023,9 @@ async function executar(t: Tarefa) {
 
 /** Mantém um estoque mínimo de pautas em cada canal ativo, para nunca faltar o que aprovar. */
 async function reporPautas() {
-  const { data: canais } = await db.from("canais").select("id").eq("ativo", true);
+  const { data: canais } = await db.from("canais").select("id, template").eq("ativo", true);
   for (const c of canais ?? []) {
+    if (validarTemplate(c.template).qualidade.roteiro_na_conversa) continue; // pautas também são feitas na conversa (Jean, 30/12)
     const { count } = await db.from("ideias").select("id", { count: "exact", head: true }).eq("canal_id", c.id).eq("status", "nova");
     if ((count ?? 0) < 3) await pedirPautas(c.id, db);
   }

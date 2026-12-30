@@ -59,7 +59,7 @@ export default async function Pautas() {
                 <div><Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Acompanhe o andamento aqui.">Gerar pautas</Botao></div>
               )}
             </form>
-            {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
+            {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. A próxima grade é montada na conversa do projeto.</p>}
             <ul className="flex flex-col gap-2">
               {doCanal.map((i) => (
                 <li key={i.id} className="cartao flex flex-col gap-3 sm:flex-row sm:items-start">
