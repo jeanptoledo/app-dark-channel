@@ -32,13 +32,13 @@
    "capitulo": "Dez folhas roídas"
   },
   {
-   "narracao": "O título fala de uma grande povoação, antiquíssima, sem moradores. Hoje, todos o conhecem pelo número na biblioteca: Manuscrito 512.",
+   "narracao": "O título fala de uma grande povoação, antiquíssima, sem moradores. O texto tem a forma de uma carta, e parece cópia de um original que se perdeu. Hoje, todos o conhecem pelo número na biblioteca: Manuscrito 512.",
    "imagem": "title page of an 18th century manuscript",
    "ano": "1839",
    "capitulo": ""
   },
   {
-   "narracao": "Quem escreve diz que andou dez anos pelo sertão, atrás das minas de prata de Muribeca. Eram minas lendárias. Contava-se que o dono delas morreu preso, na Bahia.",
+   "narracao": "Quem escreve diz que andou dez anos pelo sertão, atrás de minas de prata lendárias. O dono delas, um homem chamado Muribeca, teria morrido preso na Bahia, sem revelar onde ficavam.",
    "imagem": "bandeirantes walking through the dry backlands",
    "ano": "1753",
    "capitulo": ""
@@ -50,7 +50,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "São três horas de subida. Lá do alto, eles veem uma povoação enorme. Mandam batedores, e ninguém aparece. Depois, um indígena entra sozinho. Volta assustado: não achou gente, nem rastro.",
+   "narracao": "São três horas de subida. Lá do alto, eles veem uma povoação enorme. Os batedores voltam: não encontraram ninguém. Um indígena entra sozinho e volta assustado. Não achou nem rastro.",
    "imagem": "explorers on a ridge looking at a distant stone city",
    "ano": "1753",
    "capitulo": ""
@@ -80,7 +80,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "A carta termina pedindo segredo. E deixa uma pista do lugar: ela foi enviada dos rios Paraguaçu e Una, na Bahia.",
+   "narracao": "A carta termina pedindo segredo a quem a recebe, mas não dá o nome dele. E deixa uma pista: foi enviada do sertão da Bahia, da região dos rios Paraguaçu e Una.",
    "imagem": "letter being sealed by candlelight, map of rivers",
    "ano": "1753",
    "capitulo": ""
@@ -122,9 +122,9 @@
    "capitulo": ""
   },
   {
-   "narracao": "Um homem escravizado, chamado Francisco, reforçou a história das ruínas. O padre acreditou. Para o historiador Johnni Langer, Francisco disse o que o padre queria ouvir. Ele sonhava com a alforria.",
+   "narracao": "Um homem escravizado, chamado Francisco, reforçou a história das ruínas. O padre acreditou. Para o historiador Johnni Langer, Francisco queria agradar o padre, na esperança de ganhar a alforria.",
    "imagem": "enslaved man speaking with a priest by a campfire",
-   "ano": "1844",
+   "ano": "",
    "capitulo": ""
   },
   {
@@ -140,13 +140,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Benigno voltou frustrado para Salvador. Morreu em mil oitocentos e quarenta e nove, sem encontrar a cidade.",
+   "narracao": "Benigno voltou para Salvador. Morreu em mil oitocentos e quarenta e nove, sem encontrar a cidade.",
    "imagem": "old Salvador harbour, 1849",
    "ano": "1849",
    "capitulo": ""
   },
   {
-   "narracao": "O padre não achou a cidade. Resta examinar a carta. Primeira pista: quem escreveu?",
+   "narracao": "Sobrou a carta. E a primeira pergunta é: quem escreveu?",
    "imagem": "magnifying glass over an old letter",
    "ano": "",
    "capitulo": "As pistas da carta"
@@ -158,19 +158,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Na mesma época, ele anunciou ter achado as minas de prata de Muribeca. Dois anos depois, a Casa da Moeda examinou as pedras. Não valiam nada.",
+   "narracao": "Entre mil setecentos e cinquenta e dois e cinquenta e três, ele anunciou ter achado as minas de prata de Muribeca. Dois anos depois, a Casa da Moeda examinou as pedras. Não valiam nada. Mas isso não prova que a carta seja dele.",
    "imagem": "assayer weighing ore stones on a scale, 18th century",
-   "ano": "1755",
+   "ano": "1752",
    "capitulo": ""
   },
   {
-   "narracao": "Isso não prova que a carta seja dele. Mas aquelas pedras também prometiam uma riqueza que não existia.",
-   "imagem": "worthless stones on a table",
-   "ano": "1755",
-   "capitulo": ""
-  },
-  {
-   "narracao": "A segunda pista é a própria cidade. Três arcos, praça, coluna, estátua. Não parece uma vila portuguesa. Parece Roma.",
+   "narracao": "A segunda pista é a própria cidade. Três arcos, praça, coluna, estátua. Nada disso lembra uma vila portuguesa. Lembra Roma.",
    "imagem": "colonial village compared to roman forum",
    "ano": "",
    "capitulo": ""
@@ -182,19 +176,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Terceira pista: a cidade soterrada. Também em mil setecentos e quarenta e oito, começaram a escavar Pompeia, a cidade romana enterrada por um vulcão.",
+   "narracao": "Terceira pista: a cidade soterrada. Também em mil setecentos e quarenta e oito, começaram a escavar Pompeia, a cidade romana enterrada por um vulcão. Para Langer, notícias assim influenciaram o relato.",
    "imagem": "18th century excavation of Pompeii",
    "ano": "1748",
    "capitulo": ""
   },
   {
-   "narracao": "E há as lendas mais velhas que a carta: a montanha que brilha e uma estátua misteriosa, na ilha do Corvo, nos Açores. Langer conclui que a cidade nunca existiu. Mas e se aqueles homens viram mesmo alguma coisa?",
+   "narracao": "E parte do cenário já existia em lendas mais antigas, como a montanha que brilha e a estátua que aponta para longe, contada nos Açores. Para Langer, a cidade nunca existiu. Mas e se aqueles homens viram algo que só parecia uma cidade?",
    "imagem": "old letter next to roman ruins engravings",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Um explorador inglês ouviria uma resposta para isso. No século vinte, o coronel Percy Fawcett leu o relato. E acreditou na cidade.",
+   "narracao": "No século vinte, um inglês ouviria uma resposta inesperada para isso. Era o coronel Percy Fawcett. Ele leu o relato e acreditou na cidade.",
    "imagem": "Percy Fawcett portrait",
    "ano": "1920",
    "capitulo": "O último aviso"
@@ -206,14 +200,8 @@
    "capitulo": ""
   },
   {
-   "narracao": "O francês disse que tinha achado o lugar. Era uma formação de arenito, gasta pelo tempo. De longe, parecia muito uma cidade em ruínas.",
+   "narracao": "O francês disse que tinha achado o lugar. Mas não eram casas. Era uma formação de arenito, gasta pelo tempo. De longe, parecia muito uma cidade em ruínas. Cidade de verdade, avisou ele, ali não podia existir.",
    "imagem": "sandstone rock formations that look like ruins at dusk",
-   "ano": "1924",
-   "capitulo": ""
-  },
-  {
-   "narracao": "E avisou: ali não podia existir ruína nenhuma.",
-   "imagem": "sandstone rocks close up",
    "ano": "1924",
    "capitulo": ""
   },
@@ -224,13 +212,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Em mil novecentos e cinquenta e três, o filho dele, Brian, publicou os papéis do pai. E deu razão ao francês, pelo que ele mesmo tinha visto.",
+   "narracao": "Em mil novecentos e cinquenta e três, Brian, filho de Fawcett, publicou os papéis do pai. E escreveu que acreditava no francês.",
    "imagem": "man with old family papers in the 1950s",
    "ano": "1953",
    "capitulo": ""
   },
   {
-   "narracao": "Ninguém pode provar. Mas talvez os homens da carta tenham mesmo visto torres e muralhas, lá do alto. Só que quem ergueu aquela cidade não foi um povo perdido. Foram o vento e a chuva.",
+   "narracao": "No livro há um mapa. Nele, Brian marcou a cidade da carta perto de Gentio do Ouro, no sertão da Bahia. Ali existem rochas que parecem ruínas.",
+   "imagem": "sunset over ruin-like sandstone towers",
+   "ano": "",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Ninguém pode provar que foi isso que os homens da carta viram. Mas, se foi, a cidade perdida continua lá. E quem a construiu foram o vento e a chuva.",
    "imagem": "sunset over ruin-like sandstone towers",
    "ano": "",
    "capitulo": ""
@@ -272,5 +266,5 @@
    "titulo": "Percy Fawcett (Wikipedia)"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Manuscrito 512, Biblioteca Nacional, 10 fólios, anônimo, com partes consumidas: \"Relação historica de uma occulta, e grande povoação antiquissima sem moradores, que se descobriu no anno de 1753\".\n- Conteúdo (tradução de Colavito e transcrição): dez anos no sertão atrás das minas de Moribeca (preso na Bahia até morrer); montanhas de brilho cristalino; um negro persegue um veado branco e acha caminho entre duas serras, \"caminho calçado\"; três horas de subida; batedores não acham ninguém; um índio entra e volta assustado sem achar rastro; esperam dois dias; \"tres arcos de grande altura\", o do meio maior, letras altas demais para copiar; casas sem móveis; medo do eco das próprias vozes; coluna de pedra preta e \"huma Estatua de homem ordinario\", mão na cintura e braço para o norte; ruínas soterradas atribuídas a \"terremoto\"; rio largo, cachoeira, covas, pedras com sinais de prata; João Antônio acha nas ruínas de uma casa moeda de ouro maior que a de 6.400 réis, com um rapaz ajoelhado de um lado e arco, coroa e flecha do outro. A carta foi enviada do sertão da Bahia, rios Paraguaçu e Una; pede que o destinatário não avise outras pessoas.\n- Langer (2002): Manuel Ferreira Lagos achou em 1839 na Livraria Pública da Corte; Januário da Cunha Barbosa publicou integralmente na Revista do Instituto Histórico (fundado em 1838). Cônego Benigno José de Carvalho e Cunha nomeado em 1840; Valença em fevereiro de 1841 (tradições: cidade destruída, dragão que devorava quem se aproximava, coadjutor que nunca mais apareceu); financiamento aceito pelo imperador em novembro de 1841; partida em dezembro de 1841; dificuldades de mata, febres e malária e falta de recursos; Francisco, escravizado, \"desejoso da alforria\", reforçou o relato; carta de 23/1/1845 ao presidente Andréa: \"Eu me animo a affirmar a V. Ex., que a cidade está descoberta\"; em 1846 Andréa retirou as ordenanças e o auxílio financeiro; boatos de que teria ficado louco, escutando sinos; morreu em Salvador em 1849.\n- Autoria: Kruse e Calmon indicam João da Silva Guimarães, que entre 1752 e 1753 anunciou as minas de prata de Robério Dias (Muribeca) na região do Paraguaçu e do Una; dois anos depois a Casa da Moeda declarou os minérios sem valor. Atribuição não provada.\n- Langer: \"essas ruínas brasileiras nunca existiram\"; modelo clássico mediterrâneo; influência das escavações de Herculano e de Pompeia (a partir de 1748); lendas mais antigas, como a montanha brilhante e a estátua da ilha do Corvo.\n- Piranesi, Arco di Costantino, gravura datada de 1748 pela National Gallery of Art. A comparação com o Arco de Constantino é feita também por Colavito. Não há prova de que o autor tenha visto a gravura.\n- Fawcett: usou o documento e acreditava na cidade de 1753, alvo secundário depois de \"Z\". Em carta de 1924, contou que um francês lhe disse ter achado \"a peculiar, weather-worn formation of sandstone which from the distance looked very much like old ruins\" e que \"no ruins can possibly exist there!\". Desapareceu em 1925. O filho Brian publicou os papéis em 1953 (Exploration Fawcett) e escreveu: \"from what I myself have seen, I believe the Frenchman was right\" (p. 269-270).\n- Segundo Brian, ouvia-se muito na Bahia sobre as viagens desse francês, que tinha mesmo entrado em regiões desconhecidas do estado. Num mapa do livro, Brian marcou a \"cidade de 1753\" perto de Gentio do Ouro, região de formações naturais que parecem ruínas.\n- Cônego Benigno: professor e poliglota, chegou a Salvador em novembro de 1840; apostou na Serra do Sincorá, na Chapada Diamantina; o imperador era Dom Pedro II. Langer diz que Francisco \"reforçou o relato com vistas a agradar o entusiasmado pesquisador do Instituto\", desejoso da alforria.\n- A estátua da ilha do Corvo, nos Açores, foi contada por Damião de Góis em 1567.\n- O vídeo seguinte do canal, em 27/2, é sobre Fawcett."
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Manuscrito 512, Biblioteca Nacional, 10 fólios, anônimo, com partes consumidas: \"Relação historica de uma occulta, e grande povoação antiquissima sem moradores, que se descobriu no anno de 1753\".\n- Conteúdo (tradução de Colavito e transcrição): dez anos no sertão atrás das minas de Moribeca (preso na Bahia até morrer); montanhas de brilho cristalino; um negro persegue um veado branco e acha caminho entre duas serras, \"caminho calçado\"; três horas de subida; batedores não acham ninguém; um índio entra e volta assustado sem achar rastro; esperam dois dias; \"tres arcos de grande altura\", o do meio maior, letras altas demais para copiar; casas sem móveis; medo do eco das próprias vozes; coluna de pedra preta e \"huma Estatua de homem ordinario\", mão na cintura e braço para o norte; ruínas soterradas atribuídas a \"terremoto\"; rio largo, cachoeira, covas, pedras com sinais de prata; João Antônio acha nas ruínas de uma casa moeda de ouro maior que a de 6.400 réis, com um rapaz ajoelhado de um lado e arco, coroa e flecha do outro. A carta foi enviada do sertão da Bahia, rios Paraguaçu e Una; pede que o destinatário não avise outras pessoas.\n- Langer (2002): Manuel Ferreira Lagos achou em 1839 na Livraria Pública da Corte; Januário da Cunha Barbosa publicou integralmente na Revista do Instituto Histórico (fundado em 1838). Cônego Benigno José de Carvalho e Cunha nomeado em 1840; Valença em fevereiro de 1841 (tradições: cidade destruída, dragão que devorava quem se aproximava, coadjutor que nunca mais apareceu); financiamento aceito pelo imperador em novembro de 1841; partida em dezembro de 1841; dificuldades de mata, febres e malária e falta de recursos; Francisco, escravizado, \"desejoso da alforria\", reforçou o relato; carta de 23/1/1845 ao presidente Andréa: \"Eu me animo a affirmar a V. Ex., que a cidade está descoberta\"; em 1846 Andréa retirou as ordenanças e o auxílio financeiro; boatos de que teria ficado louco, escutando sinos; morreu em Salvador em 1849.\n- Autoria: Kruse e Calmon indicam João da Silva Guimarães, que entre 1752 e 1753 anunciou as minas de prata de Robério Dias (Muribeca) na região do Paraguaçu e do Una; dois anos depois a Casa da Moeda declarou os minérios sem valor. Atribuição não provada.\n- Langer: \"essas ruínas brasileiras nunca existiram\"; modelo clássico mediterrâneo; influência das escavações de Herculano e de Pompeia (a partir de 1748); lendas mais antigas, como a montanha brilhante e a estátua da ilha do Corvo.\n- Piranesi, Arco di Costantino, gravura datada de 1748 pela National Gallery of Art. A comparação com o Arco de Constantino é feita também por Colavito. Não há prova de que o autor tenha visto a gravura.\n- Fawcett: usou o documento e acreditava na cidade de 1753, alvo secundário depois de \"Z\". Em carta de 1924, contou que um francês lhe disse ter achado \"a peculiar, weather-worn formation of sandstone which from the distance looked very much like old ruins\" e que \"no ruins can possibly exist there!\". Desapareceu em 1925. O filho Brian publicou os papéis em 1953 (Exploration Fawcett) e escreveu: \"from what I myself have seen, I believe the Frenchman was right\" (p. 269-270).\n- Segundo Brian, ouvia-se muito na Bahia sobre as viagens desse francês, que tinha mesmo entrado em regiões desconhecidas do estado. Num mapa do livro, Brian marcou a \"cidade de 1753\" perto de Gentio do Ouro, região de formações naturais que parecem ruínas.\n- Cônego Benigno: professor e poliglota, chegou a Salvador em novembro de 1840; apostou na Serra do Sincorá, na Chapada Diamantina; o imperador era Dom Pedro II. Langer diz que Francisco \"reforçou o relato com vistas a agradar o entusiasmado pesquisador do Instituto\", desejoso da alforria.\n- A estátua da ilha do Corvo, nos Açores, foi contada por Damião de Góis em 1567.\n- Teodoro Sampaio, que percorreu a região em 1879 e 1880, também considerou o relato fictício (Wikipedia, Manuscript 512).\n- Em 1753 a carta parece cópia de original perdido (Wikipedia). A estátua do Corvo, segundo Damião de Góis, apontava com o braço para o poente.\n- O vídeo seguinte do canal, em 27/2, é sobre Fawcett."
 }
