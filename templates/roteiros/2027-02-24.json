@@ -2,13 +2,13 @@
  "titulo": "Elas votaram em 1928. O Senado jogou os votos fora",
  "cenas": [
   {
-   "narracao": "Rio Grande do Norte, cinco de abril de mil novecentos e vinte e oito. Quinze mulheres fazem uma coisa que o Brasil nunca tinha visto. Elas entram na fila, assinam o livro e votam para senador.",
+   "narracao": "Rio Grande do Norte, cinco de abril de mil novecentos e vinte e oito. É dia de eleição para senador. E quinze mulheres fazem algo que a lei brasileira sempre negou a elas. Elas votam.",
    "imagem": "women voting in 1928, Rio Grande do Norte",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Menos de dois meses depois, no Rio de Janeiro, uma comissão do Senado examina a eleição. E manda descontar quinze votos. Justamente os delas.",
+   "narracao": "No mês seguinte, no Rio de Janeiro, uma comissão do Senado examina a eleição. E manda descontar quinze votos. Justamente os delas.",
    "imagem": "senate committee in Rio de Janeiro, 1928",
    "ano": "1928",
    "capitulo": ""
@@ -20,13 +20,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Por que o voto delas não valeu? E o que elas fizeram depois disso?",
+   "narracao": "Por que o voto delas não valeu? E quanto tempo o Brasil levou para mudar de ideia?",
    "imagem": "ballot box in a dark room",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Para entender, é preciso voltar a mil oitocentos e noventa e um. O Brasil era uma república nova e escrevia a sua primeira Constituição republicana.",
+   "narracao": "Mil oitocentos e noventa e um. A República era recente, e o país escrevia uma nova Constituição.",
    "imagem": "Brazilian Constituent Assembly 1891",
    "ano": "1891",
    "capitulo": "O que a lei não dizia"
@@ -50,115 +50,109 @@
    "capitulo": ""
   },
   {
-   "narracao": "Por mais de trinta anos, esse silêncio serviu para dizer não. Projetos entravam no Congresso e paravam no caminho.",
+   "narracao": "Em mil novecentos e vinte e um, um projeto do senador Justo Chermont, a favor do voto feminino, passou na primeira votação do Senado. Mas nunca virou lei.",
    "imagem": "piles of papers in a parliament archive",
    "ano": "1921",
    "capitulo": ""
   },
   {
-   "narracao": "Até que uma bióloga entrou na briga: Bertha Lutz. Ela liderava a Federação Brasileira pelo Progresso Feminino. E procurava um lugar para abrir a primeira porta.",
+   "narracao": "A bióloga Bertha Lutz liderava essa briga, à frente da Federação Brasileira pelo Progresso Feminino. Se o país inteiro não abria a porta, talvez um estado abrisse.",
    "imagem": "Bertha Lutz portrait",
    "ano": "1922",
    "capitulo": ""
   },
   {
-   "narracao": "Esse lugar foi o Rio Grande do Norte. Ali, o político Juvenal Lamartine apoiava a causa. E o governador do estado, José Augusto Bezerra de Medeiros, topou mudar a lei.",
+   "narracao": "Esse estado foi o Rio Grande do Norte. Ali, o senador Juvenal Lamartine apoiava a causa. E o governador, José Augusto Bezerra de Medeiros, aceitou mudar a lei.",
    "imagem": "Juvenal Lamartine portrait; Natal 1920s",
    "ano": "1927",
    "capitulo": "A porta do Rio Grande do Norte"
   },
   {
-   "narracao": "Em vinte e cinco de outubro de mil novecentos e vinte e sete, ele sancionou a nova lei eleitoral do estado. Um artigo dizia que podiam votar e ser votados todos os cidadãos, “sem distinção de sexo”.",
+   "narracao": "Em outubro de mil novecentos e vinte e sete, ele sancionou a nova lei eleitoral do estado. Podiam votar e ser votados todos os cidadãos, “sem distinção de sexo”.",
    "imagem": "governor signing a law, 1927",
    "ano": "1927",
    "capitulo": ""
   },
   {
-   "narracao": "Em Mossoró, no sertão, uma professora não perdeu tempo. Celina Guimarães Viana tinha trinta e sete anos. E já tinha até apitado jogo de futebol.",
+   "narracao": "Em Mossoró, a professora Celina Guimarães Viana foi atrás do título. Ela tinha trinta e sete anos. E já tinha até apitado jogo de futebol. Anos depois, contou que a ideia de se alistar foi do marido.",
    "imagem": "Celina Guimarães Viana portrait",
    "ano": "1927",
    "capitulo": ""
   },
   {
-   "narracao": "Um mês depois da lei, ela pediu o título de eleitora. O juiz Israel Ferreira Nunes disse sim. E avisou por telegrama que havia incluído na lista mais uma mulher: Beatriz Leite.",
+   "narracao": "O juiz Israel Ferreira Nunes aceitou o pedido. E fez mais. Mandou um telegrama ao presidente do Senado. Em nome da mulher brasileira, pedia a aprovação do voto feminino.",
    "imagem": "judge signing a voter registration, telegram",
    "ano": "1927",
    "capitulo": ""
   },
   {
-   "narracao": "Em Natal, outra professora, Júlia Alves Barbosa, tinha feito o pedido três dias antes. Mas o dela demorou mais para sair. Celina ficou conhecida como a primeira eleitora do Brasil.",
+   "narracao": "Em Natal, outra professora, Júlia Alves Barbosa, tinha feito o pedido três dias antes. Mas o dela demorou mais para sair. E Celina ficou conhecida como a primeira eleitora do Brasil. Guarde esse título. Ele ainda vai mudar de figura.",
    "imagem": "Júlia Alves Barbosa registering to vote, 1927",
    "ano": "1927",
    "capitulo": ""
   },
   {
-   "narracao": "Nem todas quiseram ir. Uma delas contou que havia mulheres com medo de cair no ridículo, por causa das piadas de jornal.",
+   "narracao": "Cerca de vinte mulheres se alistaram. Outras desistiram. Uma delas contou que havia quem temesse se “expor ao ridículo”, por causa de um jornal do Recife.",
    "imagem": "women reading newspaper, 1920s Brazil",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Logo, cerca de vinte estavam alistadas. Faltava uma eleição.",
+   "narracao": "No ano seguinte, veio a eleição. Lamartine tinha trocado o Senado pelo governo do estado. E o candidato à cadeira vazia era José Augusto, o mesmo homem que tinha assinado a lei do voto feminino.",
    "imagem": "list of names in an old register",
-   "ano": "1928",
-   "capitulo": ""
-  },
-  {
-   "narracao": "E ela veio depressa. Juvenal Lamartine deixou o Senado para governar o estado. A cadeira dele ficou vazia. O candidato era José Augusto, o mesmo homem que tinha assinado a lei do voto feminino.",
-   "imagem": "political rally in Natal 1928",
    "ano": "1928",
    "capitulo": "Quinze votos"
   },
   {
-   "narracao": "Foi assim que, no dia cinco de abril, aquelas quinze mulheres votaram. José Augusto venceu com mais de onze mil votos.",
+   "narracao": "Celina votou em Mossoró. No estado todo, foram quinze mulheres. José Augusto venceu com mais de onze mil votos.",
    "imagem": "women voting at a wooden ballot box, 1928",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Só que, naquele tempo, a urna não tinha a última palavra. Quem decidia se um senador podia assumir era o próprio Senado.",
+   "narracao": "Só que, naquele tempo, a urna não tinha a última palavra. Quem decidia se um senador podia assumir era o próprio Senado, no Palácio Monroe, no Rio de Janeiro.",
    "imagem": "Palácio Monroe Rio de Janeiro senate building",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "O parecer saiu no jornal O Paiz, em dezenove de maio. O relator era Godofredo Viana, senador pelo Maranhão. E ele escreveu: “As mulheres no Brasil não votaram nunca.”",
+   "narracao": "No dia dezenove de maio, o jornal O Paiz publicou o parecer. O relator era Godofredo Viana, senador pelo Maranhão. Está escrito assim: “As mulheres no Brasil não votaram nunca.”",
    "imagem": "old newspaper page 1928",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "O argumento era este. A Constituição não proibia o voto da mulher. Mas também não dava. Para o país inteiro, faltava uma lei do Congresso. E a do Rio Grande do Norte só valia dentro do estado.",
+   "narracao": "O argumento era este. A Constituição não proibia o voto da mulher. Mas também não dava. Para eleger um senador, faltava uma lei do Congresso, válida para o país inteiro.",
    "imagem": "map of Brazil with one state highlighted",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Aí vem a parte mais estranha. O próprio parecer dizia que os mesários não podiam recusar o voto de quem tinha título. Elas podiam votar. O voto é que não seria contado.",
+   "narracao": "Aí vem a parte mais estranha. O próprio parecer dizia que a mesa não podia recusar o voto de quem tinha título. Mas isso não obrigava ninguém a contar.",
    "imagem": "hands counting ballots, some set aside",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "A comissão usou uma palavra para isso: inapuráveis. Quinze votos inapuráveis.",
+   "narracao": "A comissão usou uma palavra para isso: inapuráveis.",
    "imagem": "stamp on paper ballots",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Eles não mudariam o resultado. Eram quinze, contra mais de onze mil. O Senado aceitou José Augusto e descontou as mulheres que tinham votado nele.",
+   "narracao": "Os quinze votos não mudariam o resultado. Mesmo assim, foram descontados. E José Augusto, que tinha assinado a lei, virou senador sem eles.",
    "imagem": "senator taking office 1928",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Dava para desistir ali. Só que a decisão tinha um limite: o Senado mandava na eleição de senador. Não mandava na escolha dos prefeitos.",
+   "narracao": "Lajes, sertão do Rio Grande do Norte, setembro do mesmo ano. A decisão do Senado tratava da eleição de senador. Para prefeito, a lei do estado continuava de pé.",
    "imagem": "small town street in the sertão, 1928",
    "ano": "1928",
-   "capitulo": "A resposta delas"
+   "capitulo": "A cidade que disse sim"
   },
   {
-   "narracao": "Cinco meses depois do voto anulado, em setembro, a cidade de Lajes, no sertão, foi às urnas. Uma das candidatas era Alzira Soriano. Tinha trinta e dois anos, era viúva e administrava a fazenda da família.",
+   "narracao": "E uma mulher se candidatou. Alzira Soriano tinha trinta e dois anos, era viúva e cuidava da fazenda da família.",
    "imagem": "Alzira Soriano portrait",
    "ano": "1928",
    "capitulo": ""
@@ -170,31 +164,25 @@
    "capitulo": ""
   },
   {
-   "narracao": "Alzira virou a primeira prefeita do Brasil. A notícia chegou ao New York Times.",
+   "narracao": "Alzira Soriano virou a primeira prefeita do Brasil. A notícia chegou ao New York Times. Ela podia governar uma cidade. Mas, para o Senado, não podia ajudar a escolher um senador.",
    "imagem": "newspaper front page 1928",
    "ano": "1929",
    "capitulo": ""
   },
   {
-   "narracao": "Olhe a contradição. Uma mulher podia governar uma cidade inteira. Mas o voto dela não servia para escolher um senador.",
-   "imagem": "woman mayor at a desk, 1929",
-   "ano": "1929",
-   "capitulo": ""
-  },
-  {
-   "narracao": "Ela ficou pouco tempo. A Revolução de mil novecentos e trinta derrubou o governo, e Alzira deixou a prefeitura. Getúlio Vargas prometeu uma nova lei eleitoral.",
+   "narracao": "Dois anos depois, a Revolução de mil novecentos e trinta levou Getúlio Vargas ao poder. Alzira era aliada do governo que caiu, e deixou a prefeitura.",
    "imagem": "Getúlio Vargas 1930 revolution",
    "ano": "1930",
    "capitulo": ""
   },
   {
-   "narracao": "O primeiro projeto tinha uma armadilha. A mulher casada só votaria com autorização do marido.",
+   "narracao": "Foi no governo de Vargas que nasceu a nova lei eleitoral do país. Mas o primeiro projeto tinha uma armadilha. A mulher casada só votaria com autorização do marido.",
    "imagem": "draft law document 1931, wedding ring",
    "ano": "1931",
    "capitulo": ""
   },
   {
-   "narracao": "As associações de mulheres reagiram. E a exigência caiu.",
+   "narracao": "A federação de Bertha Lutz e outras associações de mulheres reagiram. E a exigência caiu.",
    "imagem": "Brazilian suffragists group 1930s",
    "ano": "1931",
    "capitulo": ""
@@ -206,37 +194,57 @@
    "capitulo": ""
   },
   {
-   "narracao": "Repare nessas palavras. São as mesmas da lei do Rio Grande do Norte. A frase que o Senado não quis contar em mil novecentos e vinte e oito virou lei para o Brasil inteiro, quatro anos depois.",
+   "narracao": "Repare nessas palavras. São as mesmas da lei do Rio Grande do Norte. Quatro anos depois de o Senado descontar aqueles votos, elas valiam para o Brasil inteiro.",
    "imagem": "two old documents side by side",
    "ano": "1932",
    "capitulo": ""
   },
   {
-   "narracao": "Ainda não era para todas. Quem não sabia ler continuava sem votar, homem ou mulher. E essa era uma parte enorme do país.",
+   "narracao": "Ainda não era igual para todos. Para as mulheres, o voto era facultativo. E quem não sabia ler, homem ou mulher, continuava de fora.",
    "imagem": "people outside a polling place 1933",
    "ano": "1933",
    "capitulo": ""
   },
   {
-   "narracao": "Em maio de mil novecentos e trinta e três, mulheres votaram no Brasil inteiro. E São Paulo elegeu a primeira deputada federal, a médica Carlota Pereira de Queirós.",
+   "narracao": "Em maio de mil novecentos e trinta e três, mulheres votaram e se candidataram no país inteiro. A médica Carlota Pereira de Queirós, de São Paulo, virou a primeira deputada federal.",
    "imagem": "Carlota Pereira de Queirós in the Constituent Assembly",
    "ano": "1933",
    "capitulo": ""
   },
   {
-   "narracao": "O Senado escreveu que as mulheres no Brasil nunca tinham votado. Hoje, elas são a maioria do eleitorado. E tudo começou com quinze votos que ninguém quis contar.",
-   "imagem": "women voting in Brazil today",
+   "narracao": "Mas lembra da frase do parecer, de que as mulheres no Brasil nunca tinham votado? O Senado estava enganado.",
+   "imagem": "old newspaper page 1928, magnifying glass",
+   "ano": "1928",
+   "capitulo": "As três de Minas Novas"
+  },
+  {
+   "narracao": "Mais de vinte anos antes, em Minas Novas, no interior de Minas Gerais, um juiz chamado Francisco Badaró tinha aceitado o alistamento de três professoras: Alzira, Cândida e Clotilde.",
+   "imagem": "three young teachers before a judge, small colonial town, 1900s",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Você já conhecia o nome de Celina? Conte nos comentários de onde você está assistindo. E, no próximo vídeo, um homem some na selva procurando uma cidade: o coronel Fawcett.",
-   "imagem": "jungle river at dusk",
+   "narracao": "As três votaram. Houve revolta. Os votos ficaram separados dos outros, e os nomes delas foram riscados da lista. A história quase se perdeu.",
+   "imagem": "three women's names crossed out in an old register",
    "ano": "",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Hoje, as mulheres são a maioria dos eleitores do Brasil. Na sua família, quem foi a primeira a votar? Conte nos comentários. E, no próximo vídeo, um homem some na selva atrás de uma cidade: o coronel Fawcett.",
+   "imagem": "woman doctor in 1933",
+   "ano": "1933",
    "capitulo": ""
   }
  ],
  "fontes": [
+  {
+   "url": "https://www.tse.jus.br/servicos-eleitorais/glossario/termos/voto-da-mulher",
+   "titulo": "Voto da mulher (Glossário do TSE)"
+  },
+  {
+   "url": "http://notaveisdafamilia.blogspot.com/2010/07/alzira-nogueira-reis.html",
+   "titulo": "Alzira Nogueira Reis (Notáveis da Família)"
+  },
   {
    "url": "https://atom.cmu.unicamp.br/uploads/r/centro-de-memoria-unicamp/7/6/a/76a8ae1510b7d9ca77c45e1cd2e24b06e5ef0994b5d9540218ddba4dd5defc67/802e5c99-16e7-42c0-a32f-4b8030f17606-AG_3.2.14.059.pdf",
    "titulo": "O Paiz, 19/5/1928: parecer da Comissão de Poderes do Senado (Centro de Memória da Unicamp)"
@@ -262,5 +270,5 @@
    "titulo": "Mulheres do RN tiveram feitos inéditos (O Povo)"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Parecer da Comissão de Poderes do Senado, relator Godofredo Viana (MA), publicado em O Paiz em 19/5/1928: eleição federal de 5/4/1928 no Rio Grande do Norte, vaga de Juvenal Lamartine; \"15 pessoas do sexo feminino\" votaram em José Augusto Bezerra de Medeiros; \"as mulheres no Brasil não votaram nunca\"; as mesas não podiam recusar o voto de quem tivesse título, mas isso não obrigava a apuração; a Constituição não proíbe expressamente, mas não concede, e é preciso lei ordinária do Congresso; desconta os 15 votos como \"inapuráveis\" e reconhece José Augusto senador. A junta apuradora deu 11.415 votos a ele. O parecer também excluiu a 1ª seção de Apodi e a seção de Serra Negra, por problemas de atas.\n- Lei estadual 660, de 25/10/1927, sancionada pelo governador José Augusto: \"No Rio Grande do Norte, poderão votar e ser votados, sem distinção de sexo, todos os cidadãos\". Juvenal Lamartine, então senador, pediu a inclusão, aliado a Bertha Lutz, da Federação Brasileira pelo Progresso Feminino; depois governou o estado.\n- Celina Guimarães Viana, professora em Mossoró, nascida em 15/11/1890, foi árbitra de futebol; pediu o alistamento em 25/11/1927; juiz Israel Ferreira Nunes deferiu na hora e telegrafou sobre \"a inclusão dos nomes de Celina Viana e Doria Beatriz Leite\". Júlia Alves Barbosa, professora em Natal, pediu em 22/11/1927; deferimento publicado em 1/12/1927. Cerca de 20 mulheres se alistaram logo após a lei; 15 votaram. Santinha Fontoura relatou que algumas não quiseram se \"expor ao ridículo\" diante de um jornal do Recife.\n- Segundo artigo da Revista Insigne, a comissão entendeu que as mulheres poderiam votar só em eleições locais, não federais.\n- 1891, Constituinte: Coelho e Campos: \"minha mulher não irá votar\"; Pedro Américo, pintor e deputado: \"A mulher normal e típica não é a que vai ao foro, à praça pública nem às assembleias políticas\". Projeto de Justo Chermont de 1919, aprovado em primeira discussão no Senado em 1921, não virou lei.\n- Alzira Soriano, viúva, 32 anos, eleita prefeita de Lajes em 2/9/1928, com 60% dos votos; primeira prefeita do Brasil; notícia no New York Times; campanha com ataques misóginos; posse em 1929; deixou o cargo em 1930, depois da Revolução. Administrava a fazenda da família.\n- 1931-1932: o primeiro projeto exigia autorização do marido para a mulher casada; as associações pressionaram e a exigência caiu. Código Eleitoral, Decreto 21.076, de 24/2/1932, art. 2: \"É eleitor o cidadão maior de 21 anos, sem distinção de sexo\". O voto da mulher era facultativo. Analfabetos continuaram sem votar.\n- 3/5/1933: primeira eleição nacional com mulheres; Carlota Pereira de Queirós, médica, eleita por São Paulo, primeira deputada federal.\n- Hoje as mulheres são a maioria do eleitorado brasileiro (cerca de 52%, TSE).\n- O vídeo estreia em 24/2, aniversário do Código. O vídeo seguinte do canal, em 27/2, é sobre o coronel Fawcett."
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Parecer da Comissão de Poderes do Senado, relator Godofredo Viana (MA), publicado em O Paiz em 19/5/1928: eleição federal de 5/4/1928 no Rio Grande do Norte, vaga de Juvenal Lamartine; \"15 pessoas do sexo feminino\" votaram em José Augusto Bezerra de Medeiros; \"as mulheres no Brasil não votaram nunca\"; as mesas não podiam recusar o voto de quem tivesse título, mas isso não obrigava a apuração; a Constituição não proíbe expressamente, mas não concede, e é preciso lei ordinária do Congresso; desconta os 15 votos como \"inapuráveis\" e reconhece José Augusto senador. A junta apuradora deu 11.415 votos a ele. O parecer também excluiu a 1ª seção de Apodi e a seção de Serra Negra, por problemas de atas.\n- Lei estadual 660, de 25/10/1927, sancionada pelo governador José Augusto: \"No Rio Grande do Norte, poderão votar e ser votados, sem distinção de sexo, todos os cidadãos\". Juvenal Lamartine, então senador, pediu a inclusão, aliado a Bertha Lutz, da Federação Brasileira pelo Progresso Feminino; depois governou o estado.\n- Celina Guimarães Viana, professora em Mossoró, nascida em 15/11/1890, foi árbitra de futebol; pediu o alistamento em 25/11/1927; juiz Israel Ferreira Nunes deferiu na hora e telegrafou sobre \"a inclusão dos nomes de Celina Viana e Doria Beatriz Leite\". Júlia Alves Barbosa, professora em Natal, pediu em 22/11/1927; deferimento publicado em 1/12/1927. Cerca de 20 mulheres se alistaram logo após a lei; 15 votaram. Santinha Fontoura relatou que algumas não quiseram se \"expor ao ridículo\" diante de um jornal do Recife.\n- Segundo artigo da Revista Insigne, a comissão entendeu que as mulheres poderiam votar só em eleições locais, não federais.\n- 1891, Constituinte: Coelho e Campos: \"minha mulher não irá votar\"; Pedro Américo, pintor e deputado: \"A mulher normal e típica não é a que vai ao foro, à praça pública nem às assembleias políticas\". Projeto de Justo Chermont de 1919, aprovado em primeira discussão no Senado em 1921, não virou lei.\n- Alzira Soriano, viúva, 32 anos, eleita prefeita de Lajes em 2/9/1928, com 60% dos votos; primeira prefeita do Brasil; notícia no New York Times; campanha com ataques misóginos; posse em 1929; deixou o cargo em 1930, depois da Revolução. Administrava a fazenda da família.\n- 1931-1932: o primeiro projeto exigia autorização do marido para a mulher casada; as associações pressionaram e a exigência caiu. Código Eleitoral, Decreto 21.076, de 24/2/1932, art. 2: \"É eleitor o cidadão maior de 21 anos, sem distinção de sexo\". O voto da mulher era facultativo. Analfabetos continuaram sem votar.\n- 3/5/1933: primeira eleição nacional com mulheres; Carlota Pereira de Queirós, médica, eleita por São Paulo, primeira deputada federal.\n- Minas Novas (MG), começo do século 20 (as fontes divergem entre 1905, 1906 e 1907): o juiz Francisco Coelho Duarte Badaró qualificou como eleitoras três professoras, Alzira Nogueira Reis (depois Vieira Ferreira Netto), Cândida Maria dos Santos e Clotilde Francisca de Oliveira. \"As três professoras votaram em separado, provocando grande revolta em Minas.\" Recurso à Junta de Revisão as excluiu do alistamento. O glossário do TSE confirma que se alistaram e votaram, citando Branca Moreira Alves (1980). Alzira Nogueira Reis (1886-1970) formou-se em medicina em 1920, foi da Federação pelo Progresso Feminino e candidata à Constituinte de 1933.\n- Celina, em depoimento, disse que a ideia do alistamento partiu do marido, Elyseu Viana. O juiz telegrafou ao presidente do Senado pedindo, em nome da mulher brasileira, a aprovação do voto feminino. Celina votou em Mossoró em 5/4/1928 e morreu em Belo Horizonte em 11/7/1972. Isabel de Mattos Dillon dizia ter votado no Império (controverso).\n- Lamartine deixou a cadeira no Senado ao assumir o governo do estado em 1928.\n- Hoje as mulheres são a maioria do eleitorado brasileiro (52,8% em 2026, TSE).\n- O vídeo estreia em 24/2, aniversário do Código. O vídeo seguinte do canal, em 27/2, é sobre o coronel Fawcett."
 }
