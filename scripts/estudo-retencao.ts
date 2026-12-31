@@ -8,6 +8,7 @@
  *   comite-estudo:descricoes:ID,ID  descrição pública de vídeos do YouTube (capítulos e ferramentas citadas)
  *   comite-estudo:embalagem:ID,ID   título, descrição, tags, fontes e todas as opções de capa guardadas (base64 no log)
  *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
+ *   comite-estudo:estimativa:ARQUIVO  vídeos parecidos de cada pauta e o tamanho dos canais (templates/pautas/ARQUIVO.json)
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
  *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
  *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
@@ -57,6 +58,47 @@ if (modo === "roteiros" || modo === "completos") {
       for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG ${f} ${l}`);
     }
   }
+} else if (modo === "estimativa") {
+  // Vídeos parecidos de cada pauta e o tamanho normal do canal que os publicou, para estimar views. Usa ~31 das 100 buscas do dia e ~2 mil unidades da cota geral.
+  const { temas, canais } = JSON.parse(await fs.readFile(`templates/pautas/${lista}.json`, "utf8")) as { temas: Record<string, string[]>; canais: string[] };
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  const get = async (u: string): Promise<any> => {
+    const j = await fetch(`https://www.googleapis.com/youtube/v3/${u}`, { headers: { authorization } }).then((r) => r.json());
+    if (j.error) await imprimir(`ERRO ${u.slice(0, 60)}: ${j.error.message}`.slice(0, 250));
+    return j;
+  };
+  const emGrupos = async <T, R>(xs: T[], n: number, f: (x: T) => Promise<R>) => {
+    const saida: R[] = [];
+    for (let i = 0; i < xs.length; i += n) saida.push(...(await Promise.all(xs.slice(i, i + n).map(f))));
+    return saida;
+  };
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  const resumo = (x: any) => ({ id: x.id, canal: x.snippet.channelId, nome: x.snippet.channelTitle, data: x.snippet.publishedAt.slice(0, 10), dur: x.contentDetails.duration, views: Number(x.statistics.viewCount ?? 0), titulo: x.snippet.title });
+  const detalhes = async (ids: string[]) => (await emGrupos(Array.from({ length: Math.ceil(ids.length / 50) }, (_, i) => ids.slice(i * 50, i * 50 + 50)), 5, (g) => get(`videos?part=snippet,statistics,contentDetails&id=${g.join(",")}`))).flatMap((j) => (j.items ?? []).map(resumo));
+  const vistos = new Set<string>();
+  await emGrupos(Object.entries(temas).flatMap(([tema, ts]) => ts.map((t) => [tema, t] as const)), 5, async ([tema, termo]) => {
+    const b = await get(`search?part=id&type=video&regionCode=BR&relevanceLanguage=pt&maxResults=30&q=${encodeURIComponent(termo)}`);
+    for (const v of await detalhes((b.items ?? []).map((x: { id: { videoId: string } }) => x.id.videoId))) {
+      vistos.add(v.canal);
+      await imprimir(`TEMA ${JSON.stringify({ tema, ...v })}`);
+    }
+  });
+  await emGrupos([...canais, ...vistos], 8, async (c) => {
+    const ch = (await get(`channels?part=statistics,contentDetails,snippet&${c.startsWith("UC") ? `id=${c}` : `forHandle=${encodeURIComponent(c)}`}`)).items?.[0];
+    if (!ch) return;
+    const alvo = canais.includes(c);
+    const ids: string[] = [];
+    let pagina = "";
+    do {
+      const p = await get(`playlistItems?part=contentDetails&playlistId=${ch.contentDetails.relatedPlaylists.uploads}&maxResults=50${pagina ? `&pageToken=${pagina}` : ""}`);
+      ids.push(...(p.items ?? []).map((x: { contentDetails: { videoId: string } }) => x.contentDetails.videoId));
+      pagina = p.nextPageToken ?? "";
+    } while (pagina && ids.length < (alvo ? 300 : 50));
+    const videos = (await detalhes(ids)).map((v) => [v.data, v.dur, v.views, alvo ? v.titulo : ""]);
+    await imprimir(`CANAL ${JSON.stringify({ id: ch.id, nome: ch.snippet.title, inscritos: Number(ch.statistics.subscriberCount ?? 0), alvo, videos })}`);
+  });
 } else if (modo === "buscas") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
   const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
