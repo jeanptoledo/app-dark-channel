@@ -50,7 +50,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "São três horas de subida. Lá do alto, eles veem uma povoação enorme. Os batedores voltam: não encontraram ninguém. Um indígena entra sozinho e volta assustado. Não achou nem rastro.",
+   "narracao": "São três horas de subida. Lá do alto, eles veem uma povoação enorme. Os batedores voltam: não encontraram ninguém. Um indígena entra sozinho. Sai assustado, sem ter visto nem rastro. O grupo ainda espera dois dias.",
    "imagem": "explorers on a ridge looking at a distant stone city",
    "ano": "1753",
    "capitulo": ""
@@ -80,7 +80,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "A carta termina pedindo segredo a quem a recebe, mas não dá o nome dele. E deixa uma pista: foi enviada do sertão da Bahia, da região dos rios Paraguaçu e Una.",
+   "narracao": "O autor pede segredo a quem vai ler. Mas alguém precisava ir até lá conferir.",
    "imagem": "letter being sealed by candlelight, map of rivers",
    "ano": "1753",
    "capitulo": ""
@@ -104,13 +104,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Em Valença, no litoral, Benigno ouviu as lendas do povo. Uma cidade destruída. Um dragão que devorava quem chegasse perto. E um padre que foi até lá e nunca mais voltou.",
+   "narracao": "Em Valença, no litoral, Benigno ouviu as lendas do povo. Uma cidade destruída. Um dragão que devorava quem chegasse perto. E um ajudante de padre que foi até lá e nunca mais apareceu.",
    "imagem": "priest listening to villagers at night by lamplight",
    "ano": "1841",
    "capitulo": ""
   },
   {
-   "narracao": "Ele apostou na Serra do Sincorá, na Chapada Diamantina. O Instituto pediu dinheiro ao imperador, e Dom Pedro Segundo aceitou. Em dezembro de mil oitocentos e quarenta e um, o padre partiu.",
+   "narracao": "Ele apostou na Serra do Sincorá, na Chapada Diamantina. O Instituto pediu ajuda ao imperador, e Dom Pedro Segundo aceitou. Em dezembro de mil oitocentos e quarenta e um, o padre partiu.",
    "imagem": "mule expedition towards the table mountains of Chapada Diamantina",
    "ano": "1841",
    "capitulo": ""
@@ -134,19 +134,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Mas era só esperança. Ele nunca mostrou uma ruína. Em mil oitocentos e quarenta e seis, o governo cortou a ajuda. Corria o boato de que o padre tinha enlouquecido e ouvia sinos.",
+   "narracao": "Mas nenhuma ruína apareceu. Em mil oitocentos e quarenta e seis, o governo cortou a ajuda. Corria o boato de que o padre tinha enlouquecido e ouvia sinos.",
    "imagem": "lonely priest on a misty mountain",
    "ano": "1846",
    "capitulo": ""
   },
   {
-   "narracao": "Benigno voltou para Salvador. Morreu em mil oitocentos e quarenta e nove, sem encontrar a cidade.",
+   "narracao": "Benigno voltou para Salvador. Morreu em mil oitocentos e quarenta e nove, sem encontrar a cidade. Então, de onde saiu aquela história?",
    "imagem": "old Salvador harbour, 1849",
    "ano": "1849",
    "capitulo": ""
   },
   {
-   "narracao": "Sobrou a carta. E a primeira pergunta é: quem escreveu?",
+   "narracao": "Sobrou a carta. E a primeira pista é o autor.",
    "imagem": "magnifying glass over an old letter",
    "ano": "",
    "capitulo": "As pistas da carta"
@@ -158,13 +158,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Entre mil setecentos e cinquenta e dois e cinquenta e três, ele anunciou ter achado as minas de prata de Muribeca. Dois anos depois, a Casa da Moeda examinou as pedras. Não valiam nada. Mas isso não prova que a carta seja dele.",
+   "narracao": "Por volta de mil setecentos e cinquenta e dois, ele anunciou ter achado as minas de Muribeca, na região dos rios Paraguaçu e Una. A mesma de onde saiu a carta. A Casa da Moeda examinou as pedras. Não valiam nada. Isso não prova que a carta seja dele. Mas é uma coincidência e tanto.",
    "imagem": "assayer weighing ore stones on a scale, 18th century",
    "ano": "1752",
    "capitulo": ""
   },
   {
-   "narracao": "A segunda pista é a própria cidade. Três arcos, praça, coluna, estátua. Nada disso lembra uma vila portuguesa. Lembra Roma.",
+   "narracao": "A segunda pista é a própria cidade. Três arcos, praça, coluna com estátua. Isso lembra menos uma vila portuguesa. E lembra mais Roma.",
    "imagem": "colonial village compared to roman forum",
    "ano": "",
    "capitulo": ""
@@ -182,9 +182,9 @@
    "capitulo": ""
   },
   {
-   "narracao": "E parte do cenário já existia em lendas mais antigas, como a montanha que brilha e a estátua que aponta para longe, contada nos Açores. Para Langer, a cidade nunca existiu. Mas e se aqueles homens viram algo que só parecia uma cidade?",
+   "narracao": "Outros detalhes já existiam em lendas antigas. Uma delas, contada em mil quinhentos e sessenta e sete, falava de uma estátua na ilha do Corvo, nos Açores. Ela também apontava para longe. Para Langer, a cidade nunca existiu. Mas e se aqueles homens viram algo que só parecia uma cidade?",
    "imagem": "old letter next to roman ruins engravings",
-   "ano": "",
+   "ano": "1567",
    "capitulo": ""
   },
   {
@@ -194,13 +194,13 @@
    "capitulo": "O último aviso"
   },
   {
-   "narracao": "Em mil novecentos e vinte e quatro, Fawcett contou numa carta a conversa que teve com um francês que tinha viajado pelo interior da Bahia.",
+   "narracao": "Em mil novecentos e vinte e quatro, Fawcett escreveu sobre uma conversa. Um francês, que tinha viajado pelo interior da Bahia, dizia ter achado o lugar.",
    "imagem": "two men talking over a map in the 1920s",
    "ano": "1924",
    "capitulo": ""
   },
   {
-   "narracao": "O francês disse que tinha achado o lugar. Mas não eram casas. Era uma formação de arenito, gasta pelo tempo. De longe, parecia muito uma cidade em ruínas. Cidade de verdade, avisou ele, ali não podia existir.",
+   "narracao": "Só que não eram casas. Era uma formação de arenito, gasta pelo tempo. De longe, parecia muito uma cidade em ruínas. Cidade de verdade, avisou o francês, ali não podia existir.",
    "imagem": "sandstone rock formations that look like ruins at dusk",
    "ano": "1924",
    "capitulo": ""
@@ -212,19 +212,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Em mil novecentos e cinquenta e três, Brian, filho de Fawcett, publicou os papéis do pai. E escreveu que acreditava no francês.",
+   "narracao": "Em mil novecentos e cinquenta e três, Brian, filho de Fawcett, publicou os papéis do pai. Num mapa do livro, marcou a cidade da carta perto de Gentio do Ouro, no sertão da Bahia. E escreveu: “Pelo que eu mesmo vi, acredito que o francês estava certo.”",
    "imagem": "man with old family papers in the 1950s",
    "ano": "1953",
    "capitulo": ""
   },
   {
-   "narracao": "No livro há um mapa. Nele, Brian marcou a cidade da carta perto de Gentio do Ouro, no sertão da Bahia. Ali existem rochas que parecem ruínas.",
-   "imagem": "sunset over ruin-like sandstone towers",
+   "narracao": "Existe um lugar assim no Piauí. São paredões de pedra que parecem muralhas, ruas e casas. Hoje é um parque nacional. O nome dele é Sete Cidades. E uma das rochas se chama Arco do Triunfo.",
+   "imagem": "Sete Cidades National Park rock formations",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Ninguém pode provar que foi isso que os homens da carta viram. Mas, se foi, a cidade perdida continua lá. E quem a construiu foram o vento e a chuva.",
+   "narracao": "Ninguém pode provar o que os homens da carta viram. As pedras não explicam a moeda, nem as letras. Mas, se eles viram mesmo uma cidade, quem a construiu foram o vento e a chuva.",
    "imagem": "sunset over ruin-like sandstone towers",
    "ano": "",
    "capitulo": ""
@@ -262,9 +262,13 @@
    "titulo": "Lost City of Z (Wikipedia)"
   },
   {
+   "url": "https://en.wikipedia.org/wiki/Sete_Cidades_National_Park",
+   "titulo": "Sete Cidades National Park (Wikipedia)"
+  },
+  {
    "url": "https://en.wikipedia.org/wiki/Percy_Fawcett",
    "titulo": "Percy Fawcett (Wikipedia)"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Manuscrito 512, Biblioteca Nacional, 10 fólios, anônimo, com partes consumidas: \"Relação historica de uma occulta, e grande povoação antiquissima sem moradores, que se descobriu no anno de 1753\".\n- Conteúdo (tradução de Colavito e transcrição): dez anos no sertão atrás das minas de Moribeca (preso na Bahia até morrer); montanhas de brilho cristalino; um negro persegue um veado branco e acha caminho entre duas serras, \"caminho calçado\"; três horas de subida; batedores não acham ninguém; um índio entra e volta assustado sem achar rastro; esperam dois dias; \"tres arcos de grande altura\", o do meio maior, letras altas demais para copiar; casas sem móveis; medo do eco das próprias vozes; coluna de pedra preta e \"huma Estatua de homem ordinario\", mão na cintura e braço para o norte; ruínas soterradas atribuídas a \"terremoto\"; rio largo, cachoeira, covas, pedras com sinais de prata; João Antônio acha nas ruínas de uma casa moeda de ouro maior que a de 6.400 réis, com um rapaz ajoelhado de um lado e arco, coroa e flecha do outro. A carta foi enviada do sertão da Bahia, rios Paraguaçu e Una; pede que o destinatário não avise outras pessoas.\n- Langer (2002): Manuel Ferreira Lagos achou em 1839 na Livraria Pública da Corte; Januário da Cunha Barbosa publicou integralmente na Revista do Instituto Histórico (fundado em 1838). Cônego Benigno José de Carvalho e Cunha nomeado em 1840; Valença em fevereiro de 1841 (tradições: cidade destruída, dragão que devorava quem se aproximava, coadjutor que nunca mais apareceu); financiamento aceito pelo imperador em novembro de 1841; partida em dezembro de 1841; dificuldades de mata, febres e malária e falta de recursos; Francisco, escravizado, \"desejoso da alforria\", reforçou o relato; carta de 23/1/1845 ao presidente Andréa: \"Eu me animo a affirmar a V. Ex., que a cidade está descoberta\"; em 1846 Andréa retirou as ordenanças e o auxílio financeiro; boatos de que teria ficado louco, escutando sinos; morreu em Salvador em 1849.\n- Autoria: Kruse e Calmon indicam João da Silva Guimarães, que entre 1752 e 1753 anunciou as minas de prata de Robério Dias (Muribeca) na região do Paraguaçu e do Una; dois anos depois a Casa da Moeda declarou os minérios sem valor. Atribuição não provada.\n- Langer: \"essas ruínas brasileiras nunca existiram\"; modelo clássico mediterrâneo; influência das escavações de Herculano e de Pompeia (a partir de 1748); lendas mais antigas, como a montanha brilhante e a estátua da ilha do Corvo.\n- Piranesi, Arco di Costantino, gravura datada de 1748 pela National Gallery of Art. A comparação com o Arco de Constantino é feita também por Colavito. Não há prova de que o autor tenha visto a gravura.\n- Fawcett: usou o documento e acreditava na cidade de 1753, alvo secundário depois de \"Z\". Em carta de 1924, contou que um francês lhe disse ter achado \"a peculiar, weather-worn formation of sandstone which from the distance looked very much like old ruins\" e que \"no ruins can possibly exist there!\". Desapareceu em 1925. O filho Brian publicou os papéis em 1953 (Exploration Fawcett) e escreveu: \"from what I myself have seen, I believe the Frenchman was right\" (p. 269-270).\n- Segundo Brian, ouvia-se muito na Bahia sobre as viagens desse francês, que tinha mesmo entrado em regiões desconhecidas do estado. Num mapa do livro, Brian marcou a \"cidade de 1753\" perto de Gentio do Ouro, região de formações naturais que parecem ruínas.\n- Cônego Benigno: professor e poliglota, chegou a Salvador em novembro de 1840; apostou na Serra do Sincorá, na Chapada Diamantina; o imperador era Dom Pedro II. Langer diz que Francisco \"reforçou o relato com vistas a agradar o entusiasmado pesquisador do Instituto\", desejoso da alforria.\n- A estátua da ilha do Corvo, nos Açores, foi contada por Damião de Góis em 1567.\n- Teodoro Sampaio, que percorreu a região em 1879 e 1880, também considerou o relato fictício (Wikipedia, Manuscript 512).\n- Em 1753 a carta parece cópia de original perdido (Wikipedia). A estátua do Corvo, segundo Damião de Góis, apontava com o braço para o poente.\n- O vídeo seguinte do canal, em 27/2, é sobre Fawcett."
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Manuscrito 512, Biblioteca Nacional, 10 fólios, anônimo, com partes consumidas: \"Relação historica de uma occulta, e grande povoação antiquissima sem moradores, que se descobriu no anno de 1753\".\n- Conteúdo (tradução de Colavito e transcrição): dez anos no sertão atrás das minas de Moribeca (preso na Bahia até morrer); montanhas de brilho cristalino; um negro persegue um veado branco e acha caminho entre duas serras, \"caminho calçado\"; três horas de subida; batedores não acham ninguém; um índio entra e volta assustado sem achar rastro; esperam dois dias; \"tres arcos de grande altura\", o do meio maior, letras altas demais para copiar; casas sem móveis; medo do eco das próprias vozes; coluna de pedra preta e \"huma Estatua de homem ordinario\", mão na cintura e braço para o norte; ruínas soterradas atribuídas a \"terremoto\"; rio largo, cachoeira, covas, pedras com sinais de prata; João Antônio acha nas ruínas de uma casa moeda de ouro maior que a de 6.400 réis, com um rapaz ajoelhado de um lado e arco, coroa e flecha do outro. A carta foi enviada do sertão da Bahia, rios Paraguaçu e Una; pede que o destinatário não avise outras pessoas.\n- Langer (2002): Manuel Ferreira Lagos achou em 1839 na Livraria Pública da Corte; Januário da Cunha Barbosa publicou integralmente na Revista do Instituto Histórico (fundado em 1838). Cônego Benigno José de Carvalho e Cunha nomeado em 1840; Valença em fevereiro de 1841 (tradições: cidade destruída, dragão que devorava quem se aproximava, coadjutor que nunca mais apareceu); financiamento aceito pelo imperador em novembro de 1841; partida em dezembro de 1841; dificuldades de mata, febres e malária e falta de recursos; Francisco, escravizado, \"desejoso da alforria\", reforçou o relato; carta de 23/1/1845 ao presidente Andréa: \"Eu me animo a affirmar a V. Ex., que a cidade está descoberta\"; em 1846 Andréa retirou as ordenanças e o auxílio financeiro; boatos de que teria ficado louco, escutando sinos; morreu em Salvador em 1849.\n- Autoria: Kruse e Calmon indicam João da Silva Guimarães, que entre 1752 e 1753 anunciou as minas de prata de Robério Dias (Muribeca) na região do Paraguaçu e do Una; dois anos depois a Casa da Moeda declarou os minérios sem valor. Atribuição não provada.\n- Langer: \"essas ruínas brasileiras nunca existiram\"; modelo clássico mediterrâneo; influência das escavações de Herculano e de Pompeia (a partir de 1748); lendas mais antigas, como a montanha brilhante e a estátua da ilha do Corvo.\n- Piranesi, Arco di Costantino, gravura datada de 1748 pela National Gallery of Art. A comparação com o Arco de Constantino é feita também por Colavito. Não há prova de que o autor tenha visto a gravura.\n- Fawcett: usou o documento e acreditava na cidade de 1753, alvo secundário depois de \"Z\". Em carta de 1924, contou que um francês lhe disse ter achado \"a peculiar, weather-worn formation of sandstone which from the distance looked very much like old ruins\" e que \"no ruins can possibly exist there!\". Desapareceu em 1925. O filho Brian publicou os papéis em 1953 (Exploration Fawcett) e escreveu: \"from what I myself have seen, I believe the Frenchman was right\" (p. 269-270).\n- Segundo Brian, ouvia-se muito na Bahia sobre as viagens desse francês, que tinha mesmo entrado em regiões desconhecidas do estado. Num mapa do livro, Brian marcou a \"cidade de 1753\" perto de Gentio do Ouro, região de formações naturais que parecem ruínas.\n- Cônego Benigno: professor e poliglota, chegou a Salvador em novembro de 1840; apostou na Serra do Sincorá, na Chapada Diamantina; o imperador era Dom Pedro II. Langer diz que Francisco \"reforçou o relato com vistas a agradar o entusiasmado pesquisador do Instituto\", desejoso da alforria.\n- A estátua da ilha do Corvo, nos Açores, foi contada por Damião de Góis em 1567.\n- Parque Nacional de Sete Cidades (Piauí): sete conjuntos de formações de arenito esculpidas por vento e chuva que lembram ruínas de cidades; uma delas é chamada de Arco do Triunfo.\n- Teodoro Sampaio, que percorreu a região em 1879 e 1880, também considerou o relato fictício (Wikipedia, Manuscript 512).\n- Em 1753 a carta parece cópia de original perdido (Wikipedia). A estátua do Corvo, segundo Damião de Góis, apontava com o braço para o poente.\n- O vídeo seguinte do canal, em 27/2, é sobre Fawcett."
 }
