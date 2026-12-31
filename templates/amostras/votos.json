@@ -1,0 +1,38 @@
+{
+ "falas": [
+  "Rio Grande do Norte, cinco de abril de mil novecentos e vinte e oito. É dia de eleição para senador. E quinze mulheres fazem algo que quase nenhuma brasileira tinha conseguido. Elas votam.",
+  "No mês seguinte, no Rio de Janeiro, uma comissão do Senado examina a eleição. E manda descontar quinze votos. Justamente os delas.",
+  "Mas o homem que recebeu esses votos foi aceito como senador.",
+  "Por que aquelas quinze cédulas não valeram? E quanto tempo o Brasil levou para mudar de ideia?",
+  "No dia dezenove de maio, o jornal O Paiz publicou o parecer. O relator era Godofredo Viana, senador pelo Maranhão. Está escrito assim: “As mulheres no Brasil não votaram nunca.”",
+  "No parecer, uma palavra resume tudo: inapuráveis.",
+  "Mais de vinte anos antes, em Minas Novas, no interior de Minas Gerais, o juiz Francisco Badaró tinha aceitado o alistamento de três professoras: Alzira Nogueira Reis, Cândida dos Santos e Clotilde de Oliveira. Os registros divergem sobre o ano exato.",
+  "As três votaram. Houve revolta. Os votos ficaram separados dos outros, e um recurso tirou as três da lista de eleitores. Ou seja: antes de Celina, três mineiras já tinham votado."
+ ],
+ "imagens": [
+  {
+   "nome": "vt-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1927, a governor of about forty five in a white linen suit with round glasses sits at a heavy desk and signs a document with a fountain pen, four men in linen suits stand behind him, tall windows, northeastern colonial palace. No text, no letters."
+  },
+  {
+   "nome": "vt-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a candidate in a white linen suit speaks from a small wooden platform in the sunny square of a northeastern town, a crowd of men in straw hats and a few women in cloche hats listens. No text, no letters."
+  },
+  {
+   "nome": "vt-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1933, women of different ages and skin colours in 1930s dresses and hats stand in a long line on the steps of a school building in a big city, one in front hands a small card to an official at a table. No text, no letters."
+  },
+  {
+   "nome": "vt-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1922, a group of elegant women in 1920s hats around a table with papers in a meeting room, one stands and speaks, others take notes. No text, no letters."
+  }
+ ]
+}
