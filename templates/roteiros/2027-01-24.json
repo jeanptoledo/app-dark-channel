@@ -8,13 +8,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "Aparecem os arcos de uma igreja. Um pedaço de cemitério. E a base de um canhão.",
+   "narracao": "Aparece o arco de uma igreja. Um pedaço de cemitério. E a base de um canhão.",
    "imagem": "stone arches and cannon base on cracked dry lake bed",
    "ano": "2013",
    "capitulo": ""
   },
   {
-   "narracao": "O nome dela é Canudos. Antes da água, ela já tinha sido destruída pelo fogo.",
+   "narracao": "O nome dela é Canudos. Ali houve uma guerra, e o fogo destruiu tudo. Outra cidade nasceu em cima das cinzas. E também sumiu.",
    "imagem": "ruins of Bom Jesus church in Canudos, 1897, real photo",
    "ano": "",
    "capitulo": ""
@@ -32,7 +32,7 @@
    "capitulo": "Belo Monte"
   },
   {
-   "narracao": "Era gente pobre, fugindo da seca e da falta de terra. Entre eles, muitos que tinham saído da escravidão poucos anos antes.",
+   "narracao": "Era gente pobre, fugindo da seca e atrás de um pedaço de chão.",
    "imagem": "poor families walking through the caatinga with bundles, 1890s engraving",
    "ano": "1893",
    "capitulo": "Belo Monte"
@@ -44,13 +44,19 @@
    "capitulo": "Belo Monte"
   },
   {
-   "narracao": "Para os fazendeiros, ela levava embora os trabalhadores. Para o governo da República, ainda nova, aquilo parecia uma revolta.",
-   "imagem": "landowners and officials talking on a farmhouse porch, 1890s engraving",
+   "narracao": "Em mil oitocentos e noventa e seis, o Conselheiro encomendou madeira em Juazeiro, para terminar uma igreja nova. O juiz da cidade barrou a entrega.",
+   "imagem": "stacked timber beams at a river port town, 1890s engraving",
    "ano": "1896",
    "capitulo": "Belo Monte"
   },
   {
-   "narracao": "Vieram três expedições militares. As três voltaram derrotadas.",
+   "narracao": "Os seguidores dele saíram para buscar a madeira. O governo respondeu com soldados. Uma guerra ia começar por causa de uma igreja.",
+   "imagem": "procession of followers with a wooden cross walking in the caatinga, 1890s engraving",
+   "ano": "1896",
+   "capitulo": "Belo Monte"
+  },
+  {
+   "narracao": "Não foi fácil. Três expedições militares atacaram Canudos. As três voltaram derrotadas.",
    "imagem": "soldiers retreating through thorny caatinga, 1890s engraving",
    "ano": "1897",
    "capitulo": "Belo Monte"
@@ -62,7 +68,7 @@
    "capitulo": "Belo Monte"
   },
   {
-   "narracao": "Antônio Conselheiro morreu em setembro de mil oitocentos e noventa e sete, com a cidade cercada. Ela resistiu mais duas semanas.",
+   "narracao": "Antônio Conselheiro morreu em setembro de mil oitocentos e noventa e sete, com a cidade cercada. Ela ainda resistiu quase duas semanas.",
    "imagem": "besieged village at dusk, smoke, 1890s engraving",
    "ano": "1897",
    "capitulo": "Belo Monte"
@@ -80,7 +86,7 @@
    "capitulo": "Belo Monte"
   },
   {
-   "narracao": "Durante anos, quase ninguém parou ali. Um sobrevivente, Manoel Ciríaco, contou que não havia uma única casa até mil novecentos e nove.",
+   "narracao": "Durante anos, o lugar ficou quase vazio. Manoel Ciríaco, que tinha lutado ao lado do Conselheiro, contou que não havia uma única casa até mil novecentos e nove.",
    "imagem": "empty plain with burnt ruins and vultures, 1900s engraving",
    "ano": "1909",
    "capitulo": "A segunda Canudos"
@@ -98,13 +104,13 @@
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "E fizeram uma igreja, para Santo Antônio. Lembre dela.",
+   "narracao": "E fizeram uma igreja, para Santo Antônio. Guarde essa igreja na memória.",
    "imagem": "small stone church under construction in the sertão, 1900s engraving",
    "ano": "1909",
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "Todo mês de junho, eram treze noites de festa. Banda, leilão de doces, abóbora e carneiro. Manoel Ciríaco, que tinha lutado ao lado do Conselheiro, cuidava da primeira noite.",
+   "narracao": "Todo mês de junho, eram treze noites de festa. Banda, leilão de doces, abóbora e carneiro. O próprio Manoel Ciríaco cuidava da primeira noite.",
    "imagem": "night festival with a small band and lanterns in front of a small church, 1940s painting",
    "ano": "",
    "capitulo": "A segunda Canudos"
@@ -116,31 +122,31 @@
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "Conta-se que o chefe do lugar, Isaías Canário, aproveitou para pedir um açude. O sobrinho dele, o escritor Eldon Canário, diz que isso é lenda.",
+   "narracao": "Conta-se que o chefe político do lugar, Isaías Canário, aproveitou para pedir um açude. O sobrinho dele, o escritor Eldon Canário, diz que isso é lenda.",
    "imagem": "local leader greeting visitors in a sertão village street, 1940s illustration",
    "ano": "1940",
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "Com ou sem pedido, o açude veio. As obras começaram em mil novecentos e cinquenta e um. E o lugar escolhido deixava Canudos inteira no caminho da água.",
+   "narracao": "Com ou sem pedido, o açude veio. Quem pôs Canudos no caminho da água foi o próprio governo federal. As obras do açude de Cocorobó começaram em mil novecentos e cinquenta e um.",
    "imagem": "workers and trucks building an earth dam between two hills, 1950s illustration",
    "ano": "1951",
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "No ano seguinte, um jornal publicou uma frase de Vargas, de novo presidente: “Canudos é um cemitério que as águas cobrirão.”",
+   "narracao": "No ano seguinte, o jornal Tribuna da Imprensa atribuiu uma frase a Vargas, que era presidente de novo: “Canudos é um cemitério que as águas cobrirão.”",
    "imagem": "old newspaper on a table, 1950s",
    "ano": "1952",
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "O governo dizia que a escolha era técnica: entre aqueles morros, a barragem segurava o rio. E o sertão precisava mesmo de água.",
+   "narracao": "Um antigo geólogo da obra garante que a escolha foi técnica: aquele era o melhor ponto para segurar o rio.",
    "imagem": "engineers with a map looking at a gap between hills, 1950s illustration",
    "ano": "1952",
    "capitulo": "A segunda Canudos"
   },
   {
-   "narracao": "A obra parou, mudou, recomeçou. Levou quase dezessete anos. Muita gente já tinha ido embora.",
+   "narracao": "A obra parou, mudou, recomeçou. Levou quase dezessete anos.",
    "imagem": "half finished earth dam, abandoned machines, 1960s illustration",
    "ano": "1968",
    "capitulo": "Seis dias de chuva"
@@ -164,7 +170,7 @@
    "capitulo": "Seis dias de chuva"
   },
   {
-   "narracao": "O açude encheu em dias, não em anos. A água entrou pelas ruas, subiu pelas paredes e cobriu a igreja.",
+   "narracao": "Em seis dias, o açude juntou quase dois terços de toda a água que cabia nele. Canudos desapareceu. As casas, o cemitério, a igreja.",
    "imagem": "water rising around a small church and adobe houses, 1960s illustration",
    "ano": "1968",
    "capitulo": "Seis dias de chuva"
@@ -176,43 +182,43 @@
    "capitulo": "Seis dias de chuva"
   },
   {
-   "narracao": "O santo também se mudou. A imagem de Santo Antônio seguiu em procissão até a nova casa.",
+   "narracao": "O santo também se mudou. A imagem de Santo Antônio seguiu em procissão, por uns trinta quilômetros, até Cocorobó.",
    "imagem": "procession carrying a saint statue on a dirt road, 1960s illustration",
    "ano": "1969",
    "capitulo": "Seis dias de chuva"
   },
   {
-   "narracao": "Um caderno encontrado nas ruínas da guerra, copiado por Euclides da Cunha, trazia uma profecia: “O sertão virará praia, e a praia virará sertão.” Setenta anos depois, onde era Canudos, havia ondas.",
+   "narracao": "Um caderno achado em Canudos, no tempo da guerra, trazia uma profecia: “O sertão virará praia.” Não se sabe ao certo se as palavras são do Conselheiro. Mas, setenta anos depois, o sertão dali tinha virado água.",
    "imagem": "small waves on a wide reservoir in the sertão",
    "ano": "",
    "capitulo": "Seis dias de chuva"
   },
   {
-   "narracao": "Mas a água não ficou sempre no mesmo lugar. Em mil novecentos e noventa e quatro, depois de uma grande seca, os arcos da igreja apareceram.",
+   "narracao": "Só que, nas grandes secas, a água recua. Em mil novecentos e noventa e quatro, os arcos da igreja apareceram.",
    "imagem": "tops of stone arches above the water, dry hills",
    "ano": "1994",
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "Dois anos depois, o chão em volta secou. E o povo voltou a entrar na igreja. Rezaram uma missa entre as paredes que tinham passado quase trinta anos no fundo.",
+   "narracao": "Dois anos depois, o chão em volta secou. E houve uma missa entre as paredes que tinham passado quase trinta anos no fundo.",
    "imagem": "people gathered for mass among ruined stone arches on dry lake bed, 1990s illustration",
    "ano": "1996",
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "Aquela é a igreja de Santo Antônio, a da segunda Canudos. E as paredes dela guardavam um segredo.",
+   "narracao": "Lembra dela? É a igreja de Santo Antônio, a da segunda Canudos. E as paredes dela contam o resto da história.",
    "imagem": "close view of the stone arches of the church, real photo 2013",
    "ano": "",
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "As pedras vinham dos escombros da guerra. Os sobreviventes tinham feito a igreja nova com o que sobrou da cidade queimada.",
+   "narracao": "Os moradores ergueram aquela igreja com pedras e escombros. Num lugar onde a guerra só tinha deixado ruínas.",
    "imagem": "hands picking stones from burnt ruins, 1900s engraving",
    "ano": "1909",
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "Ou seja: quando a água baixa, as duas cidades aparecem de uma vez. A que o fogo destruiu e a que a água cobriu.",
+   "narracao": "É por isso que, quando a água baixa muito, saem duas cidades de uma vez. Da primeira, a base do cruzeiro. Da segunda, o arco da igreja.",
    "imagem": "wide view of ruins and dry reservoir, real photo 2013",
    "ano": "",
    "capitulo": "O que a seca mostra"
@@ -224,7 +230,7 @@
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "Em novembro de dois mil e vinte e seis, cento e vinte e nove anos depois da guerra, um juiz federal deu razão a ela. Mandou a União investir quinhentos e noventa e sete milhões de reais ali. E pedir desculpas.",
+   "narracao": "Em novembro de dois mil e vinte e seis, cento e vinte e nove anos depois da guerra, um juiz federal deu razão à cidade. Ele mandou a União pedir desculpas. E investir quase seiscentos milhões de reais ali.",
    "imagem": "court document and gavel on a wooden table",
    "ano": "2026",
    "capitulo": "O que a seca mostra"
@@ -236,13 +242,17 @@
    "capitulo": "O que a seca mostra"
   },
   {
-   "narracao": "Fogo e água não apagaram Canudos. Existe alguma cidade, rua ou casa da sua família que desapareceu? Conte nos comentários. No próximo vídeo, a língua que o Brasil falava antes do português.",
+   "narracao": "Fogo e água não apagaram Canudos. Existe alguma cidade, rua ou casa da sua família que desapareceu? Conte nos comentários. No próximo vídeo: o tempo em que boa parte do Brasil falava uma língua nascida do tupi.",
    "imagem": "sunset over the reservoir and the stone arches",
    "ano": "",
    "capitulo": "O que a seca mostra"
   }
  ],
  "fontes": [
+  {
+   "url": "https://www.migalhas.com.br/quentes/86531/o-estopim-da-guerra-de-canudos",
+   "titulo": "O estopim da guerra de Canudos (Migalhas)"
+  },
   {
    "url": "https://pantheon.ufrj.br/bitstream/11422/16716/1/AMarinho.pdf.pdf",
    "titulo": "A segunda Canudos e o açude Cocorobó (Anderson Marinho, UFRJ)"
@@ -276,7 +286,7 @@
    "titulo": "Justiça condena União por Canudos (Bahia Notícias, 2026)"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Seca de 2013 (Correio, reproduzido em maio de 2013): o açude Cocorobó baixou 11 metros e ficou com cerca de 20% dos 245 milhões de metros cúbicos. Apareceram a base do cruzeiro diante das duas igrejas da primeira Canudos, parte de um cemitério, a base de um canhão (chamado de matadeira), parte da igreja da segunda Canudos e uma ponte.\n- Belo Monte: fundada por Antônio Conselheiro em 1893, às margens do Vaza-Barris. O Exército contou 5.221 casas e a tradição fala em 25 mil habitantes, números tidos como exagerados por muitos estudiosos (José Calasans, Sesc). Quatro expedições entre novembro de 1896 e 5/10/1897; as três primeiras foram derrotadas; a quarta teve cerca de 10 mil homens. Conselheiro morreu em setembro de 1897 (22/9). Os quatro últimos defensores: \"um velho, dois homens feitos e uma criança\" diante de 5 mil soldados (Euclides da Cunha). Prisioneiros degolados, mulheres e crianças separadas, cidade incendiada e demolida.\n- Segunda Canudos (Anderson Marinho, UFRJ): sobreviventes voltaram aos poucos, escondidos; Manoel Ciríaco: \"casa nenhuma até 1909\". Casas de adobe. Igreja de Santo Antônio, erguida pelos moradores com pedras e escombros (Catraca Livre, com base em dissertação da USP de Pedro Rossi, 2021). Trezena de 1 a 13 de junho, leilão de doces, abóboras e carneiros, banda zabumba; Manoel Ciríaco, ex-combatente do Conselheiro, era o noiteiro do dia 1 (Eldon Canário, Meus Sertões).\n- Vargas visitou Canudos em outubro de 1940. A versão do pedido do açude por Isaías Canário é chamada de lenda pelo sobrinho, Eldon Canário. Obras do DNOCS desde 1951. Tribuna da Imprensa, 30/12/1952: \"Canudos é um cemitério que as águas cobrirão\", frase atribuída a Vargas. Ex-geólogo do DNOCS: escolha técnica, pela topografia.\n- Barragem concluída em fevereiro de 1968 (outras fontes dão 1969). Engenheiros esperavam dois anos para encher; a chuva começou em 12/3/1968, durou seis dias e juntou cerca de 160 milhões de metros cúbicos. Morador: \"fiquei com medo, era o céu despejando\". Resistentes retirados à força; indenizações \"irrisórias\". Imagem de Santo Antônio levada em procissão até Cocorobó por volta de 1969.\n- Profecia: caderno achado em Canudos e transcrito por Euclides da Cunha em Os Sertões: \"então o certão virará praia e a praia virará certão\". A autoria do Conselheiro não é certa.\n- Reaparições: 1994 (arcos da igreja), 1996 (igrejas e cruzeiro em terra firme, com missa entre as paredes), 2013. Não há prova de que as ruínas estejam visíveis no fim de 2026: não afirmar.\n- Sentença assinada em 12/11/2026 pelo juiz federal João Paulo Pirôpo de Abreu, Vara Federal de Paulo Afonso, em ação civil pública do município de Canudos: União deve investir R$ 597 milhões em projetos no município e fazer pedido formal de desculpas; responsabiliza a União também pelo alagamento das ruínas de Belo Monte. Cabe recurso ao TRF1; nada é pago antes do fim dos recursos.\n- O vídeo seguinte do canal, em 25/1, é sobre a língua tupi e a língua geral.",
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Seca de 2013 (Correio, reproduzido em maio de 2013): o açude Cocorobó baixou 11 metros e ficou com cerca de 20% dos 245 milhões de metros cúbicos. Apareceram a base do cruzeiro diante das duas igrejas da primeira Canudos, parte de um cemitério, a base de um canhão (chamado de matadeira), parte da igreja da segunda Canudos e uma ponte.\n- Belo Monte: fundada por Antônio Conselheiro em 1893, às margens do Vaza-Barris. O Exército contou 5.221 casas e a tradição fala em 25 mil habitantes, números tidos como exagerados por muitos estudiosos (José Calasans, Sesc). Quatro expedições entre novembro de 1896 e 5/10/1897; as três primeiras foram derrotadas; a quarta teve cerca de 10 mil homens. Conselheiro morreu em setembro de 1897 (22/9). Os quatro últimos defensores: \"um velho, dois homens feitos e uma criança\" diante de 5 mil soldados (Euclides da Cunha). Prisioneiros degolados, mulheres e crianças separadas, cidade incendiada e demolida.\n- Estopim: em 1896, o Conselheiro encomendou madeira em Juazeiro para a igreja nova; o juiz Arlindo Leoni barrou a entrega; seguidores foram buscar a madeira, e o governo da Bahia mandou a primeira tropa, emboscada em Uauá em novembro (Migalhas; Wikipedia). A quarta expedição usou artilharia, com o canhão Whitworth 32, a matadeira. Conselheiro morreu em 22/9/1897, 13 dias antes do fim.\n- Isaías Canário era o chefe político local; Eldon Canário, sobrinho, é escritor nascido na segunda Canudos. Há foto de 5/10/2013 (Rita Barreto, Bahiatursa) com o arco da igreja de pé em terra seca. A cidade atual é chamada de terceira Canudos (Sesc).\n- Segunda Canudos (Anderson Marinho, UFRJ): sobreviventes voltaram aos poucos, escondidos; Manoel Ciríaco: \"casa nenhuma até 1909\". Casas de adobe. Igreja de Santo Antônio, erguida pelos moradores com pedras e escombros (Catraca Livre, com base em dissertação da USP de Pedro Rossi, 2021). Trezena de 1 a 13 de junho, leilão de doces, abóboras e carneiros, banda zabumba; Manoel Ciríaco, ex-combatente do Conselheiro, era o noiteiro do dia 1 (Eldon Canário, Meus Sertões).\n- Vargas visitou Canudos em outubro de 1940. A versão do pedido do açude por Isaías Canário é chamada de lenda pelo sobrinho, Eldon Canário. Obras do DNOCS desde 1951. Tribuna da Imprensa, 30/12/1952: \"Canudos é um cemitério que as águas cobrirão\", frase atribuída a Vargas. Ex-geólogo do DNOCS: escolha técnica, pela topografia.\n- Barragem concluída em fevereiro de 1968 (outras fontes dão 1969). Engenheiros esperavam dois anos para encher; a chuva começou em 12/3/1968, durou seis dias e juntou cerca de 160 milhões de metros cúbicos. Morador: \"fiquei com medo, era o céu despejando\". Resistentes retirados à força; indenizações \"irrisórias\". Imagem de Santo Antônio levada em procissão de cerca de 30 km até Cocorobó por volta de 1969.\n- Profecia: caderno achado em Canudos e transcrito por Euclides da Cunha em Os Sertões: \"então o certão virará praia e a praia virará certão\". A autoria do Conselheiro não é certa.\n- Reaparições: 1994, depois da seca de 1993 (arcos da igreja), 1996 (igrejas e cruzeiro em terra firme, com missa entre as paredes), 2013. Não há prova de que as ruínas estejam visíveis no fim de 2026: não afirmar.\n- Sentença assinada em 12/11/2026 pelo juiz federal João Paulo Pirôpo de Abreu, Vara Federal de Paulo Afonso, em ação civil pública do município de Canudos: União deve investir R$ 597 milhões em projetos no município e fazer pedido formal de desculpas; responsabiliza a União também pelo alagamento das ruínas de Belo Monte. Cabe recurso ao TRF1; nada é pago antes do fim dos recursos.\n- O vídeo seguinte do canal, em 25/1, é sobre a língua tupi e a língua geral.",
  "pauta": {
   "pergunta_central": "Quem colocou Canudos debaixo da água, e o que sobrou lá embaixo?",
   "resumo": "O governo federal cobriu Canudos com o açude Cocorobó, que encheu em seis dias de chuva em março de 1968. Nas secas fortes, as ruínas voltam. Final: a igreja que sai da água foi feita com as pedras da guerra, e em 2026 a Justiça condenou a União também pelo alagamento.",
