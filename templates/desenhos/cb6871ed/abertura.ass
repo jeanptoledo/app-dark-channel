@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.55,Padrao,,0,0,0,,Mariana, Minas Gerais,
+Dialogue: 0,0:00:02.55,0:00:04.65,Padrao,,0,0,0,,1790.
+Dialogue: 0,0:00:04.65,0:00:05.92,Padrao,,0,0,0,,Um vereador escreve
+Dialogue: 0,0:00:05.92,0:00:08.47,Padrao,,0,0,0,,sobre o maior escultor da região.
+Dialogue: 0,0:00:08.47,0:00:10.99,Padrao,,0,0,0,,E anota dois detalhes estranhos.
+Dialogue: 0,0:00:10.99,0:00:13.21,Padrao,,0,0,0,,Ele precisa ser carregado.
+Dialogue: 0,0:00:13.21,0:00:14.53,Padrao,,0,0,0,,E, para trabalhar,
+Dialogue: 0,0:00:14.53,0:00:16.57,Padrao,,0,0,0,,é preciso amarrar as ferramentas
+Dialogue: 0,0:00:16.57,0:00:18.15,Padrao,,0,0,0,,no corpo dele.
+Dialogue: 0,0:00:18.65,0:00:20.10,Padrao,,0,0,0,,Dez anos depois,
+Dialogue: 0,0:00:20.10,0:00:21.40,Padrao,,0,0,0,,ele começa a esculpir
+Dialogue: 0,0:00:21.40,0:00:23.09,Padrao,,0,0,0,,doze profetas de pedra,
+Dialogue: 0,0:00:23.09,0:00:25.26,Padrao,,0,0,0,,no alto de um morro em Congonhas.
+Dialogue: 0,0:00:25.26,0:00:27.31,Padrao,,0,0,0,,Eles estão lá até hoje.
+Dialogue: 0,0:00:27.81,0:00:29.33,Padrao,,0,0,0,,Como um homem que mal podia
+Dialogue: 0,0:00:29.33,0:00:30.18,Padrao,,0,0,0,,usar as mãos
+Dialogue: 0,0:00:30.18,0:00:32.34,Padrao,,0,0,0,,esculpiu essas estátuas?
+Dialogue: 0,0:00:33.94,0:00:35.23,Padrao,,0,0,0,,Para responder,
+Dialogue: 0,0:00:35.23,0:00:37.53,Padrao,,0,0,0,,é preciso voltar a Vila Rica,
+Dialogue: 0,0:00:37.53,0:00:40.13,Padrao,,0,0,0,,que hoje se chama Ouro Preto.
+Dialogue: 0,0:00:40.13,0:00:42.89,Padrao,,0,0,0,,Ali vivia o mestre de obras português
+Dialogue: 0,0:00:42.89,0:00:44.89,Padrao,,0,0,0,,Manuel Francisco Lisboa.
+Dialogue: 0,0:00:44.89,0:00:46.71,Padrao,,0,0,0,,E Isabel, uma africana
+Dialogue: 0,0:00:46.71,0:00:48.40,Padrao,,0,0,0,,escravizada por ele.

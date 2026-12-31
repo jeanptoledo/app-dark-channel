@@ -1,0 +1,325 @@
+{
+  "imagens": [
+    {
+      "nome": "alef-a01",
+      "url": "arquivo:templates/acervos/img/alef-a01.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "alef-c02",
+      "url": "arquivo:templates/acervos/img/alef-c02.jpg",
+      "credito": "Santuário de Congonhas, Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 2
+        }
+      ]
+    },
+    {
+      "nome": "alef-c03",
+      "url": "arquivo:templates/acervos/img/alef-c03.jpg",
+      "credito": "Profeta Daniel, Congonhas, Wikimedia Commons, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "alef-a04",
+      "url": "arquivo:templates/acervos/img/alef-a04.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 4
+        }
+      ]
+    },
+    {
+      "nome": "alef-a05",
+      "url": "arquivo:templates/acervos/img/alef-a05.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "alef-a06",
+      "url": "arquivo:templates/acervos/img/alef-a06.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "alef-c07",
+      "url": "arquivo:templates/acervos/img/alef-c07.jpg",
+      "credito": "São Francisco de Assis, Ouro Preto, por Ricardo André Frantz, CC BY 3.0",
+      "usos": [
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "alef-a08",
+      "url": "arquivo:templates/acervos/img/alef-a08.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "alef-a09",
+      "url": "arquivo:templates/acervos/img/alef-a09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "alef-c10",
+      "url": "arquivo:templates/acervos/img/alef-c10.jpg",
+      "credito": "Mãos dos apóstolos, Congonhas, por Ricardo André Frantz, CC BY 3.0",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "alef-a11",
+      "url": "arquivo:templates/acervos/img/alef-a11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "alef-a12",
+      "url": "arquivo:templates/acervos/img/alef-a12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "alef-c13",
+      "url": "arquivo:templates/acervos/img/alef-c13.jpg",
+      "credito": "Profeta Isaías, por Antônio Ricardo Gomes de Souza, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "alef-c14",
+      "url": "arquivo:templates/acervos/img/alef-c14.jpg",
+      "credito": "Santuário de Congonhas, Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "alef-a15",
+      "url": "arquivo:templates/acervos/img/alef-a15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "alef-a16",
+      "url": "arquivo:templates/acervos/img/alef-a16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "alef-a17",
+      "url": "arquivo:templates/acervos/img/alef-a17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "alef-a18",
+      "url": "arquivo:templates/acervos/img/alef-a18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "alef-a20",
+      "url": "arquivo:templates/acervos/img/alef-a20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        },
+        {
+          "cena": 21
+        },
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "alef-a01b",
+      "url": "arquivo:templates/acervos/img/alef-a01b.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "alef-a24",
+      "url": "arquivo:templates/acervos/img/alef-a24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        },
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "alef-c26",
+      "url": "arquivo:templates/acervos/img/alef-c26.jpg",
+      "credito": "Santuário de Congonhas, Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 26
+        },
+        {
+          "cena": 35
+        },
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "alef-a27",
+      "url": "arquivo:templates/acervos/img/alef-a27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "alef-c28",
+      "url": "arquivo:templates/acervos/img/alef-c28.jpg",
+      "credito": "Santa Ceia, Congonhas, Wikimedia Commons, CC BY-SA",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "alef-a30",
+      "url": "arquivo:templates/acervos/img/alef-a30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "alef-a31",
+      "url": "arquivo:templates/acervos/img/alef-a31.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "alef-c32",
+      "url": "arquivo:templates/acervos/img/alef-c32.jpg",
+      "credito": "Mãos dos apóstolos, Congonhas, por Ricardo André Frantz, CC BY 3.0",
+      "usos": [
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "alef-a33",
+      "url": "arquivo:templates/acervos/img/alef-a33.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "alef-c34",
+      "url": "arquivo:templates/acervos/img/alef-c34.jpg",
+      "credito": "Palácio da Liberdade, por Próxima Etapa, CC BY-SA 4.0",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "alef-c37",
+      "url": "arquivo:templates/acervos/img/alef-c37.jpg",
+      "credito": "Santuário de Congonhas, Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    }
+  ]
+}

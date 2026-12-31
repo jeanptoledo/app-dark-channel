@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script>
+// A câmera desce do rosto para a roupa e para as mãos escondidas. A pintura não é alterada.
+const T={"rosto": 2.16, "roupa": 3.31, "agora": 4.35, "maos": 5.2, "escondidas": 6.3};const I=imagens({r:'retrato.webp'}),S=window.SEGUNDOS||7.5;
+window.quadro=t=>{inicio();const a=suave(T.roupa-.5,T.roupa+.5,t),b=suave(T.agora-.2,T.maos+.5,t);quadroRetrato(I.r,lig(lig(620,640,a),690,b),lig(lig(430,850,a),900,b),lig(lig(1.35,1.0,a),1.5,b));escrita('Um rosto',84,360,70,CLARO,ss(T.rosto-.1,T.rosto+.3,t)*lig(1,.4,a));escrita('Uma roupa elegante',84,460,60,CLARO,ss(T.roupa-.1,T.roupa+.3,t)*lig(1,.4,b));escrita('E as mãos?',84,600,96,'#FFD98A',ss(T.maos-.1,T.maos+.3,t));escrita('Escondidas',84,700,70,'#FFB08A',ss(T.escondidas-.1,T.escondidas+.3,t));
+credito(t,'Retrato atribuído a Euclásio Ventura, século 19',ss(.3,.8,t));poeira(t,'#FFE9B8',18,.2);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>
