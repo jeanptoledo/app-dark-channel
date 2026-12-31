@@ -20,32 +20,26 @@
    "capitulo": ""
   },
   {
-   "narracao": "Quem matou Solano López? E por que quase ninguém ouviu falar desse tiro?",
+   "narracao": "Quem matou Solano López? E por que quase ninguém ouviu falar dessa bala?",
    "imagem": "Francisco Solano López",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "Francisco Solano López governava o Paraguai. No fim de mil oitocentos e sessenta e quatro, ele entrou em guerra com o Brasil. Depois vieram a Argentina e o Uruguai. Foi a maior guerra da América do Sul.",
-   "imagem": "Francisco Solano López",
-   "ano": "1864",
+   "narracao": "Fevereiro de mil oitocentos e setenta. O presidente do Paraguai, Francisco Solano López, acampa em Cerro Corá. É um lugar cercado de morros, no norte do país.",
+   "imagem": "Cerro Corá Paraguay",
+   "ano": "1870",
    "capitulo": "O último acampamento"
   },
   {
-   "narracao": "No começo de mil oitocentos e sessenta e nove, a capital, Assunção, foi ocupada. A guerra parecia acabada. Mas López fugiu para o interior. E Dom Pedro Segundo não aceitava paz com ele.",
+   "narracao": "Era o fim de uma guerra de mais de cinco anos contra o Brasil, a Argentina e o Uruguai. A capital, Assunção, já tinha caído. Mas López não se entregava. E Dom Pedro Segundo não aceitava paz com ele.",
    "imagem": "Pedro II of Brazil 1870",
    "ano": "1869",
    "capitulo": ""
   },
   {
-   "narracao": "A perseguição durou mais de um ano. Quem seguia López ia ficando pelo caminho, de fome, de doença e de cansaço.",
-   "imagem": "Paraguayan column retreating 1869",
-   "ano": "1869",
-   "capitulo": ""
-  },
-  {
-   "narracao": "Em fevereiro de mil oitocentos e setenta, ele parou em Cerro Corá, um lugar cercado de morros. Restavam uns quatrocentos combatentes. Um animal por dia matava a fome de quinhentas pessoas.",
-   "imagem": "Cerro Corá Paraguay",
+   "narracao": "A perseguição já durava mais de um ano. Restavam a López uns quatrocentos combatentes. E havia fome. Para quinhentas pessoas, eles abatiam um só animal por dia.",
+   "imagem": "Paraguayan column retreating 1870",
    "ano": "1870",
    "capitulo": ""
   },
@@ -56,33 +50,15 @@
    "capitulo": ""
   },
   {
-   "narracao": "Desertores e prisioneiros contaram onde ficava o acampamento. O general José Antônio Correia da Câmara avançou com mais de dois mil soldados.",
+   "narracao": "Desertores e prisioneiros contaram onde ficava o acampamento. E o general José Antônio Correia da Câmara avançou, com mais de dois mil soldados do Brasil.",
    "imagem": "José Antônio Correia da Câmara",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "O ataque final durou cerca de quinze minutos.",
-   "imagem": "cavalry charge 1870",
-   "ano": "1870",
-   "capitulo": ""
-  },
-  {
-   "narracao": "Elisa tentou escapar de carruagem. Mandaram Panchito se render. Ele não quis, e foi morto perto da mãe.",
-   "imagem": "carriage escaping battle 1870",
-   "ano": "1870",
-   "capitulo": ""
-  },
-  {
-   "narracao": "López fugiu a cavalo, e um grupo de cavaleiros foi atrás dele. Um deles era o cabo José Francisco Lacerda. O Chico Diabo.",
+   "narracao": "Entre eles estava o cabo José Francisco Lacerda. Contam que o apelido, Chico Diabo, veio da mãe. Ainda rapaz, ele voltou para casa depois de matar um homem. E ela disse: lá vem aquele diabinho.",
    "imagem": "Chico Diabo",
    "ano": "1870",
-   "capitulo": "A lança"
-  },
-  {
-   "narracao": "Contam que o apelido veio da mãe. Ainda adolescente, ele voltou para casa depois de matar um homem. E ela disse: lá vem aquele diabinho.",
-   "imagem": "young gaucho arriving at a ranch",
-   "ano": "1863",
    "capitulo": ""
   },
   {
@@ -92,25 +68,43 @@
    "capitulo": ""
   },
   {
-   "narracao": "O cabo alcançou López e acertou a lança na barriga. Mesmo assim, López conseguiu fugir para a mata. Lacerda teria avisado o general: “Vai lanceado na barriga.”",
-   "imagem": "lancer charging on horseback 1870",
+   "narracao": "Em primeiro de março, veio o ataque. O combate no acampamento durou cerca de quinze minutos.",
+   "imagem": "cavalry charge 1870",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "López chegou a um riacho, o Aquidabã-Nigui. Entrou na água. Do outro lado havia um barranco, e ele já não tinha força para subir.",
+   "narracao": "Elisa tentou escapar de carruagem. Mandaram Panchito se render. Ele não quis, e foi morto perto da mãe. E López? Um cabo já estava atrás dele.",
+   "imagem": "carriage escaping battle 1870",
+   "ano": "1870",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Chico Diabo alcançou López e acertou a lança na barriga. Mesmo ferido, López conseguiu entrar na mata.",
+   "imagem": "lancer charging on horseback 1870",
+   "ano": "1870",
+   "capitulo": "A lança"
+  },
+  {
+   "narracao": "Anos depois, Silva Tavares contou o aviso que o cabo teria dado ali: “Vai lanceado na barriga.”",
+   "imagem": "lancer pointing at the forest 1870",
+   "ano": "1870",
+   "capitulo": ""
+  },
+  {
+   "narracao": "López chegou a um riacho, o Aquidabã-Nigui. E não foi mais longe.",
    "imagem": "stream in Paraguay forest",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "O general Câmara chegou e mandou que ele se rendesse. López respondeu com a espada na mão. A frase que ficou famosa é: “Morro com a minha pátria.” Outros registros dizem “pela minha pátria”.",
+   "narracao": "O general Câmara chegou e mandou que ele se rendesse. López respondeu com a espada na mão. A frase que ficou famosa é: “Morro com a minha pátria.” O relatório do general diz “pela minha pátria”.",
    "imagem": "López with sword in the stream 1870",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "Um soldado recebeu ordem de tirar a espada dele. Os dois lutaram. López morreu ali. E, daqui em diante, nem o general conta sempre a mesma história.",
+   "narracao": "Um soldado recebeu ordem de tirar a espada dele. Pouco depois, López estava morto. E, daqui em diante, nem o general conta sempre a mesma história.",
    "imagem": "struggle in the water 1870",
    "ano": "1870",
    "capitulo": ""
@@ -122,25 +116,25 @@
    "capitulo": "As versões do general"
   },
   {
-   "narracao": "Doze dias depois, outro relatório. López teria dado um golpe de espada. E teria dado o último suspiro quando um soldado o desarmou.",
+   "narracao": "Doze dias depois, outro relatório. Agora, López ataca com a espada. E um soldado o desarma quando ele já dava o último suspiro.",
    "imagem": "military report handwritten 1870",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "No Rio, aquilo ficou estranho. O ministro da Guerra, o barão de Muritiba, pediu que ele desfizesse a “nuvem” de suspeita. E Dom Pedro Segundo lamentou: López podia ter sido preso.",
-   "imagem": "Barão de Muritiba",
+   "narracao": "No Rio, surgiu uma dúvida. López foi morto quando podia ser preso? O ministro da Guerra pediu que o general desfizesse essa “nuvem”. E Dom Pedro Segundo lamentou que não tivessem feito dele um prisioneiro.",
+   "imagem": "Pedro II and minister of war",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "Por que isso importava tanto? Porque matar um inimigo que luta é uma coisa. Matar um homem ferido e cercado, que podia ser preso, é outra.",
+   "narracao": "A diferença era grande. Matar um inimigo que luta é guerra. Matar um homem ferido e cercado é outra coisa.",
    "imagem": "wounded man surrounded by soldiers",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "Em trinta de abril, o general mudou a versão. Disse que, no começo, acreditou que a lança tinha matado López. Agora, achava que tinha sido tiro.",
+   "narracao": "Em trinta de abril, o general mudou a versão. Disse que, no começo, acreditou num golpe mortal de lança. Agora, achava que López tinha morrido de tiro.",
    "imagem": "military report handwritten 1870",
    "ano": "1870",
    "capitulo": ""
@@ -152,32 +146,26 @@
    "capitulo": ""
   },
   {
-   "narracao": "E os soldados fizeram até um verso: “O cabo Chico Diabo do diabo Chico deu cabo.”",
+   "narracao": "E a história virou verso: “O cabo Chico Diabo do diabo Chico deu cabo.”",
    "imagem": "soldiers singing by a campfire 1870",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "Só que, dois dias antes daquele desenho sair, dois cirurgiões do exército tinham assinado um laudo. Eram Manuel Cardoso da Costa Lobo e Militão Barbosa Lisboa.",
+   "narracao": "Só que, dois dias antes daquele desenho, dois cirurgiões do exército tinham assinado um laudo. Eram Manuel Cardoso da Costa Lobo e Militão Barbosa Lisboa.",
    "imagem": "army surgeons 1870",
    "ano": "1870",
    "capitulo": "O laudo"
   },
   {
-   "narracao": "O papel lista quatro ferimentos. Um corte na testa. Um golpe no lado esquerdo da barriga, que chegou ao intestino e à bexiga. Outro corte, no lado direito.",
-   "imagem": "anatomical diagram old paper",
+   "narracao": "O papel, assinado na Vila de Conceição, lista quatro ferimentos. Um na testa. Um no lado esquerdo da barriga, que chegou ao intestino e à bexiga. E outro no lado direito.",
+   "imagem": "old paper with a body silhouette",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "E o quarto: uma bala de fuzil, que entrou pelas costas. Ela não saiu. Ficou presa dentro do peito.",
+   "narracao": "O quarto era nas costas. Uma bala de fuzil. Ela entrou, não saiu, e ficou presa dentro do peito.",
    "imagem": "rifle bullet 1870",
-   "ano": "1870",
-   "capitulo": ""
-  },
-  {
-   "narracao": "Então, quem matou? A lança tinha feito uma ferida mortal. López não ia sobreviver àquilo. Mas ele ainda estava vivo, e de espada na mão, quando levou o tiro.",
-   "imagem": "lance and rifle 1870",
    "ano": "1870",
    "capitulo": ""
   },
@@ -188,55 +176,61 @@
    "capitulo": ""
   },
   {
-   "narracao": "A resposta é esta. Chico Diabo deu o golpe mortal. Mas, pelo que o laudo mostra, ele não foi o único. Alguém atirou pelas costas num homem que já estava morrendo.",
+   "narracao": "Então, quem matou? A resposta mais provável junta duas armas. A lança de Chico Diabo abriu uma ferida considerada mortal. E, ao que tudo indica, uma bala acabou com ele.",
    "imagem": "lance, bullet and paper on a table",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "E sabe quem pediu esse laudo? O coronel Silva Tavares. O chefe de Chico Diabo. O mesmo homem que tinha oferecido as cem libras.",
+   "narracao": "O laudo tem data de vinte e quatro dias depois da morte. E há autores que discutem o que ele prova. Mas a bala está ali, por escrito.",
+   "imagem": "medical report on old paper",
+   "ano": "1870",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Falta dizer quem pediu esse laudo. Foi o coronel Silva Tavares. O chefe de Chico Diabo. O mesmo homem das cem libras.",
    "imagem": "Joca Tavares and officers",
    "ano": "1870",
    "capitulo": "Quem pediu o papel"
   },
   {
-   "narracao": "Dez anos depois, ele publicou o laudo num jornal, para defender a lança do cabo. Só que a bala estava na mesma folha. E ele mesmo contou que o tiro foi pelas costas.",
-   "imagem": "newspaper 1880",
+   "narracao": "Dez anos depois, ele foi ao jornal defender a lança do cabo, e citou o laudo. Só que contou mais. Um soldado segurou o pulso de López para tirar a espada. E, naquela hora, veio o tiro. Pelas costas.",
+   "imagem": "newspaper 1880, hand holding a wrist",
    "ano": "1880",
    "capitulo": ""
   },
   {
-   "narracao": "Chico Diabo ganhou cem novilhas. O general virou visconde. E João Soares quase sumiu da história.",
+   "narracao": "Silva Tavares não disse quem atirou. E os críticos lembram que ele não viu a morte. Mas o homem que mais queria provar a lança foi quem deixou a prova da bala.",
+   "imagem": "old newspaper and bullet",
+   "ano": "1880",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Chico Diabo ganhou cem novilhas. O general virou visconde. E o Paraguai perdeu o presidente, a guerra e uma parte enorme do seu povo.",
    "imagem": "Viscount of Pelotas",
    "ano": "1870",
    "capitulo": ""
   },
   {
-   "narracao": "E López? Em mil novecentos e trinta e seis, o Paraguai levou para o Panteão dos Heróis, em Assunção, os ossos que seriam dele. Mais de oitenta mil pessoas acompanharam a festa.",
+   "narracao": "Em mil novecentos e trinta e seis, o país levou para o Panteão dos Heróis, em Assunção, os ossos que seriam de López. Mais de oitenta mil pessoas acompanharam.",
    "imagem": "Panteón de los Héroes Asunción",
    "ano": "1936",
    "capitulo": ""
   },
   {
-   "narracao": "Mas historiadores paraguaios dizem que aqueles ossos não são de López. A cova foi apontada por um só veterano, que nem tinha lutado naquela batalha.",
-   "imagem": "old man pointing at a grave in the forest",
+   "narracao": "Mas historiadores paraguaios dizem que não são dele. Quem indicou a cova nem tinha estado na batalha. Se eles estiverem certos, ninguém sabe onde está o corpo. E ninguém pode refazer aquele exame.",
+   "imagem": "grave in a forest clearing",
    "ano": "1936",
    "capitulo": ""
   },
   {
-   "narracao": "Ou seja: ninguém sabe ao certo onde está o corpo. E, sem o corpo, ninguém pode refazer aquele exame.",
-   "imagem": "forest clearing in Cerro Corá",
-   "ano": "1936",
-   "capitulo": ""
-  },
-  {
-   "narracao": "O Brasil decorou o nome do homem da lança. O do homem que atirou pelas costas nunca entrou no relatório.",
+   "narracao": "Em Bagé, no Rio Grande do Sul, um museu guarda objetos de Chico Diabo. Do homem que atirou, não se tem nem o nome com certeza.",
    "imagem": "museum objects of Chico Diabo",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Para você, foi combate ou execução? Conte nos comentários. No próximo vídeo, o plano para tirar Napoleão da prisão e trazer o imperador para o Recife.",
+   "narracao": "Para você, foi combate ou execução? Conte nos comentários. No próximo vídeo, o plano de mil oitocentos e dezessete para tirar Napoleão da prisão e trazê-lo para o Recife.",
    "imagem": "Napoleon in Saint Helena",
    "ano": "",
    "capitulo": ""
@@ -276,7 +270,7 @@
    "titulo": "Los restos del mariscal López no son los que están en el Panteón, coinciden historiadores (La Nación, Paraguai, 2021)"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Guerra do Paraguai, 1864 a 1870: Paraguai contra Brasil, Argentina e Uruguai. Assunção foi ocupada em janeiro de 1869; López seguiu para o interior. Em carta à condessa de Barral, D. Pedro II escreveu que não faria paz com López.\n- Cerro Corá: López chegou em 8/2/1870. Tinha 412 a 416 combatentes; cerca de 500 pessoas na coluna; um animal abatido por dia. Desertores e prisioneiros revelaram o lugar em 18/2. Câmara avançou com 2.000 a 2.600 homens. 1/3/1870: posto do Tacuara tomado por volta das 6h; combate final de cerca de 15 minutos.\n- Panchito (Juan Francisco López Lynch), 15 anos, coronel, morto ao recusar rendição junto da carruagem de Elisa Lynch, irlandesa, companheira de López.\n- Chico Diabo: José Francisco Lacerda, cabo gaúcho, cerca de 22 anos. Apelido de 1863: matou o dono de um matadouro e a mãe disse que era \"aquele diabinho\" chegando (tradição). Golpe de lança na barriga; \"Vai lanceado na barriga\" (contado por Silva Tavares em 1880).\n- Coronel João Nunes da Silva Tavares (Joca Tavares) disse ter oferecido 100 libras a quem matasse López em combate; Câmara nunca negou. Lacerda recebeu 100 novilhas. Há historiadores que não dão a recompensa como certa, por isso o texto diz \"contou que tinha oferecido\".\n- Riacho Aquidabã-Nigui (Aquidabán-nigüí). Câmara intimou López; resposta com a espada. \"Muero con mi patria\" é a frase consagrada; o relatório de 30/4 traz \"muero con ella y por mi patria\".\n- Relatórios de Câmara: 1/3 \"morto à minha vista\", por não se render; 13/3 golpe de espada de López e um soldado que o desarma \"quando exalava o último suspiro\"; o barão de Muritiba, ministro da Guerra, pediu que desaparecesse a \"nuvem suspiciosa\"; D. Pedro II lamentou que López podia ter sido feito prisioneiro; 30/4: \"Eu mesmo acreditei a princípio que López recebera um golpe mortal de lança\", mas morreu de tiro. Anos depois escreveu que o tiro foi no ventre.\n- Laudo de 25/3/1870, Vila de Conceição, a pedido de Silva Tavares, assinado pelos cirurgiões Manuel Cardoso da Costa Lobo e Militão Barbosa Lisboa: (1) região frontal, 3 polegadas; (2) hipocôndrio esquerdo, instrumento cortante, 1,5 polegada, peritônio, intestinos e bexiga; (3) hipocôndrio direito, 2 polegadas; (4) região dorsal, bala de fuzil, uma só abertura, bala retida na caixa torácica. Alguns autores contam três feridas, juntando as da barriga. O golpe de lança foi considerado mortal. O laudo tem data de 24 dias depois da morte, e há autores que discutem o que ele prova.\n- Silva Tavares, no jornal Eco do Sul, 1880: López levou o tiro na região dorsal quando seguraram o pulso dele para desarmá-lo; não diz quem atirou. Usou o laudo para defender o golpe de lança. Críticos lembram que ele não viu a morte.\n- João Soares, soldado gaúcho, é apontado por autores como quem atirou; teria pedido o prêmio e não recebeu. Taunay anotou que um cavaleiro atirou à queima-roupa no lado direito. A autoria do tiro nunca foi provada.\n- Semana Illustrada nº 485, 27/3/1870: gravura de Chico Diabo atravessando López com a lança. Verso: \"O cabo Chico Diabo do diabo Chico deu cabo\".\n- Câmara foi feito visconde de Pelotas. Objetos de Chico Diabo estão no Museu Dom Diogo de Souza, em Bagé.\n- 12/10/1936: Panteão dos Heróis, Assunção, mais de 80 mil pessoas. Historiadores paraguaios (Efraím Cardozo Sosa, Eduardo Nakayama, Jorge Rubiani) dizem que os restos não são de López; a cova foi indicada por Bonifacio Obando, que não esteve na batalha.\n- Vídeo seguinte, em 5/3: Cruz Cabugá e o plano de 1817 para tirar Napoleão de Santa Helena e levá-lo ao Recife.",
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Guerra do Paraguai, 1864 a 1870: Paraguai contra Brasil, Argentina e Uruguai. Assunção foi ocupada em janeiro de 1869; López seguiu para o interior. Em carta à condessa de Barral, D. Pedro II escreveu que não faria paz com López.\n- Cerro Corá: López chegou em 8/2/1870. Tinha 412 a 416 combatentes; cerca de 500 pessoas na coluna; um animal abatido por dia. Desertores e prisioneiros revelaram o lugar em 18/2. Câmara avançou com 2.000 a 2.600 homens. 1/3/1870: posto do Tacuara tomado por volta das 6h; combate final de cerca de 15 minutos.\n- Panchito (Juan Francisco López Lynch), 15 anos, coronel, morto ao recusar rendição junto da carruagem de Elisa Lynch, irlandesa, companheira de López.\n- Chico Diabo: José Francisco Lacerda, cabo gaúcho, cerca de 22 anos. Apelido de 1863: matou o dono de um matadouro e a mãe disse que era \"aquele diabinho\" chegando (tradição). Golpe de lança na barriga; \"Vai lanceado na barriga\" (contado por Silva Tavares em 1880).\n- Coronel João Nunes da Silva Tavares (Joca Tavares) disse ter oferecido 100 libras a quem matasse López em combate; Câmara nunca negou. Lacerda recebeu 100 novilhas. Há historiadores que não dão a recompensa como certa, por isso o texto diz \"contou que tinha oferecido\".\n- Riacho Aquidabã-Nigui (Aquidabán-nigüí). Câmara intimou López; resposta com a espada. \"Muero con mi patria\" é a frase consagrada; o relatório de 30/4 traz \"muero con ella y por mi patria\".\n- Relatórios de Câmara: 1/3 \"morto à minha vista\", por não se render; 13/3 golpe de espada de López e um soldado que o desarma \"quando exalava o último suspiro\"; o barão de Muritiba, ministro da Guerra, pediu que desaparecesse a \"nuvem suspiciosa\"; D. Pedro II lamentou que López podia ter sido feito prisioneiro; 30/4: \"Eu mesmo acreditei a princípio que López recebera um golpe mortal de lança\", mas morreu de tiro. Anos depois escreveu que o tiro foi no ventre.\n- Laudo de 25/3/1870, Vila de Conceição, a pedido de Silva Tavares, assinado pelos cirurgiões Manuel Cardoso da Costa Lobo e Militão Barbosa Lisboa: (1) região frontal, 3 polegadas; (2) hipocôndrio esquerdo, instrumento cortante, 1,5 polegada, peritônio, intestinos e bexiga; (3) hipocôndrio direito, 2 polegadas; (4) região dorsal, bala de fuzil, uma só abertura, bala retida na caixa torácica. Alguns autores contam três feridas, juntando as da barriga. O golpe de lança foi considerado mortal. O laudo tem data de 24 dias depois da morte, e há autores que discutem o que ele prova.\n- Silva Tavares, no jornal Eco do Sul, 1880: López levou o tiro na região dorsal quando seguraram o pulso dele para desarmá-lo; não diz quem atirou. Usou o laudo para defender o golpe de lança. Críticos lembram que ele não viu a morte.\n- João Soares, soldado gaúcho, é apontado por autores como quem atirou; teria pedido o prêmio e não recebeu. Taunay anotou que um cavaleiro atirou à queima-roupa no lado direito. A autoria do tiro nunca foi provada.\n- Semana Illustrada nº 485, 27/3/1870: gravura de Chico Diabo atravessando López com a lança. Verso: \"O cabo Chico Diabo do diabo Chico deu cabo\".\n- Câmara foi feito visconde de Pelotas. Objetos de Chico Diabo estão no Museu Dom Diogo de Souza, em Bagé.\n- 12/10/1936: Panteão dos Heróis, Assunção, mais de 80 mil pessoas. Historiadores paraguaios (Efraím Cardozo Sosa, Eduardo Nakayama, Jorge Rubiani) dizem que os restos não são de López; a cova foi indicada por Bonifacio Obando, que não esteve na batalha.\n- O Paraguai perdeu grande parte da população na guerra; os números são discutidos entre historiadores.\n- Vídeo seguinte, em 5/3: Cruz Cabugá e o plano de 1817 para tirar Napoleão de Santa Helena e levá-lo ao Recife.",
  "pauta": {
   "pergunta_central": "Foi mesmo a lança de Chico Diabo que matou Solano López?",
   "resumo": "Não só ela. A lança fez uma ferida mortal, mas o laudo de dois cirurgiões, de 25 de março de 1870, registra também um tiro de fuzil nas costas, dado quando ele ainda estava vivo. Final: quem pediu o laudo foi o próprio comandante de Chico Diabo, e historiadores paraguaios dizem que os ossos do Panteão não são de López.",
