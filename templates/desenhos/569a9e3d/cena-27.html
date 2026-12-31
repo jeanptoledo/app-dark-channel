@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="laudo.js"></script><script>
+const T={"costas": 0.92, "bala": 2.01, "entrou": 3.63, "saiu": 4.35, "presa": 5.4};const S=window.SEGUNDOS||7;const I=imagens({m:'i44.webp'});const mesa=u=>{tela(I.m,768,432,1.35+.08*u,()=>{},[4,4,1532,860]);escurece(.5);folha(960,628,1500,760,0,1,'#E8DDC2')};
+
+window.quadro=t=>{inicio();mesa(t/S);corpo(560,680,.98,1);const a=ss(T.costas-.15,T.costas+.2,t),b=ss(T.bala-.1,T.bala+.45,t);
+if(b>0&&b<1){c.save();c.strokeStyle='rgba(169,50,36,.7)';c.lineWidth=6;c.beginPath();c.moveTo(lig(1500,582,b),lig(420,612,b));c.lineTo(Math.min(1500,lig(1500,582,b)+220),lig(420,612,b)-50);c.stroke();c.restore();bala(lig(1500,582,b),lig(420,612,b),16)}
+if(b>=1){brilho(582,612,90,'#A93224',.35+.12*Math.sin(t*5));bala(582,612,13)}marca(582,612,a,'4','#A93224',34);
+tinta('4. Nas costas',860,470,66,a,'#A93224');tinta('Bala de fuzil',860,580,60,b);tinta('Entrou',860,690,54,ss(T.entrou-.05,T.entrou+.3,t));tinta('Não saiu',860,770,54,ss(T.saiu-.2,T.saiu+.2,t));tinta('Ficou no peito',860,850,54,ss(T.presa-.1,T.presa+.5,t));
+topo(.88,250);escrita('O quarto ferimento',84,150,66,CLARO,ss(.1,.4,t));credito(t,'Desenho feito a partir do texto do laudo',ss(.3,.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>
