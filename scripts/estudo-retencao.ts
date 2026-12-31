@@ -9,6 +9,7 @@
  *   comite-estudo:embalagem:ID,ID   título, descrição, tags, fontes e todas as opções de capa guardadas (base64 no log)
  *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
  *   comite-estudo:estimativa:ARQUIVO  vídeos parecidos de cada pauta e o tamanho dos canais (templates/pautas/ARQUIVO.json)
+ *   comite-estudo:comentarios:IDYT,IDYT  comentários mais relevantes de cada vídeo do YouTube, sem autor
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
  *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
  *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
@@ -99,6 +100,18 @@ if (modo === "roteiros" || modo === "completos") {
     const videos = (await detalhes(ids)).map((v) => [v.data, v.dur, v.views, alvo ? v.titulo : ""]);
     await imprimir(`CANAL ${JSON.stringify({ id: ch.id, nome: ch.snippet.title, inscritos: Number(ch.statistics.subscriberCount ?? 0), alvo, videos })}`);
   });
+} else if (modo === "comentarios") {
+  // Comentários mais relevantes de cada vídeo, sem o nome de quem escreveu. 1 unidade da cota por vídeo.
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  for (let i = 0; i < itens.length; i += 8) await Promise.all(itens.slice(i, i + 8).map(async (id) => {
+    const j = await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&textFormat=plainText&maxResults=100&videoId=${id}`, { headers: { authorization } }).then((r) => r.json());
+    if (j.error) { await imprimir(`ERRO ${id}: ${j.error.message}`.slice(0, 250)); return; }
+    for (const x of j.items ?? []) {
+      const c = x.snippet.topLevelComment.snippet;
+      await imprimir(`COM ${id} ${c.likeCount} ${x.snippet.totalReplyCount} ${JSON.stringify(String(c.textDisplay).slice(0, 700))}`);
+    }
+  }));
 } else if (modo === "buscas") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
   const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
