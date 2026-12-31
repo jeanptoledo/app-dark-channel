@@ -1,0 +1,43 @@
+{
+ "falas": [
+  "Mato Grosso, vinte e nove de maio de mil novecentos e vinte e cinco. Num lugar chamado Acampamento do Cavalo Morto, um inglês escreve para a esposa: “Você não precisa temer nenhum fracasso.”",
+  "Ele entrega a carta aos ajudantes, que vão voltar. E segue pela mata com o filho e um amigo do filho. Nenhum dos três voltou.",
+  "O coronel Percy Fawcett procurava uma cidade perdida. Ele a chamava só por uma letra: Z.",
+  "O que aconteceu com Fawcett? E havia mesmo uma cidade ali?",
+  "E a carta tem um enigma. Nela, o acampamento fica a onze graus ao sul. Num relato para os jornais, a treze. São cerca de duzentos quilômetros de diferença. Foi erro? Ou ele quis esconder o caminho?",
+  "Viram no segundo dia. No terceiro. No quarto. No quinto.",
+  "Fawcett tinha um metro e oitenta e dois. Aquele homem tinha cerca de um metro e sessenta e oito. E a mandíbula não combinava com a dentadura reserva de Fawcett. Não era ele."
+ ],
+ "imagens": [
+  {
+   "nome": "fw-04",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Dark narrow trail entering a dense tropical forest, fog, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Close view of a sealed blank envelope and an old pocket watch on a dark wooden desk near a window, 1925, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "London 1927, the brick building of a learned society seen from a foggy street, a few men in overcoats and hats walk by, 1920s car. No text, no letters."
+  },
+  {
+   "nome": "fw-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Wide view of a deep winding river in the Xingu savanna forest at dawn, an empty wooden canoe stopped at a sand bank, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1951, a shallow opened grave in dry sandy forest soil, a sheet of cloth beside it, two men in 1950s field clothes with hats kneel at the edge, no bones visible. No text, no letters."
+  }
+ ]
+}
