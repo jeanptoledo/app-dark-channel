@@ -19,8 +19,8 @@ const FORMATO = `FORMATO ATUAL DO CANAL, aprovado pelo dono (vale mais que a reg
 são uma abertura narrada de uns 35 segundos que termina numa pergunta e 1 segundo de silêncio. Não há lista de capítulos.\n\n`;
 
 const [p = "", modo = ""] = (process.argv[2] ?? "").trim().split(":");
-const pauta = /^\d{4}-\d{2}-\d{2}$/.test(p) && modo === "novo";
-if (!pauta && !/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo, ou AAAA-MM-DD:novo para uma pauta");
+const pauta = /^\d{4}-\d{2}-\d{2}$/.test(p) && (modo === "novo" || modo === "completa");
+if (!pauta && !/^[0-9a-f]{8}$/.test(p)) throw new Error("Informe os 8 primeiros caracteres do id do vídeo, ou AAAA-MM-DD:novo (ou :completa) para uma pauta");
 const db = supabaseServico();
 /** Canal e buscas: do vídeo no banco ou, se ele ainda não existe, do arquivo de pautas. */
 async function origem() {

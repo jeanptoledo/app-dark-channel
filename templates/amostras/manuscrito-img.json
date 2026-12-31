@@ -1,0 +1,197 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "ms-01",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1753, dusk, a small group of eighteenth century Portuguese colonial explorers in worn leather and cotton clothes, wide hats, boots, muskets, seen from behind, stands in an empty street of an ancient abandoned stone city, dark doorways, no people in the houses, dry backlands mountains behind. No text, no letters."
+  },
+  {
+   "nome": "ms-01b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Inside a dark empty ancient stone house, no furniture at all, bare stone floor, a single shaft of light from the doorway where the silhouette of one man in a wide hat stands. No text, no letters."
+  },
+  {
+   "nome": "ms-02",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Empty ancient square: a tall black stone column with a grey stone statue of a standing robed man on top, one hand on his hip, the other arm stretched out horizontally pointing to the left, stormy sky, ruined stone houses around. No text, no letters."
+  },
+  {
+   "nome": "ms-02b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view of one large thick old gold coin lying among broken stones and dust, warm light, the coin relief shows a kneeling young man, no letters. No text, no letters."
+  },
+  {
+   "nome": "ms-03",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A small stack of eighteenth century handwritten pages, edges eaten by insects with holes, on a dark archive table, warm lamp light, illegible brown ink script. No text, no letters."
+  },
+  {
+   "nome": "ms-05",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1839, Rio de Janeiro, old public library with tall wooden shelves: a naturalist in a dark tailcoat and cravat holds up an old yellowed manuscript near a window, dust in the light. No text, no letters."
+  },
+  {
+   "nome": "ms-07",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1753, a column of eighteenth century Portuguese colonial explorers in worn leather and cotton clothes, wide hats, boots, muskets and porters walks with mules through dry thorny Brazilian backlands with cactus, distant blue table mountains. No text, no letters."
+  },
+  {
+   "nome": "ms-08",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A white deer runs along an old stone paved path between two tall rocky mountains glittering with crystal in the sun, a Black man in simple eighteenth century white cotton clothes and straw hat follows far behind. No text, no letters."
+  },
+  {
+   "nome": "ms-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "From a high rocky ridge, three eighteenth century Portuguese colonial explorers in worn leather and cotton clothes, wide hats, boots, muskets, seen from behind, look down at a huge distant stone city in a valley in morning mist. No text, no letters."
+  },
+  {
+   "nome": "ms-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Monumental ancient triple stone archway, the middle arch much taller than the two side arches, overgrown with dry vines, tiny men with hats and muskets in front looking up, dry backlands mountains. No text, no letters."
+  },
+  {
+   "nome": "ms-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Half buried ruined stone buildings and fallen columns beside a wide brown river, a large waterfall in the distance, cloudy light, no people. No text, no letters."
+  },
+  {
+   "nome": "ms-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view at night: a man's hands with lace cuffs seal a folded old letter with red wax by one candle, an inkwell and a quill on a rough wooden table. No text, no letters."
+  },
+  {
+   "nome": "ms-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1839, Rio de Janeiro, seven gentlemen in dark tailcoats and cravats sit around a long table with an old manuscript in the centre, oil lamps, bookshelves. No text, no letters."
+  },
+  {
+   "nome": "ms-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1840, wide view of Rio de Janeiro bay with sailing ships, small white colonial houses, Sugarloaf mountain, morning light. No text, no letters."
+  },
+  {
+   "nome": "ms-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1840, a middle aged Catholic canon in a black cassock studies a large old map on a desk, books piled up, window with daylight, colonial Bahia. No text, no letters."
+  },
+  {
+   "nome": "ms-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1841, night, a priest in a black cassock sits by a lamp listening to an old fisherman and two villagers in simple cotton clothes in front of a small mud house on the coast of Bahia, palm trees. No text, no letters."
+  },
+  {
+   "nome": "ms-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1841, a priest in a black cassock on a mule leads a small expedition with pack mules towards the high flat topped cliffs of Chapada Diamantina, green valley, morning light. No text, no letters."
+  },
+  {
+   "nome": "ms-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1842, rainy forest camp: a sick priest lies under a blanket in a canvas tent, a small oil lamp, wet leaves, a wooden trunk. No text, no letters."
+  },
+  {
+   "nome": "ms-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1844, evening campfire in the hills: a Black man in simple white cotton clothes speaks and points to distant mountains, a priest in a black cassock listens closely. No text, no letters."
+  },
+  {
+   "nome": "ms-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1846, a lonely old priest in a black cassock stands on a cliff edge in thick fog, head tilted as if listening, table mountains fading behind. No text, no letters."
+  },
+  {
+   "nome": "ms-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1849, old harbour of Salvador, Bahia, sailing boats, white churches on the hill, sad grey evening light. No text, no letters."
+  },
+  {
+   "nome": "ms-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A round magnifying glass resting on an old eaten handwritten letter, dark wooden table, a candle, illegible brown ink script. No text, no letters."
+  },
+  {
+   "nome": "ms-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1753, one Portuguese backlands leader, bearded, wide hat, leather coat, eighteenth century, studies a hand drawn map on a rock beside a river in Bahia, two companions behind. No text, no letters."
+  },
+  {
+   "nome": "ms-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1755, an assayer in an eighteenth century waistcoat and white shirt weighs dull grey stones on a brass balance at a mint workshop, small furnace glowing. No text, no letters."
+  },
+  {
+   "nome": "ms-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Dull grey worthless stones spilled from a leather bag on a dark wooden table beside an empty brass balance. No text, no letters."
+  },
+  {
+   "nome": "ms-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1924, two gentlemen in linen suits talk over a map in a study with bookshelves and a desk lamp, one with a moustache. No text, no letters."
+  },
+  {
+   "nome": "ms-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "At dusk, natural sandstone rock formations eroded by wind on a dry Brazilian plateau, seen from far they look like towers, walls and gates of a ruined city, no people, no buildings. No text, no letters."
+  },
+  {
+   "nome": "ms-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view of a layered eroded natural sandstone rock tower, cracks and holes made by wind and rain, dry grass, late sun, no buildings. No text, no letters."
+  },
+  {
+   "nome": "ms-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1925, three explorers in wide hats and khaki clothes, seen from behind, walk with two mules into a dark dense jungle, green light. No text, no letters."
+  },
+  {
+   "nome": "ms-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1953, a man in a grey suit reads old letters and notebooks from an open metal trunk on a desk, lamp light. No text, no letters."
+  },
+  {
+   "nome": "ms-39",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Golden sunset over a dry plateau with huge natural eroded sandstone towers and walls, wind blowing dust, three tiny men with hats on a far ridge looking at them. No text, no letters."
+  },
+  {
+   "nome": "ms-40",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wide jungle river at dusk, mist, dark trees on both banks, an empty canoe tied to a root. No text, no letters."
+  }
+ ]
+}
