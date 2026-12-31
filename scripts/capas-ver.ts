@@ -1,4 +1,4 @@
-/** Mostra as capas atuais numa folha só, na ordem das estreias (base64 no log). Só leitura. Uso: relatorio conferir-canal:capas (ou conferir-canal:capa:ID8, uma só no tamanho original) */
+/** Mostra as capas atuais numa folha só, na ordem das estreias (base64 no log). Só leitura. Uso: relatorio conferir-canal:capas (ou conferir-canal:capa:ID8, uma só no tamanho original; conferir-canal:capa:todas, todas no tamanho original) */
 import sharp from "sharp";
 import { supabaseServico } from "../src/lib/core/banco";
 
@@ -8,6 +8,15 @@ const enviar = async (b: Buffer) => {
   for (const l of b.toString("base64").match(/.{1,3000}/g) ?? []) await new Promise((ok) => process.stdout.write(`B64 ${l}\n`, ok));
 };
 const uma = process.argv[2];
+if (uma === "todas") {
+  for (const v of vs ?? []) {
+    const { data } = await db.storage.from("capas").download(String(v.capa_caminho));
+    if (!data) continue;
+    console.log(`ORIG ${v.id.slice(0, 8)}`);
+    await enviar(Buffer.from(await data.arrayBuffer()));
+  }
+  process.exit(0);
+}
 if (uma) {
   const v = vs?.find((x) => x.id.startsWith(uma));
   const { data } = v ? await db.storage.from("capas").download(String(v.capa_caminho)) : { data: null };
