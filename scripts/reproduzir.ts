@@ -37,6 +37,12 @@ if (modo === "liberar") {
   if (numero === "aprovado") console.log((await aprovarFinal(v.id, db)) ? "  aprovação dele mantida, envio marcado de novo" : "  ATENÇÃO: a aprovação não voltou");
   process.exit(0);
 }
+// modo "aprovar": o Jean disse na conversa que aprova o vídeo; faz o mesmo que o botão "OK final" do painel.
+if (modo === "aprovar") {
+  if (v.status !== "aguardando_ok") throw new Error(`status ${v.status}: não espera o OK final`);
+  console.log((await aprovarFinal(v.id, db)) ? "aprovado, envio marcado:" : "ATENÇÃO: não aprovou:", v.titulo);
+  process.exit(0);
+}
 // modo "cenas": depois de corrigir-cenas ou de mudar templates/acervos/<id>.json. Animações, título e capas ficam; só as
 // cenas que mudaram são montadas de novo.
 if (modo === "cenas") {
