@@ -18,7 +18,7 @@ function configDe(bruto: unknown): ConfigBasica | null {
       reais: t.visual.imagens_reais, clipes: t.visual.clipes.ativo, qtdClipes: t.visual.clipes.quantidade, estilo: t.visual.estilo,
       volume: t.visual.volume_musica, variacoes: t.capa.variacoes,
       shorts: t.shorts.ativo, qtdShorts: t.shorts.quantidade, horaShorts: t.shorts.horarios.join(", "),
-      porSemana: t.agenda.videos_por_semana, horario: t.agenda.horario_publicacao,
+      porSemana: t.agenda.videos_por_semana, horarioSemana: [...t.agenda.horarios_semana.slice(1), t.agenda.horarios_semana[0]].join(", "),
       aprovaPauta: t.aprovacao.pauta, aprovaRoteiro: t.aprovacao.roteiro, checagem: t.qualidade.checagem_de_fatos, revisaoFinal: t.qualidade.revisao_final, pesquisaFunda: t.pauta.pesquisa_funda, esqueleto: t.qualidade.comite.esqueleto, completude: t.qualidade.comite.completude,
       comite: t.qualidade.comite.ativo, ciclos: t.qualidade.comite.ciclos, notaMinima: t.qualidade.comite.nota_minima, arte: t.qualidade.comite.imagens,
       ideias: t.pauta.ideias_por_rodada, temas: t.pauta.temas.join("\n"), vetados: t.pauta.vetados.join("\n"),

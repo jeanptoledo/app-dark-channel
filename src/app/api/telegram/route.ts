@@ -28,10 +28,10 @@ export async function POST(req: NextRequest) {
 
   const [acao, id] = cb.data.split(":");
   let resultado = "Essa decisão já foi tomada.";
-  if (acao === "ia" && (await fluxo.aprovarIdeia(id))) resultado = "Pauta aprovada. Escrevendo o roteiro.";
+  if (acao === "ia" && (await fluxo.aprovarIdeia(id))) resultado = "Pauta aprovada. O roteiro será feito na conversa do projeto.";
   if (acao === "id" && (await fluxo.descartarIdeia(id))) resultado = "Pauta descartada.";
   if (acao === "ra" && (await fluxo.aprovarRoteiro(id))) resultado = "Roteiro aprovado. Produzindo o vídeo.";
-  if (acao === "rn" && (await fluxo.pedirNovoRoteiro(id, ""))) resultado = "Pedi uma nova versão do roteiro.";
+  if (acao === "rn" && (await fluxo.pedirNovoRoteiro(id, ""))) resultado = "Pedido anotado. A nova versão será feita na conversa do projeto.";
   if (acao === "fa" && (await fluxo.aprovarFinal(id))) resultado = "Aprovado. Vou publicar no próximo horário da agenda.";
   if (acao === "fr" && (await fluxo.rejeitarFinal(id, ""))) resultado = "Vídeo rejeitado. Ele continua privado no YouTube.";
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AndamentoPautas, type TarefaPautas } from "@/components/AndamentoPautas";
 import { Botao } from "@/components/Botao";
-import { diaPlanejado } from "@/lib/core/agenda";
+import { dataEspecial, diaPlanejado } from "@/lib/core/agenda";
 import { supabaseServico } from "@/lib/core/banco";
 import { aprovarIdeia, descartarIdeia, pedirPautas, recuperarIdeia } from "../acoes";
 
@@ -28,7 +28,7 @@ export default async function Pautas() {
     <div className="flex flex-col gap-10">
       {canais.map((c) => {
         // As combinadas para um dia vêm primeiro, na ordem das datas.
-        const doCanal = (ideias ?? []).filter((i) => i.canal_id === c.id).map((i) => ({ ...i, ...diaPlanejado(i.motivo) }))
+        const doCanal = (ideias ?? []).filter((i) => i.canal_id === c.id).map((i) => ({ ...i, dia: diaPlanejado(i.motivo).dia, ...dataEspecial(diaPlanejado(i.motivo).motivo) }))
           .sort((a, b) => (a.dia ?? "9999").localeCompare(b.dia ?? "9999"));
         const tarefa = ((tarefas ?? []).find((t) => t.canal_id === c.id) ?? null) as TarefaPautas;
         const emAndamento = tarefa?.status === "pendente" || tarefa?.status === "rodando";
@@ -59,20 +59,21 @@ export default async function Pautas() {
                 <div><Botao className="botao-secundario" mensagem="Pedido de pautas na fila. Acompanhe o andamento aqui.">Gerar pautas</Botao></div>
               )}
             </form>
-            {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. O worker gera mais quando o estoque cai abaixo de 3.</p>}
+            {doCanal.length === 0 && <p className="text-sm text-suave">Sem pautas novas. A próxima grade é montada na conversa do projeto.</p>}
             <ul className="flex flex-col gap-2">
               {doCanal.map((i) => (
                 <li key={i.id} className="cartao flex flex-col gap-3 sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{i.titulo} <span className="ml-2 text-xs text-suave">{i.pontuacao}/10</span></p>
                     {i.dia && <p className="mt-1 text-xs text-texto">Estreia planejada: {i.dia.split("-").reverse().join("/")}. Nada é produzido até você tocar em Produzir.</p>}
+                    {i.especial && <p className="mt-1 text-xs text-texto">Data especial: {i.especial.dia.split("-").reverse().join("/")} ({i.especial.motivo}).{i.dia ? "" : " Ao produzir, o vídeo já entra na agenda nesse dia."}</p>}
                     <p className="mt-1 text-sm text-texto/80">{i.pergunta_central}</p>
                     <p className="mt-1 text-sm text-suave">{i.resumo}</p>
                     <p className="mt-1 text-xs text-suave">Por quê: {i.motivo}</p>
                   </div>
                   <div className="flex gap-2">
                     <form action={async () => { "use server"; await aprovarIdeia(i.id); }}>
-                      <Botao mensagem="Pauta aprovada. O roteiro entrou na fila.">Produzir</Botao>
+                      <Botao mensagem="Pauta aprovada. A data está reservada e o roteiro será feito na conversa do projeto.">Produzir</Botao>
                     </form>
                     <form action={descartarIdeia.bind(null, i.id)}>
                       <Botao className="botao-secundario" mensagem="Pauta descartada.">Descartar</Botao>

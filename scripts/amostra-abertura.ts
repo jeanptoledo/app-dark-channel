@@ -20,8 +20,9 @@ const [p = "", seg = "40", cenas = "", falas = ""] = process.argv.slice(2);
 const { data: vs } = await db.from("videos").select("id, canal_id, voz, metadados").gte("id", `${p}-0000-0000-0000-000000000000`).lte("id", `${p}-ffff-ffff-ffff-ffffffffffff`).limit(1);
 const v = vs?.[0];
 if (!v) throw new Error("vídeo não encontrado");
-const { data: blob, error } = await db.storage.from("previas").download(`${v.canal_id}/${v.id}.mp4`);
-if (!blob) console.log(`SEM PREVIA ${error?.message ?? ""} (vídeo já enviado?)`);
+// Só baixa a prévia quando ela é usada: até 50 MB de tráfego da Supabase por rodada.
+const { data: blob, error } = falas ? { data: null, error: null } : await db.storage.from("previas").download(`${v.canal_id}/${v.id}.mp4`);
+if (!blob && !falas) console.log(`SEM PREVIA ${error?.message ?? ""} (vídeo já enviado?)`);
 const ff = (...a: string[]) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a]);
 const enviar = async (nome: string, f: string) => {
   for (const parte of (await fs.readFile(f)).toString("base64").match(/.{1,4000}/g) ?? []) console.log(`ARQ ${nome} ${parte}`);

@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { horarioDoShort, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
+import { comDataEspecial, diasDosShorts, horarioDoShort, horariosDosShorts, momentoDoEnvio, ordemDosShorts, proximaVagaDeEnvio, proximoHorario } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { completarAnimacoes, avaliarPautas, escolherPlaylist, escreverRoteiro, gerarIdeias } from "../src/lib/core/etapas";
 import { aprofundarPesquisa } from "../src/lib/core/aprofundar";
@@ -143,12 +143,12 @@ async function tarefaGerarIdeias(t: Tarefa): Promise<string> {
   andamento("Salvando as pautas aprovadas", 95);
   // As descartadas ficam guardadas (status "descartada") para o painel mostrar o motivo e permitir recuperar.
   if (recusadas.length) {
-    const { error: e2 } = await db.from("ideias").insert(recusadas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo, status: "descartada" })));
+    const { error: e2 } = await db.from("ideias").insert(recusadas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: comDataEspecial(i.motivo, i.data_especial?.dia ? i.data_especial : null), status: "descartada" })));
     if (e2) console.warn("descartadas:", e2.message);
   }
   const { data: gravadas, error } = await db
     .from("ideias")
-    .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })))
+    .insert(novas.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: comDataEspecial(i.motivo, i.data_especial?.dia ? i.data_especial : null) })))
     .select("id, titulo, pontuacao")
     .order("pontuacao", { ascending: false });
   if (error) throw new Error(error.message);
@@ -762,7 +762,9 @@ async function tarefaPublicar(t: Tarefa) {
   // Tarefa de envio esquecida na fila: sem o OK da versão atual (status "publicando") nada sobe ao YouTube.
   if (!v.youtube_video_id && v.status !== "publicando") return `envio ignorado: o vídeo está "${v.status}", sem aprovação para publicar`;
   // Agenda do app: o vídeo só sobe ao YouTube na véspera da estreia (o limite de envios do canal é por dia).
-  if (!v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
+  // Envio antecipado (Jean, 30/12): sobe antes da véspera e fica agendado no YouTube para a mesma data de estreia.
+  const antecipado = !!(v.metadados as { envio_antecipado?: boolean } | null)?.envio_antecipado;
+  if (!antecipado && !v.youtube_video_id && v.status === "publicando" && v.publicar_em) {
     const envio = momentoDoEnvio(new Date(v.publicar_em));
     if (envio.getTime() - Date.now() > 2 * 3600e3) {
       await db.from("tarefas").insert({ tipo: "publicar", canal_id: t.canal_id, video_id: v.id, executar_apos: envio.toISOString() });
@@ -863,7 +865,7 @@ async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: s
   }
 }
 
-/** Envia os Shorts do vídeo: o animado estreia junto com o longo, os outros um por dia depois, no 1º horário livre. Retoma de onde parou. */
+/** Envia os Shorts do vídeo: o animado estreia junto com o longo, os outros nos dias livres até a próxima estreia (1 Short por dia no canal). Retoma de onde parou. */
 async function enviarShorts(canal: Canal, videoId: string, longo: string, base: Date, refresh: string, fmt: (d: Date) => string) {
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
@@ -880,11 +882,19 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
   // Shorts que o canal já tem no YouTube: dois não saem no mesmo horário.
   const { data: outros } = await db.from("videos").select("metadados").eq("canal_id", canal.id).in("status", ["publicando", "agendado", "publicado"]);
   const ocupados = (outros ?? []).flatMap((o) => (o.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((x) => x.youtube_id && x.publicar_em).map((x) => new Date(x.publicar_em!));
-  for (const { short: s, dias } of ordemDosShorts(shorts)) {
+  const { data: prox } = await db.from("videos").select("publicar_em").eq("canal_id", canal.id).neq("id", videoId).not("status", "in", "(rejeitado,erro)").gt("publicar_em", base.toISOString()).order("publicar_em").limit(1);
+  const livres = diasDosShorts(tp.agenda.fuso, base, prox?.[0]?.publicar_em ? new Date(prox[0].publicar_em) : null, horariosDosShorts(tp), ocupados);
+  const guardados: number[] = [];
+  for (const { short: s, dias: posicao } of ordemDosShorts(shorts)) {
     if (s.youtube_id && !suspenso(s)) continue;
+    const dias = posicao === 0 ? 0 : livres.shift();
+    if (dias === undefined) {
+      guardados.push(s.n); // sem dia livre: o arquivo continua no app
+      continue;
+    }
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
     // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
-    const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, tp.shorts.horarios, ocupados);
+    const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, horariosDosShorts(tp), ocupados);
     const dados: yt.DadosUpload = {
       titulo: s.titulo.slice(0, 95),
       descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
@@ -919,6 +929,7 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
     feitos.push(`${fmt(quando ?? new Date())}: ${h(s.titulo)}`);
   }
   await fs.rm(pasta, { recursive: true, force: true });
+  if (guardados.length) console.log(`Shorts guardados no app, sem dia livre: ${guardados.join(", ")}`);
   if (perdidos.length) await avisar(`<b>Atenção:</b> ${perdidos.length === 1 ? "o Short" : "os Shorts"} ${perdidos.join(", ")} de ${h(meta.titulo)} não foram enviados: o arquivo não existe mais e precisa ser refeito.`);
   if (feitos.length) await avisar(`<b>Shorts agendados</b> (${feitos.length}):\n${feitos.join("\n")}`);
 }
@@ -1014,8 +1025,9 @@ async function executar(t: Tarefa) {
 
 /** Mantém um estoque mínimo de pautas em cada canal ativo, para nunca faltar o que aprovar. */
 async function reporPautas() {
-  const { data: canais } = await db.from("canais").select("id").eq("ativo", true);
+  const { data: canais } = await db.from("canais").select("id, template").eq("ativo", true);
   for (const c of canais ?? []) {
+    if (validarTemplate(c.template).qualidade.roteiro_na_conversa) continue; // pautas também são feitas na conversa (Jean, 30/12)
     const { count } = await db.from("ideias").select("id", { count: "exact", head: true }).eq("canal_id", c.id).eq("status", "nova");
     if ((count ?? 0) < 3) await pedirPautas(c.id, db);
   }
@@ -1048,7 +1060,8 @@ async function tamanho(p: string): Promise<number> {
 async function caberNoCache() {
   const ids = (await fs.readdir(PASTA).catch(() => [] as string[])).filter((n) => /^[0-9a-f-]{36}$/.test(n));
   if (!ids.length) return;
-  const { data } = await db.from("videos").select("id, status, publicar_em, youtube_video_id").in("id", ids);
+  const { data, error } = await db.from("videos").select("id, status, publicar_em, youtube_video_id").in("id", ids);
+  if (error) throw new Error(`sem o banco não sei o que é aprovado, então não limpo: ${error.message.slice(0, 200)}`);
   const quando = new Map((data ?? []).map((v) => [v.id as string, v.youtube_video_id ? Infinity : v.publicar_em ? new Date(v.publicar_em).getTime() : Infinity]));
   let total = await tamanho(PASTA);
   const antes = total;
@@ -1115,6 +1128,12 @@ async function chamarNovaRodada() {
 async function principal() {
   // Só leva as narrações da pasta para o armazenamento (workflow "reserva"); não mexe na fila.
   if (process.argv.includes("--guardar-vozes")) return guardarVozes();
+  // Banco recusando (ex.: limite da Supabase, 30/12): sem saber o que é aprovado, nada da pasta pode ser limpo e nada roda.
+  const { error: semBanco } = await db.from("canais").select("id").limit(1);
+  if (semBanco) {
+    console.warn(`Banco indisponível, a rodada não mexe em nada: ${semBanco.message.slice(0, 300)}`);
+    return;
+  }
   await limparTrabalhosAntigos();
   await guardarVozes().catch((e) => console.warn("cópia das narrações:", e instanceof Error ? e.message.slice(0, 200) : e));
   await caberNoCache().catch((e) => console.warn("limpar pasta:", e));

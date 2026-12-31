@@ -1,3 +1,4 @@
+import { HORIZONTE_DATA_ESPECIAL } from "./agenda";
 import { EMOCOES, NOMES_EMOCOES, type Emocao } from "./climas";
 import { z } from "zod";
 import type { Llm } from "../provedores/llm";
@@ -66,6 +67,7 @@ ${comoPesar} Um caso forte que foge deles continua forte. Nunca force um sinal q
 // ---------------------------------------------------------------- 1. Pauta
 
 export async function gerarIdeias(t: Template, llm: Llm, jaFeitos: string[]): Promise<{ ideias: Ideia[]; custos: Custo[] }> {
+  const daquiA = (dias: number) => new Date(Date.now() + dias * 864e5).toLocaleDateString("pt-BR", { timeZone: t.agenda.fuso });
   const prompt = `Sugira ${t.pauta.ideias_por_rodada} pautas novas para o canal.
 
 Territórios de assunto:
@@ -80,6 +82,11 @@ ${lista(t.pauta.vetados)}
 Não repita nem chegue perto destes temas já feitos ou já sugeridos:
 ${jaFeitos.length ? lista(jaFeitos.slice(0, 200)) : "(nenhum ainda)"}
 
+Datas especiais: hoje é ${daquiA(0)}. Quando o tema tiver uma data histórica exata, documentada e central para a história
+(execução, batalha, inauguração, nascimento, festa, aniversário da cidade) que caia entre ${daquiA(14)} e ${daquiA(HORIZONTE_DATA_ESPECIAL - 10)},
+preencha data_especial com o dia (MM-DD) e o que aconteceu. Se não houver, se cair fora desse período ou se você não tiver certeza
+do dia, deixe os dois campos vazios. Procure incluir algumas pautas com data nesse período, mas só se elas forem boas sem a data.
+
 Prefira casos reais e documentados, com artigo na Wikipedia em português ou inglês.
 Ordene da melhor para a pior pontuação.`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: ListaIdeiasSchema, maxTokens: 32000 });
@@ -93,6 +100,7 @@ const AvaliacaoPautasSchema = z.object({
       views: z.number().describe("Potencial de views no YouTube Brasil, 0 a 10"),
       integridade: z.number().describe("Quanto dá para contar com fontes confiáveis sem inventar, 0 a 10"),
       profundidade: z.number().describe("Se o material encontrado sustenta o vídeo inteiro sem encher linguiça, 0 a 10"),
+      data_certa: z.boolean().describe("Só para pauta com data especial: true se o dia e o mês estão certos nas fontes e ligados ao centro da história. Na dúvida, ou sem data, false"),
       titulo: z.string().describe("Título melhorado (até 70 caracteres) ou o mesmo"),
       parecer: z.string().describe("Uma frase: por que traz views e como manter o conteúdo íntegro"),
     }),
@@ -131,7 +139,7 @@ ${ideias
     const mat = m
       ? `${m.artigos.length} artigo(s), ${Math.round(m.caracteres / 1000)} mil caracteres: ${m.artigos.join("; ") || "nenhum"}`
       : "não medido (falha de acesso à Wikipedia; avalie a profundidade pelo seu conhecimento das fontes)";
-    return `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}\n    Material encontrado: ${mat}`;
+    return `[${n}] ${i.titulo}\n    Pergunta: ${i.pergunta_central}\n    Resumo: ${i.resumo}${i.data_especial?.dia ? `\n    Data especial (MM-DD): ${i.data_especial.dia}, ${i.data_especial.motivo}` : ""}\n    Material encontrado: ${mat}`;
   })
   .join("\n")}`;
   const { dados, custo } = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prompt, schema: AvaliacaoPautasSchema, maxTokens: 16000 });
@@ -140,12 +148,12 @@ ${ideias
   const descartadas: Ideia[] = [];
   ideias.forEach((i, n) => {
     const a = porIndice.get(n);
-    if (!a) return aprovadas.push(i);
+    if (!a) return aprovadas.push({ ...i, data_especial: undefined }); // data sem conferência não vale
     const nota = Math.max(1, Math.min(10, Math.round(a.views * 0.4 + a.integridade * 0.3 + a.profundidade * 0.3)));
     const notas = `views ${a.views}/10, integridade ${a.integridade}/10, material ${a.profundidade}/10`;
     // Material só derruba a pauta quando foi medido de verdade.
     const motivoDescarte = a.integridade < 6 ? "integridade abaixo de 6" : a.profundidade < 5 && materiais[n] ? "material de pesquisa abaixo de 5" : "";
-    const base = { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota };
+    const base = { ...i, titulo: a.titulo.trim() || i.titulo, pontuacao: nota, data_especial: a.data_certa ? i.data_especial : undefined };
     if (motivoDescarte) descartadas.push({ ...base, motivo: `Descartada pelo comitê (${motivoDescarte}): ${notas}. ${a.parecer}` });
     else aprovadas.push({ ...base, motivo: `Comitê: ${notas}. ${a.parecer}` });
   });

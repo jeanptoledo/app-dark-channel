@@ -8,6 +8,10 @@ export const IdeiaSchema = z.object({
   termos_de_busca: z.array(z.string()).describe("2 a 4 termos para pesquisar na Wikipedia em português"),
   pontuacao: z.number().int().min(1).max(10).describe("Potencial de audiência e originalidade, de 1 a 10"),
   motivo: z.string().describe("Por que esta pauta funciona, em uma frase"),
+  data_especial: z
+    .object({ dia: z.string().describe("MM-DD, ou vazio"), motivo: z.string().describe("O que aconteceu nesse dia, em até 8 palavras, com o ano; ou vazio") })
+    .optional()
+    .describe("Data histórica ligada ao tema"),
 });
 export type Ideia = z.infer<typeof IdeiaSchema>;
 export const ListaIdeiasSchema = z.object({ ideias: z.array(IdeiaSchema) });

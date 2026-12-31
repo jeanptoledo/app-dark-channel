@@ -12,6 +12,7 @@ import { Copiar } from "@/components/Copiar";
 import type { InfoShort } from "@/lib/core/shorts";
 import { linkStudio, linkVideo } from "@/lib/integracoes/youtube";
 import { aprovarFinal, aprovarRoteiro, pedirNovoRoteiro, aplicarCapa, refazer, refazerAnimacoes, reenviar, rejeitarFinal, tentarDeNovo, vincularVideo } from "../../acoes";
+import { linkAssinado } from "@/lib/links";
 
 export const metadata: Metadata = { title: "Vídeo" };
 export const dynamic = "force-dynamic";
@@ -36,29 +37,31 @@ export default async function Video({ params, searchParams }: { params: Promise<
   const meta = v.metadados as Metadados | null;
   const total = (custos ?? []).reduce((a, c) => a + Number(c.usd), 0);
   const espera = ["pesquisando", "produzindo", "publicando"].includes(v.status) ? (await esperas(db, [v.id]))[v.id] : undefined;
+  // Durante a produção a página se atualiza sozinha: o link tem de ser o mesmo, senão o navegador baixa tudo de novo.
+  const versaoDosLinks = ["pesquisando", "produzindo", "publicando"].includes(v.status) ? v.status : `${v.status} ${v.atualizado_em}`;
   const previa =
     // Aprovado ou voltando para a produção também mostra: a prévia fica guardada até o envio ao YouTube.
     ["aguardando_ok", "publicando", "produzindo"].includes(v.status) && !v.youtube_video_id
-      ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}.mp4`, 4 * 3600)).data?.signedUrl ?? null
+      ? (await linkAssinado("previas", `${v.canal_id}/${v.id}.mp4`, versaoDosLinks))
       : null;
   // Versão anterior guardada quando o vídeo é refeito (para comparar com a nova).
   const previaAntes =
     v.status === "aguardando_ok" && !v.youtube_video_id
-      ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-antes.mp4`, 4 * 3600)).data?.signedUrl ?? null
+      ? (await linkAssinado("previas", `${v.canal_id}/${v.id}-antes.mp4`, versaoDosLinks))
       : null;
   // Teste das animações sob medida (Opus 5.6): vídeo com a animação atual e a nova, uma depois da outra.
   const comparacaoAnimacoes = (meta as { animacoes_opus?: unknown } | null)?.animacoes_opus
-    ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-comparacao.mp4`, 4 * 3600)).data?.signedUrl ?? null
+    ? (await linkAssinado("previas", `${v.canal_id}/${v.id}-comparacao.mp4`, versaoDosLinks))
     : null;
   const shorts = ((meta as (Metadados & { shorts?: InfoShort[] }) | null)?.shorts ?? []);
   // Troca de um Short já enviado: a versão nova espera o OK aqui.
   const trocaShort = (meta as { troca_short?: InfoShort } | null)?.troca_short;
-  const previaTroca = trocaShort ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${trocaShort.n}-novo.mp4`, 4 * 3600)).data?.signedUrl ?? null : null;
-  const baixarTroca = trocaShort ? (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${trocaShort.n}-novo.mp4`, 4 * 3600, { download: `short-${trocaShort.n}-novo.mp4` })).data?.signedUrl ?? null : null;
+  const previaTroca = trocaShort ? (await linkAssinado("previas", `${v.canal_id}/${v.id}-short-${trocaShort.n}-novo.mp4`, versaoDosLinks)) : null;
+  const baixarTroca = trocaShort ? (await linkAssinado("previas", `${v.canal_id}/${v.id}-short-${trocaShort.n}-novo.mp4`, versaoDosLinks, `short-${trocaShort.n}-novo.mp4`)) : null;
   const previasShorts =
     // Aprovado ou voltando para a produção também mostra: a prévia fica guardada até o envio ao YouTube.
     ["aguardando_ok", "publicando", "produzindo"].includes(v.status)
-      ? await Promise.all(shorts.map(async (s) => s.youtube_id ? null : (await db.storage.from("previas").createSignedUrl(`${v.canal_id}/${v.id}-short-${s.n}.mp4`, 4 * 3600)).data?.signedUrl ?? null))
+      ? await Promise.all(shorts.map(async (s) => s.youtube_id ? null : (await linkAssinado("previas", `${v.canal_id}/${v.id}-short-${s.n}.mp4`, versaoDosLinks))))
       : [];
   // As 3 opções de capa: link para ver e link que baixa de verdade (Content-Disposition: attachment).
   const capas = v.capa_caminho
@@ -66,8 +69,8 @@ export default async function Video({ params, searchParams }: { params: Promise<
         await Promise.all(
           [1, 2, 3].map(async (n) => {
             const caminho = n === 1 ? String(v.capa_caminho) : String(v.capa_caminho).replace(/\.jpg$/, `-${n}.jpg`);
-            const ver = (await db.storage.from("capas").createSignedUrl(caminho, 3600)).data?.signedUrl;
-            const baixar = (await db.storage.from("capas").createSignedUrl(caminho, 3600, { download: `capa-${n}.jpg` })).data?.signedUrl;
+            const ver = (await linkAssinado("capas", caminho, versaoDosLinks));
+            const baixar = (await linkAssinado("capas", caminho, versaoDosLinks, `capa-${n}.jpg`));
             return ver && baixar ? { n, ver, baixar } : null;
           }),
         )
@@ -160,7 +163,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
           </div>
           <form action={pedirNovoRoteiro.bind(null, v.id)} className="flex flex-col gap-2 sm:flex-row">
             <input name="nota" className="campo" placeholder="O que mudar? Ex.: gancho mais forte, explicar melhor a teoria X" />
-            <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido enviado. A nova versão do roteiro entrou na fila.">Pedir nova versão</Botao>
+            <Botao className="botao-secundario whitespace-nowrap" mensagem="Pedido anotado. A nova versão será feita na conversa do projeto.">Pedir nova versão</Botao>
           </form>
         </div>
       )}

@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "panair-ia-33a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A single small twin-engine flying boat of the 1940s with one hull, one nose, one cockpit and one high wing carrying two propeller engines above the fuselage, moored on a calm Amazon river beside a simple wooden pier, a few Brazilian passengers in 1940s clothes with cloth bundles waiting on the pier, palm trees and dense rainforest behind, side view, no markings, no text",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-ia-33b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A single small twin-engine flying boat of the 1940s with one hull, one nose, one cockpit and one high wing carrying two propeller engines above the fuselage, moored on a calm Amazon river beside a simple wooden pier, a few Brazilian passengers in 1940s clothes with cloth bundles waiting on the pier, palm trees and dense rainforest behind, side view, no markings, no text",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-ia-41a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Coffee export at the port of Santos, Brazil, in the 1930s: barefoot dockworkers carrying heavy burlap coffee sacks on their shoulders up a wooden gangplank into a steamship, piles of sacks on the stone quay, a low warehouse, old trucks, no cranes, no lettering, no text",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  },
+  {
+   "nome": "panair-ia-41b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Coffee export at the port of Santos, Brazil, in the 1930s: barefoot dockworkers carrying heavy burlap coffee sacks on their shoulders up a wooden gangplank into a steamship, piles of sacks on the stone quay, a low warehouse, old trucks, no cranes, no lettering, no text",
+   "estilo": "Authentic looking black and white Brazilian press photograph of the 1960s, silver gelatin print, natural light, fine grain, fills the whole frame. No text, no letters, no logos, no frame."
+  }
+ ]
+}

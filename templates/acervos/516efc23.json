@@ -39,6 +39,26 @@
           "cena": 52
         }
       ]
+    },
+    {
+      "nome": "panair-ia-33-2",
+      "url": "arquivo:templates/acervos/img/panair-ia-33-2.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "panair-ia-41-2",
+      "url": "arquivo:templates/acervos/img/panair-ia-41-2.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 41
+        }
+      ]
     }
   ]
 }

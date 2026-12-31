@@ -1,0 +1,29 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "tupi-08b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1690, bare dirt backyard of a poor rammed earth house in southern Brazil: two barefoot women in long plain cotton skirts, long sleeved blouses and shawls pound corn in a tall wooden mortar with long pestles while talking, an Indigenous servant woman in a long cotton tunic walks past with a clay water jar, thatched shed, banana trees, chickens. No text, no letters."
+  },
+  {
+   "nome": "tupi-10b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1540, village clearing on the Brazilian coast: three Tupi Indigenous men with bowl cut black hair and long cotton loincloths, seen from behind, offer woven baskets of cassava to two bearded Portuguese men in worn doublets and baggy breeches who hold out iron axes, a very long rounded thatched communal house without walls behind, Atlantic forest, seen from far away. No text, no letters."
+  },
+  {
+   "nome": "tupi-33b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1690, interior of a rammed earth colonial house in southern Brazil at night: a landowner in a dark doublet, his wife in a long dress with a shawl and a son sit at a rough wooden table lit by one tallow candle, two Indigenous servants in long rough cotton tunics stand in shadow near the doorway, bare whitewashed walls, hammock in the corner. No text, no letters."
+  },
+  {
+   "nome": "tupi-41b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1760, village school in Brazil: seen from the back of a bare whitewashed room, a stern Portuguese director in a long 18th century coat, knee breeches, white stockings and tricorn hat stands holding a thin wooden ruler; before him a dozen Indigenous children in long collarless rough cotton tunics sit on the earthen floor, light from one unglazed window. No text, no letters."
+  }
+ ]
+}

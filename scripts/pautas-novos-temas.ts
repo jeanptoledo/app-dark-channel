@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import { parse } from "yaml";
+import { comDataEspecial } from "../src/lib/core/agenda";
 import { supabaseServico } from "../src/lib/core/banco";
 import { avaliarPautas, gerarIdeias } from "../src/lib/core/etapas";
 import { medirMaterial } from "../src/lib/core/pesquisa";
@@ -42,7 +43,7 @@ for (const i of c.ideias) console.log(`- (${i.pontuacao}) ${i.titulo} | ${i.moti
 for (const i of g.ideias.filter((x) => !c.ideias.some((y) => y.pergunta_central === x.pergunta_central))) console.log(`x descartada: ${i.titulo}`);
 
 const { error: e2 } = await db.from("ideias").insert(
-  c.ideias.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: i.motivo })),
+  c.ideias.map((i) => ({ canal_id: canal.id, titulo: i.titulo, pergunta_central: i.pergunta_central, resumo: i.resumo, termos_de_busca: i.termos_de_busca, pontuacao: i.pontuacao, motivo: comDataEspecial(i.motivo, i.data_especial?.dia ? i.data_especial : null) })),
 );
 if (e2) throw new Error(e2.message);
 await db.from("custos").insert(custos.map((x) => ({ canal_id: canal.id, video_id: null, provedor: x.provedor, item: x.item, usd: x.usd, tokens_entrada: x.tokensEntrada ?? null, tokens_saida: x.tokensSaida ?? null, quantidade: x.quantidade ?? null, unidade: x.unidade ?? null })));

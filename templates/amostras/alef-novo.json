@@ -1,0 +1,128 @@
+{
+ "falas": [
+  "Mariana, Minas Gerais, mil setecentos e noventa. Um vereador escreve sobre o maior escultor da região. E anota dois detalhes estranhos. Ele precisa ser carregado. E, para trabalhar, é preciso amarrar as ferramentas no corpo dele.",
+  "Dez anos depois, ele começa a esculpir doze profetas de pedra, no alto de um morro em Congonhas. Eles estão lá até hoje.",
+  "Como um homem que mal podia usar as mãos esculpiu essas estátuas?",
+  "Para responder, é preciso voltar a Vila Rica, que hoje se chama Ouro Preto. Ali vivia o mestre de obras português Manuel Francisco Lisboa. E Isabel, uma africana escravizada por ele.",
+  "Ali, uma linha registra meia oitava de ouro para dois homens negros que carregaram Antônio Francisco. Ele precisava rever o projeto da obra.",
+  "E há os recibos dele. Um estudo reuniu trinta e dois, escritos de próprio punho. No último, de julho de mil oitocentos e dois, a assinatura treme. O estudo não diz se foi a doença.",
+  "Mas repare na data. Ele já estava no meio dos profetas. E ainda assinava o próprio nome.",
+  "Agora, olhe bem para o retrato. Há um rosto. Há uma roupa elegante. Agora procure as mãos. Elas estão escondidas."
+ ],
+ "imagens": [
+  {
+   "nome": "al-01",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1790, night, modest town hall room in Mariana, Minas Gerais: a councillor in a dark 18th century coat, white cravat and powdered tied back hair writes with a goose quill on a sheet of paper at a wooden desk, one candle, an inkwell, whitewashed wall and a dark window. No text, no letters."
+  },
+  {
+   "nome": "al-01b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1790, steep cobbled street in a colonial mining town in Minas Gerais at dawn, seen from behind: two men carry on their shoulders a simple covered wooden chair with a seated man wrapped in a wide dark cloak and a large hat, whitewashed houses with coloured shutters, a baroque church on the hill. No text, no letters."
+  },
+  {
+   "nome": "al-04",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret and Thomas Ender, fine pen outlines, soft washes, fills the whole sheet to the edges without margins. No text, no letters, no signature, no frame.",
+   "prompt": "Wide view of Vila Rica around 1740, a mining town spread over steep green mountains of Minas Gerais: whitewashed houses with red tiled roofs climbing the slopes, two baroque churches with towers, mist in the valley, a mule train on the road. No text, no letters."
+  },
+  {
+   "nome": "al-05",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1738, small whitewashed baroque chapel in Minas Gerais: a priest in a white surplice holds a baby wrapped in white cloth over a stone baptismal font, a Portuguese master builder in a brown coat stands on one side and an African woman in a simple white cotton dress and headscarf on the other, candlelight, seen from a middle distance. No text, no letters."
+  },
+  {
+   "nome": "al-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Still life: a very old thick parish register book open on a dark wooden sacristy table, illegible faded brown handwriting, goose quill, pewter inkwell, a silver baptism shell, light from a small window. No text, no letters."
+  },
+  {
+   "nome": "al-08",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1858, provincial study in Ouro Preto at night: a man in a black 19th century frock coat with side whiskers, seen from behind, writes at a desk covered with loose sheets and folded newspapers, oil lamp, bookshelves, window over the dark mountains. No text, no letters."
+  },
+  {
+   "nome": "al-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1780, inside a stone carving yard in Minas Gerais: a sculptor in a long loose brown coat and wide hat seen from behind, kneeling on thick leather knee pads on the ground before a large half carved block of grey soapstone, wooden scaffolding, stone chips, late light. No text, no letters."
+  },
+  {
+   "nome": "al-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Still life of an 18th century sculptor workshop: iron chisels of several sizes, a heavy round wooden mallet and leather straps lying on a rough wooden bench covered with grey stone dust, one ray of light, dark background. No text, no letters."
+  },
+  {
+   "nome": "al-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1790, churchyard in Minas Gerais: a large rough canvas awning hung on poles around a scaffold, through the cloth lit from inside the dark silhouette of a man with a wide hat carving a statue, two townspeople looking from a distance, dusk. No text, no letters."
+  },
+  {
+   "nome": "al-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret and Thomas Ender, fine pen outlines, soft washes, fills the whole sheet to the edges without margins. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1818, an English merchant traveller in a tall hat and long dark coat rides a mule on a mountain trail in Minas Gerais followed by a loaded mule and a guide on foot, a distant hill town with a church, wide view. No text, no letters."
+  },
+  {
+   "nome": "al-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1818, roadside inn in Minas Gerais at night: an English traveller in a dark coat sits at a rough table listening with attention to an old local man telling a story, a small notebook on the table, oil lamp, two mule drivers in the background. No text, no letters."
+  },
+  {
+   "nome": "al-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1811, a German mining engineer in a dark blue early 19th century coat and high boots stands on a hillside in Minas Gerais writing in a small notebook, rock hammer and leather satchel beside him, gold mining town and mountains behind, morning light. No text, no letters."
+  },
+  {
+   "nome": "al-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close still life on a grey soapstone block: one iron chisel with long worn leather straps loosely wrapped around its handle, ready to be tied, a round wooden mallet, stone dust and chips, warm side light, dark background. No text, no letters."
+  },
+  {
+   "nome": "al-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view of an 18th century brotherhood account book open on a dark table, long columns of illegible brown ink lines, a small brass scale for weighing gold dust with a pinch of gold, goose quill, candlelight. No text, no letters."
+  },
+  {
+   "nome": "al-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Many small old handwritten receipts on yellowed paper spread over a dark wooden table, illegible brown ink, a goose quill and a pewter inkwell, soft daylight from the left, seen from above at an angle. No text, no letters."
+  },
+  {
+   "nome": "al-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1798, large workshop in Congonhas, Minas Gerais: three Black craftsmen in rolled up white shirts carve life sized cedar wood figures of saints on benches, wood shavings on the floor, tall window light, unfinished statues around, wide view. No text, no letters."
+  },
+  {
+   "nome": "al-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1814, poor room in Ouro Preto: an old man seen from far away lies in a simple wooden bed under a rough blanket, his face in shadow, a woman in a plain dress and shawl sits beside him holding a cup, a small crucifix on the whitewashed wall, light from a narrow window. No text, no letters."
+  },
+  {
+   "nome": "al-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Authentic sepia photograph from 1930, soft focus, film grain, slight fading, natural light. No text, no letters, no border.",
+   "prompt": "Interior of an old baroque church in Minas Gerais in 1930: a floor grave with its wooden plank cover lifted, a few men in dark suits and hats in hand stand around looking down, one kneeling with a lantern, gilded altar out of focus behind. No text, no letters."
+  },
+  {
+   "nome": "al-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, candle and daylight contrast, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wall of a pilgrims votive room in a Minas Gerais sanctuary around 1900 covered with many small framed ex-voto paintings, wax candles, wooden crutches and ribbons, dim golden light, one oval dark frame in the middle hidden in shadow. No text, no letters."
+  }
+ ]
+}

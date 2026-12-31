@@ -93,7 +93,7 @@ export const TemplateSchema = z.object({
         .array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/))
         .min(1)
         .default(["12:00", "15:00", "20:00", "09:00"])
-        .describe("Horários dos Shorts, em ordem de preferência: cada vídeo solta 1 por dia, no primeiro horário livre do dia"),
+        .describe("Horários dos Shorts, em ordem de preferência: o canal solta 1 por dia, e o animado sai na hora da estreia"),
     })
     .default({ ativo: true, quantidade: 4, animados: 1, horarios: ["12:00", "15:00", "20:00", "09:00"] }),
 
@@ -135,13 +135,20 @@ export const TemplateSchema = z.object({
       })
       .default({ pauta: [], plano: [], titulo: [] })
       .describe("O que os números do canal e dos concorrentes ensinaram. São sinais, não regras: mude quando os números mudarem"),
+    roteiro_na_conversa: z.boolean().default(true).describe("O roteiro é escrito na conversa do projeto, com o dono (Jean, 30/12): o app só reserva a data e mostra o andamento. Desligado, o app escreve sozinho"),
     revisao_final: z.boolean().default(true).describe("O Opus 5.6 confere datas e fatos do roteiro final com a pesquisa e corrige os trechos errados"),
     conteudo_sintetico: z.boolean().default(true).describe("Marca o vídeo como conteúdo alterado/sintético no YouTube"),
   }),
 
   agenda: z.object({
     videos_por_semana: z.number().int().min(0).max(21).default(3),
+    intervalo_dias: z.number().int().min(1).max(30).default(3).describe("Dias entre uma estreia e outra; nos dias do meio sai 1 Short por dia"),
     horario_publicacao: z.string().regex(/^\d{2}:\d{2}$/).default("18:00"),
+    horarios_semana: z
+      .array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/))
+      .length(7)
+      .default(["14:00", "17:00", "17:00", "16:00", "18:00", "18:00", "18:00"])
+      .describe("Horário de estreia de domingo a sábado, 1 a 2 h antes do pico do público (YouTube Studio, 29/12); vale para vídeos e para o Short do dia"),
     fuso: z.string().default("America/Sao_Paulo"),
   }),
 

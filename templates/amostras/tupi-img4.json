@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "tupi-10c",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1540, sandy beach on the Brazilian coast seen from far away: one Tupi Indigenous man with bowl cut black hair and a long cotton cloth stands on the left holding a woven basket of cassava, one bearded Portuguese man in a worn doublet and baggy breeches stands on the right holding an iron axe by its handle, the two talk with a wide space between them, a rowing boat on the sand, a caravel anchored in the bay, forest and hills. No text, no letters."
+  },
+  {
+   "nome": "tupi-10d",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1540, wide view of a Tupi village in Brazil: three very long rounded thatched houses around a sunny square, small separated figures in the distance talking in pairs, two bearded Portuguese men in doublets among Indigenous people in long cotton cloths, baskets and gourds on the ground, forest behind. No text, no letters."
+  }
+ ]
+}

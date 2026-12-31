@@ -1,0 +1,21 @@
+{
+ "falas": [
+  "Muitos morreram no caminho. Dos doze mil, uns quatro mil chegaram ao fim da viagem. Em 1632, eles recomeçaram na atual Argentina, em dois povoados com os mesmos nomes: Loreto e Santo Inácio.",
+  "Muitos morreram no caminho. Dos doze mil, uns quatro mil chegaram ao fim da viagem. Em 1632, eles recomeçaram na atual Argentina, em dois povoados com os mesmos nomes: Loreto e Santo Inácio.",
+  "Muitos morreram no caminho. Dos doze mil, uns quatro mil chegaram ao fim da viagem. Em 1632, eles recomeçaram na atual Argentina, em dois povoados com os mesmos nomes: Loreto e Santo Inácio."
+ ],
+ "imagens": [
+  {
+   "nome": "daffim-c11a",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bird's-eye view, 1607, a small poor Spanish colonial village in a clearing of the subtropical forest of southern Brazil: a dirt square, one small plain chapel of rammed earth with a thatched roof and a wooden cross, about twenty low mud-and-thatch houses, small vegetable plots, a wide brown river behind, dense forest all around. No stone buildings, no towers, no cathedral, no paved ground. No text.",
+   "estilo": "Hand-coloured copper engraving from a seventeenth century travel book, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "daffim-c11b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Bird's-eye view, 1607, a small poor Spanish colonial village in a clearing of the subtropical forest of southern Brazil: a dirt square, one small plain chapel of rammed earth with a thatched roof and a wooden cross, about twenty low mud-and-thatch houses, small vegetable plots, a wide brown river behind, dense forest all around. No stone buildings, no towers, no cathedral, no paved ground. No text.",
+   "estilo": "Hand-coloured copper engraving from a seventeenth century travel book, fine cross-hatching on old paper, muted colours, fills the whole sheet. No text, no letters, no signature, no frame."
+  }
+ ]
+}

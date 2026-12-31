@@ -20,6 +20,7 @@ const PALAVRAS = ["mistérios do brasil", "história do brasil", "brasil enigmá
 export const PLAYLISTS = [
   { titulo: "Mistérios do Brasil Colônia", descricao: "Histórias e enigmas do Brasil entre 1500 e 1822: bandeirantes, ouro, missões e vilas esquecidas." },
   { titulo: "Mistérios do Brasil Império", descricao: "Casos curiosos e enigmas do Brasil imperial, de 1822 a 1889." },
+  { titulo: "Mistérios da República", descricao: "Casos e enigmas do Brasil depois de 1889: eleições, revoltas e histórias que a República deixou para trás." },
   { titulo: "Expedições e desaparecimentos", descricao: "Expedições que sumiram na mata, viajantes que nunca voltaram e buscas sem resposta." },
   { titulo: "Lendas com origem real", descricao: "Lendas brasileiras e a história verdadeira por trás delas." },
   { titulo: "Tesouros e cidades perdidas", descricao: "Tesouros escondidos, cidades abandonadas e lugares que o tempo apagou." },
