@@ -1,0 +1,53 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "ms-02",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Empty ancient square: a tall black stone column with a grey stone statue of a standing robed man on top, one hand on his hip, the other arm stretched out horizontally pointing to the left, stormy sky, ruined stone houses around. No text, no letters."
+  },
+  {
+   "nome": "ms-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1755, an assayer in an eighteenth century waistcoat and white shirt weighs dull grey stones on a brass balance at a mint workshop, small furnace glowing. No text, no letters."
+  },
+  {
+   "nome": "ms-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1924, two gentlemen in linen suits talk over a map in a study with bookshelves and a desk lamp, one with a moustache. No text, no letters."
+  },
+  {
+   "nome": "ms-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "At dusk, natural sandstone rock formations eroded by wind on a dry Brazilian plateau, seen from far they look like towers, walls and gates of a ruined city, no people, no buildings. No text, no letters."
+  },
+  {
+   "nome": "ms-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1953, a man in a grey suit reads old letters and notebooks from an open metal trunk on a desk, lamp light. No text, no letters."
+  },
+  {
+   "nome": "ms-01c",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Year 1753, dusk: four bearded Portuguese colonial explorers in long eighteenth century waistcoats, loose white shirts, leather capes and wide felt hats, one Indigenous guide and one Black man in white cotton, walk warily along an empty street of an ancient abandoned city built of large grey stone blocks, dark open doorways, sand on the ground, no modern uniforms. No text, no letters."
+  },
+  {
+   "nome": "ms-09b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "From a high rocky ridge, three bearded eighteenth century explorers in white shirts, leather capes and wide felt hats, seen from behind, look down at a huge distant abandoned ancient city of grey stone in a dry valley in morning mist, flat stone roofs, columns, a square with one tall black column, no church, no dome, no red tiles. No text, no letters."
+  },
+  {
+   "nome": "ms-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Sixteenth century: a small green volcanic island in the Atlantic Ocean, on the edge of a high cliff a weathered stone statue of a man on horseback stretches one arm pointing over the sea to the west, a caravel far below, storm light. No text, no letters."
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fw-01",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, dry savanna camp at dusk, a tall lean English explorer of fifty seven with a grey beard, wide brimmed stetson hat, worn khaki shirt, breeches and tall boots, sits by a small campfire writing on a paper on his knee, a canvas hammock and mules behind. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-02",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, seen from behind, a tall lean English explorer of fifty seven with a grey beard, wide brimmed stetson hat, worn khaki shirt, breeches and tall boots and two young men in hats with backpacks walk in single file into a dense dark forest. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Bolivian jungle 1911, an exhausted expedition of four men in torn khaki clothes pushes a wooden raft across a brown river, heavy forest. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-07",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Imagined ancient city with stone towers and stairs half swallowed by the Amazon jungle, golden mist, tiny explorer looking from a cliff in the foreground. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Rio de Janeiro 1920, elegant government office, a tall lean English officer with a grey beard in a suit stands facing a short Brazilian general with a moustache in uniform, tense silence, a large map on the table between them. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Mato Grosso 1920, a tall lean English explorer of fifty seven with a grey beard, wide brimmed stetson hat, worn khaki shirt, breeches and tall boots, feverish, stands with lowered head beside his fallen brown horse lying on dry grass, vultures far in a grey sky, no blood. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, three men in hats lead a line of loaded mules and horses with two dogs along a dirt road out of a small colonial town, dust, morning light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-15",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, a tall lean English explorer of fifty seven with a grey beard, wide brimmed stetson hat, worn khaki shirt, breeches and tall boots talks with an indigenous Bakairi chief in simple cotton shirt and trousers in front of a thatched house, the chief raises an open hand as a warning. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "White bones of a horse on dry savanna grass at dusk, a small canvas camp and three men far behind, 1925. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view of an old hand drawn map of rivers on a wooden table, two red ink marks far apart, a brass compass and a sextant beside it, warm lamp light, illegible. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a large search expedition of about twenty men with long canoes on a wide river in the Xingu forest, crates of supplies. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-21",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Close view of a small oval worn blank brass plate hanging as a pendant on a string necklace of shell beads on a wooden surface, side light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, wide distant view of an Upper Xingu village with large thatched oval houses around a round plaza, three white explorers with packs walk through, one young man limps with a stick. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wide dusk view over an endless forest canopy, a single thin column of smoke rises far away, orange sky, silence. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wide dusk view over an endless forest canopy, empty darkening blue sky, no smoke, silence, first star. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "London 1951, a scientist in a white coat measures a long leg bone with a wooden caliper on a laboratory table, side light, no skull. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A cold abandoned campfire with grey ashes in a small clearing, an old stetson hat on the ground beside it, dark forest around, first light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Realistic archaeological illustration, natural colours, soft daylight, highly detailed, fills the whole canvas. No text, no letters, no border.",
+   "prompt": "Inside the Amazon forest, a very long wide earth ditch covered with moss and roots curves between tall trees, a small archaeologist and an indigenous elder in shorts and shirt stand on the edge for scale. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Realistic archaeological illustration, natural colours, soft daylight, highly detailed, fills the whole canvas. No text, no letters, no border.",
+   "prompt": "Aerial reconstruction of a pre-Columbian town in the Upper Xingu around the year 1300, large round central plaza, big thatched oval houses in a ring, straight wide earth roads, a deep ditch and wooden palisade around, orchards, forest, a lake. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Realistic archaeological illustration, natural colours, soft daylight, highly detailed, fills the whole canvas. No text, no letters, no border.",
+   "prompt": "Aerial wide reconstruction of a network of several round towns in the Upper Xingu around the year 1300 linked by straight wide earth roads through fields and forest, lakes, morning mist. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1925, a tall lean English explorer of fifty seven with a grey beard, wide brimmed stetson hat, worn khaki shirt, breeches and tall boots steps across a deep overgrown ditch hidden by ferns in the forest without noticing it, looking ahead. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-39",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Realistic archaeological illustration, natural colours, soft daylight, highly detailed, fills the whole canvas. No text, no letters, no border.",
+   "prompt": "Aerial view of a present day Upper Xingu village with large thatched oval houses in a perfect ring around a round earth plaza, forest and lake, sunrise. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "fw-capa",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Dramatic view from behind of a tall lean English explorer with stetson hat and backpack on the left side of the picture standing at the edge of a hidden ancient town with a round plaza and wide straight roads in the Amazon forest far below, golden mist, darker empty sky on the right. Anatomically correct hands, two arms each. No text, no letters."
+  }
+ ]
+}

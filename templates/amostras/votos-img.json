@@ -1,0 +1,113 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "vt-01",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a polling room in a small northeastern town, a woman around thirty seven with short dark wavy hair and a modest 1920s dress puts a folded paper ballot into a wooden ballot box, men in linen suits watch in silence behind the table. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-01b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, close view of a wooden ballot box on a table, the hand and sleeve of a woman in a 1920s dress dropping a folded blank paper, strong side light from a window. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-02",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a committee of five senators in dark suits with moustaches sits around a heavy table full of papers in an ornate room, serious faces, lamp light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-03",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Close view of a small pile of about fifteen folded blank paper ballots set apart from a much larger pile on a dark wooden table, 1920s, dramatic side light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of Brazilian academic painters of the 1920s, visible brushstrokes, aged varnish, natural warm colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Brazil 1891, a crowded constitutional assembly of men with beards and black frock coats, one congressman stands speaking with his arm raised, others laugh, no women in the room, warm gaslight. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1920s, a young woman teacher with short dark hair, in a light blouse and long skirt with a whistle in her hand, stands on a dirt football field, boys in striped shirts playing behind her. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1927, a judge in a dark suit writes at a desk in a modest northeastern courthouse, a woman teacher in a simple 1920s dress sits in front of him, open shutters, bright sun outside. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1927, three women in 1920s dresses and cloche hats whisper on the sidewalk of a small northeastern town while two men at a cafe door laugh behind a newspaper with illegible print. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a line of a few women in 1920s dresses and cloche hats waits at the door of a small public building in a sunny northeastern street, men in white linen suits look at them. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a senator with grey moustache and dark suit reads a typed document under a desk lamp, seen from behind his shoulder, the page is blurred and illegible. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-25",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, wide view of a tiny town in the dry backlands of Rio Grande do Norte, low whitewashed houses, dirt street, a chapel, dry hills, donkeys, strong sun, no cars, no wires. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, a widow of about thirty two in a dark sober 1920s dress walks upright through a dirt street of a backlands town, a group of men in hats turn to stare at her with hostile faces. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1931, a married woman and her husband in a modest dining room, he holds a pen and a paper, she looks at him with a firm expression, lamp light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1933, an old farm worker with a straw hat stands outside a polling place looking in, a line of well dressed voters passes by him, small town. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-37",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of Brazilian academic painters of the 1920s, visible brushstrokes, aged varnish, natural warm colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Minas Gerais around 1906, three young women teachers in long dark skirts and white high collar blouses stand before the desk of a judge in a colonial building with wooden shutters, morning light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of Brazilian academic painters of the 1920s, visible brushstrokes, aged varnish, natural warm colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Minas Gerais around 1906, an old open register book on a table with three lines of illegible handwriting crossed out by a fresh line of ink, a quill pen beside it, side light. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-39",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1920s, a woman doctor of about thirty five with dark hair tied back, in a white coat with a stethoscope, stands in a simple hospital ward, calm and firm look. Anatomically correct hands, two arms each. No text, no letters."
+  },
+  {
+   "nome": "vt-capa",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1928, dramatic close portrait of a woman about thirty seven with short dark wavy hair and a modest 1920s dress, holding a folded blank paper ballot at chest height, looking straight at the camera, dark room behind with blurred men in suits, strong side light, empty dark space on the left side. Anatomically correct hands, two arms each. No text, no letters."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fw-01b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, dry scrubland of low twisted trees at dusk, one single tall lean man of fifty seven with a grey beard and wide brimmed stetson hat, worn khaki shirt, sits alone by a small campfire writing a letter on his knee, mules resting far behind. No text, no letters."
+  },
+  {
+   "nome": "fw-02b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, exactly three men seen from behind, a tall lean man of fifty seven with a grey beard and wide brimmed stetson hat in front and two young men with backpacks behind him, walk in single file into a dense dark forest. No text, no letters."
+  },
+  {
+   "nome": "fw-15b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, a tall lean man of fifty seven with a grey beard and wide brimmed stetson hat stands in front of a thatched house facing an indigenous Brazilian chief with straight black hair cut in a bowl shape, broad face, cotton shirt and trousers, who raises an open hand as a warning. No text, no letters."
+  },
+  {
+   "nome": "fw-16b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Bleached ribs and scattered bones of a horse half hidden in dry grass, twisted low trees, a small canvas tent far behind, dusk, 1925. Pure landscape and objects, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-17b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close view of an old hand drawn map of rivers on a wooden table, two small red crosses far apart, a brass compass and a sextant beside it, warm lamp light, illegible. Pure landscape and objects, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-23b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, wide distant view of an Upper Xingu village with large thatched oval houses around a round earth plaza, exactly three European men in hats, khaki shirts, trousers and backpacks walk across it, the last one leans on a stick. No text, no letters."
+  },
+  {
+   "nome": "fw-25b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wide view from high above over an endless tropical forest canopy at dusk, one clear tall column of pale smoke rises from the trees far away, orange sky. Pure landscape and objects, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-26b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Wide view from high above over an endless tropical forest canopy at nightfall, empty dark blue sky, no smoke, first star. Pure landscape and objects, nobody in the picture, no people, no hands. No text, no letters."
+  },
+  {
+   "nome": "fw-33b",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "A cold dead campfire with only grey ashes and burnt sticks in a small tropical forest clearing, an old stetson hat on the ground beside it, first light, no flames. Pure landscape and objects, nobody in the picture, no people, no hands. No text, no letters."
+  }
+ ]
+}
