@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="geo.js"></script><script src="mapa.js"></script><script>
+const I=imagens({z:'i05.webp'}),S=window.SEGUNDOS||14;
+window.quadro=t=>{inicio();const v=2.8,W=S-v,u=t/S,z=suave(v+.05*W,v+.34*W,t),q=mapaBase(lig(-42,-39.0,z),lig(-11.5,-10.2,z),lig(62,300,z)*(1+.04*u),1);
+nomeMapa('BAHIA',...q(-41.8,-12.4),70,1-z,'#7A2418');nomeMapa('Uauá',q(-39.48,-9.85)[0]-10,q(-39.48,-9.85)[1]-52,44,z);const p=q(-39.16,-9.95),g=ss(v+.42*W,v+.5*W,t);ponto(...q(-39.48,-9.85),z,'#5A4326',11);nomeMapa('Rio Vaza-Barris',...q(-38.35,-9.86),42,ss(v+.3*W,v+.36*W,t),'#2E5262');ponto(...p,g,'#A93224',22);nomeMapa('Belo Monte',p[0]+40,p[1]+72,64,g,'#A93224');
+const f=ss(v+.5*W,v+.58*W,t);if(f>0){c.save();c.globalAlpha=f;tela(I.z,768,lig(400,430,u),1.4+.2*u,()=>{},[4,4,1532,860]);c.restore()}
+topo(.86,340);escrita('1893',84,162,78,CLARO,ss(v+.02*W,v+.02*W+.4,t));escrita('Antônio Conselheiro e seus seguidores',88,238,50,'#FFD98A',ss(v+.2*W,v+.2*W+.4,t));escrita('Nasce o povoado de Belo Monte',88,304,50,'#FFD98A',ss(v+.78*W,v+.78*W+.4,t));credito(t,f>.5?'Recriação em estilo de época':'Mapa desenhado | base Natural Earth',ss(v+.3,v+.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

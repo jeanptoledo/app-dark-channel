@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="geo.js"></script><script src="mapa.js"></script><script>
+const I=imagens({z:'ral.webp'}),S=window.SEGUNDOS||9;const tres=(ls,t)=>ls.forEach(([s,y,z,tam,cor],k)=>escrita(s,k?88:84,y,tam,cor||(k?'#FFD98A':CLARO),ss(z,z+.4,t)));
+window.quadro=t=>{inicio();const v=2.8,W=S-v,u=t/S,f=1-ss(v+.12*W,v+.2*W,t);const n=lig(.8,.2,suave(v+.2*W,v+.8*W,t));corte(t,{nivel:n,barr:1,ruina:1});nomeMapa('os arcos da igreja',900,480,50,ss(v+.76*W,v+.82*W,t),'#7A2418');if(f>0){c.save();c.globalAlpha=f;tela(I.z,768,450,1.3+.1*u,()=>{},[4,4,1532,860]);c.restore()}
+topo(.86,330);tres([['A água recua',162,v+.05*W,66],['1994',238,v+.42*W,60]],t);credito(t,f>.5?'Blogilberto, 2024 | Wikimedia Commons, CC BY-SA 4.0':'Desenho fora de escala',ss(v+.3,v+.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

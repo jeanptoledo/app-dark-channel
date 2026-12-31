@@ -1,0 +1,1 @@
+const MARCAS_ABERTURA={"ini": [0, 10.7, 16.38, 27.47, 33.6], "fim1": 10.7, "fim2": 5.68, "fim3": 11.09, "fim4": 6.13, "agua": 4.69, "onze": 6.16, "fundo": 7.7, "cidade": 9.28, "arco": 0.89, "pedaco": 1.92, "base": 3.83, "canudos": 1.58, "fogo": 5.01, "outra": 6.59, "sumiu": 9.61, "oque": 2.98, "calou": 4.63};

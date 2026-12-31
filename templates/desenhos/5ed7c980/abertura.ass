@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,DejaVu Sans,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.82,Padrao,,0,0,0,,Sertão da Bahia, 2013.
+Dialogue: 0,0:00:02.82,0:00:04.98,Padrao,,0,0,0,,A seca é tão forte que a água
+Dialogue: 0,0:00:04.98,0:00:07.39,Padrao,,0,0,0,,de um açude baixa 11 metros.
+Dialogue: 0,0:00:07.39,0:00:09.10,Padrao,,0,0,0,,E do fundo começa a sair
+Dialogue: 0,0:00:09.10,0:00:10.35,Padrao,,0,0,0,,uma cidade.
+Dialogue: 0,0:00:10.95,0:00:12.66,Padrao,,0,0,0,,Aparece o arco de uma igreja.
+Dialogue: 0,0:00:12.66,0:00:14.26,Padrao,,0,0,0,,Um pedaço de cemitério.
+Dialogue: 0,0:00:14.26,0:00:16.03,Padrao,,0,0,0,,E a base de um canhão.
+Dialogue: 0,0:00:16.63,0:00:19.34,Padrao,,0,0,0,,O nome dela é Canudos.
+Dialogue: 0,0:00:19.34,0:00:21.11,Padrao,,0,0,0,,Ali houve uma guerra,
+Dialogue: 0,0:00:21.11,0:00:22.97,Padrao,,0,0,0,,e o fogo destruiu tudo.
+Dialogue: 0,0:00:22.97,0:00:24.16,Padrao,,0,0,0,,Outra cidade nasceu
+Dialogue: 0,0:00:24.16,0:00:25.43,Padrao,,0,0,0,,em cima das cinzas.
+Dialogue: 0,0:00:25.43,0:00:26.91,Padrao,,0,0,0,,E também sumiu.
+Dialogue: 0,0:00:27.72,0:00:29.15,Padrao,,0,0,0,,Quem colocou Canudos
+Dialogue: 0,0:00:29.15,0:00:30.31,Padrao,,0,0,0,,debaixo da água?
+Dialogue: 0,0:00:30.31,0:00:32.25,Padrao,,0,0,0,,E o que sobrou lá embaixo?

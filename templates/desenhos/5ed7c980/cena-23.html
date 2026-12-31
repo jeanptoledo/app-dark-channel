@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="geo.js"></script><script src="mapa.js"></script><script>
+const I=imagens({z:'i23.webp'}),S=window.SEGUNDOS||18;const tres=(ls,t)=>ls.forEach(([s,y,z,tam,cor],k)=>escrita(s,k?88:84,y,tam,cor||(k?'#FFD98A':CLARO),ss(z,z+.4,t)));
+window.quadro=t=>{inicio();const u=t/S;const f=ss(.38*S,.43*S,t);if(f<1){corte(t,{nivel:0,barr:suave(.14*S,.34*S,t)});nomeMapa('Canudos',800,470,60,ss(.08*S,.12*S,t));nomeMapa('Açude de Cocorobó',1450,290,50,ss(.28*S,.32*S,t),'#7A2418')}
+if(f>0){c.save();c.globalAlpha=f;tela(I.z,lig(768,900,u),470,1.3+.18*u,()=>{},[4,4,1532,860]);c.restore()}
+topo(.86,340);tres([['O governo federal faz o açude',162,.1*S,62],['As obras começam em 1951',238,.56*S,50],['DNOCS, o órgão de combate às secas',304,.8*S,50]],t);credito(t,f>.5?'Recriação em estilo de época':'Desenho fora de escala',ss(.3,.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

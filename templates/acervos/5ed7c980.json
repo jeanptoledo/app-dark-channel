@@ -1,0 +1,355 @@
+{
+  "imagens": [
+    {
+      "nome": "can-rua",
+      "url": "arquivo:templates/acervos/img/can-rua.jpg",
+      "credito": "Ruínas de Canudos, Rita Barreto/Bahiatursa, 2013, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 39
+        }
+      ]
+    },
+    {
+      "nome": "can-rue",
+      "url": "arquivo:templates/acervos/img/can-rue.jpg",
+      "credito": "Ruínas de Canudos, Rita Barreto/Bahiatursa, 2013, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 2
+        },
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "can-rvi",
+      "url": "arquivo:templates/acervos/img/can-rvi.jpg",
+      "credito": "Vista de Canudos, 1897, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "can-ral",
+      "url": "arquivo:templates/acervos/img/can-ral.jpg",
+      "credito": "Açude de Cocorobó, Blogilberto, 2024, CC BY-SA 4.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 4
+        },
+        {
+          "cena": 33
+        },
+        {
+          "cena": 37
+        }
+      ]
+    },
+    {
+      "nome": "can-i05",
+      "url": "arquivo:templates/acervos/img/can-i05.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "can-i56",
+      "url": "arquivo:templates/acervos/img/can-i56.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "can-i08",
+      "url": "arquivo:templates/acervos/img/can-i08.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "can-i09",
+      "url": "arquivo:templates/acervos/img/can-i09.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "can-i10",
+      "url": "arquivo:templates/acervos/img/can-i10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "can-i11",
+      "url": "arquivo:templates/acervos/img/can-i11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "can-rbt",
+      "url": "arquivo:templates/acervos/img/can-rbt.jpg",
+      "credito": "Flávio de Barros, 1897, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "can-i13",
+      "url": "arquivo:templates/acervos/img/can-i13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "can-i18",
+      "url": "arquivo:templates/acervos/img/can-i18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        },
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "can-rso",
+      "url": "arquivo:templates/acervos/img/can-rso.jpg",
+      "credito": "Flávio de Barros, 1897, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "can-i16",
+      "url": "arquivo:templates/acervos/img/can-i16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "can-i67",
+      "url": "arquivo:templates/acervos/img/can-i67.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "can-i19",
+      "url": "arquivo:templates/acervos/img/can-i19.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "can-i20",
+      "url": "arquivo:templates/acervos/img/can-i20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "can-rva",
+      "url": "arquivo:templates/acervos/img/can-rva.jpg",
+      "credito": "Getúlio Vargas, 1930, O Cruzeiro, domínio público",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "can-i22",
+      "url": "arquivo:templates/acervos/img/can-i22.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "can-i23",
+      "url": "arquivo:templates/acervos/img/can-i23.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "can-i24",
+      "url": "arquivo:templates/acervos/img/can-i24.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "can-i32",
+      "url": "arquivo:templates/acervos/img/can-i32.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        },
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "can-i76",
+      "url": "arquivo:templates/acervos/img/can-i76.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        }
+      ]
+    },
+    {
+      "nome": "can-i27",
+      "url": "arquivo:templates/acervos/img/can-i27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "can-i78",
+      "url": "arquivo:templates/acervos/img/can-i78.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "can-i29",
+      "url": "arquivo:templates/acervos/img/can-i29.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "can-i80",
+      "url": "arquivo:templates/acervos/img/can-i80.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "can-i31",
+      "url": "arquivo:templates/acervos/img/can-i31.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "can-i34",
+      "url": "arquivo:templates/acervos/img/can-i34.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "can-ruc",
+      "url": "arquivo:templates/acervos/img/can-ruc.jpg",
+      "credito": "Ruínas de Canudos, Rita Barreto/Bahiatursa, 2013, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 35
+        }
+      ]
+    },
+    {
+      "nome": "can-rub",
+      "url": "arquivo:templates/acervos/img/can-rub.jpg",
+      "credito": "Ruínas de Canudos, Rita Barreto/Bahiatursa, 2013, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "can-i88",
+      "url": "arquivo:templates/acervos/img/can-i88.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    }
+  ]
+}
