@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "fw-capa2",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of early twentieth century expedition painters, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Brazil 1925, a tall lean man of fifty seven with a grey beard and wide brimmed stetson hat, worn khaki shirt, old canvas and leather bag, seen from behind on the left side of the picture, stands on a hill and looks at one tall column of pale smoke rising far away from an endless tropical forest at dusk, orange sky, darker empty sky on the right. One man only, no buildings, no modern objects, no bottle. No text, no letters."
+  },
+  {
+   "nome": "fw-capa3",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Black and white documentary photograph from the 1920s, soft grain, natural light, fills the whole image. No text, no letters, no border.",
+   "prompt": "Brazil 1925, dramatic close portrait of a tall lean man of fifty seven with a grey beard and wide brimmed stetson hat, weathered face, worn khaki shirt, looking straight at the camera, dark tropical forest behind, strong side light, empty dark space on the right. No text, no letters."
+  }
+ ]
+}
