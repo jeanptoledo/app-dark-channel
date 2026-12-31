@@ -364,7 +364,7 @@ export async function montarFinal(op: { video: string; narracao: string; destino
 }
 
 /** Capa 1280x720: imagem escurecida embaixo + texto grande com contorno. */
-export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; corDestaque: string; /** Maior letra permitida (padrão 128). */ tamanhoMax?: number; /** Linha pequena embaixo: o lugar, a pessoa ou o tema da história. */ subtitulo?: string };
+export type EstiloCapa = { moldura?: string; fonte?: string; corTexto: string; corDestaque: string; /** Maior letra permitida (padrão 128). */ tamanhoMax?: number; /** Deixa espaço para a faixa do tema, posta depois por scripts/capa-faixa.py. */ faixa?: boolean };
 
 /** Altura da letra maiúscula em relação ao tamanho da fonte. */
 const ALTURA_MAIUSCULA = 0.86;
@@ -395,9 +395,10 @@ export async function montarCapa(imagem: string, texto: string, destino: string,
   const maior = Math.max(...linhas.map((l) => l.length), 1);
   const tamanho = Math.max(64, Math.min(estilo?.tamanhoMax ?? 128, Math.floor(640 / (maior * 0.5))));
   const altLinha = Math.round(tamanho * 1.15);
-  const sub = (estilo?.subtitulo ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\ufeff]/g, " ").trim();
-  const tamSub = Math.min(48, Math.floor(620 / (Math.max(sub.length, 1) * 0.45)));
-  const topo = Math.round((720 - linhas.length * altLinha - (sub ? tamSub * 1.6 : 0)) / 2) - 10;
+  // Com faixa do tema (scripts/capa-faixa.py), o título sobe para a faixa terminar acima do tempo do vídeo no YouTube (y 624).
+  const centro = Math.round((720 - linhas.length * altLinha) / 2) - 10;
+  const fimDasLetras = (linhas.length - 1) * altLinha + Math.round(tamanho * ALTURA_MAIUSCULA) + (/[çÇ]/.test(linhas.at(-1) ?? "") ? Math.round(tamanho * 0.3) : 0);
+  const topo = estilo?.faixa ? Math.max(22, Math.min(centro, 541 - fimDasLetras)) : centro;
   // As linhas se apoiam na base das letras: medir pelo topo empurrava para baixo a linha com acento (É, Ã).
   const base = Math.round(tamanho * ALTURA_MAIUSCULA);
   const textos = await Promise.all(
@@ -408,12 +409,6 @@ export async function montarCapa(imagem: string, texto: string, destino: string,
       return `drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamanho}:fontcolor=${cor.replace("#", "0x")}:borderw=6:bordercolor=black:x=w-text_w-50:y=${topo + i * altLinha + base}-ascent`;
     }),
   );
-  if (sub) {
-    const f = `${destino}.sub.txt`;
-    await fs.writeFile(f, sub);
-    const y = topo + linhas.length * altLinha + Math.round(tamSub * 1.25);
-    textos.push(`drawtext=expansion=none:fontfile='${fonte}':textfile='${path.resolve(f)}':fontsize=${tamSub}:fontcolor=${(estilo?.corTexto ?? "white").replace("#", "0x")}:borderw=4:bordercolor=black:x=w-text_w-50:y=${y}-ascent`);
-  }
   const fundo = "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[f]";
   const moldura = estilo?.moldura ? path.resolve(estilo.moldura) : "";
   const temMoldura = moldura && (await fs.stat(moldura).then(() => true, () => false));
