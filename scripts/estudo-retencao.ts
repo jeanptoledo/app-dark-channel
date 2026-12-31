@@ -10,6 +10,7 @@
  *   comite-estudo:buscas:termo,termo  o que o YouTube completa para o termo e os vídeos que aparecem na busca
  *   comite-estudo:estimativa:ARQUIVO  vídeos parecidos de cada pauta e o tamanho dos canais (templates/pautas/ARQUIVO.json)
  *   comite-estudo:comentarios:IDYT,IDYT  comentários mais relevantes de cada vídeo do YouTube, sem autor
+ *   comite-estudo:outliers:ARQUIVO  vídeos longos de canais parecidos e as capas dos que mais e menos renderam
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
  *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
  *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
@@ -113,6 +114,45 @@ if (modo === "roteiros" || modo === "completos") {
       await imprimir(`COM ${id} ${c.likeCount} ${x.snippet.totalReplyCount} ${JSON.stringify(String(c.textDisplay).slice(0, 700))}`);
     }
   }));
+} else if (modo === "outliers") {
+  // Vídeos longos de canais parecidos, com título e views, e as capas dos que mais e menos passaram do normal do canal.
+  const canais = JSON.parse(await fs.readFile(`templates/pautas/${lista}.json`, "utf8")) as string[];
+  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
+  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  const get = (u: string) => fetch(`https://www.googleapis.com/youtube/v3/${u}`, { headers: { authorization } }).then((r) => r.json());
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "outliers-"));
+  await Promise.all(canais.map(async (c, k) => {
+    const ch = (await get(`channels?part=statistics,contentDetails,snippet&${c.startsWith("UC") ? `id=${c}` : `forHandle=${encodeURIComponent(c)}`}`)).items?.[0];
+    if (!ch) { await imprimir(`EST ${c}: não encontrado`); return; }
+    const ids: string[] = [];
+    let pagina = "";
+    do {
+      const p = await get(`playlistItems?part=contentDetails&playlistId=${ch.contentDetails.relatedPlaylists.uploads}&maxResults=50${pagina ? `&pageToken=${pagina}` : ""}`);
+      ids.push(...(p.items ?? []).map((x: { contentDetails: { videoId: string } }) => x.contentDetails.videoId));
+      pagina = p.nextPageToken ?? "";
+    } while (pagina && ids.length < 400);
+    const videos: { id: string; t: string; em: string; dur: string; v: number; l: number; c: number }[] = [];
+    for (let i = 0; i < ids.length; i += 50) for (const x of (await get(`videos?part=statistics,contentDetails,snippet&id=${ids.slice(i, i + 50).join(",")}`)).items ?? [])
+      videos.push({ id: x.id, t: x.snippet.title, em: x.snippet.publishedAt, dur: x.contentDetails.duration ?? "PT0S", v: Number(x.statistics.viewCount ?? 0), l: Number(x.statistics.likeCount ?? 0), c: Number(x.statistics.commentCount ?? 0) });
+    await imprimir(`CANAL ${JSON.stringify({ nome: ch.snippet.title, inscritos: Number(ch.statistics.subscriberCount ?? 0), videos })}`);
+    const limite = new Date(Date.now() - 14 * 864e5).toISOString();
+    const longos = videos.filter((x) => /H|(?:^PT|T)([4-9]|\d\d)M/.test(x.dur) && x.em < limite).sort((a, b) => b.v - a.v);
+    if (longos.length < 10) return;
+    for (const [n, x] of [...longos.slice(0, 4), ...longos.slice(-4)].entries()) {
+      const r = await fetch(`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`);
+      if (r.ok) await fs.writeFile(path.join(dir, `c${String(k).padStart(2, "0")}-${n}.jpg`), Buffer.from(await r.arrayBuffer()));
+    }
+    await imprimir(`LINHA c${String(k).padStart(2, "0")} ${ch.snippet.title}`);
+  }));
+  const fotos = (await fs.readdir(dir)).sort();
+  for (let f = 0; f < fotos.length; f += 40) {
+    const lote = fotos.slice(f, f + 40);
+    for (const [i, x] of lote.entries()) await fs.copyFile(path.join(dir, x), path.join(dir, `l${f}-${String(i).padStart(2, "0")}.jpg`));
+    const folha = path.join(dir, `folha${f}.jpg`);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, `l${f}-%02d.jpg`), "-vf", "scale=240:135,tile=8x5", "-frames:v", "1", "-q:v", "4", folha]);
+    await imprimir(`LOTE ${f} ${lote.join(" ")}`);
+    for (const l of (await fs.readFile(folha)).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`B64-${f} ${l}`);
+  }
 } else if (modo === "buscas") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
   const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
