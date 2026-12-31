@@ -26,31 +26,31 @@
    "capitulo": ""
   },
   {
-   "narracao": "Fawcett não era um aventureiro qualquer. Era oficial do exército inglês e sabia fazer mapas. Em mil novecentos e seis, a Real Sociedade Geográfica mandou que ele marcasse fronteiras na selva da Bolívia.",
+   "narracao": "Fawcett não era um aventureiro qualquer. Era oficial do exército inglês e sabia fazer mapas. Em mil novecentos e seis, a Real Sociedade Geográfica mandou que ele marcasse a fronteira entre a Bolívia e o Brasil.",
    "imagem": "Fawcett mapping expedition Bolivia",
    "ano": "1906",
    "capitulo": "O homem que sabia fazer mapas"
   },
   {
-   "narracao": "Foram anos de rios, febre e fome. Um dos companheiros dele, em mil novecentos e onze, quase morreu no caminho.",
+   "narracao": "Ele voltaria muitas vezes. Foram anos de rios, febre e fome. E um biólogo que viajou com ele quase morreu no caminho.",
    "imagem": "expedition crossing a river in Bolivia",
    "ano": "1911",
    "capitulo": ""
   },
   {
-   "narracao": "Nessas viagens, uma ideia tomou conta dele. No meio da mata, teria existido uma civilização antiga, com cidades grandes. E alguma coisa dela ainda estaria de pé.",
+   "narracao": "Por volta de mil novecentos e quatorze, ele já tinha um nome e um lugar no mapa. Era Z, em Mato Grosso. Ali, para ele, tinha existido uma civilização antiga, com cidades grandes.",
    "imagem": "ancient city imagined in the jungle",
    "ano": "1914",
    "capitulo": ""
   },
   {
-   "narracao": "Ele também tinha lido o Manuscrito quinhentos e doze, a carta sobre uma cidade abandonada na Bahia. Mas o alvo principal era outro. Era Z, em Mato Grosso.",
+   "narracao": "Um velho documento da Biblioteca Nacional também mexia com ele. Era o Manuscrito quinhentos e doze, que descrevia, na Bahia, ruínas com arcos e uma estátua. Mas essa cidade podia esperar.",
    "imagem": "Manuscript 512 page",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Em mil novecentos e vinte, ele veio pedir apoio no Rio de Janeiro. O presidente Epitácio Pessoa o apresentou ao homem que mais conhecia aquelas terras: Cândido Rondon.",
+   "narracao": "Em mil novecentos e vinte, ele veio pedir apoio no Rio de Janeiro. O presidente Epitácio Pessoa marcou um encontro dele com o homem que mais conhecia aquelas terras: Cândido Rondon.",
    "imagem": "Candido Rondon portrait",
    "ano": "1920",
    "capitulo": "Rondon ofereceu ajuda"
@@ -62,7 +62,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Não deu certo. A comida faltou, os animais morreram. O cavalo dele ficou para trás, num ponto que ele nunca esqueceu.",
+   "narracao": "Não deu certo. A comida faltou, os animais morreram. Doente, com febre, ele teve de matar o próprio cavalo. E marcou aquele lugar no mapa.",
    "imagem": "dead horse camp, 1920",
    "ano": "1920",
    "capitulo": ""
@@ -86,19 +86,25 @@
    "capitulo": ""
   },
   {
-   "narracao": "Num posto dos Bakairi, um chefe indígena aconselhou Fawcett a não seguir. Ele seguiu.",
+   "narracao": "Num posto dos Bakairi, o chefe Yamarã aconselhou Fawcett a parar ali. Ele não parou.",
    "imagem": "Bakairi post in Mato Grosso",
    "ano": "1925",
    "capitulo": ""
   },
   {
-   "narracao": "Em vinte e nove de maio, eles acamparam onde estavam os ossos do cavalo. Os ajudantes não quiseram ir além. Voltaram com as cartas. E a última notícia escrita por Fawcett é essa.",
+   "narracao": "No fim de maio, acamparam onde ainda estavam os ossos do cavalo. Ali, os ajudantes pararam. Não queriam entrar na terra de outro povo. É desse lugar a carta do começo.",
    "imagem": "bones of a horse in the savanna, camp",
    "ano": "1925",
    "capitulo": ""
   },
   {
-   "narracao": "Antes de partir, ele tinha deixado um pedido. Se não voltasse, ninguém deveria ir atrás.",
+   "narracao": "E a carta tem um enigma. Nela, a latitude do acampamento é onze graus. Num relato para os jornais, é treze. São mais de duzentos quilômetros de diferença. Foi erro? Ou ele quis esconder o caminho?",
+   "imagem": "old map with two marked points",
+   "ano": "1925",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Antes de partir, ele tinha deixado um pedido à esposa. Se não voltasse, ninguém deveria ir atrás.",
    "imagem": "sealed letter on a table",
    "ano": "1925",
    "capitulo": ""
@@ -110,13 +116,13 @@
    "capitulo": "A fumaça"
   },
   {
-   "narracao": "E claro que foram atrás. Em mil novecentos e vinte e oito, George Dyott entrou no Xingu com vinte e seis homens.",
+   "narracao": "Mesmo assim, foram atrás. Em mil novecentos e vinte e oito, George Dyott entrou no Xingu com vinte e seis homens.",
    "imagem": "large search expedition with canoes, Xingu",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Numa aldeia, o filho do chefe usava um enfeite estranho. Era uma plaquinha de metal, com o nome da loja de Londres que tinha vendido equipamento a Fawcett.",
+   "narracao": "Numa aldeia Nahukwá, o filho do chefe usava um enfeite estranho. Era uma plaquinha de latão, com o nome da loja de Londres que tinha vendido equipamento a Fawcett.",
    "imagem": "small brass plate on a necklace",
    "ano": "1928",
    "capitulo": ""
@@ -128,19 +134,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Mais adiante viviam os Kalapalo. Eles contaram, por sinais, o que tinham visto. E guardaram essa história até hoje.",
+   "narracao": "Mais adiante, os Kalapalo contaram a Dyott, por sinais, o que tinham visto. E a história passou de pais para filhos, até hoje.",
    "imagem": "Xingu village with round houses",
    "ano": "1928",
    "capitulo": ""
   },
   {
-   "narracao": "Três homens brancos passaram pela aldeia. Um deles mancava. Queriam seguir para o leste. Os Kalapalo avisaram: naquele lado havia gente perigosa.",
+   "narracao": "Eles contam que os três ingleses passaram por ali. Um dos jovens parecia mancar. Queriam ir para o leste. Os Kalapalo avisaram: naquele lado havia gente perigosa.",
    "imagem": "three explorers in a Xingu village, one limping",
    "ano": "1925",
    "capitulo": ""
   },
   {
-   "narracao": "Eles foram assim mesmo. No fim da tarde, os Kalapalo viram a fumaça da fogueira, subindo por cima das árvores.",
+   "narracao": "Os ingleses foram assim mesmo. E, de longe, os Kalapalo viram a fumaça do acampamento.",
    "imagem": "smoke rising over the forest at dusk",
    "ano": "1925",
    "capitulo": ""
@@ -158,7 +164,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Para os Kalapalo, outro povo matou os três. Mas ninguém achou os corpos. Pode ter sido um ataque. Pode ter sido fome, ou doença. Até hoje, não há prova.",
+   "narracao": "Os Kalapalo dizem que não foram eles. Para eles, foi outro povo. Os Nahukwá também acusaram um povo vizinho. Pode ter sido um ataque. Pode ter sido fome, ou doença. Ninguém tinha prova.",
    "imagem": "empty riverbank, Xingu",
    "ano": "1925",
    "capitulo": ""
@@ -170,28 +176,34 @@
    "capitulo": "Os ossos"
   },
   {
-   "narracao": "A notícia correu o mundo. Os ossos foram para Londres. E os cientistas mediram tudo.",
+   "narracao": "Os ossos foram para Londres, para o Instituto Real de Antropologia. Ali, foram comparados com as medidas de Fawcett.",
    "imagem": "bones on a laboratory table 1951",
    "ano": "1951",
    "capitulo": ""
   },
   {
-   "narracao": "Fawcett tinha um metro e oitenta e dois. Aquele homem tinha cerca de um metro e sessenta e oito. E o maxilar não encaixava na dentadura que Fawcett tinha deixado em casa. Não era ele.",
+   "narracao": "Fawcett tinha um metro e oitenta e dois. Aquele homem tinha cerca de um metro e sessenta e oito. E a mandíbula não combinava com a dentadura reserva de Fawcett. Não era ele.",
    "imagem": "forensic measuring of a bone, 1951",
    "ano": "1951",
    "capitulo": ""
   },
   {
-   "narracao": "Então, de quem eram? Em mil novecentos e noventa e oito, um ancião Kalapalo chamado Vajuvi respondeu. Eram do avô dele.",
+   "narracao": "Então, de quem eram? Em mil novecentos e noventa e oito, o ancião Kalapalo Vajuvi deu a versão dele à BBC. Os ossos eram do avô dele, Mugikia. E o povo dele não tinha matado ninguém.",
    "imagem": "elder Kalapalo man portrait",
    "ano": "1998",
    "capitulo": ""
   },
   {
-   "narracao": "Falta a outra pergunta. E a cidade? Fawcett sonhava com ruínas de pedra. Nunca apareceu nenhuma.",
+   "narracao": "Sobre o fim de Fawcett, a resposta honesta é esta: ele sumiu depois do Cavalo Morto, e nenhuma versão foi provada até hoje. As últimas testemunhas são os Kalapalo. E a última pista é a fumaça.",
+   "imagem": "forest at dusk with no smoke",
+   "ano": "",
+   "capitulo": ""
+  },
+  {
+   "narracao": "Falta a outra pergunta. E a cidade? Nenhuma ruína de pedra como a do manuscrito apareceu por ali.",
    "imagem": "jungle canopy from above",
    "ano": "",
-   "capitulo": "A cidade estava ali"
+   "capitulo": "E a cidade?"
   },
   {
    "narracao": "Mas, nos anos noventa, o arqueólogo Michael Heckenberger foi morar com os Kuikuro, vizinhos dos Kalapalo. O chefe Afukaka o levou para ver uma coisa no meio da mata.",
@@ -200,7 +212,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Era uma vala. Tinha mais de dois quilômetros de comprimento e mais de dez metros de largura. Alguém tinha cavado aquilo, séculos antes.",
+   "narracao": "Era uma vala, cavada séculos antes. Tinha mais de dois quilômetros de comprimento, mais de dez metros de largura e até três de fundo.",
    "imagem": "huge earth ditch in the forest",
    "ano": "",
    "capitulo": ""
@@ -212,19 +224,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "Eram cidades. Não de pedra: de terra e madeira. Os pesquisadores calculam que, juntas, podem ter abrigado de trinta a cinquenta mil pessoas. Um dos lugares principais se chama Kuhikugu.",
+   "narracao": "Eram cidades. Não de pedra: de terra e madeira. Tiveram gente de cerca de mil e quinhentos até quatrocentos anos atrás. Os pesquisadores calculam que, na região, podem ter vivido de trinta a cinquenta mil pessoas.",
    "imagem": "large earthwork town in the Amazon, wooden palisades",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Ninguém pode provar que Fawcett passou por cima delas. Mas ele sumiu na mesma região. Procurava pedra. Se cruzou uma daquelas valas, pode ter visto só um buraco no chão.",
+   "narracao": "Uma das maiores se chama Kuhikugu. Ninguém pode provar que Fawcett passou por ela. Mas ele sumiu na mesma região. Se cruzou uma daquelas valas, coberta pela mata, talvez tenha visto só um buraco no chão.",
    "imagem": "explorer walking past an overgrown ditch",
    "ano": "1925",
    "capitulo": ""
   },
   {
-   "narracao": "E tem mais uma coisa. Ele achava que os construtores tinham desaparecido. Mas os Kuikuro são descendentes deles. Até hoje, as aldeias do Alto Xingu têm a praça redonda no centro, como as antigas.",
+   "narracao": "E os construtores não sumiram sem deixar herdeiros. Os Kuikuro são, muito provavelmente, descendentes deles. As aldeias do Alto Xingu ainda têm a praça redonda no centro, como as antigas.",
    "imagem": "aerial view of a Xingu village with circular plaza",
    "ano": "",
    "capitulo": ""
