@@ -1,0 +1,119 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "tupi-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1698: distant view of the small colonial town of Sao Paulo on a hilltop above a flooded green plain and a winding river, low whitewashed rammed earth houses with tiled roofs and one church tower, two barefoot travellers with a mule on the dirt path in the foreground seen from behind, morning mist. No text, no letters."
+  },
+  {
+   "nome": "tupi-08",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Backyard of a colonial Sao Paulo house in the 1690s: three women in plain cotton skirts and shawls talk while one pounds corn in a tall wooden mortar with a long pestle, an Indigenous servant carries a clay water jar, rammed earth wall and banana trees, seen from a middle distance. No text, no letters."
+  },
+  {
+   "nome": "tupi-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Village clearing on the Brazilian coast in the 1500s: a few Tupi men and women offer woven baskets and gourds to two bearded Portuguese men in worn doublets, a long thatched communal house behind, Atlantic forest, seen from a middle distance. No text, no letters."
+  },
+  {
+   "nome": "tupi-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1600s: a barefoot young man of mixed Indigenous and Portuguese ancestry, in a loose white shirt and cotton breeches, stands on a river bank between a Portuguese merchant in a dark hat and two seated Indigenous elders, translating between them, a dugout canoe beside, forest behind. No text, no letters."
+  },
+  {
+   "nome": "tupi-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Close interior of a rammed earth house in the 1600s: an Indigenous woman seated on the earthen floor shapes a large coiled clay pot, several unglazed pots with simple painted lines dry beside the wall, warm light from a small window. No text, no letters."
+  },
+  {
+   "nome": "tupi-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1600s: a small group of weary Indigenous farm workers, men and women in rough cotton clothes, sit in the shade of a long rammed earth wall beside a cassava field, baskets on the ground, solemn dignified expressions, wide view. No text, no letters."
+  },
+  {
+   "nome": "tupi-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Copperplate engraving printed in a travel book of the 1600s, in the manner of Theodor de Bry, fine cross-hatched lines, sepia ink on aged cream paper, full bleed. No text, no letters, no frame.",
+   "prompt": "Two small Portuguese sailing ships of the late 1500s anchored off a forested southern Brazilian coast with high mountains, rowing boats bring a silent group of captive Guarani people seated close together towards the ships, wide view, small figures. No text, no letters."
+  },
+  {
+   "nome": "tupi-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1600s farm on the Sao Paulo plateau: on the left a barefoot young man of mixed ancestry stands in the doorway of a whitewashed house, on the right a distant line of Guarani workers with hoes in a cassava field, low hills behind, late afternoon. No text, no letters."
+  },
+  {
+   "nome": "tupi-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Street of colonial Sao Paulo in the 1600s: a gentleman and a lady in dark cloaks and wide hats walk past low whitewashed houses with wooden shutters, followed by two barefoot Indigenous servants carrying bundles on their shoulders, wide view. No text, no letters."
+  },
+  {
+   "nome": "tupi-33",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Interior of a colonial Sao Paulo house in the 1600s at night: a landowner family sits at a rough wooden table lit by an oil lamp, while two Indigenous servants stand quietly near the dark doorway, bare white walls, a hammock hanging in the corner. No text, no letters."
+  },
+  {
+   "nome": "tupi-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1600s forest camp: an experienced backwoodsman with a grey beard, leather jerkin and wide hat sits on a log talking with two Indigenous elders, while three younger settlers stand behind listening with attention, small fire, tall forest. No text, no letters."
+  },
+  {
+   "nome": "tupi-35",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Still life: a very old handwritten manuscript with illegible faded brown strokes lying open on a dark wooden table, a brass hand magnifier resting on it, a goose quill and a pewter inkwell, single candle, deep shadows. No text, no letters."
+  },
+  {
+   "nome": "tupi-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Watercolour by a travelling artist in early nineteenth century Brazil, in the manner of Jean-Baptiste Debret, fine pen outlines, soft washes on aged paper, full bleed. No text, no letters, no signature, no frame.",
+   "prompt": "Beside a rustic wooden sugar cane press turned by an ox in the 1600s, a Portuguese settler in a wide hat and an Indigenous worker explain something to each other with hand gestures, bundles of cane on the ground, seen from a middle distance. No text, no letters."
+  },
+  {
+   "nome": "tupi-40",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Lisbon, 1757: a government minister in a powdered wig and dark red coat, seen from behind at a large desk, presses a seal into red wax on a folded royal decree, two secretaries in wigs wait by a tall window, sober palace room. No text, no letters."
+  },
+  {
+   "nome": "tupi-41",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Village school in Brazil in the 1760s: a stern Portuguese director in a dark coat and tricorn hat stands with a thin wooden ruler before a dozen seated Indigenous children in plain cotton shirts, bare whitewashed room, light from one window, seen from the back of the room. No text, no letters."
+  },
+  {
+   "nome": "tupi-43",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Interior of a poor country house near Sao Paulo in the 1700s: a mother, a grandmother and three children talk around an open hearth on an earthen floor, clay pots, a hammock, firelight, no books. No text, no letters."
+  },
+  {
+   "nome": "tupi-44",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "1700s notary room in a small Brazilian town: a clerk in a dark coat writes with a quill in a thick ledger at a desk piled with bound books, and through the open window beside him two barefoot women with baskets are seen chatting in the sunny street. No text, no letters."
+  },
+  {
+   "nome": "tupi-50",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Still life: two old folded letters with broken red wax seals on a wide wooden windowsill, behind them through the open window the small colonial town of Sao Paulo with whitewashed houses and a church tower on a misty hill, dawn light. No text, no letters."
+  },
+  {
+   "nome": "tupi-57",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the manner of nineteenth century Brazilian history painters such as Benedito Calixto and Almeida Junior, visible brushstrokes, aged varnish, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame.",
+   "prompt": "Night in the 1690s: seen from the dark street, the open wooden door of a whitewashed rammed earth house, inside a family sits around a fire talking, warm orange light spilling on the dirt road, starry sky. No text, no letters."
+  }
+ ]
+}
