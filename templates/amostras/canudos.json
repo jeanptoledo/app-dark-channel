@@ -1,0 +1,175 @@
+{
+ "falas": [
+  "Sertão da Bahia, dois mil e treze. A seca é tão forte que a água de um açude baixa onze metros. E do fundo começa a sair uma cidade.",
+  "Aparece o arco de uma igreja. Um pedaço de cemitério. E a base de um canhão.",
+  "O nome dela é Canudos. Ali houve uma guerra, e o fogo destruiu tudo. Outra cidade nasceu em cima das cinzas. E também sumiu.",
+  "Quem colocou Canudos debaixo da água? E o que sobrou lá embaixo?",
+  "No dia cinco de outubro, segundo o escritor Euclides da Cunha, restavam quatro defensores: um velho, dois homens e uma criança. Na frente deles, cinco mil soldados.",
+  "O açude, que levaria dois anos para encher, juntou quase dois terços de toda a água que cabia nele. A água cobriu casas, o cemitério e a igreja.",
+  "Novembro de dois mil e vinte e seis. Cento e vinte e nove anos depois da guerra, um juiz federal deu razão à cidade. Ele mandou a União pedir desculpas. E investir quase seiscentos milhões de reais ali."
+ ],
+ "imagens": [
+  {
+   "nome": "cn-05",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A bearded preacher in a long blue robe with a wooden staff walks beside a dry riverbed, a line of poor followers behind him, seen from far away, hills behind. No text, no letters."
+  },
+  {
+   "nome": "cn-06",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Poor families with bundles on their heads walk through dry thorny caatinga with cactuses, seen from behind, harsh sun. No text, no letters."
+  },
+  {
+   "nome": "cn-08",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A big stack of sawn timber beams on the bank of a wide river beside a small port town with sailing boats, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-09",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A long religious procession of poor country people with one tall wooden cross walks on a dusty road through dry caatinga at dawn, seen from far away. No text, no letters."
+  },
+  {
+   "nome": "cn-10",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Two landowners in white linen suits and hats stand on the porch of a big farmhouse looking at an empty field, seen from behind. No text, no letters."
+  },
+  {
+   "nome": "cn-11",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Soldiers in blue and red 1897 Brazilian army uniforms retreat in disorder through thorny caatinga, dust and smoke, seen from a distance. No blood. No text, no letters."
+  },
+  {
+   "nome": "cn-12",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "One large black iron field cannon of 1897 on big wheels pulled by a team of oxen over a rocky hill in the dry sertao, a few soldiers beside it. No text, no letters."
+  },
+  {
+   "nome": "cn-13",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A poor village of hundreds of mud houses in a dry valley at dusk, two tall unfinished church towers, smoke rising around, seen from a hill, nobody in the foreground. No text, no letters."
+  },
+  {
+   "nome": "cn-14",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Exactly four people seen from behind among ruined mud walls: one old man with a cane, two grown men, one child, facing smoke in the distance. No blood. No text, no letters."
+  },
+  {
+   "nome": "cn-16",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "An empty dry plain with burnt mud ruins and one dead tree, a few vultures in the sky, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-17",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "One small family, a man, a woman and one child, walks at dawn toward distant ruins on a dry plain, seen from behind. No text, no letters."
+  },
+  {
+   "nome": "cn-18",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Country people build small adobe mud houses on a dry plain beside old burnt ruins, seen from a distance. No text, no letters."
+  },
+  {
+   "nome": "cn-19",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A small stone church with one large round arch and one small arch under construction in the dry sertao, a few workers carrying stones, no scaffolding machines. No text, no letters."
+  },
+  {
+   "nome": "cn-20",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Night festival in front of a small white church, paper lanterns, small band with flutes and drums, country people around a table with cakes and pumpkins, seen from a distance. No text, no letters."
+  },
+  {
+   "nome": "cn-22",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Three men in 1940 suits and hats talk in a dusty village street with adobe houses, seen from behind, one black car of 1940 parked. No text, no letters."
+  },
+  {
+   "nome": "cn-23",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Workers with shovels and two 1950s dump trucks build a long earth dam between two dry hills. No text, no letters."
+  },
+  {
+   "nome": "cn-24",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Two engineers in 1950s khaki clothes with a large blank paper plan on a table look at a gap between two dry hills with a small river. No text, no letters."
+  },
+  {
+   "nome": "cn-26",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A finished long earth dam between two dry hills with an almost empty reservoir, only a small puddle, blue sky, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-27",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Violent rainstorm over dry hills and a small village with adobe houses, dark sky, lightning, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-28",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "One man seen from behind stands at the door of an adobe house looking at heavy rain outside. No text, no letters."
+  },
+  {
+   "nome": "cn-29",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Brown flood water rises around a small stone church with a round arch and adobe houses, only the upper half of the buildings is visible, gray rain, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-30",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A poor family loads a bed, chairs and bundles on the back of a 1960s truck in the rain in front of an adobe house. No text, no letters."
+  },
+  {
+   "nome": "cn-31",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A long procession of country people on a dirt road carries a small statue of a Catholic saint in a brown robe on a wooden litter, seen from the side at a distance, dry hills. No text, no letters."
+  },
+  {
+   "nome": "cn-32",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "An old worn small notebook with blank yellowed pages lies open on a rough wooden table beside a rosary and a candle, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-34",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "People gathered for an outdoor mass among ruined stone arches on cracked dry ground, one priest in white, seen from behind, blue sky, 1990s clothing. No text, no letters."
+  },
+  {
+   "nome": "cn-36",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Old stone base of a cross and a round stone cannon base on cracked dry mud of an empty reservoir, low water far behind, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "cn-38",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A wooden judge gavel and a stack of blank documents on a dark wooden desk by a window with a view of dry hills, nobody in the picture. No text, no letters."
+  }
+ ]
+}
