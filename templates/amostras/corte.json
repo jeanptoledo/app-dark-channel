@@ -2,22 +2,10 @@
  "falas": [],
  "imagens": [
   {
-   "nome": "co-capa1",
+   "nome": "co-capa4",
    "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
    "estilo": "oil painting in the style of early 19th century, rich warm colors, dramatic light, visible brush strokes. ",
-   "prompt": "On a rainy stone quay in Lisbon in 1807, a big pile of closed wooden crates and trunks in the foreground on the left side, one crate open with old leather books getting wet. In the distance, large sailing warships leave the harbor under dark clouds. The right half of the picture is dark cloudy sky and sea. Nobody in the picture. No text, no letters."
-  },
-  {
-   "nome": "co-capa2",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "estilo": "oil painting in the style of early 19th century, rich warm colors, dramatic light, visible brush strokes. ",
-   "prompt": "A portly prince around 1807 in a dark blue coat with a sash, seen from behind, stands alone at the stern of a sailing warship on the left side, looking back at a distant city and a quay full of wooden crates. The right half is dark stormy sky. Only one person. No text, no letters."
-  },
-  {
-   "nome": "co-capa3",
-   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
-   "estilo": "oil painting in the style of early 19th century, rich warm colors, dramatic light, visible brush strokes. ",
-   "prompt": "Close view of one open wooden crate full of old leather-bound books on a wet stone quay at dusk, rain, on the left side, a royal golden crown lying on top of the books, sailing ships far away. The right half is dark. Nobody in the picture. No text, no letters."
+   "prompt": "One big closed wooden chest with iron bands and a royal coat of arms carved on it stands abandoned on a wet stone quay in the rain in 1807, on the left side of the picture, other closed crates behind it. A large sailing warship with a royal flag sails away on the horizon behind the chest. The right half of the picture is dark cloudy sky and sea. Nobody in the picture. No text, no letters."
   }
  ]
 }
