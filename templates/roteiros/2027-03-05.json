@@ -2,13 +2,13 @@
  "titulo": "O plano para soltar Napoleão passava por Pernambuco",
  "cenas": [
   {
-   "narracao": "Outubro de mil oitocentos e dezessete. No Recife, um coronel francês está preso. Ele pede para falar com o governador.",
+   "narracao": "Mil oitocentos e dezessete. No Recife, um coronel francês está preso. Ele pede uma audiência com o governador.",
    "imagem": "French colonel prisoner in a Recife fort, 1817",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "E faz uma confissão. Ele não tinha vindo ver o Brasil. Tinha sido mandado pelo irmão de Napoleão.",
+   "narracao": "E, dois dias depois, conta tudo. Ele não tinha vindo ver o Brasil. Tinha sido mandado pelo irmão de Napoleão.",
    "imagem": "French officer confessing to a Portuguese governor",
    "ano": "1817",
    "capitulo": ""
@@ -50,13 +50,13 @@
    "capitulo": ""
   },
   {
-   "narracao": "O governo novo soltou presos, prometeu liberdade de imprensa e fez uma bandeira. Guarde essa bandeira. Ela volta no fim.",
+   "narracao": "O governo novo prometeu liberdade de imprensa, mas manteve a escravidão. E fez uma bandeira. Ela foi desenhada pelo grupo de um padre, João Ribeiro. Guarde essa bandeira. Ela volta no fim.",
    "imagem": "flag of the 1817 revolution",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "Só que o rei ia mandar tropas. A república precisava de armas, de comida e de um país amigo. E escolheu um homem para buscar tudo isso.",
+   "narracao": "Só que o rei ia mandar tropas. A república precisava de ajuda de fora. E escolheu um homem para buscar.",
    "imagem": "Portuguese warships at sea 1817",
    "ano": "1817",
    "capitulo": ""
@@ -68,7 +68,7 @@
    "capitulo": "O homem de Pernambuco"
   },
   {
-   "narracao": "Um estudo diz que ele levou sessenta contos de réis, para comprar armas e munição. E as instruções pediam mais uma coisa: contratar oficiais franceses com experiência.",
+   "narracao": "Um estudo diz que ele levou sessenta contos de réis, para comprar armas. E as instruções pediam mais uma coisa: contratar oficiais franceses com experiência.",
    "imagem": "chest of coins and letter of instructions",
    "ano": "1817",
    "capitulo": ""
@@ -92,37 +92,31 @@
    "capitulo": ""
   },
   {
-   "narracao": "Vários líderes foram executados. E, nos Estados Unidos, sem saber de nada, Cabugá continuava negociando em nome de um governo que não existia mais.",
+   "narracao": "Vários líderes foram executados. O padre da bandeira também não sobreviveu à derrota. E, longe dali, Cabugá continuava negociando em nome de um governo que não existia mais.",
    "imagem": "Campo da Honra Recife",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "Em junho, ele falou com Richard Rush, que cuidava das relações com outros países. Não conseguiu o reconhecimento. Mas os americanos não impediram que ele comprasse armas.",
+   "narracao": "Em junho, ele falou com Richard Rush, que cuidava das relações com outros países. Não conseguiu o reconhecimento. Mas os americanos não impediram a compra de armas. Faltavam os oficiais. E alguns deles tinham outro plano.",
    "imagem": "Richard Rush",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "E foi na Filadélfia que as duas histórias se encontraram. Ali perto vivia José Bonaparte, irmão de Napoleão, que tinha sido rei da Espanha.",
+   "narracao": "Perto da Filadélfia vivia José Bonaparte, irmão de Napoleão. Ele tinha sido rei da Espanha. E corria a notícia de que pagaria para soltar o irmão.",
    "imagem": "Joseph Bonaparte",
    "ano": "1817",
    "capitulo": "O irmão do imperador"
   },
   {
-   "narracao": "Os dois lados tinham o que trocar. Pernambuco precisava de oficiais. E os franceses precisavam de um porto deste lado do oceano.",
-   "imagem": "handshake over a map of the Atlantic",
-   "ano": "1817",
-   "capitulo": ""
-  },
-  {
-   "narracao": "O plano aparece num relatório do embaixador da França, de vinte e nove de julho. Os navios se juntariam em Fernando de Noronha. De lá, atacariam Santa Helena por três pontos.",
+   "narracao": "Um relatório do embaixador da França, de vinte e nove de julho, descreve o plano. Os navios se juntariam em Fernando de Noronha. De lá, atacariam Santa Helena por três pontos: a cidade e duas baías, Sandy Bay e Prosperous Bay.",
    "imagem": "map of Fernando de Noronha and Saint Helena",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "E Napoleão viria morar no Recife? Isso, os documentos não dizem. No relatório, ele seria levado para os Estados Unidos.",
+   "narracao": "E o destino dele não era o Recife. Segundo o relatório, Napoleão seria levado para os Estados Unidos.",
    "imagem": "route map from Saint Helena to the United States",
    "ano": "1817",
    "capitulo": ""
@@ -146,7 +140,7 @@
    "capitulo": ""
   },
   {
-   "narracao": "Eles chegaram a Baía Formosa, no Rio Grande do Norte. Foram encontrar uma revolução. Ela já tinha acabado havia semanas.",
+   "narracao": "Eles chegaram a Baía Formosa, no Rio Grande do Norte. Vinham encontrar uma revolução. Ela já tinha acabado.",
    "imagem": "Baía Formosa beach, 1817",
    "ano": "1817",
    "capitulo": ""
@@ -158,49 +152,49 @@
    "capitulo": ""
   },
   {
-   "narracao": "Foram presos e levados para Pernambuco. Quem os ajudou foi o cônsul americano no Recife, Joseph Ray. A polícia revistou a casa dele e achou cartas de gente da revolução.",
+   "narracao": "Lá, foram presos e levados para Pernambuco. O cônsul americano no Recife, Joseph Ray, deu abrigo aos franceses. A polícia revistou a casa dele e achou cartas de gente da revolução.",
    "imagem": "police search of a consul house in Recife",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "Foi aí que Latapie resolveu falar. Disse que José Bonaparte o enviou para ver se a revolução era verdadeira. E para preparar a frota que libertaria o irmão.",
+   "narracao": "Foi aí que Latapie resolveu falar. José Bonaparte queria saber se a revolução “era tal qual se dizia”. E o mandou preparar a frota da fuga.",
    "imagem": "Latapie confession letter 3 October 1817",
    "ano": "1817",
    "capitulo": "A confissão"
   },
   {
-   "narracao": "O governador contou tudo numa carta, em três de outubro. Então, houve um plano? Houve. Um enviado confessou. Mas eram quatro homens, sem frota nenhuma.",
+   "narracao": "O governador escreveu tudo numa carta, em três de outubro. Então, houve um plano? Um enviado disse que sim, e um embaixador também. Mas o que chegou ao Brasil foram quatro homens, sem frota nenhuma.",
    "imagem": "governor Luís do Rego letter",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "E Pernambuco sabia? Queria armas e oficiais, isso está nas instruções. Mas um pesquisador que estudou os papéis da revolução diz que neles não há “referência alguma a Napoleão”.",
+   "narracao": "E Pernambuco sabia? Queria armas e oficiais, isso está nas instruções. Mas um pesquisador leu os papéis do governo de mil oitocentos e dezessete. E diz que neles não há “referência alguma a Napoleão”.",
    "imagem": "documents of the 1817 revolution",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "Mesmo assim, a notícia atravessou o mar. Em Santa Helena, o governador inglês ficou alarmado. Mandou pôr canhões grandes nos pontos onde alguém poderia desembarcar.",
+   "narracao": "Mesmo assim, a notícia atravessou o mar. Em Santa Helena, o governador inglês, Hudson Lowe, ficou alarmado. Mandou pôr canhões grandes na cidade, em Sandy Bay e em Prosperous Bay. Os mesmos três pontos do plano.",
    "imagem": "British cannons on Saint Helena",
    "ano": "1817",
    "capitulo": "A ilha"
   },
   {
-   "narracao": "Quem conta é o conde Balmain, o homem da Rússia na ilha. Ele via o governador sempre a cavalo, galopando de um lado para o outro. Com medo do que vinha de Pernambuco.",
+   "narracao": "Quem conta é o conde Balmain, o homem da Rússia na ilha. Escreveu que o governador vivia a cavalo, galopando de um lado para o outro da ilha, por causa das notícias de Pernambuco.",
    "imagem": "Hudson Lowe riding on Saint Helena",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "E Napoleão, o que achou? Não acreditou. Segundo Balmain, ele disse que era um caso inventado para justificar as maldades do governador.",
+   "narracao": "E Napoleão, o que achou? Segundo Balmain, não acreditou. Disse que era “um caso que inventaram para justificar as maldades” do governador.",
    "imagem": "Napoleon at Longwood",
    "ano": "1817",
    "capitulo": ""
   },
   {
-   "narracao": "Ele morreu na ilha, em mil oitocentos e vinte e um. A frota nunca saiu. Latapie foi mandado para o Rio, e não se ouviu mais falar dele.",
+   "narracao": "Ele morreu na ilha, em mil oitocentos e vinte e um. A frota nunca saiu. Latapie foi mandado para o Rio. E um estudo diz que, depois disso, não se ouviu mais falar dele.",
    "imagem": "Napoleon tomb Saint Helena",
    "ano": "1821",
    "capitulo": ""
@@ -212,19 +206,19 @@
    "capitulo": ""
   },
   {
-   "narracao": "E a bandeira? Ela ficou guardada por cem anos. Em mil novecentos e dezessete, virou a bandeira oficial de Pernambuco. É a que está lá até hoje.",
+   "narracao": "E a bandeira do padre? Cem anos depois da derrota, em mil novecentos e dezessete, um decreto fez dela a bandeira oficial de Pernambuco.",
    "imagem": "flag of Pernambuco today",
    "ano": "1917",
    "capitulo": ""
   },
   {
-   "narracao": "No começo eram três estrelas. Uma para Pernambuco, uma para a Paraíba e uma para o Rio Grande do Norte. Hoje resta uma. A república de setenta e cinco dias ainda está hasteada.",
+   "narracao": "A de mil oitocentos e dezessete tinha três estrelas: Pernambuco, Paraíba e Rio Grande do Norte. A de hoje tem uma. A república durou setenta e cinco dias. A bandeira dela já passa de duzentos anos.",
    "imagem": "flag of Pernambuco waving",
    "ano": "",
    "capitulo": ""
   },
   {
-   "narracao": "Você sabia de onde vinha essa bandeira? Conte nos comentários. No próximo vídeo, a viagem da corte para o Brasil. Foi mesmo uma fuga às pressas?",
+   "narracao": "Você já conhecia a história dessa bandeira? Conte nos comentários. No próximo vídeo, a viagem da corte para o Brasil. Foi mesmo uma fuga às pressas?",
    "imagem": "Portuguese fleet leaving Lisbon 1807",
    "ano": "1807",
    "capitulo": ""
@@ -264,7 +258,7 @@
    "titulo": "Assembleia Legislativa de Pernambuco, Lei 17.139/2020: a bandeira do Decreto 459, de 23/2/1917, é a da Revolução de 1817"
   }
  ],
- "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Revolução Pernambucana: 6/3/1817 a cerca de 20/5/1817 (75 dias). José de Barros Lima, o Leão Coroado, matou o oficial que foi prendê-lo. O governador Caetano Pinto fugiu para o Forte do Brum e se rendeu em 7/3. Governo provisório de cinco pessoas. Bandeira desenhada pelo grupo do padre João Ribeiro, benzida em 21/3. Causas: impostos, custo da corte, ideias liberais, queda do açúcar. Vários líderes foram executados.\n- Antônio Gonçalves da Cruz, o Cruz Cabugá: instruções de 27/3/1817 (armas, víveres, oficiais franceses, tratado de comércio). As fontes divergem no dia da saída do Recife (24/3 ou 6/4), por isso o texto não diz. Chegou a Boston em 14/5. Levou 60:000$000 (sessenta contos), segundo artigo dos anais da ANPUH; outro texto fala em 12 mil contos e a pauta falava em 800 mil dólares: os dois números não foram confirmados e ficaram de fora.\n- Richard Rush, secretário de Estado interino: conversas em junho de 1817. Sem reconhecimento oficial; compra de armas não foi impedida.\n- José Bonaparte, ex-rei da Espanha, vivia perto da Filadélfia. O artigo da ANPUH traz o plano dele como \"segundo constava\".\n- Relatório de Hyde de Neuville, representante da França em Washington, 29/7/1817: reunião em Fernando de Noronha; ataques à capital da ilha, a Sandy Bay e a Prosperous Bay; Napoleão levado aos Estados Unidos. Charles Bagot, representante inglês, duvidou e escreveu que Neuville podia ter sido enganado e tinha \"a cabeça um pouco exaltada\". NENHUMA fonte prova que o destino fosse o Recife: um único artigo fala em escala no Recife e se contradiz adiante.\n- Recibo de Latapie a Cabugá, Filadélfia, 5/6/1817, e carta de Latapie, Nova York, 10/6/1817, publicados pela FUNAG. Latapie, conde de Pontécoulant, Artong e Raulet embarcaram no Paragon em 16/6 e desembarcaram em Baía Formosa (RN) depois do fim da revolução. Pontécoulant ficou no Rio Grande do Norte como médico e botânico; os outros foram à Paraíba, presos e levados a Pernambuco.\n- Joseph Ray, cônsul americano, abrigou os franceses; a polícia revistou a casa e achou correspondência com gente ligada à revolução.\n- Carta do governador Luís do Rego, 3/10/1817: Latapie declarou que José Bonaparte o mandou ver se a revolução \"era tal qual se dizia\" e preparar uma flotilha para libertar o imperador.\n- Artigo da PUC-Campinas: nos papéis da revolução \"não há referência alguma a Napoleão\".\n- Santa Helena: Hudson Lowe reforçou as defesas, com baterias em Sandy Bay, Prosperous Bay e Jamestown. O conde Balmain, comissário da Rússia, contou o alarme e a reação de Napoleão: \"um caso que inventaram para justificar as maldades de sir Hudson Lowe\".\n- Napoleão morreu em 5/5/1821. Latapie e Artong foram mandados para o Rio, e a tese diz que não se ouviu mais falar de Latapie. Cabugá foi depois cônsul-geral do Brasil nos Estados Unidos.\n- Bandeira: oficializada pelo Decreto 459, de 23/2/1917. A de 1817 tinha três estrelas (Pernambuco, Paraíba e Rio Grande do Norte); hoje tem uma.\n- Distância Recife a Santa Helena: cerca de 3.300 km em linha reta (cálculo por coordenadas).\n- Vídeo seguinte, em 8/3: a viagem da corte portuguesa em 1807.",
+ "material": "MATERIAL APURADO PARA ESTE ROTEIRO (fontes conferidas em 31/12/2026):\n- Revolução Pernambucana: 6/3/1817 a cerca de 20/5/1817 (75 dias). José de Barros Lima, o Leão Coroado, matou o oficial que foi prendê-lo. O governador Caetano Pinto fugiu para o Forte do Brum e se rendeu em 7/3. Governo provisório de cinco pessoas. Bandeira desenhada pelo grupo do padre João Ribeiro, benzida em 21/3. Causas: impostos, custo da corte, ideias liberais, queda do açúcar. Vários líderes foram executados.\n- Antônio Gonçalves da Cruz, o Cruz Cabugá: instruções de 27/3/1817 (armas, víveres, oficiais franceses, tratado de comércio). As fontes divergem no dia da saída do Recife (24/3 ou 6/4), por isso o texto não diz. Chegou a Boston em 14/5. Levou 60:000$000 (sessenta contos), segundo artigo dos anais da ANPUH; outro texto fala em 12 mil contos e a pauta falava em 800 mil dólares: os dois números não foram confirmados e ficaram de fora.\n- Richard Rush, secretário de Estado interino: conversas em junho de 1817. Sem reconhecimento oficial; compra de armas não foi impedida.\n- José Bonaparte, ex-rei da Espanha, vivia perto da Filadélfia. O artigo da ANPUH traz o plano dele como \"segundo constava\".\n- Relatório de Hyde de Neuville, representante da França em Washington, 29/7/1817: reunião em Fernando de Noronha; ataques à capital da ilha, a Sandy Bay e a Prosperous Bay; Napoleão levado aos Estados Unidos. Charles Bagot, representante inglês, duvidou e escreveu que Neuville podia ter sido enganado e tinha \"a cabeça um pouco exaltada\". NENHUMA fonte prova que o destino fosse o Recife: um único artigo fala em escala no Recife e se contradiz adiante.\n- Recibo de Latapie a Cabugá, Filadélfia, 5/6/1817, e carta de Latapie, Nova York, 10/6/1817, publicados pela FUNAG. Latapie, conde de Pontécoulant, Artong e Raulet embarcaram no Paragon em 16/6 e desembarcaram em Baía Formosa (RN) depois do fim da revolução. Pontécoulant ficou no Rio Grande do Norte como médico e botânico; os outros foram à Paraíba, presos e levados a Pernambuco.\n- Joseph Ray, cônsul americano, abrigou os franceses; a polícia revistou a casa e achou correspondência com gente ligada à revolução.\n- Carta do governador Luís do Rego, 3/10/1817: Latapie declarou que José Bonaparte o mandou ver se a revolução \"era tal qual se dizia\" e preparar uma flotilha para libertar o imperador.\n- Artigo da PUC-Campinas: nos papéis da revolução \"não há referência alguma a Napoleão\".\n- Santa Helena: Hudson Lowe reforçou as defesas, com baterias em Sandy Bay, Prosperous Bay e Jamestown. O conde Balmain, comissário da Rússia, contou o alarme e a reação de Napoleão: \"um caso que inventaram para justificar as maldades de sir Hudson Lowe\".\n- Napoleão morreu em 5/5/1821. Latapie e Artong foram mandados para o Rio, e a tese diz que não se ouviu mais falar de Latapie. Cabugá foi depois cônsul-geral do Brasil nos Estados Unidos.\n- Bandeira: oficializada pelo Decreto 459, de 23/2/1917. A de 1817 tinha três estrelas (Pernambuco, Paraíba e Rio Grande do Norte); hoje tem uma.\n- Distância Recife a Santa Helena: cerca de 3.300 km em linha reta (cálculo por coordenadas).\n- Confissão, segundo a tese de Ottawa (que cita F. A. Pereira da Costa, 1886): Latapie pediu audiência ao governador e, dois dias depois, declarou que contaria tudo sobre a viagem.\n- Balmain, na mesma tese: Hudson Lowe andava \"sempre a cavalo, cercado de engenheiros e galopando de um lado para o outro da ilha\", alarmado com as ações de Pernambuco.\n- Muitos oficiais de Napoleão se exilaram nos Estados Unidos depois de 1815 (tese de Ottawa e revista do IHGB). O Paragon saiu de Nova York em 16/6/1817 (artigo da revista Clio, UFPE).\n- Padre João Ribeiro: do governo provisório e do grupo da bandeira; morreu na derrota, em maio de 1817. A escravidão foi mantida pela república.\n- Vídeo seguinte, em 8/3: a viagem da corte portuguesa em 1807.",
  "pauta": {
   "pergunta_central": "O que Pernambuco teve a ver com o plano de resgatar Napoleão?",
   "resumo": "Houve um plano: um coronel francês, preso no Recife, confessou que o irmão de Napoleão o mandou ver a revolução de 1817 e preparar uma frota. Pernambuco queria armas e oficiais franceses; não há prova de que quisesse Napoleão, nem de que ele iria para o Recife. Final: o próprio Napoleão não acreditou no caso, e a bandeira da república de 75 dias é a de Pernambuco até hoje.",

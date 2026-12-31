@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "np-capa1",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of early nineteenth-century maritime and history painting, 1817, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A remote dark volcanic island with high cliffs in the middle of a stormy ocean at dusk, seen from the deck of a small sailing brig, one tiny lone figure in a bicorne hat standing on top of the cliff far away. Dark empty sky on the right side. No text, no letters."
+  },
+  {
+   "nome": "np-capa2",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of early nineteenth-century maritime and history painting, 1817, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A French officer in a worn dark blue coat of 1817 sits on a bench in a stone prison cell of a tropical fort, seen in profile, barred window with palm trees and sea outside, dark empty wall on the right side. No text, no letters."
+  }
+ ]
+}
