@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script>
+const I=imagens({l:'v22.webp'}),S=window.SEGUNDOS||12;
+window.quadro=t=>{inicio();const v=Math.max(0,t-2.8),W=S-2.8,u=t/S,x=ss(.8*W,.88*W,v);tela(I.l,lig(560,620,u),lig(520,470,u),lig(1.8,1.5,u),()=>{},[4,4,1532,860]);escurece(.55);
+folha(960,560,1420,400,-.012,1,'#E4D9BC');c.save();c.translate(960,560);c.rotate(-.012);despesa('“As mulheres no Brasil',-600,-50,92,ss(.3*W,.45*W,v));despesa('não votaram nunca.”',-600,80,92,ss(.45*W,.6*W,v));if(x>0){c.strokeStyle='#B5382A';c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(-620,58);c.lineTo(-620+1010*x,42);c.stroke()}c.restore();
+topo(.8,300);escrita('Falta uma peça',84,162,70,CLARO,ss(.02*W,.02*W+.4,v));escrita('O Senado estava enganado',84,880,64,'#FFD98A',ss(.8*W,.8*W+.4,v));credito(t,'Texto do parecer em O Paiz, 1928 | folha desenhada',ss(.3,.8,v));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

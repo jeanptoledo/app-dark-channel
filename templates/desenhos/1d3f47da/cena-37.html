@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script>
+const T={"juiz": 4.45, "alzira": 8.94, "candida": 10.73, "clotilde": 12.2, "registros": 14.12};const I=imagens({l:'v37.webp',m:'rmn.webp'}),S=window.SEGUNDOS||16;
+const tel=(i,x,y,z,e,b)=>tela(i,x,y,z*1.27,e,b);window.quadro=t=>{inicio();const s=Math.max(0,(t-T.juiz+.2)/(S-T.juiz+.2));if(t<T.juiz-.2)tel(I.m,768,lig(480,400,t/T.juiz),lig(1.05,1.25,t/T.juiz),()=>{},[4,4,1532,860]);else tel(I.l,lig(640,560,s),lig(430,330,s),lig(1.1,1.42,s),()=>{},[4,4,1532,860]);
+topo(.88,460);escrita(t<T.alzira-.2?'Minas Novas, Minas Gerais':'Três professoras',84,162,70,CLARO,ss(.2,.6,t));const d=t>=T.alzira-.2;if(!d)escrita('Mais de vinte anos antes',88,238,50,'#FFD98A',ss(.7,1.1,t));
+escrita('Alzira Nogueira Reis',88,238,50,'#FFD98A',ss(T.alzira-.1,T.alzira+.3,t));escrita('Cândida dos Santos',88,300,50,'#FFD98A',ss(T.candida-.1,T.candida+.3,t));escrita('Clotilde de Oliveira',88,362,50,'#FFD98A',ss(T.clotilde-.1,T.clotilde+.3,t));
+escrita('Entre 1905 e 1907, conforme a fonte',84,890,48,CLARO,ss(T.registros-.1,T.registros+.4,t));credito(t,t<T.juiz-.2?'Igreja do Rosário, Minas Novas | Wikimedia Commons':'Recriação em estilo de época',ss(.3,.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>
