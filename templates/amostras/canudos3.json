@@ -1,0 +1,23 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "cn-64",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Exactly four people stand behind a low broken mud wall, seen from behind at a distance: one old man with white hair, two adult men, and one small boy holding the old man's hand. Ruined mud houses and smoke in front of them, 1897, poor countryside clothes, long wooden sticks on the ground. No text, no letters."
+  },
+  {
+   "nome": "cn-67",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian realist painting of the 1890s, dry sertao of Bahia, warm dusty colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A poor family of four, seen from behind, walks at dawn on a dirt path toward a few low broken mud walls and burnt wooden posts of a destroyed small village in the dry countryside, thorny bushes, wide low hills, no towers, no tall buildings. No text, no letters."
+  },
+  {
+   "nome": "cn-78",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of Brazilian modernist social realism of the 1950s, sertao of Bahia, warm earthy colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Inside a dark dry adobe room, a man in simple 1960s clothes stands at the open door, seen from behind, looking outside at very heavy rain falling on a muddy village street. It rains only outside, the room is dry. No text, no letters."
+  }
+ ]
+}
