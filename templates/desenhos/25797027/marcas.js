@@ -1,0 +1,1 @@
+const MARCAS_ABERTURA={"ini": [0, 16.04, 25.49, 33.18, 38.47], "fim1": 16.04, "fim2": 9.45, "fim3": 7.69, "fim4": 5.29, "vinte": 1.51, "num": 5.81, "acamp": 7.07, "ingles": 9.54, "voce": 12.31, "precisa": 12.93, "temer": 13.42, "fracasso": 14.31, "filho": 5.06, "nenhum": 7.09, "percy": 0.94, "cidade": 2.74, "z": 6.35, "havia": 1.97, "calou": 3.79};
