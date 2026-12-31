@@ -102,10 +102,11 @@ if (modo === "roteiros" || modo === "completos") {
   });
 } else if (modo === "comentarios") {
   // Comentários mais relevantes de cada vídeo, sem o nome de quem escreveu. 1 unidade da cota por vídeo.
-  const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
-  const authorization = `Bearer ${await accessToken(segredos?.[0]?.youtube_refresh_token as string)}`;
+  // O acesso do canal não cobre comentários; para vídeo público basta uma chave de API.
+  const chave = process.env.YOUTUBE_API_KEY;
+  if (!chave) throw new Error("Falta YOUTUBE_API_KEY (segredo do GitHub).");
   for (let i = 0; i < itens.length; i += 8) await Promise.all(itens.slice(i, i + 8).map(async (id) => {
-    const j = await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&textFormat=plainText&maxResults=100&videoId=${id}`, { headers: { authorization } }).then((r) => r.json());
+    const j = await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=relevance&textFormat=plainText&maxResults=100&videoId=${id}`, { headers: { "x-goog-api-key": chave } }).then((r) => r.json());
     if (j.error) { await imprimir(`ERRO ${id}: ${j.error.message}`.slice(0, 250)); return; }
     for (const x of j.items ?? []) {
       const c = x.snippet.topLevelComment.snippet;
