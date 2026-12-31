@@ -12,7 +12,7 @@
  *   comite-estudo:comentarios:IDYT,IDYT  comentários mais relevantes de cada vídeo do YouTube, sem autor
  *   comite-estudo:outliers:ARQUIVO  vídeos longos de canais parecidos e as capas dos que mais e menos renderam
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
- *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64
+ *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64 (video=busca procura filmagens)
  *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
@@ -182,7 +182,7 @@ if (modo === "roteiros" || modo === "completos") {
       ? `generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle=${encodeURIComponent(`Category:${item.slice(4)}`)}`
       : item.startsWith("arq=")
         ? `titles=${encodeURIComponent(`File:${item.slice(4).replaceAll("%2C", ",")}`)}`
-        : `generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(`${item} filetype:bitmap`)}`;
+        : `generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(item.startsWith("video=") ? `${item.slice(6)} filetype:video` : `${item} filetype:bitmap`)}`;
     const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&${origem}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600`;
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
     let j: any = {};
