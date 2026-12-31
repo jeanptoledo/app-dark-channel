@@ -1,0 +1,32 @@
+{
+ "falas": [
+  "Lisboa, vinte e oito de novembro de mil oitocentos e sete.",
+  "O exército de Napoleão está a menos de dois dias daqui.",
+  "E, no rio, uma corte inteira espera o vento virar.",
+  "A rainha. O príncipe. Os herdeiros. Milhares de pessoas, prontas para atravessar o oceano.",
+  "Quando os franceses entram em Lisboa, os navios já sumiram no horizonte.",
+  "No mar, uma tempestade vai rasgar as velas e separar a frota.",
+  "Mas o cais não ficou vazio. Um diplomata americano escreveu o que viu: “os cais ficaram cheios de caixas”.",
+  "O que havia dentro delas? Dezoito anos depois, o Brasil ainda pagaria por isso."
+ ],
+ "imagens": [
+  {
+   "nome": "cd-caixas",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of European marine and history painting around 1807, dark dramatic light, cold grey sea tones with a little gold, visible brush strokes, fills the whole image, wide composition. No text, no letters, no border, no frame.",
+   "prompt": "Many closed wooden crates and trunks piled on a wet stone quay beside a river under heavy rain clouds, abandoned, nobody in the picture, no ships close, low camera angle, far shore on the horizon. No text, no letters."
+  },
+  {
+   "nome": "cd-embarque",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of European marine and history painting around 1807, dark dramatic light, cold grey sea tones with a little gold, visible brush strokes, fills the whole image, wide composition. No text, no letters, no border, no frame.",
+   "prompt": "A crowd of people in 1807 clothing, long coats, cloaks and bonnets, seen from behind on a stone quay at dusk, looking at a fleet of wooden sailing warships anchored on a wide river, bundles and trunks around them. No text, no letters."
+  },
+  {
+   "nome": "cd-tempestade",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of European marine and history painting around 1807, dark dramatic light, cold grey sea tones with a little gold, visible brush strokes, fills the whole image, wide composition. No text, no letters, no border, no frame.",
+   "prompt": "A fleet of three wooden sailing warships of 1807 in a violent storm in the open ocean, huge waves, torn sails, one broken mast, no flags, nobody visible. No text, no letters."
+  }
+ ]
+}
