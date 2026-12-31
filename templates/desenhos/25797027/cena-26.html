@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script>
+const T={"d2": 0.53, "d3": 1.71, "d4": 2.51, "d5": 3.22};const I=imagens({a:'i26.webp'}),S=window.SEGUNDOS||4.5;const fumaca=(x,y,t,g)=>{if(g<=0)return;for(let q=0;q<16;q++){const p=((t*.07+q/16)%1);brilho(x+22*Math.sin(p*6+q)+70*p,y-330*p,14+58*p,'#E4D8C4',.34*g*Math.sin(Math.PI*p))}};
+const dia=(k,g,cor)=>{const x=390+k*285;if(g<=0)return;c.save();c.globalAlpha=g;c.fillStyle='rgba(12,9,6,.62)';c.strokeStyle=cor;c.lineWidth=5;c.beginPath();c.roundRect(x-112,740,224,120,14);c.fill();c.stroke();c.fillStyle=cor;c.font='bold 62px "DejaVu Serif"';c.textAlign='center';c.textBaseline='middle';c.fillText(k+2+'º dia',x,803);c.restore()};
+
+window.quadro=t=>{inicio();const u=t/S,m=[T.d2,T.d3,T.d4,T.d5];tela(I.a,768,lig(330,310,u),1.5+.05*u,()=>{},[4,4,1532,860]);let k=0;while(k<3&&t>=m[k+1]-.08)k++;const h=t-m[k];tinge(['#E88A3A','#8AA0C8','#E8B060','#C8683A'][k],.28,'soft-light');fumaca(985,470,t*3+9,t<m[0]-.1?.5:.75+.25*ss(0,.3,h));fogo(985,480,60,t,k,.5);
+for(let j=0;j<4;j++)dia(j,ss(m[j]-.08,m[j]+.12,t),j===k?'#FFD98A':'#CDB98C');topo(.7,260);escrita('A fumaça ao longe',84,162,70,CLARO,1);credito(t,'Recriação em estilo de época',1);grao(t,.06);poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.2,t),ss(S-.15,S,t)))};
+</script>

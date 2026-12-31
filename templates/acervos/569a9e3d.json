@@ -1,0 +1,321 @@
+{
+  "imagens": [
+    {
+      "nome": "sol-i41",
+      "url": "arquivo:templates/acervos/img/sol-i41.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        },
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "sol-i02",
+      "url": "arquivo:templates/acervos/img/sol-i02.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 2
+        }
+      ]
+    },
+    {
+      "nome": "sol-i43",
+      "url": "arquivo:templates/acervos/img/sol-i43.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 3
+        }
+      ]
+    },
+    {
+      "nome": "sol-rlo",
+      "url": "arquivo:templates/acervos/img/sol-rlo.jpg",
+      "credito": "Francisco Solano López, c. 1870, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 4
+        }
+      ]
+    },
+    {
+      "nome": "sol-i05",
+      "url": "arquivo:templates/acervos/img/sol-i05.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "sol-i06",
+      "url": "arquivo:templates/acervos/img/sol-i06.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "sol-rly",
+      "url": "arquivo:templates/acervos/img/sol-rly.jpg",
+      "credito": "Elisa Lynch, 1864, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "sol-rl6",
+      "url": "arquivo:templates/acervos/img/sol-rl6.jpg",
+      "credito": "Solano López, pintura de Garcia, 1866, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 8
+        }
+      ]
+    },
+    {
+      "nome": "sol-i49",
+      "url": "arquivo:templates/acervos/img/sol-i49.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "sol-rjo",
+      "url": "arquivo:templates/acervos/img/sol-rjo.jpg",
+      "credito": "Joca Tavares, Chico Diabo e outros, 1870, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 10
+        },
+        {
+          "cena": 11
+        },
+        {
+          "cena": 31
+        },
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "sol-i12",
+      "url": "arquivo:templates/acervos/img/sol-i12.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "sol-i13",
+      "url": "arquivo:templates/acervos/img/sol-i13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "sol-i45",
+      "url": "arquivo:templates/acervos/img/sol-i45.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "sol-i15",
+      "url": "arquivo:templates/acervos/img/sol-i15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "sol-i46",
+      "url": "arquivo:templates/acervos/img/sol-i46.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "sol-i51",
+      "url": "arquivo:templates/acervos/img/sol-i51.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        },
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "sol-i18",
+      "url": "arquivo:templates/acervos/img/sol-i18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        },
+        {
+          "cena": 19
+        },
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "sol-i54",
+      "url": "arquivo:templates/acervos/img/sol-i54.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "sol-i21",
+      "url": "arquivo:templates/acervos/img/sol-i21.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "sol-rgr",
+      "url": "arquivo:templates/acervos/img/sol-rgr.jpg",
+      "credito": "Semana Illustrada nº 485, 27/3/1870, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 23
+        }
+      ]
+    },
+    {
+      "nome": "sol-i47",
+      "url": "arquivo:templates/acervos/img/sol-i47.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "sol-i52",
+      "url": "arquivo:templates/acervos/img/sol-i52.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "sol-i44",
+      "url": "arquivo:templates/acervos/img/sol-i44.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        },
+        {
+          "cena": 27
+        },
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "sol-i28",
+      "url": "arquivo:templates/acervos/img/sol-i28.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "sol-rgz",
+      "url": "arquivo:templates/acervos/img/sol-rgz.jpg",
+      "credito": "Semana Illustrada nº 485, 27/3/1870, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "sol-i55",
+      "url": "arquivo:templates/acervos/img/sol-i55.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "sol-i53",
+      "url": "arquivo:templates/acervos/img/sol-i53.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 35
+        }
+      ]
+    },
+    {
+      "nome": "sol-i48",
+      "url": "arquivo:templates/acervos/img/sol-i48.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "sol-ro2",
+      "url": "arquivo:templates/acervos/img/sol-ro2.jpg",
+      "credito": "Objetos de Chico Diabo, Museu Dom Diogo de Souza, CC BY-SA 2.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    }
+  ]
+}

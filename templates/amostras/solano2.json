@@ -1,0 +1,89 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "sl-41",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A lone wounded bearded man in a dark blue 1870 officer uniform standing knee-deep in a shallow forest stream, one hand pressed to his side, the other hand holding one short sword pointed down at the water, seen from a distance, mounted soldiers on the far bank under the trees. No blood, no rifle. No text, no letters."
+  },
+  {
+   "nome": "sl-43",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A nineteenth-century army surgeon with side whiskers and a dark blue 1870 frock coat with brass buttons sits at a small wooden table inside a canvas tent, writing on one sheet of paper with a quill, one candle on the table, nothing else on the table. No text, no letters."
+  },
+  {
+   "nome": "sl-44",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A wide wooden table seen from above in candle light with a large yellowed sheet of blank paper, and on the paper one tiny dark lead musket ball, the size of a hazelnut, small in the picture. Nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "sl-45",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Two riders on galloping horses in a grassy clearing beside a dark forest, seen from far behind: the first rider flees toward the trees, the second rider behind him carries one very long wooden lance with an iron point. No swords. No blood. No text, no letters."
+  },
+  {
+   "nome": "sl-46",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Two men at a forest stream in 1870: on the bank a general in dark blue uniform with gold epaulettes points with one arm; in the shallow water a bearded man in a dark blue uniform with gold epaulettes raises one sword. No hats, no khaki, no blood. No text, no letters."
+  },
+  {
+   "nome": "sl-47",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Soldiers of 1870 in dark blue uniforms sit around a campfire at night, seen from behind and from far away as silhouettes, tents behind, sparks rising. No text, no letters."
+  },
+  {
+   "nome": "sl-48",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A clearing in a subtropical forest among tall grass with exactly one small old wooden cross, one vertical post and one horizontal bar, a river bend behind, nobody in the picture. No text, no letters."
+  },
+  {
+   "nome": "sl-49",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A long column of Brazilian imperial infantry and cavalry in blue uniforms of 1870 marching through a narrow forest trail between hills at dawn, seen from far above. No text, no letters."
+  },
+  {
+   "nome": "sl-50",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A simple ranch house on the southern Brazilian pampa in 1863 at dusk, an old woman in a long dress stands at the door, one young gaucho in a poncho walks up the path toward her, seen from a distance. No text, no letters."
+  },
+  {
+   "nome": "sl-51",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A forest stream at dusk in 1870, seen from behind: one soldier in blue uniform grips the wrist of a kneeling officer who holds a sword, other soldiers with rifles stand in the shadow behind, faces not visible. No blood. No text, no letters."
+  },
+  {
+   "nome": "sl-52",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Two nineteenth-century army surgeons in dark blue frock coats stand side by side at a table in a bare room, one signs a sheet of paper with a quill, the other watches, daylight from a window. No text, no letters."
+  },
+  {
+   "nome": "sl-53",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A huge crowd in 1936 clothing with hats fills a city square in front of a large domed neoclassical pantheon with columns, seen from behind and above, a small coffin carried on shoulders far away. No text, no letters."
+  },
+  {
+   "nome": "sl-54",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A minister in a black 1870 frock coat sits at a large desk in an elegant room in Rio de Janeiro reading a letter, tall window with palm trees outside. No text, no letters."
+  },
+  {
+   "nome": "sl-55",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of nineteenth-century South American battle painting, 1870, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A wide empty battlefield in Paraguay after the war in 1870, a ruined village with a broken church tower, a few women in white shawls walking away on a red dirt road. No text, no letters."
+  }
+ ]
+}

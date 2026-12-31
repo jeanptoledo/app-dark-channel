@@ -1,0 +1,340 @@
+{
+  "imagens": [
+    {
+      "nome": "faw-i01",
+      "url": "arquivo:templates/acervos/img/faw-i01.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        }
+      ]
+    },
+    {
+      "nome": "faw-i02",
+      "url": "arquivo:templates/acervos/img/faw-i02.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 2
+        }
+      ]
+    },
+    {
+      "nome": "faw-rpf",
+      "url": "arquivo:templates/acervos/img/faw-rpf.jpg",
+      "credito": "Percy Fawcett, 1911, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 6
+        },
+        {
+          "cena": 12
+        }
+      ]
+    },
+    {
+      "nome": "faw-i33",
+      "url": "arquivo:templates/acervos/img/faw-i33.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 4
+        },
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "faw-m03",
+      "url": "arquivo:templates/acervos/img/faw-m03.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 5
+        }
+      ]
+    },
+    {
+      "nome": "faw-i07",
+      "url": "arquivo:templates/acervos/img/faw-i07.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 7
+        },
+        {
+          "cena": 8
+        },
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "faw-rep",
+      "url": "arquivo:templates/acervos/img/faw-rep.jpg",
+      "credito": "Epitácio Pessoa, Biblioteca do Congresso, domínio público",
+      "usos": [
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "faw-i10",
+      "url": "arquivo:templates/acervos/img/faw-i10.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "faw-i11",
+      "url": "arquivo:templates/acervos/img/faw-i11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        }
+      ]
+    },
+    {
+      "nome": "faw-rja",
+      "url": "arquivo:templates/acervos/img/faw-rja.jpg",
+      "credito": "Jack Fawcett e Raleigh Rimell, 1925, domínio público, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "faw-i14",
+      "url": "arquivo:templates/acervos/img/faw-i14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "faw-i15",
+      "url": "arquivo:templates/acervos/img/faw-i15.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "faw-i16",
+      "url": "arquivo:templates/acervos/img/faw-i16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "faw-i17",
+      "url": "arquivo:templates/acervos/img/faw-i17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "faw-i18",
+      "url": "arquivo:templates/acervos/img/faw-i18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "faw-i19",
+      "url": "arquivo:templates/acervos/img/faw-i19.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "faw-i20",
+      "url": "arquivo:templates/acervos/img/faw-i20.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        }
+      ]
+    },
+    {
+      "nome": "faw-i21",
+      "url": "arquivo:templates/acervos/img/faw-i21.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 21
+        },
+        {
+          "cena": 22
+        }
+      ]
+    },
+    {
+      "nome": "faw-i30",
+      "url": "arquivo:templates/acervos/img/faw-i30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        },
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "faw-i23",
+      "url": "arquivo:templates/acervos/img/faw-i23.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 24
+        }
+      ]
+    },
+    {
+      "nome": "faw-i25",
+      "url": "arquivo:templates/acervos/img/faw-i25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        },
+        {
+          "cena": 42
+        }
+      ]
+    },
+    {
+      "nome": "faw-i26",
+      "url": "arquivo:templates/acervos/img/faw-i26.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 26
+        },
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "faw-ros",
+      "url": "arquivo:templates/acervos/img/faw-ros.jpg",
+      "credito": "Orlando Villas-Bôas e a ossada, 1952, família Villas Bôas, CC BY-SA 3.0, via Wikimedia Commons",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "faw-i29",
+      "url": "arquivo:templates/acervos/img/faw-i29.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        },
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "faw-i32",
+      "url": "arquivo:templates/acervos/img/faw-i32.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "faw-i35",
+      "url": "arquivo:templates/acervos/img/faw-i35.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 35
+        },
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "faw-i37",
+      "url": "arquivo:templates/acervos/img/faw-i37.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    },
+    {
+      "nome": "faw-i36",
+      "url": "arquivo:templates/acervos/img/faw-i36.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "faw-i39",
+      "url": "arquivo:templates/acervos/img/faw-i39.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 39
+        },
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "faw-i38",
+      "url": "arquivo:templates/acervos/img/faw-i38.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 41
+        }
+      ]
+    }
+  ]
+}

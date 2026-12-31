@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="laudo.js"></script><script>
+const T={"papel": 0.15, "vila": 1.68, "testa": 5.48, "esq": 7.0, "intestino": 9.02, "bexiga": 10.0, "dir": 12.16};const S=window.SEGUNDOS||13;const I=imagens({m:'i44.webp'});const mesa=u=>{tela(I.m,768,432,1.35+.08*u,()=>{},[4,4,1532,860]);escurece(.5);folha(960,628,1500,760,0,1,'#E8DDC2')};
+
+window.quadro=t=>{inicio();mesa(t/S);corpo(560,680,.98,0);tinta('Vila de Conceição, 25/3/1870',860,360,44,ss(T.papel,T.vila+.6,t),'#5A4326');
+const a=ss(T.testa-.15,T.testa+.2,t),b=ss(T.esq-.15,T.esq+.2,t),d=ss(T.dir-.15,T.dir+.2,t);marca(560,404,a,'');marca(628,712,b,'');marca(500,700,d,'');
+tinta('1. Na testa',860,470,56,a);tinta('2. À esquerda, na barriga',860,570,56,b);tinta('até o intestino e a bexiga',908,636,42,ss(T.intestino-.1,T.bexiga+.4,t),'#A93224');tinta('3. À direita',860,736,56,d);tinta('4. …',860,836,56,ss(T.dir+.6,T.dir+.9,t),'#A93224');
+topo(.88,250);escrita('O laudo: quatro ferimentos',84,150,66,CLARO,ss(.1,.5,t));credito(t,'Desenho feito a partir do texto do laudo',ss(.3,.8,t));poeira(t,'#FFE9B8',18,.26);vinheta();escurece(Math.max(1-ss(0,.25,t),ss(S-.2,S,t)))};
+</script>

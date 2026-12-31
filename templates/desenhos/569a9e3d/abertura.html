@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id=tela width=1920 height=1080></canvas><script src="../comum/misto.js"></script><script src="pecas.js"></script><script src="pintura.js"></script><script src="alef.js"></script><script src="marcas.js"></script><script src="laudo.js"></script><script>
+// Abertura: o riacho, a fotografia real de López, a gravura real de 1870, o papel dos médicos e a bala.
+const M=MARCAS_ABERTURA,I=imagens({r:'i41.webp',l:'rlo.webp',e:'i21.webp',h:'i02.webp',g:'rgz.webp',m:'i43.webp',b:'i44.webp',o:'i15.webp'}),R='Recriação em estilo de época',B=[4,4,1532,860],X=()=>{},SI='Semana Illustrada, 27 de março de 1870 | Wikimedia Commons';
+const tel=(i,x,y,z)=>tela(i,x,y,z*1.27,X,B);
+const cena1=u=>{if(u<M.beira-.15){const s=u/M.beira;tel(I.o,768,lig(430,480,s),lig(1.05,1.18,s));topo(.86,380);escrita('1º de março de 1870',84,175,80,CLARO,ss(.2,.6,u));credito(u,R,ss(.3,.8,u))}
+ else if(u<M.pres-.45){const s=(u-M.beira)/(M.pres-M.beira);tel(I.r,lig(900,720,s),lig(380,400,s),lig(1.0,1.45,s));topo(.8,340);escrita('Norte do Paraguai',84,175,76,CLARO,ss(M.norte-.1,M.norte+.3,u));credito(u,R,1)}
+ else{const s=(u-M.pres)/(M.fim1-M.pres);tel(I.l,lig(768,800,s),lig(432,410,s),lig(1,1.08,s));topo(.6,320);escrita('O presidente',84,175,80,CLARO,ss(M.pres-.3,M.pres+.1,u));escrita('do Paraguai',88,262,60,'#FFD98A',ss(M.pais-.2,M.pais+.2,u));credito(u,'Francisco Solano López, c. 1870 | Wikimedia Commons',1)}};
+const cena2=u=>{if(u<M.heroi-.6){const s=u/M.heroi;tel(I.e,768,lig(430,540,s),lig(1.05,1.3,s));topo(.6,300);credito(u,R,ss(.3,.8,u))}
+ else if(u<M.chico-.25){const s=(u-M.heroi)/(M.chico-M.heroi);tel(I.h,lig(700,620,s),lig(400,300,s),lig(1.12,1.4,s));topo(.75,320);escrita('Um cabo de 22 anos',84,175,76,CLARO,ss(M.cabo-.1,M.cabo+.3,u));credito(u,R,1)}
+ else{const s=(u-M.chico)/(M.fim2-M.chico);tel(I.g,lig(700,720,s),lig(360,330,s),lig(1,1.12,s));escurece(.18);topo(.9,360);escrita('CHICO DIABO',84,200,118,'#FFD98A',ss(M.chico-.15,M.chico+.15,u));credito(u,SI,1)}};
+const cena3=u=>{if(u<M.bala-.45){const s=u/M.bala;tel(I.m,lig(768,740,s),lig(380,560,s),lig(1.02,1.3,s));topo(.8,320);escrita('Dois médicos',84,175,76,CLARO,ss(M.dois-.1,M.dois+.3,u));credito(u,R,ss(.3,.8,u))}
+ else{const s=(u-M.bala+.45)/(M.fim3-M.bala+.45);tel(I.b,768,435,lig(1.15,2.3,suave(0,1,s)));escurece(.1);topo(.85,340);escrita('Uma bala nas costas',84,185,92,'#FFD98A',ss(M.bala-.1,M.bala+.25,u));credito(u,R,1)}};
+const cena4=u=>{if(u<M.porque-.15){const s=u/M.porque;tel(I.l,lig(800,830,s),lig(420,400,s),lig(1.02,1.14,s));topo(.75,320);escrita('Quem matou',84,175,84,CLARO,ss(.05,.4,u));escrita('Solano López?',84,275,84,CLARO,ss(.4,.8,u));credito(u,'Francisco Solano López, c. 1870 | Wikimedia Commons',1)}
+ else{const s=Math.min(1,(u-M.porque)/(M.fim4-M.porque));tel(I.b,768,435,lig(2.3,1.25,s));topo(.8,340);escrita('E por que quase ninguém ouviu falar?',84,175,66,'#FFD98A',ss(M.porque,M.porque+.4,u));credito(u,R,1)}};
+const C=[cena1,cena2,cena3,cena4];
+window.quadro=t=>{inicio();let i=3;while(i>0&&t<M.ini[i])i--;const u=t-M.ini[i],d=M.ini[i+1]-M.ini[i];C[i](u);grao(t,.08);poeira(t,'#FFE0A8',20,.26);vinheta();escurece(Math.max(1-ss(0,i?.22:.6,u),i==3?ss(M.calou+.3,M.calou+1.1,u):ss(d-.2,d,u)))};
+</script>

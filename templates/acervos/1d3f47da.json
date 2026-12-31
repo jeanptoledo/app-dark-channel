@@ -1,0 +1,320 @@
+{
+  "imagens": [
+    {
+      "nome": "vot-v01",
+      "url": "arquivo:templates/acervos/img/vot-v01.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 1
+        }
+      ]
+    },
+    {
+      "nome": "vot-v02",
+      "url": "arquivo:templates/acervos/img/vot-v02.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 2
+        },
+        {
+          "cena": 9
+        }
+      ]
+    },
+    {
+      "nome": "vot-v17",
+      "url": "arquivo:templates/acervos/img/vot-v17.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 3
+        },
+        {
+          "cena": 17
+        }
+      ]
+    },
+    {
+      "nome": "vot-rel",
+      "url": "arquivo:templates/acervos/img/vot-rel.jpg",
+      "credito": "Primeiras eleitoras, Natal, 1928. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 4
+        },
+        {
+          "cena": 40
+        }
+      ]
+    },
+    {
+      "nome": "vot-rcn",
+      "url": "arquivo:templates/acervos/img/vot-rcn.jpg",
+      "credito": "Constituição de 1891. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 5
+        },
+        {
+          "cena": 8
+        },
+        {
+          "cena": 21
+        }
+      ]
+    },
+    {
+      "nome": "vot-v06",
+      "url": "arquivo:templates/acervos/img/vot-v06.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 6
+        }
+      ]
+    },
+    {
+      "nome": "vot-rpa",
+      "url": "arquivo:templates/acervos/img/vot-rpa.jpg",
+      "credito": "Autorretrato de Pedro Américo, 1893, domínio público",
+      "usos": [
+        {
+          "cena": 7
+        }
+      ]
+    },
+    {
+      "nome": "vot-rco",
+      "url": "arquivo:templates/acervos/img/vot-rco.jpg",
+      "credito": "Congresso feminista, 1922. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 10
+        }
+      ]
+    },
+    {
+      "nome": "vot-v11",
+      "url": "arquivo:templates/acervos/img/vot-v11.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 11
+        },
+        {
+          "cena": 12
+        },
+        {
+          "cena": 32
+        }
+      ]
+    },
+    {
+      "nome": "vot-v13",
+      "url": "arquivo:templates/acervos/img/vot-v13.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 13
+        }
+      ]
+    },
+    {
+      "nome": "vot-v14",
+      "url": "arquivo:templates/acervos/img/vot-v14.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 14
+        }
+      ]
+    },
+    {
+      "nome": "vot-ral",
+      "url": "arquivo:templates/acervos/img/vot-ral.jpg",
+      "credito": "Alistamento da primeira eleitora de Natal, 1928. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 15
+        }
+      ]
+    },
+    {
+      "nome": "vot-v16",
+      "url": "arquivo:templates/acervos/img/vot-v16.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 16
+        }
+      ]
+    },
+    {
+      "nome": "vot-v18",
+      "url": "arquivo:templates/acervos/img/vot-v18.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 18
+        }
+      ]
+    },
+    {
+      "nome": "vot-rmo",
+      "url": "arquivo:templates/acervos/img/vot-rmo.jpg",
+      "credito": "Palácio Monroe, Instituto Moreira Salles, domínio público",
+      "usos": [
+        {
+          "cena": 19
+        }
+      ]
+    },
+    {
+      "nome": "vot-v22",
+      "url": "arquivo:templates/acervos/img/vot-v22.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 20
+        },
+        {
+          "cena": 22
+        },
+        {
+          "cena": 36
+        }
+      ]
+    },
+    {
+      "nome": "vot-v03",
+      "url": "arquivo:templates/acervos/img/vot-v03.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 23
+        },
+        {
+          "cena": 24
+        },
+        {
+          "cena": 33
+        }
+      ]
+    },
+    {
+      "nome": "vot-v25",
+      "url": "arquivo:templates/acervos/img/vot-v25.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 25
+        }
+      ]
+    },
+    {
+      "nome": "vot-rlz",
+      "url": "arquivo:templates/acervos/img/vot-rlz.jpg",
+      "credito": "Posse de Alzira Soriano, 1929. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 26
+        },
+        {
+          "cena": 28
+        }
+      ]
+    },
+    {
+      "nome": "vot-v27",
+      "url": "arquivo:templates/acervos/img/vot-v27.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 27
+        }
+      ]
+    },
+    {
+      "nome": "vot-rva",
+      "url": "arquivo:templates/acervos/img/vot-rva.jpg",
+      "credito": "Getúlio Vargas, 1930, O Cruzeiro, domínio público",
+      "usos": [
+        {
+          "cena": 29
+        }
+      ]
+    },
+    {
+      "nome": "vot-v30",
+      "url": "arquivo:templates/acervos/img/vot-v30.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 30
+        }
+      ]
+    },
+    {
+      "nome": "vot-rav",
+      "url": "arquivo:templates/acervos/img/vot-rav.jpg",
+      "credito": "Bertha Lutz. Acervo do Arquivo Nacional, domínio público",
+      "usos": [
+        {
+          "cena": 31
+        }
+      ]
+    },
+    {
+      "nome": "vot-v34",
+      "url": "arquivo:templates/acervos/img/vot-v34.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 34
+        }
+      ]
+    },
+    {
+      "nome": "vot-rca",
+      "url": "arquivo:templates/acervos/img/vot-rca.jpg",
+      "credito": "Carlota Pereira de Queirós, domínio público",
+      "usos": [
+        {
+          "cena": 35
+        }
+      ]
+    },
+    {
+      "nome": "vot-v37",
+      "url": "arquivo:templates/acervos/img/vot-v37.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 37
+        }
+      ]
+    },
+    {
+      "nome": "vot-v38",
+      "url": "arquivo:templates/acervos/img/vot-v38.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 38
+        }
+      ]
+    },
+    {
+      "nome": "vot-v39",
+      "url": "arquivo:templates/acervos/img/vot-v39.jpg",
+      "credito": "",
+      "usos": [
+        {
+          "cena": 39
+        }
+      ]
+    }
+  ]
+}

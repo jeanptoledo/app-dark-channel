@@ -1,0 +1,175 @@
+{
+  "abertura": {
+    "cenas": 4,
+    "html": "abertura.html",
+    "legenda": "abertura.ass",
+    "silencio": [
+      36.48,
+      37.88
+    ]
+  },
+  "cenas": {
+    "20": {
+      "html": "cena-20.html",
+      "cenas": 1
+    },
+    "23": {
+      "html": "cena-23.html",
+      "cenas": 1
+    },
+    "37": {
+      "html": "cena-37.html",
+      "cenas": 1
+    },
+    "38": {
+      "html": "cena-38.html",
+      "cenas": 1
+    },
+    "5": {
+      "html": "cena-5.html",
+      "cenas": 1
+    },
+    "6": {
+      "html": "cena-6.html",
+      "cenas": 1
+    },
+    "7": {
+      "html": "cena-7.html",
+      "cenas": 1
+    },
+    "8": {
+      "html": "cena-8.html",
+      "cenas": 1
+    },
+    "9": {
+      "html": "cena-9.html",
+      "cenas": 1
+    },
+    "10": {
+      "html": "cena-10.html",
+      "cenas": 1
+    },
+    "11": {
+      "html": "cena-11.html",
+      "cenas": 1
+    },
+    "12": {
+      "html": "cena-12.html",
+      "cenas": 1
+    },
+    "13": {
+      "html": "cena-13.html",
+      "cenas": 1
+    },
+    "14": {
+      "html": "cena-14.html",
+      "cenas": 1
+    },
+    "15": {
+      "html": "cena-15.html",
+      "cenas": 1
+    },
+    "16": {
+      "html": "cena-16.html",
+      "cenas": 1
+    },
+    "17": {
+      "html": "cena-17.html",
+      "cenas": 1
+    },
+    "18": {
+      "html": "cena-18.html",
+      "cenas": 1
+    },
+    "19": {
+      "html": "cena-19.html",
+      "cenas": 1
+    },
+    "21": {
+      "html": "cena-21.html",
+      "cenas": 1
+    },
+    "22": {
+      "html": "cena-22.html",
+      "cenas": 1
+    },
+    "24": {
+      "html": "cena-24.html",
+      "cenas": 1
+    },
+    "25": {
+      "html": "cena-25.html",
+      "cenas": 1
+    },
+    "26": {
+      "html": "cena-26.html",
+      "cenas": 1
+    },
+    "27": {
+      "html": "cena-27.html",
+      "cenas": 1
+    },
+    "28": {
+      "html": "cena-28.html",
+      "cenas": 1
+    },
+    "29": {
+      "html": "cena-29.html",
+      "cenas": 1
+    },
+    "30": {
+      "html": "cena-30.html",
+      "cenas": 1
+    },
+    "31": {
+      "html": "cena-31.html",
+      "cenas": 1
+    },
+    "32": {
+      "html": "cena-32.html",
+      "cenas": 1
+    },
+    "33": {
+      "html": "cena-33.html",
+      "cenas": 1
+    },
+    "34": {
+      "html": "cena-34.html",
+      "cenas": 1
+    },
+    "35": {
+      "html": "cena-35.html",
+      "cenas": 1
+    },
+    "36": {
+      "html": "cena-36.html",
+      "cenas": 1
+    },
+    "39": {
+      "html": "cena-39.html",
+      "cenas": 1
+    },
+    "40": {
+      "html": "cena-40.html",
+      "cenas": 1
+    }
+  },
+  "falas": {
+    "1": "fala-1.flac",
+    "2": "fala-2.flac",
+    "3": "fala-3.flac",
+    "4": "fala-4.flac",
+    "20": "cena-20.mp3",
+    "23": "cena-23.mp3",
+    "37": "cena-37.mp3",
+    "38": "cena-38.mp3"
+  },
+  "creditos": [
+    "Acervo do Arquivo Nacional, domínio público, via Wikimedia Commons: primeiras eleitoras de Natal (1928), boletim e fotos da Federação Brasileira pelo Progresso Feminino, Bertha Lutz, posse de Alzira Soriano (1/1/1929) e Constituição de 1891",
+    "Palácio Monroe: Instituto Moreira Salles, via Wikimedia Commons, domínio público",
+    "Domínio público: autorretrato de Pedro Américo (1893), Carlota Pereira de Queirós e Getúlio Vargas (O Cruzeiro, 1930)",
+    "Igreja do Rosário, Minas Novas, por João André Mendes Santos, CC BY-SA 4.0, com corte ajustado",
+    "Cenas marcadas como recriação: feitas com IA ou desenhadas, no estilo da época"
+  ],
+  "segredo": 36
+}

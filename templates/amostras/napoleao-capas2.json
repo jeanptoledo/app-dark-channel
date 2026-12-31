@@ -1,0 +1,17 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "np-capa3",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of early nineteenth-century maritime and history painting, 1817, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "A man in a long grey overcoat and a black bicorne hat worn sideways stands on a high cliff on the left side of the picture, seen from behind, large in the frame, hands behind his back, looking at small sailing ships on a stormy dark sea at dusk. The right side is dark empty sky. No text, no letters."
+  },
+  {
+   "nome": "np-capa4",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "estilo": "Oil painting in the style of early nineteenth-century maritime and history painting, 1817, warm muted colors, visible brush strokes, fills the whole image. No text, no letters, no border, no frame.",
+   "prompt": "Close view of a black bicorne hat with a small cockade lying on an old map of the Atlantic Ocean with no words, next to a rusty iron chain and a candle, left side of the picture, dark empty wooden table on the right side, nobody in the picture. No text, no letters."
+  }
+ ]
+}
