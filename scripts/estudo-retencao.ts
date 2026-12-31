@@ -13,10 +13,12 @@
  *   comite-estudo:outliers:ARQUIVO  vídeos longos de canais parecidos e as capas dos que mais e menos renderam
  *   comite-estudo:noar:IDYT,IDYT    capa que está no ar no YouTube (base64 no log)
  *   comite-estudo:commons:busca,busca  imagens do Wikimedia Commons com licença, autor e tamanho; as 3 primeiras saem em base64 (video=busca procura filmagens)
+ *   comite-estudo:filme:Nome.webm  folha de quadros de um filme do Wikimedia Commons
  *   comite-estudo:capitulos:@a,@b   primeiros capítulos marcados na descrição de cada vídeo longo, com as views
  * Uso: npx tsx scripts/estudo-retencao.ts roteiros
  */
 import { execFileSync } from "node:child_process";
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -201,6 +203,23 @@ if (modo === "roteiros" || modo === "completos") {
       await imprimir(`EST busca ${k + 1}.${i + 1} ${x.title} | ${f.width}x${f.height} | ${limpo("LicenseShortName")} | ${limpo("Artist")} | ${limpo("DateTimeOriginal")} | ${limpo("ImageDescription")}`);
       if (i < 3 && /\.(jpe?g|png|tiff?)$/i.test(x.title)) await mostrar(`c${k + 1}-${i + 1}.jpg`, f.thumburl);
     }
+  }
+} else if (modo === "filme") {
+  // Folha de quadros de um filme do Wikimedia Commons, para escolher o ponto de início de cada trecho.
+  const { createHash } = await import("node:crypto");
+  for (const [k, item] of itens.entries()) {
+    const nome = item.replaceAll("%2C", ",").replaceAll(" ", "_");
+    const h = createHash("md5").update(nome).digest("hex");
+    const r = await fetch(`https://upload.wikimedia.org/wikipedia/commons/${h[0]}/${h.slice(0, 2)}/${encodeURIComponent(nome)}`, { headers: { "user-agent": "estudo-capas/1.0" } });
+    if (!r.ok) { await imprimir(`EST filme ${k + 1}: HTTP ${r.status}`); continue; }
+    const arq = `/tmp/filme${k + 1}.webm`;
+    fsSync.writeFileSync(arq, Buffer.from(await r.arrayBuffer()));
+    const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", arq]).toString().trim());
+    const passo = Math.max(4, Math.ceil(dur / 96));
+    await imprimir(`EST filme ${k + 1} "${nome}": ${dur.toFixed(1)} s, um quadro a cada ${passo} s, 8 por linha, 6 linhas por folha`);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", arq, "-vf", `fps=1/${passo}:start_time=0,scale=240:-2,tile=8x6`, "-q:v", "5", `/tmp/folha${k + 1}-%d.jpg`]);
+    for (let f = 1; fsSync.existsSync(`/tmp/folha${k + 1}-${f}.jpg`); f++)
+      for (const l of fsSync.readFileSync(`/tmp/folha${k + 1}-${f}.jpg`).toString("base64").match(/.{1,3000}/g) ?? []) await imprimir(`IMG f${k + 1}-${f}.jpg ${l}`);
   }
 } else if (modo === "capitulos") {
   const { data: segredos } = await db.from("canais_segredos").select("youtube_refresh_token").not("youtube_refresh_token", "is", null).limit(1);
