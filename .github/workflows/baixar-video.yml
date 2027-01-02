@@ -37,7 +37,8 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-shorts.ts ver
+          ARGS: ${{ inputs.video }}
+        run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-shorts.ts "${ARGS#redes:}"
       - name: Achar o vídeo
         if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') }}
         id: achar
