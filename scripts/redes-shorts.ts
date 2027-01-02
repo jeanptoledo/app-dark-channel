@@ -12,6 +12,15 @@ const db = supabaseServico();
 const { data: vs, error } = await db.from("videos").select("id, canal_id, titulo, youtube_video_id, publicar_em, roteiro, metadados").order("publicar_em");
 if (error) throw new Error(error.message);
 const agora = Date.now();
+// "origens:ID,ID": de onde veio cada imagem dos Shorts do vídeo, para pôr o crédito na legenda.
+if (process.argv[2]?.startsWith("origens:")) {
+  for (const v of (vs ?? []).filter((x) => process.argv[2].slice(8).split(",").some((p) => x.id.startsWith(p)))) {
+    const m = v.metadados as { shorts?: InfoShort[]; fontes?: { lista?: string[] }; descricao?: string };
+    for (const s of m.shorts ?? []) console.log(`REDES ${v.id.slice(0, 8)} Short ${s.n}: cenas ${s.cenas[0] + 1}-${s.cenas[1] + 1}`);
+    for (const o of m.fontes?.lista ?? []) console.log(`REDES   ${JSON.stringify(o)}`);
+  }
+  process.exit(0);
+}
 for (const v of vs ?? []) {
   const shorts = ((v.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((s) => Boolean(s.youtube_id && s.publicar_em && Date.parse(s.publicar_em) < agora) === (process.argv[2] !== "futuros"));
   if (!shorts.length) continue;

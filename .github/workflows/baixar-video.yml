@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restaurar pasta de trabalho
-        if: ${{ !startsWith(inputs.video, 'pegar:') }}
+        if: ${{ !startsWith(inputs.video, 'pegar:') && !startsWith(inputs.video, 'redes:origens') }}
         uses: actions/cache/restore@v4
         with:
           path: saida
