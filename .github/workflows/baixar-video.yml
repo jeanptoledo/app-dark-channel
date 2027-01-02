@@ -40,7 +40,7 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ inputs.video }}
         run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-shorts.ts "${ARGS#redes:}"
-      # "pegar:ID:N,ID:N": Shorts ainda guardados no app, cifrados (só abre quem tem a chave de scripts/redes-chave.pem).
+      # "pegar:ID:N,ID:N": Shorts ainda guardados no app, cifrados (só abre quem tem a chave de scripts/redes-chave-publica.txt).
       - name: Copiar Shorts
         if: startsWith(inputs.video, 'pegar:')
         env:
@@ -52,7 +52,7 @@ jobs:
           npx tsx scripts/redes-baixar.ts "${ARGS#pegar:}"
           openssl rand -hex 32 > /tmp/senha
           tar -C /tmp -cf - redes | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/senha -out /tmp/redes.bin
-          openssl pkeyutl -encrypt -certin -inkey scripts/redes-chave.pem -in /tmp/senha -out /tmp/redes.chave
+          openssl pkeyutl -encrypt -certin -inkey scripts/redes-chave-publica.txt -in /tmp/senha -out /tmp/redes.chave
       - uses: actions/upload-artifact@v4
         if: startsWith(inputs.video, 'pegar:')
         with:
