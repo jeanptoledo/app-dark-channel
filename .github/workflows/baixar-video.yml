@@ -18,7 +18,7 @@ jobs:
   baixar:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # só para o rascunho de release do "pegar:"
+      contents: read
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -55,12 +55,15 @@ jobs:
           openssl rand -hex 32 > /tmp/senha
           tar -C /tmp -cf - redes | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/senha -out /tmp/redes.bin
           openssl pkeyutl -encrypt -certin -inkey scripts/redes-chave-publica.txt -in /tmp/senha -out /tmp/redes.chave
-      # Rascunho de release: só quem mantém o repositório vê, e é apagado depois de baixar.
-      - name: Deixar para baixar
+      - uses: actions/upload-artifact@v4
         if: startsWith(inputs.video, 'pegar:')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "redes-${{ github.run_id }}" /tmp/redes.bin /tmp/redes.chave --draft --title "Shorts para outras redes (temporário, cifrado)" --notes "Apagar depois de baixar."
+        with:
+          name: redes
+          path: |
+            /tmp/redes.bin
+            /tmp/redes.chave
+          retention-days: 1
+          compression-level: 0
       - name: Achar o vídeo
         if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') }}
         id: achar
