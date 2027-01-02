@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restaurar pasta de trabalho
-        if: ${{ !startsWith(inputs.video, 'pegar:') && !startsWith(inputs.video, 'redes:origens') }}
+        if: ${{ !startsWith(inputs.video, 'pegar:') && !startsWith(inputs.video, 'guardar:') && !startsWith(inputs.video, 'redes:origens') }}
         uses: actions/cache/restore@v4
         with:
           path: saida
@@ -64,8 +64,16 @@ jobs:
             /tmp/redes.chave
           retention-days: 1
           compression-level: 0
+      # "guardar:ID:N,ID:N": copia os Shorts para a pasta redes/ do app, antes que o envio ao YouTube os apague.
+      - name: Guardar Shorts
+        if: startsWith(inputs.video, 'guardar:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ARGS: ${{ inputs.video }}
+        run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-guardar.ts "${ARGS#guardar:}"
       - name: Achar o vídeo
-        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') && !startsWith(inputs.video, 'guardar:') }}
         id: achar
         env:
           VIDEO: ${{ github.event.inputs.video }}
@@ -81,7 +89,7 @@ jobs:
           echo "nome=video-${id:0:8}" >> "$GITHUB_OUTPUT"
           ls -lh "$arquivo"
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') && !startsWith(inputs.video, 'guardar:') }}
         with:
           name: ${{ steps.achar.outputs.nome }}
           path: ${{ steps.achar.outputs.arquivo }}
