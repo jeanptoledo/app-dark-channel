@@ -1,0 +1,41 @@
+{
+ "falas": [],
+ "imagens": [
+  {
+   "nome": "valeu-pedra-1",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "One single large rough uncut translucent green crystal, a long natural prism with broken ends, sharp facets catching bright light, isolated in the centre on a pure black background, nobody in the picture. No text, no letters.",
+   "estilo": "Detailed oil painting, strong side light on a pure black background, rich green glow, visible brushstrokes. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "valeu-pedra-2",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "A weathered dirty man's open hand, seen from the front, holding out three rough uncut bright green crystals toward the viewer, the hand and stones isolated on a pure black background, exactly one hand with five fingers. No text, no letters.",
+   "estilo": "Detailed oil painting, strong side light on a pure black background, rich green glow, visible brushstrokes. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "valeu-pedra-3",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close-up on the left side of the picture: an old exhausted bearded seventeenth century Brazilian frontiersman with a wide brown hat stares at a large rough bright green crystal he holds up in one hand close to his face, the crystal glows, dark forest behind, right half of the picture is almost black. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Antonio Parreiras, visible brushstrokes, strong chiaroscuro, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pobre-mao-1",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Close-up, left half of the picture: one old wrinkled trembling open palm of a poor man, torn linen sleeve, only a few bright specks of gold dust left on the dark dirty skin, dark background, right half of the picture almost black, exactly one hand with five fingers. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Antonio Parreiras, visible brushstrokes, strong chiaroscuro, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pobre-mao-2",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "Extreme close-up of one old rough empty palm held open toward the viewer with a thin trace of shining gold dust in the creases, torn sleeve, candle light from the left, deep dark brown background, hand placed on the left side, exactly one hand with five fingers. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Antonio Parreiras, visible brushstrokes, strong chiaroscuro, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  },
+  {
+   "nome": "pobre-mao-3",
+   "modelo": "@cf/black-forest-labs/flux-2-klein-9b",
+   "prompt": "An old poor eighteenth century colonial Brazilian man with white beard and ragged coat, on the left side of the picture, looks down at his open palm where only a little shining gold dust remains, candle light, dark bare room, right half almost black. No text, no letters.",
+   "estilo": "Oil painting in the manner of early twentieth century Brazilian history painters such as Benedito Calixto and Antonio Parreiras, visible brushstrokes, strong chiaroscuro, natural earthy colours, fills the whole canvas. No text, no letters, no signature, no frame."
+  }
+ ]
+}
