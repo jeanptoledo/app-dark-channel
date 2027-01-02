@@ -64,7 +64,7 @@ export function horarioDoShort(fuso: string, base: Date, dias: number, horarios:
 }
 
 /**
- * Quando cada Short sai em relação ao vídeo longo (Jean, 24/12): o animado estreia junto com o vídeo (dias = 0); os outros,
+ * Quando cada Short sai em relação ao vídeo longo (Jean, 24/12 e 2/1): o animado sai 1 hora depois do vídeo (dias = 0); os outros,
  * um por dia a partir do dia seguinte. O animado vem primeiro na lista: se o limite de envios cortar a leva, ele já subiu.
  */
 export function ordemDosShorts<T extends { animado?: boolean }>(shorts: T[]): { short: T; dias: number }[] {

@@ -253,7 +253,7 @@ export default async function Video({ params, searchParams }: { params: Promise<
         <section className="cartao">
           <h2 className="mb-1 font-semibold">Shorts ({shorts.length})</h2>
           <p className="mb-3 text-sm text-suave">
-            Cortes verticais deste vídeo. Depois do OK, o todo animado estreia junto com o vídeo longo e os outros saem 1 por dia, a partir do dia seguinte.
+            Cortes verticais deste vídeo. Depois do OK, o todo animado sai 1 hora depois do vídeo longo e os outros saem 1 por dia, a partir do dia seguinte.
           </p>
           <div id="shorts" className="grid scroll-mt-20 grid-cols-2 gap-3 sm:grid-cols-4">
             {shorts.map((s, k) => (
