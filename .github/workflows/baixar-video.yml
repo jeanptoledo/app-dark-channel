@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restaurar pasta de trabalho
+        if: ${{ !startsWith(inputs.video, 'pegar:') }}
         uses: actions/cache/restore@v4
         with:
           path: saida
@@ -39,8 +40,30 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ARGS: ${{ inputs.video }}
         run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-shorts.ts "${ARGS#redes:}"
+      # "pegar:ID:N,ID:N": Shorts ainda guardados no app, cifrados (só abre quem tem a chave de scripts/redes-chave.pem).
+      - name: Copiar Shorts
+        if: startsWith(inputs.video, 'pegar:')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ARGS: ${{ inputs.video }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund > /dev/null
+          npx tsx scripts/redes-baixar.ts "${ARGS#pegar:}"
+          openssl rand -hex 32 > /tmp/senha
+          tar -C /tmp -cf - redes | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/senha -out /tmp/redes.bin
+          openssl pkeyutl -encrypt -certin -inkey scripts/redes-chave.pem -in /tmp/senha -out /tmp/redes.chave
+      - uses: actions/upload-artifact@v4
+        if: startsWith(inputs.video, 'pegar:')
+        with:
+          name: redes
+          path: |
+            /tmp/redes.bin
+            /tmp/redes.chave
+          retention-days: 1
+          compression-level: 0
       - name: Achar o vídeo
-        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') }}
         id: achar
         env:
           VIDEO: ${{ github.event.inputs.video }}
@@ -56,7 +79,7 @@ jobs:
           echo "nome=video-${id:0:8}" >> "$GITHUB_OUTPUT"
           ls -lh "$arquivo"
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') && !startsWith(inputs.video, 'pegar:') }}
         with:
           name: ${{ steps.achar.outputs.nome }}
           path: ${{ steps.achar.outputs.arquivo }}
