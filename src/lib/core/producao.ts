@@ -290,7 +290,7 @@ export async function produzirVideo(
   // Múltiplos exatos de um quadro: cada cena guarda o seu clipe pronto e o som continua casado com a imagem.
   const duracoes = (await Promise.all(audios.map(duracao))).map((d) => Math.ceil(d * FPS - 0.01) / FPS);
   // A introdução é uma frase curta: a cena dura pelo menos o tempo de ler a lista de capítulos na tela.
-  if (comCapitulos && !aberturaPronta && inicioCap[0].i > 0) {
+  if (comCapitulos && !aberturaPronta && !roteiro.sem_lista && inicioCap[0].i > 0) {
     const k = inicioCap[0].i - 1;
     duracoes[k] = Math.max(duracoes[k], Math.ceil((1 + 1.1 * inicioCap.length) * FPS) / FPS + (k === 0 ? abertura : 0));
   }
@@ -298,7 +298,7 @@ export async function produzirVideo(
   if (comCapitulos) {
     inicioCap.forEach((c, n) => comCartao.includes(c) && letreiros.set(c.i, { topo: `CAPÍTULO ${n + 1}`, titulo: c.titulo }));
     const ultimaIntro = inicioCap[0].i - 1;
-    if (ultimaIntro >= 0 && !aberturaPronta) {
+    if (ultimaIntro >= 0 && !aberturaPronta && !roteiro.sem_lista) {
       letreiros.set(ultimaIntro, { topo: "NESTE VÍDEO", titulo: inicioCap.map((c, n) => `${n + 1}. ${c.titulo}`).join("\n"), pequeno: true, ate: duracoes[ultimaIntro] });
     }
   }

@@ -63,8 +63,10 @@ export async function planejarShorts(t: Template, llm: Llm, roteiro: Roteiro, du
   const cenas = segredo ? roteiro.cenas.slice(0, segredo - 1) : roteiro.cenas;
   const prompt = `Escolha ${t.shorts.quantidade} trechos deste vídeo para virar YouTube Shorts verticais (de ${MIN} a ${MAX} segundos cada).
 Cada trecho é uma sequência de cenas SEGUIDAS e precisa funcionar sozinho, para quem nunca viu o vídeo:
-- a primeira frase já prende (um fato surpreendente, uma pergunta, um mistério), sem depender do que veio antes;
-- conta um momento completo e termina com curiosidade ou com um fato forte;
+- a primeira frase já traz o fato mais estranho, sem depender do que veio antes; data e mapa só depois de 3 segundos;
+- entrega própria: conta um fato completo (o que é estranho, por que é estranho e o desfecho do trecho). Quem não clicar em nada
+  sai sabendo algo novo. Não é trailer nem finge que o trecho ficou pela metade;
+- termina com a pergunta maior, que fica para o vídeo completo;
 - NUNCA use o trecho que responde à pergunta central do vídeo nem o que mostra a revelação do final, e não os entregue no gancho,
   no título ou na descrição: o Short existe para a pessoa querer ver a resposta no vídeo completo;
 - nada da introdução que lista os capítulos ("Neste vídeo vamos contar...") nem da chamada final do canal;
@@ -180,7 +182,7 @@ export async function produzirShorts(t: Template, llm: Llm, roteiro: Roteiro, pa
       .replace(/(Style: Padrao,[^\n]*\n)/, `$1Style: Topo,DejaVu Sans,66,&H004AB8E0,&H004AB8E0,&H64000000,&H64000000,-1,0,0,0,100,100,0,0,3,14,0,8,70,70,230,1\n`)
       .trimEnd() +
       `\nDialogue: 1,${tempo(0)},${tempo(total)},Topo,,0,0,0,,${limpar(plano.gancho)}` +
-      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5\\pos(540,1450)\\fs58}Vídeo completo no canal\n`;
+      `\nDialogue: 1,${tempo(fim)},${tempo(total)},Padrao,,0,0,0,,{\\an5\\pos(540,1450)\\fs50}A história completa está no link abaixo\n`;
     await fs.writeFile(legendas, ass);
 
     const musica = await musicaDoShort(t, roteiro, pasta, total);

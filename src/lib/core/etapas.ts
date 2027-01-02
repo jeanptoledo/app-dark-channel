@@ -408,15 +408,16 @@ Convite geral` : "o canal"}: "${t.formato.chamada_final}"
 ${t.formato.introducao_com_capitulos ? `
 Capítulos (obrigatório):
 - Divida a história em 4 a 6 capítulos com títulos curtos (até 5 palavras), na ordem em que acontecem.
-- Gancho (2 ou 3 cenas, antes da introdução, ~15 a 25 s): abra com o momento mais intrigante da história e termine com uma
-  pergunta ou mistério que prenda o ouvinte. Não entregue o final. Uma frase solta seguida da lista de capítulos soa abrupta.
-- Introdução (1 cena, logo depois do gancho): UMA frase de até 15 palavras (6 segundos) que aponta o caminho da história e puxa
-  para o primeiro capítulo. A lista dos títulos aparece escrita na tela ao mesmo tempo: não leia os títulos nem diga quantos são.
-  Exemplo de tom: "A resposta começa no mar, passa por uma prisão no Rio e chega à decisão de um rei."
+- Abertura (3 ou 4 cenas antes do primeiro capítulo, até 30 segundos):
+  0 a 5 s: a contradição da história, falada e mostrada na mesma cena, com o nome da pessoa ou do objeto.
+  5 a 15 s: o fato documentado que a torna séria. Lugar e ano cabem aqui, em meia frase.
+  15 a 30 s: UMA pergunta, que o material responde com fato, nome, data ou número. Logo depois começa a primeira ação.
+- Proibido na abertura: lista de capítulos, de versões ou de origens, "neste vídeo", biografia, mapa explicativo, saudação e a resposta.
+  Hipótese ou lenda é chamada assim na mesma frase. Varie o tipo de entrada: objeto, documento, fala registrada, lugar hoje ou cena datada.
 - Primeiro capítulo: a primeira frase já traz o conflito ou o que deu errado. Biografia e contexto da época cabem em no máximo
   1 cena, e só depois disso.
 - Último capítulo: primeiro a resposta mais provável, com a prova mais forte do material; só depois o que continua em dúvida.
-- Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas do gancho e da introdução deixe "capitulo" vazio.
+- Em cada cena, preencha "capitulo" com o título exato do capítulo; nas cenas da abertura deixe "capitulo" vazio.
 - A estrutura acima continua valendo dentro dos capítulos.` : ""}
 
 Para cada cena:
@@ -459,13 +460,13 @@ um fato fraco, mas não mude a ordem nem adiante a revelação do final.
 ${JSON.stringify(esqueleto)}` : ""}${blocoMapa(mapa)}${pedidoRevisao}`;
 
   // O redator escreve só texto e descrição; busca, animação e direção de arte são do diretor de arte.
-  const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
+  const RedacaoSchema = RoteiroSchema.omit({ direcao_arte: true, sem_lista: true }).extend({ cenas: z.array(CenaSchema.omit({ animacao: true, busca: true })) });
   const r = await llm.gerar({ tarefa: "roteiro", sistema: sistemaCanal(t), prefixo, prompt, schema: RedacaoSchema, maxTokens: 48000 });
   custos.push(r.custo);
 
   // Só valem fontes que estavam no material de pesquisa.
   const permitidas = new Set(material.fontes.map((f) => f.url));
-  const roteiro: Roteiro = { ...r.dados, direcao_arte: undefined, cenas: r.dados.cenas, fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
+  const roteiro: Roteiro = { ...r.dados, direcao_arte: undefined, sem_lista: true, cenas: r.dados.cenas, fontes: r.dados.fontes.filter((f) => permitidas.has(f.url)) };
   if (!roteiro.fontes.length) roteiro.fontes = material.fontes;
   if (t.qualidade.exigir_fontes && !roteiro.fontes.length) {
     throw new Error("Roteiro sem fontes: a pesquisa não achou material. Escolha outra pauta ou adicione termos de busca.");
@@ -485,7 +486,8 @@ export async function planejarEsqueleto(t: Template, llm: Llm, ideia: IdeiaBase,
   const regrasPlano = `Planeje o ESQUELETO de um vídeo do canal, antes de escrever o roteiro.
 ${pauta}
 
-- "gancho": o momento mais intrigante do material. Abre a promessa e não entrega o final.
+- "gancho": a contradição mais forte do material (quem fez o quê, ou o que não combina), com o nome da pessoa ou do objeto. Cabe em 5 segundos,
+  abre a promessa e não entrega o final.
 - "personagem": uma pessoa (ou grupo) com objetivo e obstáculo, para a história não virar lista de fatos.
 - "capitulos": de 4 a 6, em ordem que faça a curiosidade crescer. A ordem dos fatos tem de ser clara para quem só ouve; um salto no
   tempo só vale se ajudar o suspense. Cada capítulo abre uma pergunta, usa fatos concretos do material e termina numa virada.
@@ -681,7 +683,7 @@ se o limite é do material de pesquisa ou do próprio tema (e não do texto), re
 Membros (avalie todos, nesta ordem):
 1. "Historiador": precisão e honestidade. Afirmações batem com o material? Teorias e lendas estão marcadas como tais?
    Lacunas viraram perguntas ao ouvinte em vez de suposições? Falta algum fato forte do material que enriqueceria a história?
-2. "Roteirista de retenção": o gancho prende nos primeiros 20 segundos com uma promessa clara? O ritmo avança sem barriga?
+2. "Roteirista de retenção": a contradição aparece nos primeiros 5 segundos e a pergunta até os 30? O ritmo avança sem barriga?
    É uma narrativa (personagem, objetivo, obstáculo, virada) e não uma lista de fatos? Cada capítulo abre e fecha uma pergunta
    e deixa outra no ar? O último capítulo entrega a recompensa, respondendo com algo concreto a pergunta do gancho? A história
    desperta emoção (curiosidade, medo, alívio, vitória, tristeza) por fatos, sem inventar? Há um fator uau no fim, um fato real
@@ -690,13 +692,13 @@ Membros (avalie todos, nesta ordem):
    Fluidez: a duração é a que a história pede? Aponte cada cena de enrolação, fato recontado ou pergunta que repete outra, e
    diga o que cortar. Aponte também o contrário: parte da história que ficou incompleta. Com repetição clara, nota abaixo de 7.
 3. "Editor de narração": o texto é bom de OUVIR? Frases curtas, claras, sem repetição de palavras e ideias, transições suaves
-   entre cenas e capítulos, introdução em uma frase, nada de frases proibidas, datas e números fáceis de acompanhar.
+   entre cenas e capítulos, nada de frases proibidas, datas e números fáceis de acompanhar.
 4. "Diretor de arte": cada cena tem algo concreto para mostrar (lugar, pessoa histórica, objeto, mapa, documento)?
    As descrições de imagem são específicas, variadas e coerentes com a época? Aponte cenas abstratas demais para ilustrar.
 
 Observações importantes:
-- A introdução é UMA frase de até 15 palavras, com a lista dos capítulos só escrita na tela. Se ela ler os títulos ou passar disso,
-  peça para encurtar. Se o primeiro capítulo abrir com biografia ou contexto, ou se o último deixar a resposta mais provável
+- A abertura traz a contradição nos primeiros 5 segundos, o fato documentado até 15 e uma só pergunta até 30. Se ela listar capítulos
+  ou versões, começar por biografia ou contexto, ou passar de 30 segundos, peça a correção. Se o primeiro capítulo abrir com biografia ou contexto, ou se o último deixar a resposta mais provável
   para depois das dúvidas, peça a troca da ordem, citando as cenas.
 - As descrições de imagem do roteiro são rascunho: depois o diretor de arte escolhe as imagens reais e refaz as descrições.
   O Diretor de arte avalia se a NARRAÇÃO de cada cena oferece algo concreto para mostrar, não a repetição dos rascunhos.
@@ -947,16 +949,23 @@ export async function gerarMetadados(t: Template, llm: Llm, roteiro: Roteiro, du
 Regra do título: ${t.seo.modelo_titulo}
 Título de trabalho (da pauta aprovada): "${roteiro.titulo}"
 Regras do comitê de embalagem (aprendidas com o canal):
-- O título PRECISA conter o nome que o brasileiro digita na busca: o nome do caso, lugar, personagem ou a expressão popular
-  (ex.: "Fordlândia", "Minas dos Martírios", "para inglês ver", "a cobra vai fumar"). Se o título de trabalho já é forte, mantenha-o.
+- Até 60 caracteres. Os primeiros 45 trazem a tensão concreta: quem fez o quê, ou o que não combina.
+- Use o nome mais conhecido da história (caso, lugar, pessoa ou expressão). Ele vem primeiro só se o brasileiro comum já o reconhece
+  ("Saci", "Dom Pedro II"); nome pouco conhecido vem depois da tensão. Se o título de trabalho já é forte, mantenha-o.
+- Some UM detalhe específico: ano, número, lugar ou pessoa. Pergunta só quando o vídeo a responde.
 - Evite "O que aconteceu com...?" genérico: use o gancho mais estranho da história.
-- Até 60 caracteres. Não prometa mais que o vídeo prova ("inventou", "não existe", "ninguém respondeu" só se for fato).
+- Teste de promessa: cada palavra forte ("sumiu", "nunca", "primeiro", "ninguém", "inventou") precisa de uma cena que a prove. Sem cena, troque a palavra.
 - Título, capa e descrição NUNCA entregam a resposta da pergunta central nem a revelação do final: despertam a pergunta.
 - Quando houver duelo de versões ou nomes (Florence x Daguerre, Amazonas ou Orinoco), use o duelo na capa.
-${blocoLicoes(t, "titulo", "O nome que o público busca vem primeiro.")}Texto da capa (texto_capa): no máximo ${t.capa.texto_max_palavras} palavras, que COMPLETAM o título sem repeti-lo
-(título "O que aconteceu com Percy Fawcett?" → capa "A expedição que sumiu"); a última palavra é a da curiosidade. Estilo visual da capa: ${t.capa.estilo.trim()}
+${blocoLicoes(t, "titulo", "A tensão concreta vem nos primeiros 45 caracteres.")}Texto da capa (texto_capa): 2 ou 3 palavras (no máximo ${t.capa.texto_max_palavras}) que abrem uma pergunta NOVA. Não repete o título,
+não resume a conclusão e faz sentido para quem vê a capa sozinha (título "Fernão Dias morreu atrás de esmeraldas. E se não eram esmeraldas?" → capa "Valeu 7 anos?").
+A última palavra é a da curiosidade. Imagem (prompt_capa): UM rosto ou objeto do assunto, ocupando pelo menos 1/3 do quadro, à esquerda, reconhecível bem pequeno. Estilo visual da capa: ${t.capa.estilo.trim()}
 
-${blocoCapitulos ? "Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir. NÃO escreva capítulos (eles são acrescentados depois)." : `Na descrição: 2 parágrafos curtos que despertam curiosidade sem mentir, depois os capítulos.
+${blocoCapitulos ? `Na descrição: nesta ordem, em parágrafos curtos: (1) 1 frase com o nome pesquisável e a contradição; 1 frase com o que o vídeo responde, sem entregar a resposta;
+(2) "O que é fato: " e 1 frase; na linha seguinte, "O que é hipótese ou lenda: " e 1 frase; (3) uma pergunta desta história, seguida de "Conte nos comentários." e, na linha seguinte, "Inscreva-se para o próximo enigma."
+No total, até 900 caracteres. NÃO escreva capítulos (eles são acrescentados depois).` : `Na descrição: nesta ordem, em parágrafos curtos: (1) 1 frase com o nome pesquisável e a contradição; 1 frase com o que o vídeo responde, sem entregar a resposta;
+(2) "O que é fato: " e 1 frase; na linha seguinte, "O que é hipótese ou lenda: " e 1 frase; (3) uma pergunta desta história, seguida de "Conte nos comentários." e, na linha seguinte, "Inscreva-se para o próximo enigma."
+No total, até 900 caracteres, depois os capítulos.
 Use estes tempos de início (o primeiro precisa ser 0:00) e escreva um nome curto para cada capítulo:
 ${marcas}`}
 

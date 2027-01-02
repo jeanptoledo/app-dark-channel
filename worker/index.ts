@@ -865,7 +865,7 @@ async function excluirVersaoAnterior(videoId: string, novoYt: string, refresh: s
   }
 }
 
-/** Envia os Shorts do vídeo: o animado estreia junto com o longo, os outros nos dias livres até a próxima estreia (1 Short por dia no canal). Retoma de onde parou. */
+/** Envia os Shorts do vídeo: o animado sai 1 hora depois do longo (tempo de ligar o vídeo relacionado no Studio), os outros nos dias livres até a próxima estreia (1 Short por dia no canal). Retoma de onde parou. */
 async function enviarShorts(canal: Canal, videoId: string, longo: string, base: Date, refresh: string, fmt: (d: Date) => string) {
   const { data: vv } = await db.from("videos").select("metadados").eq("id", videoId).single();
   const meta = vv?.metadados as (Metadados & { shorts?: InfoShort[] }) | null;
@@ -893,11 +893,12 @@ async function enviarShorts(canal: Canal, videoId: string, longo: string, base: 
       continue;
     }
     const caminho = `${canal.id}/${videoId}-short-${s.n}.mp4`;
-    // O animado sai na mesma hora do vídeo (se a estreia já passou, vai ao ar agora).
-    const quando = dias === 0 ? (base.getTime() - Date.now() > 10 * 60_000 ? base : null) : horarioDoShort(tp.agenda.fuso, base, dias, horariosDosShorts(tp), ocupados);
+    // O animado sai 1 hora depois do vídeo (Jean, 2/1/2027); se essa hora já passou, vai ao ar agora.
+    const estreia = new Date(base.getTime() + 3600e3);
+    const quando = dias === 0 ? (estreia.getTime() - Date.now() > 10 * 60_000 ? estreia : null) : horarioDoShort(tp.agenda.fuso, base, dias, horariosDosShorts(tp), ocupados);
     const dados: yt.DadosUpload = {
       titulo: s.titulo.slice(0, 95),
-      descricao: `${s.descricao}\n\nA história completa: ${yt.linkVideo(longo)}\n\n#shorts #historiadobrasil #misterios`,
+      descricao: `${s.descricao}\n\nVídeo completo: toque no link abaixo do nome do canal.\n\n#shorts #historiadobrasil #misterios`,
       tags: meta.tags,
       categoria: tp.seo.categoria_youtube,
       idioma: tp.idioma,

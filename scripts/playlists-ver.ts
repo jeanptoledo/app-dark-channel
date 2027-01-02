@@ -9,10 +9,10 @@ for (const c of canais ?? []) {
   if (!s?.youtube_refresh_token) continue;
   const acesso = await accessToken(s.youtube_refresh_token);
   const api = async (u: string) => (await fetch(`https://www.googleapis.com/youtube/v3/${u}`, { headers: { authorization: `Bearer ${acesso}` } })).json();
-  const pls = (await api("playlists?part=snippet,contentDetails&mine=true&maxResults=50")).items ?? [];
+  const pls = (await api("playlists?part=snippet,contentDetails,status&mine=true&maxResults=50")).items ?? [];
   for (const p of pls) {
     const itens = (await api(`playlistItems?part=snippet&playlistId=${p.id}&maxResults=50`)).items ?? [];
-    console.log(`PLAYLIST ${p.snippet.title} (${itens.length})`);
+    console.log(`PLAYLIST ${p.snippet.title} (${itens.length}) https://www.youtube.com/playlist?list=${p.id} ${p.status?.privacyStatus ?? ""}`);
     for (const i of itens) console.log(`   - ${i.snippet.title}`);
   }
   const { data: vs } = await db.from("videos").select("titulo, status, youtube_video_id").eq("canal_id", c.id).not("status", "in", "(rejeitado)").order("criado_em");

@@ -241,8 +241,8 @@ Análise de 21/12 em 6 roteiros: as notas paravam em 7 a 7,6 por quatro motivos 
 Cada vídeo longo gera de 3 a 6 Shorts verticais (padrão 4), de 20 a 58 segundos. O Haiku escolhe trechos de cenas seguidas
 que funcionam sozinhos (abrem com um fato forte e não usam a introdução com capítulos). O app monta em 1080x1920 com as
 mesmas imagens e narração (sem custo de voz ou imagem), legenda grande, frase-gancho fixa no topo, trilha baixa e
-"Vídeo completo no canal" no fim. As prévias aparecem na página do vídeo. Depois do OK, o worker envia o vídeo longo e os
-Shorts: o Short animado estreia junto com o vídeo longo (mesmo dia e hora) e os outros saem 1 por dia, a partir do dia seguinte, no primeiro horário livre (Canais > Shorts, padrão
+"A história completa está no link abaixo" no fim (o link é o vídeo relacionado, ligado à mão no Studio). As prévias aparecem na página do vídeo. Depois do OK, o worker envia o vídeo longo e os
+Shorts: o Short animado sai 1 hora depois do vídeo longo e os outros saem 1 por dia, a partir do dia seguinte, no primeiro horário livre (Canais > Shorts, padrão
 12:00, 15:00, 20:00 e 09:00; `shorts-espalhar` no workflow relatorio separa os que já estão agendados juntos), com o
 link do vídeo completo na descrição. Se o YouTube der limite de envios, retoma de onde parou.
 

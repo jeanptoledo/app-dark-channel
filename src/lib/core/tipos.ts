@@ -59,6 +59,7 @@ export const RoteiroSchema = z.object({
   cenas: z.array(CenaSchema),
   fontes: z.array(FonteSchema).describe("Somente fontes que estavam no material de pesquisa"),
   direcao_arte: DirecaoArteSchema.optional(),
+  sem_lista: z.boolean().optional().describe("Roteiro com a abertura nova (2/1/2027): a lista de capítulos não aparece na tela"),
 });
 export type Roteiro = z.infer<typeof RoteiroSchema>;
 
@@ -200,7 +201,7 @@ export type Checagem = z.infer<typeof ChecagemSchema> & { comite?: Comite; revis
 
 export const MetadadosSchema = z.object({
   titulo: z.string().describe("Título final do YouTube, até 70 caracteres"),
-  descricao: z.string().describe("Descrição com 2 parágrafos e capítulos"),
+  descricao: z.string().describe("Descrição no formato pedido, com capítulos quando solicitado"),
   tags: z.array(z.string()),
   texto_capa: z.string().describe("Texto curto e forte para a capa"),
   prompt_capa: z.string().describe("Descrição visual da capa em inglês"),
