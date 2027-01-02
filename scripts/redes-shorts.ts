@@ -13,7 +13,7 @@ const { data: vs, error } = await db.from("videos").select("id, canal_id, titulo
 if (error) throw new Error(error.message);
 const agora = Date.now();
 for (const v of vs ?? []) {
-  const shorts = ((v.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((s) => (s.youtube_id && s.publicar_em && Date.parse(s.publicar_em) < agora) === (process.argv[2] !== "futuros"));
+  const shorts = ((v.metadados as { shorts?: InfoShort[] } | null)?.shorts ?? []).filter((s) => Boolean(s.youtube_id && s.publicar_em && Date.parse(s.publicar_em) < agora) === (process.argv[2] !== "futuros"));
   if (!shorts.length) continue;
   const { data: arqs } = await db.storage.from("previas").list(v.canal_id, { search: v.id, limit: 100 });
   const pasta = path.resolve("saida", v.id, "shorts");
