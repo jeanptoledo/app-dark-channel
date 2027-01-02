@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
       - name: Restaurar pasta de trabalho
         uses: actions/cache/restore@v4
         with:
@@ -30,8 +31,15 @@ jobs:
         run: |
           for d in saida/*/; do i=$(basename "$d"); echo "LISTA ${i:0:8} final=$(du -m "$d/final.mp4" 2>/dev/null | cut -f1) cenas=$(ls "$d" | grep -c '^clipe.*mp4') shorts=$(ls "$d/shorts" 2>/dev/null | grep -c '^short-[0-9]*.mp4') capa=$(ls "$d" | grep -c '^capa.*jpg') previa=$(ls "$d" | grep -c previa) total=$(du -sm "$d" | cut -f1)MB"; done
           ls -la saida/0841a83d*/ | grep -v 'cena-\|clipe-\|animacao\|animado' | head -60; ls -la saida/0841a83d*/shorts | head -20
+      # "redes": os Shorts já públicos, para publicar também no Instagram e no TikTok.
+      - name: Shorts públicos
+        if: startsWith(inputs.video, 'redes')
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: npm ci --ignore-scripts --no-audit --no-fund > /dev/null && npx tsx scripts/redes-shorts.ts ver
       - name: Achar o vídeo
-        if: ${{ !inputs.listar }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') }}
         id: achar
         env:
           VIDEO: ${{ github.event.inputs.video }}
@@ -47,7 +55,7 @@ jobs:
           echo "nome=video-${id:0:8}" >> "$GITHUB_OUTPUT"
           ls -lh "$arquivo"
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.listar }}
+        if: ${{ !inputs.listar && !startsWith(inputs.video, 'redes') }}
         with:
           name: ${{ steps.achar.outputs.nome }}
           path: ${{ steps.achar.outputs.arquivo }}
