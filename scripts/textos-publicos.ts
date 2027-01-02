@@ -2,6 +2,7 @@
  * Textos públicos (título, abertura da descrição, tags e textos dos Shorts) de vídeos que ainda vão estrear. Não refaz vídeo,
  * não mexe em capa, status, agenda nem aprovação. O que já está no YouTube muda lá também (só o snippet).
  * Roda dentro do comitê de embalagem: relatorio embalagem:textos-ver | embalagem:textos:<arquivo>[:aplicar] | embalagem:textos-capa:<id8> (mostra a capa)
+ * embalagem:textos-no-ar compara a abertura da descrição no YouTube com a do app.
  * Arquivo: templates/textos/<arquivo>.yaml. Sem ":aplicar" só mostra o antes e o depois. Aplicar de novo não muda nada.
  */
 import fs from "node:fs/promises";
@@ -51,6 +52,16 @@ export async function textosPublicos(arg: string, db: ReturnType<typeof supabase
     if (!blob) throw new Error(error?.message ?? "capa não encontrada");
     console.log(`TXT capa ${v.capa_caminho} | ${(v.metadados as Meta).texto_capa} | ${v.status}`);
     for (const l of Buffer.from(await blob.arrayBuffer()).toString("base64").match(/.{1,3000}/g) ?? []) await new Promise((ok) => process.stdout.write(`B64 ${l}\n`, ok)); // espera sair: o process.exit cortaria a imagem
+    return;
+  }
+  if (arg === "textos-no-ar") {
+    // Compara a descrição que está no YouTube com a do app. Só leitura.
+    for (const v of vs.filter((x) => x.youtube_video_id)) {
+      const d = (await yt(`videos?part=snippet&id=${v.youtube_video_id}`)).items?.[0]?.snippet.description ?? "";
+      const app = (v.metadados as Meta).descricao;
+      const abertura = (x: string) => x.slice(0, Math.max(0, x.search(/^(Capítulos:|Fontes:|0:00 )/m))).trim();
+      console.log(`TXT ${v.id.slice(0, 8)} ${v.youtube_video_id} ${abertura(d) === abertura(app) ? "igual ao app" : "DIFERENTE"} | ${d.slice(0, 80).replace(/\n/g, " / ")}`);
+    }
     return;
   }
   const [, nome = "", modo] = arg.split(":");
